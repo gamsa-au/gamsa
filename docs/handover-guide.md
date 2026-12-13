@@ -66,7 +66,7 @@ These came in with [PR 46](https://github.com/teds096/gamsa/pull/46) on 12 Dec 2
 
 - **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
-- **Issues that close themselves.** The inbox, monthly check, "watchfail", "renewal" and "ontime" issues close after the next clean run.
+- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links and watchfail daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18).
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
 
@@ -132,11 +132,11 @@ You hear about it in two ways: a "down" issue, which GitHub emails to updates@ga
 ### Job 6: shortage data stopped updating (5 minutes, unless it lasts)
 
 1. Open the "scraper" issue and its link to the failed run.
-2. The usual cause is the TGA website being down. Wait a day: the next daily run closes the issue by itself.
+2. The usual cause is the TGA website being down. Wait: a robot re-runs the refresh as soon as the TGA answers again, and the issue closes by itself.
 3. To try now: GitHub, Actions, Refresh site data, Run workflow, Run workflow.
-4. If it fails three days running, the TGA site may have changed. That needs a developer (section 7). Meanwhile the site keeps the last good data and shows the date it was last checked.
+4. If it fails three days running, the TGA site may have changed. That needs a developer (section 7). Meanwhile the site keeps the last good data, shows the date it was last checked and, once the data is over 2 days old, an amber notice strip on every page (see "Site notices and the offline switch").
 
-**Known problem, 12 Dec 2026:** the daily refresh failed on 10, 11 and 12 Dec because the TGA's shortage site (apps.tga.gov.au) refuses connections from GitHub. [Issue 47](https://github.com/teds096/gamsa/issues/47) tracks it, and a fix is being worked on. Until then, the Supply page keeps its last good data.
+**Past problem, 10 to 13 Dec 2026:** the daily refresh failed because the TGA's shortage database (apps.tga.gov.au) refused all connections, from GitHub and from ordinary browsers. [Issue 47](https://github.com/teds096/gamsa/issues/47) and issue 49 tracked it. The site kept its last good data and showed a notice strip naming the TGA database. The TGA answered again on 13 Dec: the refresh worked, the issue closed itself and the strip went away. If it happens again, nothing needs doing.
 
 ### Job 7: a page broke after a change
 
@@ -148,7 +148,7 @@ You hear about it in two ways: a "down" issue, which GitHub emails to updates@ga
 ### Jobs 8, 9, 10 and 11: the monthly issues (1 to 2 hours a month)
 
 1. **"pbs" issue:** it names the PBS items whose prices or listings changed. The dollar figures on the site update by themselves. Read the Costs page and the named medicine pages for any sentence that no longer fits, and fix it (job 13).
-2. **"links" issue:** it lists each broken outside link and the page it is on. Find the new address on the other organisation's site, then change it in the content file (job 13). If the document is gone, remove the link. The issue closes after the next monthly run finds no broken links. To check sooner, run Refresh site data by hand.
+2. **"links" issue:** it lists each broken outside link and the page it is on. Find the new address on the other organisation's site, then change it in the content file (job 13). If the document is gone, remove the link. Until it is fixed, the page shows a small "This link isn't working right now" note beside that link. The links are re-checked every day, and the note and the issue clear by themselves once the link works.
 3. **"pi" issue:** a medicine's product information or consumer leaflet was revised. Open the new version (link in the issue) and read its "Summary table of changes" at the end. If a warning or dose changed, update the medicine page and its reference date (job 13). This needs a pharmacist.
 4. **"monthly" issue (the 2nd):** it reports the live site check, whether the daily refresh is running, and all open alerts. "All good" means close it. Otherwise work through what it lists.
 5. Also once a month, look at TGA safety alerts and Google Search Console (Performance, last 28 days). **\[check: this is the part Claude's monthly check does now\]**
@@ -201,6 +201,14 @@ The site must also build, the robot tests must pass and every new link must answ
 Anything else (numbers, doses, new wording, page design, review dates, deleted files, workflow files) gets the label `autofix-held` and a comment saying why. It then waits for a person like any other pull request. If GitHub refuses the merge (for example because main moved on), the pull request also gets `autofix-held` with a comment saying why.
 
 **Undo:** open the merged pull request, press Revert, then merge the pull request that Revert makes. **See them all:** filter pull requests by the label `autofix`. **Without Claude:** make the fix yourself on a branch named `autofix-` plus a short name (for example `autofix-broken-link`) and open a pull request. The guard treats it the same way.
+
+### Site notices and the offline switch
+
+Three settings at the top of `site-config.json` change what every page shows. Change them on GitHub like any file (job 13); the site updates in about 5 minutes.
+
+- `"notice"`: type a sentence between the quote marks to show it in an amber strip on every page (for example a holiday message). Empty quotes remove it.
+- `"autoNotice"`: `true` (the default) shows a strip by itself when the TGA supply data is over 2 days old, naming the TGA database when it can't be reached. It clears at the next good refresh. `false` turns this off.
+- `"offline"`: `true` replaces every page with a GAMSA maintenance page, while forms, the admin pages and the robots keep working. Set it back to `false` to bring the site back. This is the switch for the emergency pack's "take the site offline" step.
 
 ### Job 14: robot updates (2 minutes)
 
