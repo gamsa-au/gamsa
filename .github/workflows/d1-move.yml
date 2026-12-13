@@ -4,7 +4,8 @@
 #
 # Needs the repo secret CLOUDFLARE_API_TOKEN to have Account > D1 > Edit on BOTH accounts, and
 # CLOUDFLARE_ACCOUNT_ID to still be the OLD account. The GAMSA account's id is below (not a secret).
-# It refuses to run if the GAMSA database already has tables, so it can't overwrite anything.
+# It first clears the few tables the new site makes by itself, and refuses to run if the GAMSA database already
+# has any real data table (hub, feedback, pharmacists, reports, sightings), so it can't overwrite a finished copy.
 #
 # PRIVACY: the database holds feedback emails and pharmacists' details and this repo is public, so the
 # run never prints data or uploads the export: only table names and row counts. Delete this file after
@@ -47,14 +48,26 @@ jobs:
           }
           tables_sql="SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name"
 
-          new_tables=$(q "$NEW_ACCOUNT" "$tables_sql" | jq 'length' || true)
-          [ -n "$new_tables" ] || { echo "Could not read the GAMSA database (check the token has D1 Edit on the GAMSA account)."; exit 1; }
-          echo "Tables already in the GAMSA database: $new_tables"
-          [ "$new_tables" = "0" ] || { echo "The GAMSA database is not empty, so nothing was copied."; exit 1; }
+          new_list=$(q "$NEW_ACCOUNT" "$tables_sql" | jq -r '.[].name' || echo "__error__")
+          [ "$new_list" != "__error__" ] || { echo "Could not read the GAMSA database (check the token has D1 Edit on the GAMSA account)."; exit 1; }
+          echo "Tables already in the GAMSA database: $(echo $new_list | wc -w)"
+          # The new site and helper make small tables by themselves (visit counts, sign-ins, mail) once they run.
+          # Those are cleared first. If any of the real data tables is already there, the copy has been done: stop.
+          for t in $new_list; do
+            case "$t" in hub_docs|hub_log|feedback|pharmacists|pharmacy_reports|sightings)
+              echo "The GAMSA database already has $t, so the copy was done before. Nothing was changed."; exit 1;;
+            esac
+          done
+          for t in $new_list; do
+            CLOUDFLARE_ACCOUNT_ID="$NEW_ACCOUNT" $W d1 execute gamsa --remote --yes --command "DROP TABLE IF EXISTS \"$t\"" > /dev/null 2>&1 \
+              || { echo "Could not clear table $t in the GAMSA database."; exit 1; }
+            echo "Cleared $t (made by the new site before the copy)."
+          done
 
           dump="$RUNNER_TEMP/gamsa.sql"
           CLOUDFLARE_ACCOUNT_ID="$OLD_ACCOUNT" $W d1 export gamsa --remote --output "$dump" > /dev/null 2>&1 \
             || { echo "Export from the old account failed."; exit 1; }
+          grep -v '_cf_KV' "$dump" > "$dump.clean" && mv "$dump.clean" "$dump"   # Cloudflare's own internal table
           echo "Exported $(wc -c < "$dump") bytes."
 
           if ! CLOUDFLARE_ACCOUNT_ID="$NEW_ACCOUNT" $W d1 execute gamsa --remote --yes --file "$dump" > "$RUNNER_TEMP/import.log" 2>&1; then

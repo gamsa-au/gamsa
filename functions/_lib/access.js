@@ -99,5 +99,5 @@ export function accessTokenOf(request) {
 export async function accessUser(request, cfg) {
   const claims = await verifyAccessToken(accessTokenOf(request), cfg);
   if (!claims) return null;
-  return { email: String(claims.email || claims.common_name || "signed in").slice(0, 200) };
+  return { email: String(claims.email || claims.common_name || "signed in").slice(0, 200), iat: Number(claims.iat) || 0 };
 }

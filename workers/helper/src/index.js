@@ -1,7 +1,10 @@
-// gamsa-helper (Dec 2026): starts gamsa.au's GitHub checks on time, and files incoming email in the admin inbox.
+// gamsa-helper (Dec 2026): starts gamsa.au's GitHub checks on time, files incoming email in the admin inbox,
+// and emails Ted about new admin sign-ins (until SIGNIN_ALERTS_UNTIL, see signins.js).
 // See README.md in this folder for what it does, its two secrets and how to check it is working.
 import { due } from "./timetable.js";
 import { handleEmail } from "./mail.js";
+import { signinAlerts } from "./signins.js";
+import { EmailMessage } from "cloudflare:email";
 
 const GITHUB = "https://api.github.com";
 
@@ -33,6 +36,11 @@ async function tokenExpiry(env) {
 
 export default {
   async scheduled(event, env, ctx) {
+    try {   // admin sign-in emails first: a problem here must not stop the GitHub checks
+      await signinAlerts(env, new Date(event.scheduledTime), EmailMessage);
+    } catch (e) {
+      console.error("sign-in emails: " + String((e && e.message) || e).slice(0, 200));
+    }
     const jobs = due(new Date(event.scheduledTime));
     if (!jobs.length) return;
     if (!env.GITHUB_TOKEN) { console.error("GITHUB_TOKEN is not set: nothing started"); return; }

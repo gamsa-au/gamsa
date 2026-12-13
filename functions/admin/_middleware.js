@@ -9,6 +9,7 @@
 // every /admin/api/* call needs "Authorization: Bearer <ADMIN_TOKEN>", with the same ten-wrong-keys limit as /api/admin.
 import { json, isAdmin, tooMany, SECURITY_HEADERS } from "../_lib/util.js";
 import { accessConfig, accessUser, ADMIN_HOST } from "../_lib/access.js";
+import { noteSignIn } from "../_lib/signins.js";
 
 const SIGN_IN = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>GAMSA admin</title></head>
@@ -29,6 +30,8 @@ export async function onRequest(context) {
       return new Response(SIGN_IN, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS } });
     }
     context.data.admin = { via: "access", email: who.email };
+    // One row per sign-in, for the sign-in emails (functions/_lib/signins.js). Never holds up the page.
+    context.waitUntil(noteSignIn(env, who, request).catch((e) => console.error("sign-in log:", String((e && e.message) || e).slice(0, 200))));
   } else if (api) {
     if (await tooMany(request, "adminbad", 10, 15 * 60e3, { peek: true })) return json({ ok: false, error: "busy" }, 429);
     if (!(await isAdmin(request, env))) {
