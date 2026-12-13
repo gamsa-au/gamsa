@@ -12,7 +12,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 **How it works, in five parts.**
 
-1. **The files** live on GitHub, in the repository `teds096/gamsa`. Page wording is in the `content` folder, the page design is `template.html`, and `build.py` turns them into the website.
+1. **The files** live on GitHub, in the repository `gamsa-au/gamsa` (organisation gamsa-au, owned by the GitHub login gamsa-admin). Page wording is in the `content` folder, the page design is `template.html`, and `build.py` turns them into the website.
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
 3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
 4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with your Cloudflare account. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
@@ -64,7 +64,7 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 
 ### New on 12 Dec 2026: more jobs that do themselves
 
-These came in with [PR 46](https://github.com/teds096/gamsa/pull/46) on 12 Dec 2026 and are all live.
+These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 2026 and are all live.
 
 - **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
@@ -139,7 +139,7 @@ You hear about it in two ways: a "down" issue, which GitHub emails to updates@ga
 3. To try now: GitHub, Actions, Refresh site data, Run workflow, Run workflow.
 4. If it fails three days running, the TGA site may have changed. That needs a developer (section 7). Meanwhile the site keeps the last good data, shows the date it was last checked and, once the data is over 2 days old, an amber notice strip on every page (see "Site notices and the offline switch").
 
-**Past problem, 10 to 13 Dec 2026:** the daily refresh failed because the TGA's shortage database (apps.tga.gov.au) refused all connections, from GitHub and from ordinary browsers. [Issue 47](https://github.com/teds096/gamsa/issues/47) and issue 49 tracked it. The site kept its last good data and showed a notice strip naming the TGA database. The TGA answered again on 13 Dec: the refresh worked, the issue closed itself and the strip went away. If it happens again, nothing needs doing.
+**Past problem, 10 to 13 Dec 2026:** the daily refresh failed because the TGA's shortage database (apps.tga.gov.au) refused all connections, from GitHub and from ordinary browsers. [Issue 47](https://github.com/gamsa-au/gamsa/issues/47) and issue 49 tracked it. The site kept its last good data and showed a notice strip naming the TGA database. The TGA answered again on 13 Dec: the refresh worked, the issue closed itself and the strip went away. If it happens again, nothing needs doing.
 
 ### Job 7: a page broke after a change
 
