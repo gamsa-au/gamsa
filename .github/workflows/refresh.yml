@@ -151,7 +151,10 @@ jobs:
           git config user.name "site-bot"
           git config user.email "actions@github.com"
           if git diff --quiet; then echo "No change."; else
-            git add -A && git commit -m "Refresh data ($(date -u +%Y-%m-%d))" && git push
+            git add -A && git commit -m "Refresh data ($(date -u +%Y-%m-%d))"
+            # Dec 2026: if something reached main during the run (an upload, a guide change, an auto-fix), catch up
+            # and try again, rather than failing and opening a false "Data refresh failed" issue.
+            for try in 1 2 3; do if git pull --rebase --autostash -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -331,7 +334,9 @@ jobs:
           git config user.name "site-bot"
           git config user.email "actions@github.com"
           git add data/status.json
-          git diff --cached --quiet || (git commit -m "Run status ($(date -u +%Y-%m-%dT%H:%MZ))" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Run status ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for try in 1 2 3; do if git pull --rebase --autostash -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
 
       # Hub item B-13 (v19). Healthchecks.io emails when a daily run is missed or fails (a run that never
       # starts opens no issue). Secret HEALTHCHECKS_URL (the ping address); without it this step skips.
