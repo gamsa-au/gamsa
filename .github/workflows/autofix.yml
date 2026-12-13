@@ -3,8 +3,8 @@ name: Auto-fix lane
 # Ted, 13 Dec 2026, on the card "Let non-clinical fixes go live without your approval?": "Yes, build the
 # auto-fix lane". A pull request from a branch whose name starts with autofix- goes live by itself when:
 #   1. tools/autofix_guard.py finds only non-clinical changes: links, dates, spelling, spacing, a new
-#      content/changes.json line, or robot files (scraper/, tools/, workflows). The guard always runs from
-#      main, so a branch cannot change its own rules.
+#      content/changes.json line, or robot files (scraper/, tools/). Workflow files wait for Ted. The guard
+#      always runs from main, so a branch cannot change its own rules.
 #   2. The site builds, the robot tests pass, and every new link answers.
 # Then this workflow squash-merges it (Cloudflare publishes a few minutes later), labels it "autofix" and
 # starts the live check. Anything else gets the label "autofix-held" and a comment saying why, and waits for
@@ -12,8 +12,13 @@ name: Auto-fix lane
 # never accepted here.
 # Undo: open the merged pull request on GitHub, press Revert, then merge the pull request that makes.
 # All auto-fixes: the repo's pull requests with the label "autofix".
+#
+# Trigger (changed 13 Dec 2026, audit): this used pull_request_target, but GitHub now blocks that trigger on public
+# repositories by default, so the lane never started ("startup failure"). It now uses pull_request, which needs no
+# setting. Only this repo's own autofix- branches run it (never forks), and GitHub refuses the robot's merge of any
+# pull request that changes a workflow file, so a branch still cannot rewrite these rules and put itself live.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
 
 permissions: {}
@@ -124,13 +129,23 @@ jobs:
             const report = Buffer.from(process.env.REPORT || "", "base64").toString("utf8").trim() || "(no report)";
             const run = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
             const live = process.env.GUARD_OK === "true" && process.env.CHECKS === "success";
+            let refused = "";
             if (live) {
+              // Merge first, label after: a refused merge (main moved and the change no longer applies, or GitHub
+              // will not let the robot merge it) must not leave an "autofix" label on a pull request that is not live.
+              try {
+                await github.rest.pulls.merge({owner: o, repo: r, pull_number: n, merge_method: "squash",
+                  sha: process.env.HEAD_SHA, commit_title: `Auto-fix: ${context.payload.pull_request.title} (#${n})`});
+              } catch (e) {
+                refused = `GitHub refused the merge: ${String(e.message || e).slice(0, 300)}`;
+                core.warning(refused);
+              }
+            }
+            if (live && !refused) {
               await github.rest.issues.addLabels({owner: o, repo: r, issue_number: n, labels: ["autofix"]});
               try {
                 await github.rest.issues.removeLabel({owner: o, repo: r, issue_number: n, name: "autofix-held"});
               } catch (e) { /* it was not there */ }
-              await github.rest.pulls.merge({owner: o, repo: r, pull_number: n, merge_method: "squash",
-                sha: process.env.HEAD_SHA, commit_title: `Auto-fix: ${context.payload.pull_request.title} (#${n})`});
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: n, body:
                 `Live: this went through the auto-fix lane and Cloudflare publishes it in a few minutes.\n\n${report}\n\n` +
                 `To undo it, press **Revert** on this pull request and merge the pull request that makes. Checks: ${run}`});
@@ -140,7 +155,8 @@ jobs:
               } catch (e) { core.warning(`could not start the live check: ${e.message}`); }
               await core.summary.addRaw(`Auto-fix #${n} merged.`).write();
             } else {
-              const why = process.env.GUARD_OK === "true"
+              const why = refused ? `The changes are the allowed kind and the checks passed, but ${refused}`
+                : process.env.GUARD_OK === "true"
                 ? "The changes are the allowed kind, but a check failed (the site did not build, a robot test failed, or a file did not parse)."
                 : "Not every change is one the auto-fix lane may put live by itself.";
               await github.rest.issues.addLabels({owner: o, repo: r, issue_number: n, labels: ["autofix-held"]});
