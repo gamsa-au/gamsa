@@ -23,6 +23,8 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 **Other papers.** The *GAMSA handover pack* (23 Oct 2026, in the GAMSA folder on Ted's Mac) covers emergencies: freezing the site, taking it offline, and moving it to an organisation. This guide covers the day-to-day work.
 
+**Passwords.** Every GAMSA password, key and recovery code is in the **GAMSA vault**, a separate free Bitwarden account at vault.bitwarden.com that holds only GAMSA logins. Its master password and recovery code are handwritten on the printed **GAMSA card**, which goes to whoever takes over GAMSA. Log in with the GAMSA Gmail address and the password on the card. If it asks for a code, use the recovery code. That turns two-step login off, so turn it back on and write the new recovery code on the card. Save every new or changed GAMSA login in the vault, and never put a password in a file, doc or chat.
+
 ## Every recurring job
 
 There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
@@ -220,7 +222,7 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 
 1. GitHub, Actions, Monthly backup, open the latest run.
 2. Under Artifacts, download "gamsa-repo" (all site files). Downloads are kept for 90 days.
-3. "gamsa-d1-encrypted" (the form database) appears only once the secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are added (hub item SEC-1). It opens only with the backup passphrase, so keep that in the password manager.
+3. "gamsa-d1-encrypted" (the form database) appears only once the secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are added (hub item SEC-1). It opens only with the backup passphrase, which is in the GAMSA vault.
 4. Save both somewhere safe outside GitHub.
 
 ### Job 16: new PBS figures each January (1 to 2 hours)
@@ -231,11 +233,11 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 
 ### Job 17: July key change and two-factor check (30 minutes)
 
-1. Make a new long random admin key in the password manager. This is ADMIN\_TOKEN, which the robots use to read the form database (people sign in with Cloudflare instead).
+1. In the GAMSA vault, open "GAMSA admin token (ADMIN\_TOKEN)", generate a new password (length 40) and save it. This is ADMIN\_TOKEN, which the robots use to read the form database (people sign in with Cloudflare instead).
 2. Cloudflare, Workers & Pages, gamsa, Settings, Variables and Secrets: replace `ADMIN_TOKEN`.
 3. GitHub, the repo, Settings, Secrets and variables, Actions: replace `ADMIN_TOKEN` with the same key.
 4. Run Actions, Refresh site data, Run workflow. It goes red if the two keys differ. **Cloudflare only uses a new secret from its next deploy, so before running that check, save any small change on GitHub (for example a changes.json line) and wait about 5 minutes.**
-5. Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and UptimeRobot.
+5. Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and UptimeRobot. Any new recovery codes go in the GAMSA vault.
 
 ### Job 18: renew the domain (10 minutes)
 
@@ -297,7 +299,7 @@ The successor needs a pharmacist's judgement more than technical skill. A web de
 - Comfort with websites: GitHub (issues, Actions, editing a file, merging a pull request), the Cloudflare dashboard (rollback, secrets, the database console for reading) and Gmail.
 - Care with text files: keeping every quote mark and comma in place when editing.
 - Privacy care: feedback emails, pharmacists' names and AHPRA numbers never go into a GitHub issue, because the repo is public.
-- Security habits: a password manager and two-factor sign-in on every account.
+- Security habits: GAMSA logins kept only in the GAMSA vault, and two-factor sign-in on every account.
 
 **Bring in when needed**
 
@@ -337,7 +339,7 @@ Each **\[check\]** above is listed here. Tick one off once it is confirmed, and 
 - [ ] A credit card is saved in VentraIP for the auto-renew, and whether to keep gamsa.site (auto-renew is off).
 - [ ] The clinical review of every page is yearly.
 - [ ] Who can sign in to the GAMSA Gmail (how mail reaches it was checked on 12 Dec 2026: see job 4).
-- [ ] Whether Apple Passwords or Chrome holds the GAMSA sign-ins and recovery codes, and whether emergency access is set up. Bitwarden is also installed on Ted's Mac. The Passwords app locks itself, so Claude could not finish this check on 12 Dec 2026.
+- [x] Where the GAMSA sign-ins and recovery codes are kept. In the GAMSA vault, opened with the printed GAMSA card (set up 13 Dec 2026).
 - [ ] Whether the backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) and Healthchecks.io are set up yet. The backup secrets were not, going by the 2 Dec 2026 backup run.
 - [ ] Whether Bing Webmaster Tools is set up.
 - [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
