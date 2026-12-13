@@ -194,11 +194,11 @@ Small non-clinical fixes go live without anyone pressing Merge. A pull request f
 - a date changed
 - a misspelling, capital letter, repeated word or spacing fixed
 - new lines at the top of `content/changes.json`
-- robot files (`scraper/`, `tools/`, workflows)
+- robot files (`scraper/`, `tools/`)
 
 The site must also build, the robot tests must pass and every new link must answer. The robot then merges it, adds the label `autofix`, comments with what changed and starts the live check. Cloudflare publishes it a few minutes later.
 
-Anything else (numbers, doses, new wording, page design, review dates, deleted files) gets the label `autofix-held` and a comment saying why. It then waits for a person like any other pull request.
+Anything else (numbers, doses, new wording, page design, review dates, deleted files, workflow files) gets the label `autofix-held` and a comment saying why. It then waits for a person like any other pull request. If GitHub refuses the merge (for example because main moved on), the pull request also gets `autofix-held` with a comment saying why.
 
 **Undo:** open the merged pull request, press Revert, then merge the pull request that Revert makes. **See them all:** filter pull requests by the label `autofix`. **Without Claude:** make the fix yourself on a branch named `autofix-` plus a short name (for example `autofix-broken-link`) and open a pull request. The guard treats it the same way.
 
