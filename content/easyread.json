@@ -132,9 +132,9 @@
         "content/about.json#How GAMSA stays current"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-13",
         "fp": {
-          "content/about.json#Who made this site and why": "9fa295563834",
+          "content/about.json#Who made this site and why": "d6712f5a7ffd",
           "content/about.json#How GAMSA stays current": "3c549e5635fe"
         }
       }
