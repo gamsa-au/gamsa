@@ -116,8 +116,9 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 ### Job 4: GAMSA email (10 to 30 minutes a week)
 
 1. Open the GAMSA Gmail, or the Emails screen at gamsa.au/admin. Mail sent to enquiries@ and info@gamsa.au lands in both. **(Checked 12 Dec 2026: Cloudflare Email Routing sends enquiries@gamsa.au to the gamsa-helper Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen. The GAMSA Gmail forwards a copy to Ted's own Gmail. Ted replies from his own Gmail, using "Send mail as enquiries@gamsa.au". At handover, change that forward in the GAMSA Gmail's settings, Forwarding, to the new person, or have them use the GAMSA Gmail directly.)**
-2. Reply from the GAMSA address with the GAMSA signature.
-3. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
+2. Filters in Ted's own Gmail (set up 13 Dec 2026) give all GAMSA mail the "GAMSA" label. Routine mail skips the inbox and is marked read: GAMSA/GitHub (self-closing issues and pull request notices), GAMSA/News (TGA, PBS, Health Update and NHMRC alerts to updates@) and GAMSA/Automatic (DMARC reports, auto-replies, confirmations, VentraIP and Cloudflare marketing). Mail from real people, issues that need a person, held auto-fixes, and security, payment or expiry mail stay in the inbox. The filters match the GAMSA addresses, so the next maintainer can copy them into their own Gmail.
+3. Reply from the GAMSA address with the GAMSA signature.
+4. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
 
 ### Job 5: site is down (15 minutes)
 
