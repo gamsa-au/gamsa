@@ -7,6 +7,9 @@ name: Weekly digest
 #   3. issues opened during the week that are already closed again,
 # and writes them into ONE new "Weekly digest" issue (label "digest"). The previous digest issue is closed.
 # GitHub emails new issues to everyone watching the repo; this workflow sends no email itself.
+# 13 Dec 2026 (Ted: "only update when something needs updating"): a quiet week (no failed runs and no open
+# issues, not counting "Preview ready" notes) opens NO issue, so no email. It only closes last week's digest.
+# To undo, revert this change.
 # Dec 2026: Cloudflare's gamsa-helper Worker starts this on time ("On time: ..." runs); the late GitHub back-up stops at the gate.
 on:
   schedule:
@@ -77,25 +80,30 @@ jobs:
             const line = i => `- #${i.number} ${i.title}` + (labelsOf(i).length ? ` (${labelsOf(i).join(", ")})` : "") +
               `, opened ${day(i.created_at)}` + (new Date(i.created_at) >= since ? " **new this week**" : "");
 
-            const quiet = !failed.length && !open.length;
-            const summary = quiet ? "all quiet" :
-              `${failed.length} failed run${failed.length === 1 ? "" : "s"}, ${open.length} open issue${open.length === 1 ? "" : "s"}`;
+            const needsLook = open.filter(i => !labelsOf(i).includes("preview"));   // "Preview ready" notes need nothing
+            const quiet = !failed.length && !needsLook.length;
+            const {data: prev} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "digest", per_page: 100});
+            if (quiet) {
+              // nothing needs a person: open no issue (no email), just close last week's digest if it is still open
+              for (const i of prev) await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed", state_reason: "completed"});
+              await core.summary.addRaw(`All quiet, ${day(since)} to ${day(now)}: no digest issue opened.` +
+                (prev.length ? ` Closed ${prev.map(i => "#" + i.number).join(", ")}.` : "")).write();
+              return;
+            }
+            const summary = `${failed.length} failed run${failed.length === 1 ? "" : "s"}, ${open.length} open issue${open.length === 1 ? "" : "s"}`;
             const body = [
-              quiet ? "**All quiet this week:** no failed workflow runs and no open issues." :
-                "**Something may need a look.** Start with the failed runs, then the open issues.",
+              "**Something may need a look.** Start with the failed runs, then the open issues.",
               `Week ${day(since)} to ${day(now)} (UTC).`,
               "", "### Failed workflow runs", ...(wfLines.length ? wfLines : ["None."]),
               "", "### Open issues", ...(open.length ? open.map(line) : ["None."]),
               "", "### Opened and closed again this week", ...(recent.length ? recent.map(line) : ["None."]),
-              "", "Nothing to do on this issue itself: next week's digest closes it.",
+              "", "Nothing to do on this issue itself: next week's digest, or a quiet week, closes it." +
+                (prev.length ? ` It replaces ${prev.map(i => "#" + i.number).join(", ")}.` : ""),
               `Made by the Weekly digest workflow: ${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`
             ].join("\n");
 
-            const {data: prev} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "digest", per_page: 100});
             const {data: made} = await github.rest.issues.create({owner: o, repo: r, labels: ["digest"],
               title: `Weekly digest ${day(now)}: ${summary}`, body});
-            for (const i of prev) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: `Replaced by #${made.number}. Closing.`});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
+            // close the old digest without a comment, so it costs no extra email
+            for (const i of prev) await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed", state_reason: "completed"});
             await core.summary.addRaw(`Weekly digest #${made.number}: ${summary}`).write();
