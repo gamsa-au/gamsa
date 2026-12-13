@@ -153,9 +153,9 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ### Job 12: clinical and policy news (15 minutes a week)
 
-Each week, read the "watch" issue and follow the four steps under "Who reads the flags after handover" in the section How GAMSA spots clinical updates, above. Email alerts are a second net. Sign up with updates@gamsa.au, so the robot reads them too:
+Each week, read the "watch" issue and follow the four steps under "Who reads the flags after handover" in the section How GAMSA spots clinical updates, above. Email alerts are a second net. They go to updates@gamsa.au, so the robot reads them too:
 
-- Sign up for email alerts, using the address updates@gamsa.au: TGA (tga.gov.au/subscribe-updates), NHMRC's Tracker newsletter (nhmrc.gov.au/signup), the PBS email list (pbs.gov.au/pbs/subscribe) and the Health Department's Health Update (health.gov.au, Subscribe to Health Update). All four offered email sign-up when checked on 12 Dec 2026.
+- Email alerts are set up, all to updates@gamsa.au (confirmed 12 and 13 Dec 2026): TGA's Safety Information, Health professional update and Scheduling update (tga.gov.au/subscribe-updates), NHMRC's Tracker newsletter (nhmrc.gov.au/signup), PBS News (pbs.gov.au/subscribe) and the Health Department's Health Update (health.gov.au, Subscribe to Health Update). To change or stop one, use the manage preferences or unsubscribe link at the bottom of any of its emails. At handover nothing needs moving, because they go to a GAMSA address.
 - Every few months, read the AusPATH standards of care page in full. The robot watches it too, but a new version needs a person to read it.
 - When an alert touches a GAMSA medicine, read it and decide whether a page needs changing (job 13).
 
