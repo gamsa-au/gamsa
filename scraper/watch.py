@@ -17,7 +17,8 @@ GitHub's servers (and Cloudflare's), so on 7 Dec only 5 of 10 sites were read. N
   - government alert emails sent to updates@gamsa.au (filed in the admin inbox by the gamsa-helper Worker) are
     checked for GAMSA topics too, when ADMIN_TOKEN is set;
   - a site that cannot be read either way is listed in /tmp/watch-unread.md and the script prints WATCH_UNREAD,
-    so the workflow opens a "watchfail" issue (it closes itself once a later week reads every site).
+    so the workflow opens a "watchfail" issue. The other days' runs (--catchup) try only those sites again, and
+    the issue closes itself the day every one has been read.
 """
 import datetime as dt, hashlib, html, json, os, pathlib, re, sys, time, urllib.parse
 import requests
@@ -174,10 +175,23 @@ def alert_emails():
     return out
 
 
-def main():
+def main(catchup=False):
+    """Weekly (Sunday): every source. With catchup (the other days, Dec 2026): only the sources the last weekly run
+    could not read; once all are read it prints WATCH_ALLREAD, so the "watchfail" issue closes the same day."""
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     start, new, skipped, via = time.time(), [], [], []
-    for name, url in sorted(SOURCES, key=lambda s: state.get(s[1], {}).get("checked", "")):
+    todo = sorted(SOURCES, key=lambda s: state.get(s[1], {}).get("checked", ""))
+    if catchup:
+        last = state.get("_lastWeekly", "")
+        if not last:
+            print("watch: no weekly run recorded yet, nothing to catch up"); return
+        todo = [s for s in todo if state.get(s[1], {}).get("checked", "") < last]
+        if not todo:
+            print("watch: nothing to catch up"); print("WATCH_ALLREAD"); return
+    else:
+        state["_lastWeekly"] = time.strftime("%Y-%m-%d")
+        STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+    for name, url in todo:
         if time.time() - start > BUDGET:
             skipped.append((name, url, "out of time")); continue
         try:
@@ -199,7 +213,8 @@ def main():
         state[url] = {"name": name, "checked": time.strftime("%Y-%m-%d"), "seen": sorted(seen)[-3000:]}
         STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
         time.sleep(3)
-    new += alert_emails()
+    if not catchup:
+        new += alert_emails()
     lines = []
     if new:
         lines += [f"New items on pages GAMSA watches ({time.strftime('%d %b %Y')}). Read each and decide whether a page needs updating:", ""]
@@ -209,20 +224,23 @@ def main():
     if via:
         lines += ["", "Read through the Internet Archive (the site turns GitHub's servers away): " + "; ".join(via)]
     if skipped:
-        lines += ["", "Not checked this time (tried again next week): " + "; ".join(f"{n} ({why})" for n, _, why in skipped)]
+        lines += ["", "Not checked this time (tried again tomorrow): " + "; ".join(f"{n} ({why})" for n, _, why in skipped)]
     pathlib.Path("/tmp/watch.md").write_text("\n".join(lines) + "\n")
     print(f"watch: {len(new)} new, {len(via)} read through the Internet Archive, {len(skipped)} not read")
     for n, _, why in skipped: print(f"watch: not read: {n}: {why}")
     if new: print("WATCH_NEW")
+    if catchup:
+        if not skipped: print("WATCH_ALLREAD")   # still unread: say nothing new (no daily comment, no email)
+        return
     if skipped:
         pathlib.Path("/tmp/watch-unread.md").write_text("\n".join([
             f"The weekly update check ({time.strftime('%d %b %Y')}) could not read these sites, directly or through the Internet Archive:", "",
             *[f"- **{n}**: {why}. Look at it by hand: {u}" for n, u, why in skipped], "",
             "Their email alerts (sent to updates@gamsa.au) still reach the admin inbox if you are subscribed. "
-            "This issue closes itself when a later weekly check reads every site."]) + "\n")
+            "The daily run tries these sites again, and this issue closes itself as soon as every one has been read."]) + "\n")
         print("WATCH_UNREAD")
 
 if __name__ == "__main__":
-    try: main()
+    try: main(catchup="--catchup" in sys.argv[1:])
     except Exception as e: print("watch failed:", e)
     sys.exit(0)

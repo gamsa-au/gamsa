@@ -9,12 +9,18 @@ do not raise the issue. Each host is checked one link at a time with a pause, so
 is hammered. Writes /tmp/links.md and prints
 LINKS_BROKEN when anything needs attention. Always exits 0: a dead outside link must
 never stop the data refresh.
+
+Dec 2026: the broken links are also kept in data/links-state.json ({"checkedAt", "broken": {url: {code, since,
+checked}}}). build.py hands that list to the pages, which add "This link isn't working right now" next to each one.
+`python scraper/links.py --recheck` (daily) asks only those links again and drops the ones that answer, so the
+note goes away by itself within a day of the other site coming back.
 """
-import re, pathlib, sys, time, concurrent.futures as cf
+import re, pathlib, sys, time, json, datetime, concurrent.futures as cf
 import requests, urllib3
 urllib3.disable_warnings()
 
 D = pathlib.Path(__file__).resolve().parents[1] / "dist"
+STATE = pathlib.Path(__file__).resolve().parents[1] / "data" / "links-state.json"
 SKIP = re.compile(r"fonts\.(googleapis|gstatic)|cloudflareinsights|challenges\.cloudflare|schema\.org|w3\.org|google\.com\.au/?$")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GAMSA link check; +https://gamsa.au)"}
 
@@ -78,7 +84,58 @@ def main():
             lines.append(f"- `{c}` {u}\n  on: {', '.join(sorted(where[u])[:5])}")
         pathlib.Path("/tmp/links.md").write_text("\n".join(lines) + "\n\nOften a page has moved: search the site for the new address and update the content JSON or data/manual.json.\n")
         print("LINKS_BROKEN")
+    save_state(bad)
+    return 0
+
+def is_broken(c):
+    return not (isinstance(c, int) and (c < 400 or c in (401, 403, 405, 429))) and c not in SOFT
+
+def load_state():
+    try:
+        return json.loads(STATE.read_text())
+    except Exception:
+        return {"checkedAt": None, "broken": {}}
+
+def save_state(bad):
+    """Keep only links that are broken now; each keeps the day it was first seen broken."""
+    today = datetime.date.today().isoformat()
+    old = load_state().get("broken", {})
+    broken = {u: {"code": str(c), "since": old.get(u, {}).get("since", today), "checked": today} for u, c in sorted(bad.items())}
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps({"checkedAt": today, "broken": broken}, indent=1) + "\n")
+
+def on_site():
+    """Every outside link on the built pages now (same scan as main)."""
+    found = set()
+    for _, html in pages():
+        for u in re.findall(r'https://(?!gamsa\.au)[^\s"\'<>)\\]+', html):
+            found.add(u.rstrip(".,;"))
+    return found
+
+def recheck():
+    """Daily: ask only the links listed as broken. One that answers again, or that is no longer on any page (the
+    link was changed), is dropped, so its note disappears at the next rebuild. A timeout keeps the old entry (the
+    site may only be throttling GitHub). Prints LINKS_CLEAR when nothing is left, so the "links" issue can close."""
+    state = load_state()
+    broken = state.get("broken", {})
+    here = on_site() if D.exists() else None
+    today = datetime.date.today().isoformat()
+    still = {}
+    for u, info in broken.items():
+        if here is not None and u not in here:
+            continue
+        c = check(u)
+        if c in SOFT:
+            still[u] = info
+        elif is_broken(c):
+            still[u] = dict(info, code=str(c), checked=today)
+        time.sleep(1.5)
+    if broken:
+        print(f"links: re-checked {len(broken)} broken, {len(broken) - len(still)} fixed or working again")
+        STATE.write_text(json.dumps({"checkedAt": state.get("checkedAt"), "broken": still}, indent=1) + "\n")
+    if not still:
+        print("LINKS_CLEAR")
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(recheck() if "--recheck" in sys.argv[1:] else main())

@@ -1,0 +1,158 @@
+name: Re-check open problems
+
+# Dec 2026 (Ted: "make sure the notice goes away automatically when fixed. make sure github closes fixed issues
+# promptly"). Runs at the end of every uptime check (every 15 minutes, started on time by Cloudflare's gamsa-helper
+# Worker), or by hand. For each kind of problem issue that is still open, it runs the check that would close it,
+# instead of waiting for that check's usual weekly or monthly run. Re-checks are quiet while a problem lasts (no new
+# comment, so no extra email); the issue closes as soon as the check passes. When nothing is open it does nothing.
+#
+#   live              start "Live check after release" again, at most every 2 hours
+#   browsers, monthly start that check again, at most every 6 hours
+#   backup, renewal   start it again, at most once a day
+#   scraper           start the data refresh as soon as the TGA database answers again (when the TGA was down),
+#                     or once the scraper has been changed (when the TGA's layout changed); at most every 6 hours
+#   inbox             close it as soon as nothing in gamsa.au/admin is waiting (counts only)
+#   preview           close it if its branch has been deleted
+#   digest            close it once nothing it reported is still open or still failing (no comment, no email)
+#
+# Closed elsewhere, already promptly: down (uptime, every 15 minutes), ontime (next on-time run), links and
+# watchfail (the daily refresh re-checks only what failed), pbs, pi and watch (a person closes them once read).
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  issues: write
+  contents: read
+
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Which problems are open?
+        id: open
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const o = context.repo.owner, r = context.repo.repo;
+            const issues = (await github.paginate(github.rest.issues.listForRepo, {owner: o, repo: r, state: "open", per_page: 100}))
+              .filter(i => !i.pull_request);
+            const labels = new Set(issues.flatMap(i => i.labels.map(l => typeof l === "string" ? l : l.name)));
+            const want = ["live", "browsers", "monthly", "backup", "renewal", "scraper", "inbox", "preview", "digest"].filter(l => labels.has(l));
+            core.info(want.length ? "Open: " + want.join(", ") : "Nothing open that a re-check can close.");
+            core.setOutput("any", want.length ? "true" : "false");
+            core.setOutput("inbox", labels.has("inbox") ? "true" : "false");
+
+      - uses: actions/checkout@v7
+        if: steps.open.outputs.any == 'true'
+
+      - uses: actions/setup-python@v7
+        if: steps.open.outputs.inbox == 'true'
+        with: {python-version: "3.12"}
+
+      - name: Is anything still waiting in the admin inbox?
+        if: steps.open.outputs.inbox == 'true'
+        id: inbox
+        continue-on-error: true
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          pip install --quiet requests
+          python scraper/inbox.py --clear-only | tee /tmp/inbox.log
+          grep -q INBOX_CLEAR /tmp/inbox.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
+
+      - name: Re-check or close
+        if: steps.open.outputs.any == 'true'
+        uses: actions/github-script@v9
+        env:
+          INBOX_CLEAR: ${{ steps.inbox.outputs.clear }}
+        with:
+          script: |
+            const fs = require("fs"), o = context.repo.owner, r = context.repo.repo;
+            const labelsOf = i => i.labels.map(l => typeof l === "string" ? l : l.name);
+            const issues = (await github.paginate(github.rest.issues.listForRepo, {owner: o, repo: r, state: "open", per_page: 100}))
+              .filter(i => !i.pull_request);
+            const open = l => issues.filter(i => labelsOf(i).includes(l));
+            const close = async (i, body) => {
+              if (body) await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body});
+              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed", state_reason: "completed"});
+              core.info(`Closed #${i.number} ${i.title}`);
+            };
+            // Start a workflow again unless it is running now or ran less than `hours` ago.
+            const again = async (file, hours, inputs) => {
+              const {data} = await github.rest.actions.listWorkflowRuns({owner: o, repo: r, workflow_id: file, per_page: 1});
+              const last = data.workflow_runs[0];
+              if (last && last.status !== "completed") return core.info(`${file}: running now, not started again`);
+              if (last && Date.now() - new Date(last.created_at) < hours * 3600e3) return core.info(`${file}: ran ${last.created_at}, too soon to start again`);
+              await github.rest.actions.createWorkflowDispatch({owner: o, repo: r, workflow_id: file, ref: "main", inputs});
+              core.info(`${file}: started again`);
+            };
+            const step = async (name, fn) => { try { await fn(); } catch (e) { core.warning(`${name}: ${e.message}`); } };
+
+            if (open("live").length) await step("live", () => again("live.yml", 2, {started_by: "recheck"}));
+            if (open("browsers").length) await step("browsers", () => again("browsers.yml", 6, {started_by: "recheck"}));
+            if (open("monthly").length) await step("monthly", () => again("monthly-check.yml", 6, {started_by: "recheck"}));
+            if (open("backup").length) await step("backup", () => again("d1-backup.yml", 20, {started_by: "recheck"}));
+            if (open("renewal").length) await step("renewal", () => again("expiry.yml", 20, {started_by: "recheck"}));
+
+            if (open("scraper").length) await step("scraper", async () => {
+              let st = {};
+              try { st = JSON.parse(fs.readFileSync("data/status.json", "utf8")); } catch (e) { /* no status yet */ }
+              let go = false;
+              if (st.supplyWhy === "layout") {
+                // the TGA answered but its page could not be read: wait for a change to the scraper, then try it
+                const {data: commits} = await github.rest.repos.listCommits({owner: o, repo: r, sha: "main", path: "scraper/refresh.py", since: st.finishedAt, per_page: 1});
+                go = commits.length > 0;
+                core.info(go ? "The scraper changed since the failure: trying the refresh." : "Waiting for a fix to scraper/refresh.py.");
+              } else {
+                // the TGA was down (or the reason is not known): try the refresh as soon as the TGA answers
+                try {
+                  const res = await fetch("https://apps.tga.gov.au/Prod/msi/search", {signal: AbortSignal.timeout(20000),
+                    headers: {"User-Agent": "Mozilla/5.0 (compatible; GAMSA re-check; +https://gamsa.au)"}});
+                  go = res.ok;
+                  core.info(`TGA shortage database answered ${res.status}`);
+                } catch (e) { core.info(`TGA shortage database still not answering (${e.name})`); }
+              }
+              if (go) await again("refresh.yml", 6, {kind: "daily", started_by: "recheck"});
+            });
+
+            if (open("inbox").length && process.env.INBOX_CLEAR === "true") await step("inbox", async () => {
+              for (const i of open("inbox")) await close(i, "Nothing is waiting in the admin inbox any more. Closing.");
+            });
+
+            await step("preview", async () => {
+              for (const i of open("preview")) {
+                const branch = (i.title.match(/^Preview ready: (\S+)/) || [])[1];
+                if (!branch) continue;
+                try { await github.rest.repos.getBranch({owner: o, repo: r, branch}); }
+                catch (e) { if (e.status === 404) await close(i, `The branch ${branch} has been deleted. Closing.`); }
+              }
+            });
+
+            // The digest closes once nothing it reported needs a person: no other problem issue is open, and every
+            // workflow that failed in its week has run successfully since. Closed without a comment (no email).
+            await step("digest", async () => {
+              const others = issues.filter(i => !labelsOf(i).some(l => l === "digest" || l === "preview"));
+              if (others.length) return core.info(`Digest stays open: ${others.length} other issue(s) open`);
+              for (const d of open("digest")) {
+                const made = new Date(d.created_at), since = new Date(made - 7 * 864e5);
+                const failed = [];
+                for (const status of ["failure", "timed_out", "startup_failure"]) {
+                  const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo,
+                    {owner: o, repo: r, status, created: `${since.toISOString().slice(0, 10)}..${made.toISOString().slice(0, 10)}`, per_page: 100});
+                  failed.push(...runs.filter(x => new Date(x.created_at) <= made && x.name !== "Weekly digest"));
+                }
+                const still = [];
+                for (const id of new Set(failed.map(x => x.workflow_id))) {
+                  try {
+                    const {data} = await github.rest.actions.listWorkflowRuns({owner: o, repo: r, workflow_id: id, status: "completed", per_page: 1});
+                    const last = data.workflow_runs[0];
+                    if (last && !["success", "skipped", "neutral"].includes(last.conclusion)) still.push(last.name);
+                  } catch (e) { if (e.status !== 404) throw e; }
+                }
+                if (still.length) { core.info(`Digest #${d.number} stays open: still failing: ${still.join(", ")}`); continue; }
+                await close(d, "");
+              }
+            });
