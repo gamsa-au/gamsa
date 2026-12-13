@@ -25,13 +25,13 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 ## Every recurring job
 
-There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest. Steps for each are in the next section.
+There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
 ![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person adds new PBS figures in January, changes the admin key and checks two-factor in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 | # | Job | What starts it | How often | Done now by |
 | --- | --- | --- | --- | --- |
 | 1 | Read alert emails | A GitHub issue email | A few a month | Claude reads them daily; Ted closes them |
-| 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide | Weekly | Robot writes it; Claude reads it |
+| 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide (none in a quiet week) | Weekly | Robot writes it; Claude reads it |
 | 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Claude sorts and drafts; Ted approves and sends |
 | 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Claude sorts and drafts in Gmail; Ted sends |
 | 5 | Site is down | UptimeRobot phone alert or "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
@@ -99,7 +99,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, browsers, backup, renewal, pbs, links, pi, monthly, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
 1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`.
-2. Each Monday, open the "Weekly digest" issue. It lists failed checks and open issues for the week. "All quiet" means nothing to do.
+2. On Mondays a "Weekly digest" issue comes only when there is something to look at. It lists failed checks and open issues for the week. In a quiet week (no failed runs, and no open issues apart from "Preview ready" notes) no digest opens and no email comes, so no Monday email means nothing to do.
 3. For each open issue, follow the matching job below.
 4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
 
@@ -185,6 +185,22 @@ There is no date to change inside a page's own file (the About page, with its "u
 **Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `pi-state.json`, `analytics.json` and `watch-state.json`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
 
 **Clinical wording rules** (Ted's): use Australian sources first, cite a source for every clinical fact, and remove anything without a reputable source.
+
+### Automatic fixes (the auto-fix lane)
+
+Small non-clinical fixes go live without anyone pressing Merge. A pull request from a branch whose name starts with `autofix-` merges itself when a guard robot (`tools/autofix_guard.py`, always run from main) finds that every change is one of these:
+
+- a link moved, to the same site or to a site GAMSA already cites
+- a date changed
+- a misspelling, capital letter, repeated word or spacing fixed
+- new lines at the top of `content/changes.json`
+- robot files (`scraper/`, `tools/`, workflows)
+
+The site must also build, the robot tests must pass and every new link must answer. The robot then merges it, adds the label `autofix`, comments with what changed and starts the live check. Cloudflare publishes it a few minutes later.
+
+Anything else (numbers, doses, new wording, page design, review dates, deleted files) gets the label `autofix-held` and a comment saying why. It then waits for a person like any other pull request.
+
+**Undo:** open the merged pull request, press Revert, then merge the pull request that Revert makes. **See them all:** filter pull requests by the label `autofix`. **Without Claude:** make the fix yourself on a branch named `autofix-` plus a short name (for example `autofix-broken-link`) and open a pull request. The guard treats it the same way.
 
 ### Job 14: robot updates (2 minutes)
 
