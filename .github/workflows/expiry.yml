@@ -10,6 +10,11 @@ name: Renewal reminders
 on:
   schedule:
     - cron: '45 23 * * 0'   # Sunday 23:45 UTC = Monday 10:15 ACDT / 09:15 ACST (back-up only)
+  # Dec 2026: saving a new date in tools/renewals.json (after renewing gamsa.au) re-checks at once, so the
+  # renewal issue closes straight away.
+  push:
+    branches: [main]
+    paths: ["tools/renewals.json"]
   workflow_dispatch:
     inputs:
       started_by:
@@ -61,12 +66,26 @@ jobs:
         with:
           script: |
             const o = context.repo.owner, r = context.repo.repo;
+            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
+            // so no extra comment or email; it only closes the issue once the check passes.
+            const recheck = ["recheck", "push"].includes("${{ inputs.started_by || github.event_name }}");
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "renewal"});
             if (process.env.DUE === "true") {
               const body = require("fs").readFileSync("/tmp/expiry.md", "utf8");
-              if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
+              if (open.length && recheck) core.info("Still due; issue already open, no new comment.");
+              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
               else await github.rest.issues.create({owner: o, repo: r, labels: ["renewal"], title: "Something needs renewing soon", body});
             } else for (const i of open) {
+              // A re-check or a push has no date for the Worker's own token (only Cloudflare's weekly start passes it in),
+              // so it leaves the issue open if that is what the issue is about; Monday's on-time check closes it.
+              if (recheck) {
+                const unchecked = require("fs").readFileSync("/tmp/expiry.log", "utf8").split("\n")
+                  .map(l => l.split("|").map(x => x.trim())).filter(c => c[2] === "not checked").map(c => c[1]);
+                const {data: notes} = await github.rest.issues.listComments({owner: o, repo: r, issue_number: i.number, per_page: 100});
+                const text = [i.body || "", ...notes.map(c => c.body || "")].join("\n");
+                const about = unchecked.filter(n => n && text.includes("**" + n + "**"));
+                if (about.length) { core.info("Cannot confirm yet (" + about.join(", ") + "): leaving the issue open."); continue; }
+              }
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Everything is renewed: nothing runs out within a month. Closing."});
               await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
             }

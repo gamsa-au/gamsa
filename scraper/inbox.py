@@ -126,6 +126,10 @@ def main():
     if not token:
         print("inbox: ADMIN_TOKEN not set — skipping"); return 0
     auth = {"Authorization": f"Bearer {token}"}
+    if "--clear-only" in sys.argv[1:]:
+        # Dec 2026: the every-2-hours re-check (recheck.yml) only asks whether anything is still waiting, so the inbox
+        # issue closes soon after the last item is dealt with. Reads counts only; changes nothing.
+        clear(auth); return 0
     rc = inbox(token, auth)
     tidy(auth, os.environ.get("TIDY", "").strip().lower())   # set by refresh.yml: "run" on the 1st, "dry" on a manual run
     return rc

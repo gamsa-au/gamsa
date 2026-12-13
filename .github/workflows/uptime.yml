@@ -4,6 +4,7 @@ name: Uptime check
 # a minute apart it opens a "down" issue (GitHub emails Ted); when the site is back it closes it.
 # Dec 2026: Cloudflare's gamsa-helper Worker starts it every 15 minutes on time (GitHub's own timer below managed
 # only 2 or 3 runs a day). The GitHub timer stays as a back-up; an extra check does no harm, so there is no gate.
+# Dec 2026: a second job then re-checks any other open problem issue (recheck.yml).
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
@@ -63,3 +64,12 @@ jobs:
                 await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
               }
             }
+
+  # Dec 2026: after each uptime check, re-check any other open problem issue so it closes soon after the problem is
+  # gone (recheck.yml says how often each kind is re-checked). Riding on this run keeps it on time without a new timer.
+  recheck:
+    needs: check
+    if: ${{ !cancelled() }}
+    permissions: {actions: write, issues: write, contents: read}
+    uses: ./.github/workflows/recheck.yml
+    secrets: inherit

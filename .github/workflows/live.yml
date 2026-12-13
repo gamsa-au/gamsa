@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ["template.html", "build.py", "content/**", "static/**", "functions/**"]
   workflow_dispatch:
+    inputs:
+      started_by:
+        description: "Leave as it is (recheck.yml sets this to recheck while a live issue is open)"
+        type: string
+        default: hand
 
 permissions:
   issues: write
@@ -38,10 +43,14 @@ jobs:
         with:
           script: |
             const log = require("fs").readFileSync("/tmp/live.log", "utf8"), o = context.repo.owner, r = context.repo.repo;
+            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
+            // so no extra comment or email; it only closes the issue once the check passes.
+            const recheck = "${{ inputs.started_by }}" === "recheck";
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "live"});
             if (process.env.FAILED === "true") {
               const body = "The after-release live check found a problem on gamsa.au:\n\n```\n" + log + "\n```";
-              if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
+              if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
+              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
               else await github.rest.issues.create({owner: o, repo: r, title: "Live site problem after release", labels: ["live"], body});
             } else for (const i of open) {
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Live check passes again. Closing."});

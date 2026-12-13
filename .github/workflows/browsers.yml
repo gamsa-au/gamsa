@@ -57,10 +57,14 @@ jobs:
         with:
           script: |
             const log = require("fs").readFileSync("/tmp/engines.log", "utf8"), o = context.repo.owner, r = context.repo.repo;
+            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
+            // so no extra comment or email; it only closes the issue once the check passes.
+            const recheck = "${{ inputs.started_by }}" === "recheck";
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "browsers"});
             if (process.env.FAILED === "true") {
               const body = "Safari (WebKit) or Firefox problem found:\n\n```\n" + log + "\n```";
-              if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
+              if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
+              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
               else await github.rest.issues.create({owner: o, repo: r, title: "Page problem in Safari or Firefox", labels: ["browsers"], body});
             } else for (const i of open) {
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Safari and Firefox checks pass again. Closing."});

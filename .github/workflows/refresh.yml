@@ -97,6 +97,18 @@ jobs:
           python scraper/links.py | tee /tmp/links.log
           grep -q LINKS_BROKEN /tmp/links.log && echo "broken=true" >> "$GITHUB_OUTPUT" || true
 
+      # Dec 2026 (Ted: "make sure the notice goes away automatically when fixed"): every day, only the links the last
+      # check found broken are asked again (and dropped if a page no longer has them). Their "This link isn't working
+      # right now" notes and the "links" issue then go by themselves within a day of the other site coming back.
+      - name: Broken outside links working again? (daily)
+        if: env.KIND == 'daily'
+        continue-on-error: true
+        timeout-minutes: 10
+        id: relinks
+        run: |
+          python scraper/links.py --recheck | tee /tmp/relinks.log
+          grep -q LINKS_CLEAR /tmp/relinks.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
+
       - name: Product information revisions (monthly)
         if: env.KIND != 'daily'
         continue-on-error: true
@@ -120,7 +132,14 @@ jobs:
         run: |
           # The back-up GitHub run can start up to several hours late, often after midnight UTC, so test the day
           # as it was 8 hours ago: the Sunday run then counts as Sunday even when it starts on Monday (29 Nov 2026).
-          if [ "$KIND" = "daily" ] && [ "$(date -u -d '8 hours ago' +%u)" != "7" ]; then echo "Not the Sunday run: skipped."; exit 0; fi
+          if [ "$KIND" = "daily" ] && [ "$(date -u -d '8 hours ago' +%u)" != "7" ]; then
+            # Dec 2026: on the other days, read again only the sites last Sunday's check could not read. Once every one
+            # has been read, the "watchfail" issue closes (rather than waiting a week). Still unread: no new comment.
+            python scraper/watch.py --catchup | tee /tmp/watch.log
+            grep -q WATCH_NEW /tmp/watch.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
+            grep -q WATCH_ALLREAD /tmp/watch.log && echo "ran=true" >> "$GITHUB_OUTPUT" || true
+            exit 0
+          fi
           echo "ran=true" >> "$GITHUB_OUTPUT"
           python scraper/watch.py | tee /tmp/watch.log
           grep -q WATCH_NEW /tmp/watch.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
@@ -160,8 +179,9 @@ jobs:
                 (why ? "Medicine supply: " + why : "Usual causes: the TGA or PBS site is down, or changed its page layout.") +
                 " The site degrades rather than breaking - nothing is overwritten with bad data. This issue closes itself after the next good refresh."});
 
+      # Not in a run where the monthly costs or premiums step failed (that run has just opened the issue).
       - name: Close the refresh issue once data refreshes again
-        if: success() && steps.supply.outcome == 'success' && steps.check.outcome == 'success'
+        if: success() && steps.supply.outcome == 'success' && steps.check.outcome == 'success' && steps.costs.outcome != 'failure' && steps.premiums.outcome != 'failure'
         uses: actions/github-script@v9
         with:
           script: |
@@ -194,13 +214,13 @@ jobs:
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Some outside links on gamsa.au are broken", labels: ["links"], body});
 
       - name: Close the links issue once links are fixed
-        if: steps.links.outcome == 'success' && steps.links.outputs.broken != 'true'
+        if: (steps.links.outcome == 'success' && steps.links.outputs.broken != 'true') || steps.relinks.outputs.clear == 'true'
         uses: actions/github-script@v9
         with:
           script: |
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "links"});
             for (const i of open) {
-              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: "Latest outside link check found no broken links. Closing."});
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: "Every outside link that was broken works again (or has been changed). Closing."});
               await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: "closed"});
             }
 
@@ -242,7 +262,7 @@ jobs:
             const o = context.repo.owner, r = context.repo.repo;
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchfail"});
             for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "This week's update check read every site. Closing."});
+              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "The update check has now read every site. Closing."});
               await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
             }
 
@@ -275,7 +295,8 @@ jobs:
             }
 
       # Run metadata for the external health check. Written and committed on every run,
-      # success or failure. Never read by build.py and never a drift-guard input.
+      # success or failure. Never a drift-guard input. Dec 2026: build.py reads only "supplyWhy" from it, so the
+      # automatic notice strip can say the TGA database isn't responding (rather than a plain "may be out of date").
       - name: Write run status
         if: always()
         uses: actions/github-script@v9
@@ -290,8 +311,15 @@ jobs:
               const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "scraper"});
               if (open.length) issue = open[0].html_url;
             } catch (e) { core.warning("could not list issues: " + e.message); }
+            // Why the supply step failed: "tga-down" when the TGA could not be reached at all, else "layout".
+            let supplyWhy = null;
+            if (outcomes.supply === "failure") {
+              let why = "";
+              try { why = fs.readFileSync("/tmp/refresh-why.txt", "utf8"); } catch (e) { /* no note */ }
+              supplyWhy = /could not be reached/.test(why) ? "tga-down" : "layout";
+            }
             const status = {finishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"), ok: failed.length === 0, failedSteps: failed,
-              issue, monthlyCostsRun: outcomes.costs !== "skipped", linksBroken: "${{ steps.links.outputs.broken }}" === "true"};
+              issue, monthlyCostsRun: outcomes.costs !== "skipped", linksBroken: "${{ steps.links.outputs.broken }}" === "true", supplyWhy};
             fs.mkdirSync("data", {recursive: true});
             fs.writeFileSync("data/status.json", JSON.stringify(status, null, 2) + "\n");
             core.info(JSON.stringify(status));

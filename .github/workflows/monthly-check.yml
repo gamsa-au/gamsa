@@ -99,13 +99,17 @@ jobs:
               "", "### Open alert issues: " + alerts.length,
               ...(alerts.length ? alerts.map(i => `- #${i.number} ${i.title} (${i.labels.map(l => l.name).join(", ")})`) : ["None."]),
               "", "Still done by hand each month: PI safety updates and Search Console figures (Claude), pharmacist approvals and backups (Ted).",
-              bad ? "This issue closes itself at the first monthly check that passes." : "Nothing to do: this issue is closed already."
+              bad ? "This issue closes itself when a re-check passes (they run every few hours while it is open)." : "Nothing to do: this issue is closed already."
             ].join("\n");
             // Dec 2026: self-closing. A pass closes any open monthly issue (or files this month's already closed, so the
             // email still arrives); a problem stays open until a later monthly check passes.
+            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
+            // so no extra comment or email; it only closes the issue once the check passes.
+            const recheck = "${{ inputs.started_by }}" === "recheck";
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "monthly"});
             if (bad) {
-              if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
+              if (open.length && recheck) core.info("Still needs a look; issue already open, no new comment.");
+              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
               else await github.rest.issues.create({owner: o, repo: r, labels: ["monthly"], title: `Monthly check ${month}: needs a look`, body});
             } else if (open.length) {
               for (const i of open) {

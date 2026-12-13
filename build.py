@@ -152,6 +152,24 @@ def _files():
                 except Exception: pass
     return out
 FILES = _files()
+# Dec 2026: outside links the link check found broken (data/links-state.json: found monthly by scraper/links.py,
+# re-checked daily). The pages put a small "This link isn't working right now" note after each one; a link that
+# works again (or is changed) drops off the list, so its note goes at the next rebuild.
+def _downlinks():
+    import datetime
+    try:
+        broken = json.loads((R/"data"/"links-state.json").read_text()).get("broken", {})
+    except Exception:
+        return {}
+    out = {}
+    for u, info in broken.items():
+        try:
+            d = datetime.date.fromisoformat(str(info.get("checked")))
+            out[u.replace("&amp;", "&")] = f"{d.day} {d:%b %Y}"
+        except Exception:
+            continue
+    return out
+DOWNLINKS = _downlinks()
 # R4 (Ted, 7 Nov 2026): /downloads lists every file GAMSA made. Groups come from content/downloads.json; any PDF or zip in
 # static/ that no group names is added at the end ("More downloads", title from the PDF itself), so a new file shows up by itself.
 def _dl_listed(secs):
@@ -174,7 +192,20 @@ _dl_auto()
 CFG = json.loads((R/"site-config.json").read_text()) if (R/"site-config.json").exists() else {}
 # Dec 2026: a notice strip on every page, set in site-config.json "notice" (empty = no strip). Plain text only.
 import html as _html
-SITE_NOTICE = ('<div class="site-notice" role="status"><strong>Notice:</strong> ' + _html.escape(CFG["notice"].strip()) + '</div>') if str(CFG.get("notice") or "").strip() else ""
+def _why_attr():
+    """data/status.json (written by every refresh run) says why the last supply refresh failed: "tga-down" lets the
+    strip name the TGA database as the cause. Anything else gives the plain wording."""
+    try:
+        st = json.loads((R/"data"/"status.json").read_text())
+    except Exception:
+        return ""
+    return ' data-why="tga"' if "supply" in (st.get("failedSteps") or []) and st.get("supplyWhy") == "tga-down" else ""
+# A typed notice always wins. With no typed notice, an empty strip waits for the page script: it shows by itself
+# when the TGA supply data is more than 2 days old (the daily refresh has stopped, for example because the TGA
+# site is down) and stays hidden once a refresh succeeds. "autoNotice": false in site-config.json turns that off.
+SITE_NOTICE = (('<div class="site-notice" role="status"><strong>Notice:</strong> ' + _html.escape(CFG["notice"].strip()) + '</div>')
+               if str(CFG.get("notice") or "").strip() else
+               ('<div class="site-notice" id="autoNotice" role="status"' + _why_attr() + ' hidden></div>' if CFG.get("autoNotice", True) is not False else ""))
 def _np(s):
     """With NEW_PAGES off, drop every trace of the two new routes from template text."""
     if NEW_PAGES: return s
@@ -508,7 +539,7 @@ TXH = {r: hashlib.sha256(s.encode()).hexdigest()[:10] for r, s in TXTJS.items()}
 TXURL = {r: f"/js/t/{_txslug(r)}.{TXH[r]}.js" for r in TXT}
 def _fill(c, mi, txh):
     return _tpl.replace("{{REVIEWED}}", _dates["{{REVIEWED}}"]).replace("__TURNSTILE_SITEKEY__", CFG.get("turnstileSiteKey", "")).replace("{{SITE_NOTICE}}", SITE_NOTICE) \
-        .replace("{{COPYRIGHT_SEC}}", COPYRIGHT_SEC).replace("__FILES__", _jp(FILES)) \
+        .replace("{{COPYRIGHT_SEC}}", COPYRIGHT_SEC).replace("__FILES__", _jp(FILES)).replace("__DOWNLINKS__", _jp(DOWNLINKS)) \
         .replace("__MEDS__", _jp(payload)) \
         .replace("__TXH__", json.dumps(txh, separators=(",", ":"))) \
         .replace("__CONTENT__", _jp(c)) \

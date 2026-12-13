@@ -97,7 +97,7 @@ jobs:
               "", "### Failed workflow runs", ...(wfLines.length ? wfLines : ["None."]),
               "", "### Open issues", ...(open.length ? open.map(line) : ["None."]),
               "", "### Opened and closed again this week", ...(recent.length ? recent.map(line) : ["None."]),
-              "", "Nothing to do on this issue itself: next week's digest, or a quiet week, closes it." +
+              "", "Nothing to do on this issue itself: it closes by itself once nothing it lists is still open or failing (checked every 15 minutes), or at next week's digest." +
                 (prev.length ? ` It replaces ${prev.map(i => "#" + i.number).join(", ")}.` : ""),
               `Made by the Weekly digest workflow: ${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`
             ].join("\n");
