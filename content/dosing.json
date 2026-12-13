@@ -107,7 +107,7 @@
         "These medicines lower the effect of testosterone. Oestrogen on its own does not usually lower testosterone enough, so a blocker is often added.",
         "Two are used in Australia: spironolactone and cyproterone acetate. There is no good evidence comparing the two that shows one is better. So the choice comes down to your health history and how you tolerate it [1].",
         "The advice is to use the lowest dose of cyproterone that works. The Australian product information reports meningioma (a tumour of the brain's lining) with long-term use at doses of 25 mg a day and above. The risk rises as the total dose taken over the years adds up. If a meningioma is diagnosed, cyproterone must be stopped for good. Prolactinoma (a pituitary gland tumour) has also been reported [1][10].",
-        "Bicalutamide, a prostate cancer medicine, is sometimes used as a blocker. Australia's 2026 standards of care say it should not be a first choice, because there is very little evidence for it in gender-affirming care [11]. Liver damage, liver failure and lung damage, including deaths, have been reported. So anyone taking it needs regular liver blood tests for as long as they take it [11].",
+        "Bicalutamide, a prostate cancer medicine, is sometimes used as a blocker. In Australia it is registered only for treating advanced prostate cancer, so using it as a blocker is off-label (outside its registered use) [45]. Australia's 2026 standards of care say it should not be a first choice, because there is very little evidence for it in gender-affirming care [11]. Liver damage, liver failure and lung damage, including deaths, have been reported. So anyone taking it needs regular liver blood tests for as long as they take it [11].",
         "The Australian product information says most liver changes happen in the first 6 months. It says the medicine is stopped for jaundice, or if the liver test ALT rises above twice the upper limit of normal [12]. In July 2026 it added a warning about interstitial lung disease, a lung inflammation that has caused deaths. Bicalutamide is stopped if this is diagnosed [12].",
         "Bicalutamide can make warfarin work more strongly, so anyone on warfarin needs closer INR blood tests. In rare cases it can make skin burn more easily in the sun [12].",
         "After an orchidectomy (removal of the testes), a blocker is no longer needed [1]. Whether to stop hormones before an operation is covered in [Hormones around surgery](#/related-care#sec-related-care-3) on the Fertility, PrEP and surgery page."
@@ -494,6 +494,11 @@
       "n": 44,
       "text": "Zoladex 3.6 mg and 10.8 mg (goserelin), Lucrin Depot and Eligard (leuprorelin) and Diphereline (triptorelin), Australian Product Information, section 4.2 Dose and method of administration. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 6 December 2026.",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/diphereline?bid=fcd098c0-8338-4e6e-8c58-a53300fdd955"
+    },
+    {
+      "n": 45,
+      "text": "Therapeutic Goods Administration. Cosudex bicalutamide 50 mg tablet blister pack (ARTG 54639), Australian Register of Therapeutic Goods public summary, specific indications: treatment of advanced prostate cancer in combination with LHRH agonist therapy, and prevention of disease flare associated with the use of an LHRH agonist (effective date 15 July 2026). Accessed 13 December 2026.",
+      "url": "https://www.tga.gov.au/resources/artg/54639"
     }
   ]
 }
