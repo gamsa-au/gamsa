@@ -1,0 +1,150 @@
+name: Auto-fix lane
+
+# Ted, 13 Dec 2026, on the card "Let non-clinical fixes go live without your approval?": "Yes, build the
+# auto-fix lane". A pull request from a branch whose name starts with autofix- goes live by itself when:
+#   1. tools/autofix_guard.py finds only non-clinical changes: links, dates, spelling, spacing, a new
+#      content/changes.json line, or robot files (scraper/, tools/, workflows). The guard always runs from
+#      main, so a branch cannot change its own rules.
+#   2. The site builds, the robot tests pass, and every new link answers.
+# Then this workflow squash-merges it (Cloudflare publishes a few minutes later), labels it "autofix" and
+# starts the live check. Anything else gets the label "autofix-held" and a comment saying why, and waits for
+# Ted like any pull request. Medicine wording, doses, numbers, warnings, page design and review dates are
+# never accepted here.
+# Undo: open the merged pull request on GitHub, press Revert, then merge the pull request that makes.
+# All auto-fixes: the repo's pull requests with the label "autofix".
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: autofix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    # only this repo's own autofix- branches, never forks
+    if: >-
+      startsWith(github.event.pull_request.head.ref, 'autofix-') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.guard.outputs.ok }}
+      report: ${{ steps.guard.outputs.report }}
+    steps:
+      - name: Get main (the rules come from here)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          path: base
+          persist-credentials: false
+      - name: Get the branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: Install the Australian English spell checker
+        run: |
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q hunspell hunspell-en-au > /dev/null
+          pip install -q requests
+      - name: Check every change is non-clinical
+        id: guard
+        working-directory: head
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set +e
+          python3 ../base/tools/autofix_guard.py --base "origin/$BASE_REF" --head HEAD --json "$RUNNER_TEMP/guard.json" --check-links | tee "$RUNNER_TEMP/guard.txt"
+          rc=${PIPESTATUS[0]}
+          [ "$rc" = 0 ] && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
+          echo "report=$(head -c 30000 "$RUNNER_TEMP/guard.txt" | base64 -w0)" >> "$GITHUB_OUTPUT"
+          { echo '```'; cat "$RUNNER_TEMP/guard.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+  checks:
+    needs: guard
+    if: needs.guard.outputs.ok == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # the branch's own code runs here, with read-only access and no secrets
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install -q requests beautifulsoup4 rjsmin rcssmin pyyaml
+      - name: The site builds
+        run: python3 build.py
+      - name: Robot files are sound
+        run: |
+          python3 -m compileall -q scraper tools
+          for f in .github/workflows/*.yml; do python3 -c "import sys, yaml; yaml.safe_load(open(sys.argv[1]))" "$f" || { echo "::error::$f does not parse"; exit 1; }; done
+          for f in tools/*.json content/*.json data/*.json; do python3 -m json.tool "$f" > /dev/null || { echo "::error::$f is not valid JSON"; exit 1; }; done
+      - name: Robot tests pass
+        run: |
+          python3 -m unittest discover -s scraper/tests
+          python3 -m unittest tools/test_autofix_guard.py
+
+  finish:
+    needs: [guard, checks]
+    if: always() && needs.guard.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - name: Put it live, or hold it for Ted
+        uses: actions/github-script@v9
+        env:
+          GUARD_OK: ${{ needs.guard.outputs.ok }}
+          CHECKS: ${{ needs.checks.result }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPORT: ${{ needs.guard.outputs.report }}
+        with:
+          script: |
+            const o = context.repo.owner, r = context.repo.repo, n = context.payload.pull_request.number;
+            const base = context.payload.pull_request.base.ref;
+            const report = Buffer.from(process.env.REPORT || "", "base64").toString("utf8").trim() || "(no report)";
+            const run = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
+            const live = process.env.GUARD_OK === "true" && process.env.CHECKS === "success";
+            if (live) {
+              await github.rest.issues.addLabels({owner: o, repo: r, issue_number: n, labels: ["autofix"]});
+              try {
+                await github.rest.issues.removeLabel({owner: o, repo: r, issue_number: n, name: "autofix-held"});
+              } catch (e) { /* it was not there */ }
+              await github.rest.pulls.merge({owner: o, repo: r, pull_number: n, merge_method: "squash",
+                sha: process.env.HEAD_SHA, commit_title: `Auto-fix: ${context.payload.pull_request.title} (#${n})`});
+              await github.rest.issues.createComment({owner: o, repo: r, issue_number: n, body:
+                `Live: this went through the auto-fix lane and Cloudflare publishes it in a few minutes.\n\n${report}\n\n` +
+                `To undo it, press **Revert** on this pull request and merge the pull request that makes. Checks: ${run}`});
+              // A merge made by this workflow does not start other workflows by itself, so start the live check.
+              try {
+                await github.rest.actions.createWorkflowDispatch({owner: o, repo: r, workflow_id: "live.yml", ref: base});
+              } catch (e) { core.warning(`could not start the live check: ${e.message}`); }
+              await core.summary.addRaw(`Auto-fix #${n} merged.`).write();
+            } else {
+              const why = process.env.GUARD_OK === "true"
+                ? "The changes are the allowed kind, but a check failed (the site did not build, a robot test failed, or a file did not parse)."
+                : "Not every change is one the auto-fix lane may put live by itself.";
+              await github.rest.issues.addLabels({owner: o, repo: r, issue_number: n, labels: ["autofix-held"]});
+              await github.rest.issues.createComment({owner: o, repo: r, issue_number: n, body:
+                `Held for Ted. ${why} This now waits like any pull request.\n\n${report}\n\nChecks: ${run}`});
+              await core.summary.addRaw(`Auto-fix #${n} held for Ted.`).write();
+            }
