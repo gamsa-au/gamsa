@@ -14,9 +14,9 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 1. **The files** live on GitHub, in the repository `teds096/gamsa`. Page wording is in the `content` folder, the page design is `template.html`, and `build.py` turns them into the website.
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
-3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to the account owner.
+3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
 4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with your Cloudflare account. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
-5. **Site-down alerts** also come by email from UptimeRobot, a free outside service.
+5. **Site-down alerts** come two ways: the robots' "down" issue (emailed like any issue) and a push alert from the UptimeRobot phone app, a free outside service. UptimeRobot sends no emails.
 
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
@@ -34,7 +34,7 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 | 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide | Weekly | Robot writes it; Claude reads it |
 | 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Claude sorts and drafts; Ted approves and sends |
 | 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Claude sorts and drafts in Gmail; Ted sends |
-| 5 | Site is down | UptimeRobot email or "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
+| 5 | Site is down | UptimeRobot phone alert or "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
 | 6 | Shortage data stopped updating | "scraper" issue | A few times a year, usually the TGA site being down | Claude re-runs or fixes |
 | 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Claude fixes |
 | 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Claude drafts wording; Ted checks |
@@ -98,7 +98,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 ### Jobs 1 and 2: alert emails and the Monday digest (10 minutes a week)
 
 ![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, browsers, backup, renewal, pbs, links, pi, monthly, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
-1. GitHub emails you each new issue. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`.
+1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`.
 2. Each Monday, open the "Weekly digest" issue. It lists failed checks and open issues for the week. "All quiet" means nothing to do.
 3. For each open issue, follow the matching job below.
 4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
@@ -120,6 +120,8 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 3. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
 
 ### Job 5: site is down (15 minutes)
+
+You hear about it in two ways: a "down" issue, which GitHub emails to updates@gamsa.au, or a push alert from the UptimeRobot phone app (it sends no emails).
 
 1. Open gamsa.au on your phone using mobile data. If it loads, it was a short blip.
 2. Look at [cloudflarestatus.com](https://www.cloudflarestatus.com) for a Cloudflare outage. If there is one, wait.
