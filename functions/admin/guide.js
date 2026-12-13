@@ -81,7 +81,7 @@ function page() {
 <style nonce="{{nonce}}">${CSS}</style></head><body data-mode="{{mode}}">
 <header><div class="top"><p class="brand">GAMSA admin</p><a href="/admin/hub">Hub</a><a href="/admin">Review inbox</a>{{signout}}</div><div class="flag"></div></header>
 <main class="in">${body}
-<p class="note">This page shows <code>docs/handover-guide.md</code> from the GitHub repository teds096/gamsa. To change it, edit that file on GitHub; the page updates a few minutes later. The accounts section is the exception: it is kept in the site's database, so change it on this page.</p>
+<p class="note">This page shows <code>docs/handover-guide.md</code> from the GitHub repository gamsa-au/gamsa. To change it, edit that file on GitHub; the page updates a few minutes later. The accounts section is the exception: it is kept in the site's database, so change it on this page.</p>
 </main><script nonce="{{nonce}}">${SCRIPT}</script></body></html>`;
   return cached;
 }

@@ -15,13 +15,13 @@ preview_urls = false
 crons = ["*/15 * * * *"]   # one timer for everything; src/timetable.js decides what is due
 
 [vars]
-REPO = "teds096/gamsa"
+REPO = "gamsa-au/gamsa"
 BRANCH = "main"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "gamsa"
-database_id = "a7e08ec4-780c-447f-8cd8-2bae7ae329da"
+database_id = "82224b72-a446-482f-8e03-a4b8dbebd098"   # GAMSA Cloudflare account (moved 13 Dec 2026)
 
 [observability]
 enabled = true

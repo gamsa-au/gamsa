@@ -37,7 +37,7 @@ The next quarter-hour shows an "On time: uptime check" run in GitHub's Actions t
 
 ## Setting it up from nothing
 
-1. Cloudflare dashboard > **Workers & Pages > Create > Import a repository** > teds096/gamsa. Name: `gamsa-helper`.
+1. Cloudflare dashboard > **Workers & Pages > Create > Import a repository** > gamsa-au/gamsa. Name: `gamsa-helper`.
    Root directory: `workers/helper`. Deploy command: `npx wrangler deploy`. Leave the rest as it is.
 2. Add the two secrets above.
 3. **Email Routing** (gamsa.au > Email > Email Routing > Routing rules): create the address `updates@gamsa.au` with
