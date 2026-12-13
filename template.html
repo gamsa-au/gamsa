@@ -317,6 +317,11 @@
   .totop{margin-top:22px;}
   .totop a{display:inline-block;padding:10px 0;font-size:14.5px;text-decoration:none;color:var(--ink-2);}
   .totop a:hover{color:var(--brand);text-decoration:underline;}
+  .site-notice{background:#FFF6E0;border:1px solid #B7791F;border-left-width:6px;border-radius:12px;padding:12px 16px;
+    margin:16px 0 4px;font-size:16px;line-height:1.45;color:#10181F;}
+  .site-notice strong{color:#7A4A00;}
+  html.dark .site-notice{background:#3A2E12;border-color:#E0B252;color:#F4EBD6;}
+  html.dark .site-notice strong{color:#F2C46B;}
   .banner{background:#EEF4F7;border:1px solid #4E7C91;border-left-width:4px;
     border-radius:12px;padding:12px 16px;font-size:15px;color:var(--ink);margin-bottom:16px;}
   @media (max-width:560px){
@@ -2117,6 +2122,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
 </header>
 
 <main class="wrap" id="main" tabindex="-1">
+{{SITE_NOTICE}}
 
 
   <!-- MEDICINES INDEX -->

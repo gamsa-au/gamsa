@@ -172,6 +172,9 @@ def _dl_auto():
     if extra: content["downloads"]["sections"].append({"h": "More downloads", "downloads": extra})
 _dl_auto()
 CFG = json.loads((R/"site-config.json").read_text()) if (R/"site-config.json").exists() else {}
+# Dec 2026: a notice strip on every page, set in site-config.json "notice" (empty = no strip). Plain text only.
+import html as _html
+SITE_NOTICE = ('<div class="site-notice" role="status"><strong>Notice:</strong> ' + _html.escape(CFG["notice"].strip()) + '</div>') if str(CFG.get("notice") or "").strip() else ""
 def _np(s):
     """With NEW_PAGES off, drop every trace of the two new routes from template text."""
     if NEW_PAGES: return s
@@ -504,7 +507,7 @@ import hashlib
 TXH = {r: hashlib.sha256(s.encode()).hexdigest()[:10] for r, s in TXTJS.items()}
 TXURL = {r: f"/js/t/{_txslug(r)}.{TXH[r]}.js" for r in TXT}
 def _fill(c, mi, txh):
-    return _tpl.replace("{{REVIEWED}}", _dates["{{REVIEWED}}"]).replace("__TURNSTILE_SITEKEY__", CFG.get("turnstileSiteKey", "")) \
+    return _tpl.replace("{{REVIEWED}}", _dates["{{REVIEWED}}"]).replace("__TURNSTILE_SITEKEY__", CFG.get("turnstileSiteKey", "")).replace("{{SITE_NOTICE}}", SITE_NOTICE) \
         .replace("{{COPYRIGHT_SEC}}", COPYRIGHT_SEC).replace("__FILES__", _jp(FILES)) \
         .replace("__MEDS__", _jp(payload)) \
         .replace("__TXH__", json.dumps(txh, separators=(",", ":"))) \
@@ -1100,6 +1103,43 @@ if (D/"_redirects").exists():
     _frs = "// Written by build.py from static/_redirects (v19.5). Do not edit by hand.\nexport const FILE_REDIRECTS = " + json.dumps(_fr, indent=1, sort_keys=True) + ";\n"
     _frf = R/"functions/_lib/file_redirects.js"
     if not _frf.exists() or _frf.read_text() != _frs: _frf.write_text(_frs)
+
+MAINTENANCE_PAGE = """<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>GAMSA is offline for now</title>
+<style>
+  body{margin:0;background:#F6F8FA;color:#10181F;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
+  main{max-width:560px;margin:8vh auto;padding:32px 28px;background:#fff;border:1px solid #DCE3E8;border-radius:18px;}
+  .logo{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-weight:700;color:#0B5D7A;font-size:15px;}
+  .logo svg{width:44px;height:44px;}
+  h1{font-size:26px;line-height:1.25;margin:0 0 12px;color:#0B5D7A;}
+  p{margin:0 0 14px;} ul{margin:0 0 14px;padding-left:22px;} li{margin-bottom:6px;}
+  a{color:#0B5D7A;} .small{font-size:15px;color:#4A5966;margin-top:20px;}
+  @media (prefers-color-scheme:dark){body{background:#0E161C;color:#E8EEF2;} main{background:#15212A;border-color:#2A3A46;}
+    h1,.logo,a{color:#7CC8E4;} .small{color:#B3C0CA;}}
+</style></head>
+<body><main>
+<div class="logo">{{LOGO}}<span>Gender-Affirming Medicines<br>South Australia</span></div>
+<h1>GAMSA is offline for now</h1>
+<p>This site is closed for maintenance. Please try again later.</p>
+<p>While it is offline:</p>
+<ul>
+<li>For questions about your medicines, talk to your pharmacist or prescriber.</li>
+<li>For current medicine shortages, see the <a href="https://apps.tga.gov.au/prod/msi/search">TGA medicine shortage reports database</a>.</li>
+<li>In an emergency, call 000.</li>
+</ul>
+<p class="small">GAMSA: <a href="mailto:enquiries@gamsa.au">enquiries@gamsa.au</a></p>
+</main></body></html>
+"""
+
+# Dec 2026: the offline switch. site-config.json "offline": true makes every page of the site show one short
+# maintenance page (dist/maintenance.html, made here, self-contained). The admin area, forms and downloads are
+# Functions, which _redirects never touches, so they keep working. Set it back to false to bring the site back.
+if CFG.get("offline") is True:
+    _logo = (R/"static/logo.svg").read_text() if (R/"static/logo.svg").exists() else ""
+    (D/"maintenance.html").write_text(MAINTENANCE_PAGE.replace("{{LOGO}}", _logo))
+    (D/"_redirects").write_text("# offline switch (site-config.json): every page shows the maintenance page\n/*  /maintenance  200\n" +
+                                ((D/"_redirects").read_text() if (D/"_redirects").exists() else ""))
 
 # Dec 2026: the handover guide (docs/handover-guide.md) is shown behind the admin area's email login at /admin/guide
 # (functions/admin/guide.js). Its text is copied into a small module that page reads, so editing the .md file on
