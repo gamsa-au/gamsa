@@ -88,6 +88,13 @@ class Strings(unittest.TestCase):
 
     def test_spacing(self):
         self.ok("Ask  the pharmacist", "Ask the pharmacist")
+        self.ok("Take 0.5 mg", "Take 0.5  mg")
+
+    def test_numbers_joined_by_spacing_held(self):
+        # 13 Dec 2026 audit: digits used to be single tokens, so these passed as "spacing only"
+        self.held("Take 1 0.5 mg tablet", "Take 10.5 mg tablet")
+        self.held("every 2 4 hours", "every 24 hours")
+        self.held("1,000 units", "1 000 units")
 
 
 class Shape(unittest.TestCase):
@@ -159,6 +166,15 @@ class WholeBranch(unittest.TestCase):
         subprocess.run(["git", "add", "-A"], check=True)
         code, out = self.guard()
         self.assertEqual(code, 1, out)
+
+    def test_workflow_file_held(self):
+        # GitHub refuses the robot's merge of a workflow change, so the guard holds it for Ted
+        os.makedirs(".github/workflows")
+        pathlib.Path(".github/workflows/x.yml").write_text("name: x\n")
+        subprocess.run(["git", "add", "-A"], check=True)
+        code, out = self.guard()
+        self.assertEqual(code, 1, out)
+        self.assertIn("workflow", out)
 
     def test_delete_held(self):
         subprocess.run(["git", "rm", "-q", "scraper/robot.py"], check=True)

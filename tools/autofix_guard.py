@@ -14,11 +14,12 @@ is one of these:
     - a capital letter fixed, a repeated word removed ("the the"), or spacing.
     The file layout (keys, lists, numbers, true/false) must stay exactly the same.
   content/changes.json: new entries added at the top only.
-  Robot files: scraper/, tools/ (not the lane's own files) and .github/workflows/ (not autofix.yml).
+  Robot files: scraper/ and tools/ (not the lane's own files).
 
 Anything else (a number, a dose, a warning, new wording, page design, build.py, template.html, static files,
-Functions, the Worker, review dates, robot-owned data files, deleted files) is HELD for Ted as an ordinary
-pull request. When unsure, it holds.
+Functions, the Worker, workflow files, review dates, robot-owned data files, deleted files) is HELD for Ted as an
+ordinary pull request. When unsure, it holds. Workflow files (.github/) are held because GitHub only lets a person
+merge a change to them: the lane's robot token is refused (13 Dec 2026 audit).
 
   python3 tools/autofix_guard.py --base origin/main --head HEAD [--json out.json] [--check-links]
 
@@ -32,7 +33,7 @@ LANE_FILES = {".github/workflows/autofix.yml", "tools/autofix_guard.py", "tools/
 CONTENT = re.compile(r"^(content/[^/]+\.json|data/manual\.json)$")
 NEVER = {"content/review-dates.json"}
 CHANGES = "content/changes.json"
-ROBOT = re.compile(r"^(scraper/.+|tools/[^/]+\.(py|json)|\.github/workflows/[^/]+\.ya?ml)$")
+ROBOT = re.compile(r"^(scraper/.+|tools/[^/]+\.(py|json))$")
 
 # Words that can change what a sentence tells someone to do. A "spelling fix" that lands on one is held.
 MEANING = set("""not no nor never none nothing neither don't doesn't didn't can't cannot won't wouldn't shouldn't
@@ -45,8 +46,9 @@ ten once all any some safe unsafe risk risks yes""".split())
 MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|"
          r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")
 DATE = rf"(?:\d{{1,2}}\s{MONTH}\s\d{{4}}|{MONTH}\s\d{{4}}|\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})"
+# Numbers are whole tokens (13 Dec 2026 audit): with single digits, "1 0.5 mg" -> "10.5 mg" looked like a spacing fix.
 TOKEN = re.compile(rf"(?P<url>https?://[^\s\"'<>)\]]+)|(?P<date>(?<![\w/]){DATE}(?![\w/]))"
-                   r"|(?P<word>[A-Za-z]+(?:['’][A-Za-z]+)*)|(?P<other>\S)")
+                   r"|(?P<num>\d+(?:[.,]\d+)*)|(?P<word>[A-Za-z]+(?:['’][A-Za-z]+)*)|(?P<other>\S)")
 
 
 def tokens(s):
@@ -311,6 +313,8 @@ def main():
     for status, path in changed:
         if path in LANE_FILES:
             g.hold(path, "the auto-fix lane's own files only change through Ted")
+        elif path.startswith(".github/"):
+            g.hold(path, "GitHub only lets a person merge changes to workflow files")
         elif status == "D":
             g.hold(path, "deleting a file")
         elif path in NEVER:
