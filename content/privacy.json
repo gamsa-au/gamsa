@@ -40,7 +40,8 @@
         "**Where**: Cloudflare, a US company, runs the database in its Oceania region; it offers no setting that keeps data inside Australia only ([Cloudflare: D1 data location](https://developers.cloudflare.com/d1/configuration/data-location/)).",
         "**How long**: feedback, community sightings, pharmacists' stock reports and pharmacist registrations are kept for up to 12 months. A registration counts as inactive when the pharmacist has posted no report for 12 months. A clean-up on the first of each month deletes anything older than that. If a number is blocked, only the registration number is kept, so the block keeps working. You can ask for anything you sent to be deleted sooner through the [feedback page](#/feedback).",
         "**Access and correction**: ask through the [feedback page](#/feedback) to see, correct or delete what you sent.",
-        "**Backup**: a monthly backup is being set up but has not started. It will be encrypted, kept for 90 days on GitHub (a US company) so the database can be restored, and only the author will be able to unlock it. This page will say when it starts."
+        "**Backup**: a backup of the database is made every month (started December 2026). It is encrypted, kept for 90 days on GitHub (a US company) so the database can be restored, and only GAMSA's administrator can unlock it.",
+        "**Email**: if you email a GAMSA address such as enquiries@gamsa.au, the message goes to GAMSA's mailbox. The text of it (not attachments) is also copied into the same database so it can be answered, and is deleted with everything else after 12 months. Ask to have it deleted sooner through the [feedback page](#/feedback)."
       ]
     },
     {
@@ -71,7 +72,7 @@
     {
       "h": "Changes and contact",
       "body": [
-        "This page changes whenever data collection is added or removed. Questions or removal requests: [send feedback](#/feedback). Last reviewed 7 December 2026.",
+        "This page changes whenever data collection is added or removed. Questions or removal requests: [send feedback](#/feedback). Last reviewed 14 December 2026.",
         "If you are unhappy with how your information has been handled, tell the author first through the [feedback page](#/feedback). To ask about or correct your personal information, you can also email enquiries@gamsa.au. If that does not resolve it, contact the Office of the Australian Information Commissioner (OAIC) at [oaic.gov.au](https://www.oaic.gov.au). For a concern about a health service, including a pharmacist, contact South Australia's Health and Community Services Complaints Commissioner (HCSCC) at [hcscc.sa.gov.au](https://www.hcscc.sa.gov.au)."
       ]
     }

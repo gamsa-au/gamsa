@@ -15,13 +15,13 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 1. **The files** live on GitHub, in the repository `gamsa-au/gamsa` (organisation gamsa-au, owned by the GitHub login gamsa-admin). Page wording is in the `content` folder, the page design is `template.html`, and `build.py` turns them into the website.
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
 3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
-4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with your Cloudflare account. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
+4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with an emailed one-time code. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
 5. **Site-down alerts** come two ways: the robots' "down" issue (emailed like any issue) and a push alert from the UptimeRobot phone app, a free outside service. UptimeRobot sends no emails.
 
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
 
-**Other papers.** The *GAMSA handover pack* (23 Oct 2026, in the GAMSA folder on Ted's Mac) covers emergencies: freezing the site, taking it offline, and moving it to an organisation. This guide covers the day-to-day work.
+**Other papers.** The *GAMSA handover pack* (23 Oct 2026, in the GAMSA folder in the GAMSA Google Drive) covers emergencies: freezing the site, taking it offline, and moving it to an organisation. This guide covers the day-to-day work.
 
 **Passwords.** Every GAMSA password, key and recovery code is in the **GAMSA vault**, a separate free Bitwarden account at vault.bitwarden.com that holds only GAMSA logins. Its master password and recovery code are handwritten on the printed **GAMSA card**, which goes to whoever takes over GAMSA. Log in with the GAMSA Gmail address and the password on the card. If it asks for a code, use the recovery code. That turns two-step login off, so turn it back on and write the new recovery code on the card. Save every new or changed GAMSA login in the vault, and never put a password in a file, doc or chat.
 
@@ -115,7 +115,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 ### Job 3: form entries (10 minutes each time)
 
 1. The daily check opens an "inbox" issue when there is new feedback, a pharmacist waiting, a held report or a new sighting. It shows counts only, never names.
-2. Open [gamsa.au/admin](https://gamsa.au/admin), sign in with your Cloudflare account (it stays signed in for 24 hours), and press the list you need.
+2. Open [gamsa.au/admin](https://gamsa.au/admin), sign in with an emailed one-time code (it stays signed in for 24 hours), and press the list you need.
 3. **New pharmacist:** press Open, then Open the AHPRA register. Check the registration number and name match. Press Approve (or Block). Then press Email the key, check the address and press Send.
 4. **Report held:** publish it if it looks genuine; otherwise delete it.
 5. **Spam sighting or message:** press Open, then Delete.
@@ -230,7 +230,7 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 
 1. GitHub, Actions, Monthly backup, open the latest run.
 2. Under Artifacts, download "gamsa-repo" (all site files). Downloads are kept for 90 days.
-3. "gamsa-d1-encrypted" (the form database) appears only once the secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are added (hub item SEC-1). It opens only with the backup passphrase, which is in the GAMSA vault.
+3. "gamsa-d1-encrypted" (the form database) is made each month too (the backup secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are set; first full run 13 Dec 2026, and again on the GAMSA Cloudflare account on 14 Dec 2026). It opens only with the backup passphrase, which is in the GAMSA vault.
 4. Save both somewhere safe outside GitHub.
 
 ### Job 16: new PBS figures each January (1 to 2 hours)
@@ -252,6 +252,7 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 1. Sign in to VentraIP and find gamsa.au.
 2. Auto-renew is on (checked 12 Dec 2026). It expires about 25 Sep 2027. VentraIP invoices 14 days before and charges the credit card saved in the account. If no card is saved, it only emails, and the site goes offline if nobody pays.
 3. Check a current credit card is saved in VentraIP, and watch for the invoice email in early September. **\[check the card\]**
+4. gamsa.au's name servers (set at VentraIP) point to Cloudflare, which runs the site's DNS since 14 Dec 2026. Leave them alone unless the site is being moved.
 
 ### Job 19: yearly clinical review (several days)
 
@@ -284,7 +285,7 @@ The hub is GAMSA's to-do list, check board and notes.
 
 Since 12 Dec 2026 the hub is part of the website, at **gamsa.au/admin/hub**, next to this guide (gamsa.au/admin/guide) and the review inbox (gamsa.au/admin). Its lists are kept in the site's own database and it makes no AI calls, so it keeps working without Claude. The old claude.ai copy is no longer needed.
 
-**Signing in:** the admin pages sit behind Cloudflare Access, in an app called "GAMSA admin". You sign in with a Cloudflare account, and it stays signed in for 24 hours. Only Ted's email is allowed today. To let a backup person in, they make their own Cloudflare account, then you add their email to the "GAMSA admin" policy (Cloudflare, Zero Trust, Access). **\[check: an emailed one-time code would save them making a Cloudflare account, but switching it on also changes the account's other Access app, so Ted decides first\]** In the hub:
+**Signing in:** the admin pages sit behind Cloudflare Access, in an app called "GAMSA admin". You sign in with a one-time code emailed to you (or a Cloudflare login), and it stays signed in for 24 hours. Only the GAMSA Gmail is allowed today. To let a backup person in, add their email to the "GAMSA admin" policy (Cloudflare, Zero Trust, Access). They then sign in with an emailed code and need no Cloudflare account. In the hub:
 
 ![The hub, at gamsa.au/admin/hub behind a Cloudflare sign-in: what updates itself and what needs a person. Updates itself: form entries, downloads and outreach visits, supply data, and robot check results. A person keeps: to-do lists and plans, notes and handover pages, outreach email tracking, Google search figures, and yearly dates.](handover-pictures/5-hub-parts.svg)
 - **Updates itself:** form entries, downloads and outreach visits, supply data and robot check results, all read from the site's own database and GitHub.
@@ -348,10 +349,10 @@ Each **\[check\]** above is listed here. Tick one off once it is confirmed, and 
 - [ ] The clinical review of every page is yearly.
 - [ ] Who can sign in to the GAMSA Gmail (how mail reaches it was checked on 12 Dec 2026: see job 4).
 - [x] Where the GAMSA sign-ins and recovery codes are kept. In the GAMSA vault, opened with the printed GAMSA card (set up 13 Dec 2026).
-- [ ] Whether the backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) and Healthchecks.io are set up yet. The backup secrets were not, going by the 2 Dec 2026 backup run.
+- [ ] Whether Healthchecks.io is set up. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
 - [ ] Whether Bing Webmaster Tools is set up.
 - [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
-- [ ] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in (it also changes the account's other Access app, so Ted decides first).
+- [x] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in. Yes: it is on in the GAMSA Cloudflare account (checked 14 Dec 2026).
 - [x] Whether TGA, PBS and NHMRC still offer email alerts. Yes, checked 12 Dec 2026.
 - [ ] Name a backup person. None yet (Ted, 12 Dec 2026).
 - [ ] Whether GAMSA has social media accounts (for example Facebook or LinkedIn) to hand over.
