@@ -2,7 +2,7 @@
   "about": "Weekly totals from Cloudflare Web Analytics for gamsa.au, newest week first. Estimates (Cloudflare samples). Totals only: no IP addresses or visitor-level data; entries under 3 page views are folded into (other). Written by tools/analytics.py.",
   "site": "gamsa.au and www.gamsa.au",
   "weekStarts": "Monday 00:00 Adelaide time",
-  "updated": "2026-12-07T12:07:23Z",
+  "updated": "2026-12-14T17:59:38Z",
   "weeks": [
     {
       "week": "2026-11-30",
