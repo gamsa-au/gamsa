@@ -19,8 +19,21 @@ GitHub's servers (and Cloudflare's), so on 7 Dec only 5 of 10 sites were read. N
   - a site that cannot be read either way is listed in /tmp/watch-unread.md and the script prints WATCH_UNREAD,
     so the workflow opens a "watchfail" issue. The other days' runs (--catchup) try only those sites again, and
     the issue closes itself the day every one has been read.
+
+14 Dec 2026 (Ted: "fix the clinical-update watch robot"). A test from GitHub's servers that day showed NHMRC, the TGA
+and the Health Department answer every request with the same 2.7 KB "Access Denied" page (their firewall turns GitHub's
+addresses away; a different User-Agent changes nothing). That block is deliberate, so the robot does not try to get
+round it: it keeps to the two routes those sites leave open (their RSS feeds read through the Internet Archive, and their
+email alerts) and now also:
+  - checks that what came back is the real page or feed (not a block page or an empty page), and falls back to the
+    next Internet Archive copy if it is not;
+  - says plainly in every run which way each source was read (direct or archive, and the copy's date);
+  - asks a person to check a source by hand when it has been unreadable for HAND_AFTER_DAYS (21) days: it prints
+    WATCH_HAND and the workflow opens a "watchhand" issue, repeated about monthly, closed by the daily run once the
+    source reads again (WATCH_HANDCLEAR);
+  - runs the full pass on the next daily run if the Sunday run was missed, and reports its own crash as a "watchfail".
 """
-import datetime as dt, hashlib, html, json, os, pathlib, re, sys, time, urllib.parse
+import datetime as dt, hashlib, html, json, os, pathlib, re, sys, time, traceback, urllib.parse, urllib.robotparser
 import requests
 
 R = pathlib.Path(__file__).resolve().parents[1]
@@ -29,8 +42,12 @@ BUDGET = 600  # seconds (Dec 2026: was 300; reading through the Internet Archive
 SITE = "https://gamsa.au"
 FRESH_DAYS = 8   # an Internet Archive copy older than this does not count as this week's reading
 ARCHIVE_UA = {"User-Agent": "GAMSA-update-watch (+https://gamsa.au; weekly check of public health pages)"}
-# A plain browser User-Agent with a GAMSA tag: NHMRC times out bot-style agents (17 Nov 2026).
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36 GAMSA-update-watch"}
+# Dec 2026: an honest User-Agent that says who is asking and where to read about GAMSA (the sites that answer GitHub at
+# all answer this just as they answered the old browser-style one; the ones that block GitHub block both).
+UA = {"User-Agent": "Mozilla/5.0 (compatible; GAMSA-update-watch; +https://gamsa.au/about)",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-AU,en;q=0.8"}
+HAND_AFTER_DAYS = 21   # unread for this long: a person is asked to check the source by hand
+MIN_TEXT, MIN_LINKS = 1500, 8   # a real web page has at least this much text and this many links; a block page has neither
 
 SOURCES = [  # (name, url): listing or guideline pages, Australian sources first
     ("NHMRC under-18 guidelines", "https://www.nhmrc.gov.au/health-advice/guidelines-care-trans-and-gender-diverse-people"),
@@ -41,7 +58,8 @@ SOURCES = [  # (name, url): listing or guideline pages, Australian sources first
     ("TGA medicine shortage alerts", "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml"),
     ("TGA news", "https://www.tga.gov.au/feeds/article/news.xml"),
     ("PBS news", "https://www.pbs.gov.au/info/news"),
-    ("Australian Government health news", "https://www.health.gov.au/news"),
+    # Dec 2026: the Department's own RSS feed of its latest news (its news page holds the same items)
+    ("Australian Government health news", "https://www.health.gov.au/news/rss.xml"),
     ("Queensland Government statements", "https://statements.qld.gov.au/"),
     ("RCH gender service", "https://www.rch.org.au/adolescent-medicine/gender-service/"),
     ("UK PATHWAYS trial updates", "https://www.hra.nhs.uk/about-us/news-updates/"),
@@ -98,51 +116,121 @@ def items(url, text):
         add(s, url)
     return out
 
+def looks_real(url, text):
+    """'' when text looks like the real page or feed; otherwise a plain reason it does not (Dec 2026). The blocked
+    sites answer with a 2.7 KB "Access Denied" page that has no links, and a feed that came back with no items
+    in it is as good as no feed, so neither counts as having been read."""
+    is_feed = bool(re.search(r"(?is)^\s*(<\?xml[^>]*>\s*)?<(rss|feed|rdf:RDF)\b", text))
+    if is_feed:
+        return "" if re.search(r"(?i)<(item|entry)\b", text) else "an empty feed"
+    if url.split("?")[0].endswith(".xml"):
+        return "a web page instead of the feed"
+    t = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", " ", text)
+    words = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+    links = len(re.findall(r"(?i)<a\b[^>]*href=", t))
+    if len(words) < MIN_TEXT or links < MIN_LINKS:
+        return f"a block page or an almost empty page ({len(words)} characters of text, {links} links)"
+    return ""
+
+
+def describe(e):
+    """A short plain reason for a failed request."""
+    code = getattr(getattr(e, "response", None), "status_code", None)
+    return f"HTTP {code}" if code else type(e).__name__
+
+
+_robots = {}
+
+
+def robots_allow(url):
+    """False only when the site's robots.txt asks robots to stay off this page. A robots.txt that cannot be read
+    (the blocked sites turn that away too) counts as allowing it."""
+    p = urllib.parse.urlsplit(url)
+    host = f"{p.scheme}://{p.netloc}"
+    if host not in _robots:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            r = requests.get(host + "/robots.txt", headers=UA, timeout=(6, 8))
+            if r.status_code == 200 and "<html" not in r.text[:500].lower():
+                rp.parse(r.text.splitlines())
+            else:
+                rp = None
+        except Exception:
+            rp = None
+        _robots[host] = rp
+    return True if _robots[host] is None else _robots[host].can_fetch("GAMSA-update-watch", url)
+
+
 def fetch(url):
-    """(page text, how it was read). Direct first; if the site turns GitHub's servers away, read a fresh Internet
-    Archive copy instead (Dec 2026). Raises when neither works."""
+    """(page text, "direct" or "archive", date of the Internet Archive copy or ""). Direct first, with a short timeout;
+    if the site turns GitHub's servers away, or sends back something that is not the real page, read a fresh Internet
+    Archive copy instead (Dec 2026). Raises with a plain reason when neither works."""
+    if not robots_allow(url):
+        raise RuntimeError("its robots.txt asks robots not to read this page")
     try:
-        r = requests.get(url, headers=UA, timeout=15)
+        r = requests.get(url, headers=UA, timeout=(8, 15))
         r.raise_for_status()
-        return r.text, ""
+        bad = looks_real(url, r.text)
+        if not bad:
+            return r.text, "direct", ""
+        why = f"the site sent back {bad}"
     except Exception as e:
-        return archive_copy(url, f"the site turned GitHub away ({type(e).__name__})")
+        why = f"the site turned GitHub away ({describe(e)})"
+    return archive_copy(url, why)
 
 
 def archive_copy(url, why):
     """Ask the Internet Archive to save the page now ("Save Page Now", which these sites let in), then read that copy.
-    If the save does not say where its copy is, use the newest good copy the Archive has, if it is under FRESH_DAYS old."""
-    ts = None
-    try:
-        r = requests.get("https://web.archive.org/save/" + url, headers=ARCHIVE_UA, timeout=120, allow_redirects=False)
-        m = re.search(r"/web/(\d{14})", r.headers.get("Location", "") + " " + r.headers.get("Content-Location", ""))
-        ts = m.group(1) if m else None
-    except Exception:
-        pass
-    for attempt in range(3):
-        if ts:
-            break
+    If that copy is missing or is not the real page, try the newest good copy the Archive has. Only a copy under
+    FRESH_DAYS old counts as this week's reading, and a copy must pass looks_real (14 Dec 2026)."""
+    now = dt.datetime.now(dt.timezone.utc)
+
+    def saved():
         try:
-            rows = requests.get("https://web.archive.org/cdx/search/cdx", headers=ARCHIVE_UA, timeout=60, params={
-                "url": url, "filter": "statuscode:200", "limit": "-1", "output": "json", "fastLatest": "true"}).json()
-            ts = rows[-1][1] if len(rows) > 1 else None
-            break
+            r = requests.get("https://web.archive.org/save/" + url, headers=ARCHIVE_UA, timeout=120, allow_redirects=False)
+            m = re.search(r"/web/(\d{14})", r.headers.get("Location", "") + " " + r.headers.get("Content-Location", ""))
+            return [m.group(1)] if m else []
         except Exception:
-            time.sleep(20)
-    if not ts:
-        raise RuntimeError(f"{why}, and the Internet Archive has no copy")
-    when = dt.datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=dt.timezone.utc)
-    if (dt.datetime.now(dt.timezone.utc) - when).days > FRESH_DAYS:
-        raise RuntimeError(f"{why}, and the newest Internet Archive copy is from {when:%d %b %Y}")
-    err = None
-    for attempt in range(3):
-        try:
-            r = requests.get(f"https://web.archive.org/web/{ts}id_/{url}", headers=ARCHIVE_UA, timeout=60)
-            r.raise_for_status()
-            return r.text, f"via an Internet Archive copy of {when:%d %b}"
-        except Exception as e:
-            err = e; time.sleep(20)
-    raise RuntimeError(f"{why}, and the Internet Archive copy would not load ({type(err).__name__})")
+            return []
+
+    def newest_listed():
+        for attempt in range(3):
+            try:
+                rows = requests.get("https://web.archive.org/cdx/search/cdx", headers=ARCHIVE_UA, timeout=60, params={
+                    "url": url, "filter": "statuscode:200", "limit": "-1", "output": "json", "fastLatest": "true"}).json()
+                return [rows[-1][1]] if len(rows) > 1 else []
+            except Exception:
+                time.sleep(20)
+        return []
+
+    tried, reason = set(), "the Internet Archive has no copy"
+    for find in (saved, newest_listed):
+        for ts in find():
+            if ts in tried:
+                continue
+            tried.add(ts)
+            when = dt.datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=dt.timezone.utc)
+            if (now - when).days > FRESH_DAYS:
+                reason = f"the newest Internet Archive copy is from {when:%d %b %Y}"
+                continue
+            text, err = None, None
+            for attempt in range(3):
+                try:
+                    r = requests.get(f"https://web.archive.org/web/{ts}id_/{url}", headers=ARCHIVE_UA, timeout=60)
+                    r.raise_for_status()
+                    text = r.text
+                    break
+                except Exception as e:
+                    err = e; time.sleep(20)
+            if text is None:
+                reason = f"the Internet Archive copy would not load ({describe(err)})"
+                continue
+            bad = looks_real(url, text)
+            if bad:
+                reason = f"the Internet Archive copy of {when:%d %b} is {bad}"
+                continue
+            return text, "archive", f"{when:%Y-%m-%d}"
+    raise RuntimeError(f"{why}, and {reason}")
 
 
 def alert_emails():
@@ -150,12 +238,12 @@ def alert_emails():
     Every new alert email is then marked as reported. Subjects only: the issue is public."""
     token = os.environ.get("ADMIN_TOKEN", "").strip()
     if not token:
-        return []
+        print("watch: alert emails not read (no ADMIN_TOKEN set)"); return []
     auth = {"Authorization": f"Bearer {token}"}
     try:
         r = requests.get(f"{SITE}/api/admin", params={"list": "mail", "kind": "alert", "new": "1"}, headers=auth, timeout=30)
         if r.status_code == 400:
-            return []   # this site version has no mail list yet
+            print("watch: alert emails not read (this site version has no mail list)"); return []
         r.raise_for_status()
         rows = r.json().get("mail", [])
     except Exception as e:
@@ -175,32 +263,61 @@ def alert_emails():
     return out
 
 
-def main(catchup=False):
+def hand_list(state, today=None):
+    """Sources a person should read by hand: (name, url, last good read or ""), for any source that has gone
+    HAND_AFTER_DAYS days or more without a good read (counted from its first failed try if it was never read)."""
+    today = today or dt.date.today()
+    out = []
+    for name, url in SOURCES:
+        last = state.get(url, {}).get("checked", "")
+        since = last or state.get("_firstFailed", {}).get(url, "")
+        if since and (today - dt.date.fromisoformat(since)).days >= HAND_AFTER_DAYS:
+            out.append((name, url, last))
+    return out
+
+
+def main(catchup=False, today=None):
     """Weekly (Sunday): every source. With catchup (the other days, Dec 2026): only the sources the last weekly run
-    could not read; once all are read it prints WATCH_ALLREAD, so the "watchfail" issue closes the same day."""
+    could not read; once all are read it prints WATCH_ALLREAD, so the "watchfail" issue closes the same day.
+    If the Sunday run was missed (no weekly run for over 7 days), the catchup run does the full weekly pass instead."""
+    today = today or dt.date.today()
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    start, new, skipped, via = time.time(), [], [], []
+    state.setdefault("_firstFailed", {})
+    for k in [k for k in state if k.startswith("http") and k not in {u for _, u in SOURCES}]:
+        del state[k]   # a source that was dropped or changed address (Dec 2026: Health news moved to its RSS feed)
+    start, new, skipped, via, report = time.time(), [], [], [], []
     todo = sorted(SOURCES, key=lambda s: state.get(s[1], {}).get("checked", ""))
+    if catchup:
+        last = state.get("_lastWeekly", "")
+        if last and (today - dt.date.fromisoformat(last)).days > 7:
+            print(f"watch: the weekly check has not run since {last}, so this run does the full pass")
+            catchup = False
     if catchup:
         last = state.get("_lastWeekly", "")
         if not last:
             print("watch: no weekly run recorded yet, nothing to catch up"); return
         todo = [s for s in todo if state.get(s[1], {}).get("checked", "") < last]
         if not todo:
-            print("watch: nothing to catch up"); print("WATCH_ALLREAD"); return
+            print("watch: nothing to catch up"); print("WATCH_ALLREAD"); print("WATCH_HANDCLEAR"); return
     else:
-        state["_lastWeekly"] = time.strftime("%Y-%m-%d")
+        state["_lastWeekly"] = today.isoformat()
         STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
     for name, url in todo:
         if time.time() - start > BUDGET:
             skipped.append((name, url, "out of time")); continue
         try:
-            text, how = fetch(url)
+            text, how, copy = fetch(url)
         except Exception as e:
-            skipped.append((name, url, str(e)[:160] or type(e).__name__)); time.sleep(2); continue
-        if how:
-            via.append(f"{name} ({how})")
+            reason = str(e)[:240] or type(e).__name__
+            skipped.append((name, url, reason))
+            state["_firstFailed"].setdefault(url, today.isoformat())
+            STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+            report.append(f"| {name} | **not read** | {reason} |")
+            time.sleep(2); continue
+        if how == "archive":
+            via.append(f"{name} (copy of {copy})")
         found = items(url, text)
+        report.append(f"| {name} | {'direct' if how == 'direct' else 'Internet Archive copy of ' + copy} | {len(found)} matching items, {len(text) // 1024} KB |")
         old = state.get(url)
         if old is not None:
             seen = set(old.get("seen", []))
@@ -210,14 +327,15 @@ def main(catchup=False):
             seen |= set(found)
         else:
             seen = set(found)
-        state[url] = {"name": name, "checked": time.strftime("%Y-%m-%d"), "seen": sorted(seen)[-3000:]}
+        state[url] = {"name": name, "checked": today.isoformat(), "seen": sorted(seen)[-3000:], "how": how, "copy": copy}
+        state["_firstFailed"].pop(url, None)
         STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
         time.sleep(3)
     if not catchup:
         new += alert_emails()
     lines = []
     if new:
-        lines += [f"New items on pages GAMSA watches ({time.strftime('%d %b %Y')}). Read each and decide whether a page needs updating:", ""]
+        lines += [f"New items on pages GAMSA watches ({today:%d %b %Y}). Read each and decide whether a page needs updating:", ""]
         for name, s, link in new[:60]:
             lines.append(f"- **{name}**: {s} ({link})")
         if len(new) > 60: lines.append(f"- ...and {len(new) - 60} more")
@@ -228,19 +346,49 @@ def main(catchup=False):
     pathlib.Path("/tmp/watch.md").write_text("\n".join(lines) + "\n")
     print(f"watch: {len(new)} new, {len(via)} read through the Internet Archive, {len(skipped)} not read")
     for n, _, why in skipped: print(f"watch: not read: {n}: {why}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary and report:   # shown on the run's page; no email
+        with open(summary, "a") as f:
+            f.write(f"### Clinical and policy update check, {today:%d %b %Y}\n\n| Source | How it was read | Result |\n| --- | --- | --- |\n" + "\n".join(report) + "\n")
     if new: print("WATCH_NEW")
+    hand = hand_list(state, today)
+    if hand:
+        pathlib.Path("/tmp/watch-hand.md").write_text("\n".join([
+            f"The update check has not been able to read these sources for {HAND_AFTER_DAYS} days or more. Please look at each one by hand now, "
+            "and then once a month (this issue reminds you):", "",
+            *[f"- **{n}**: {u} (last read by the robot: {last or 'never'})" for n, u, last in hand], "",
+            "What to look for: anything new that mentions puberty blockers, hormones, a medicine GAMSA covers, a shortage, or gender care. "
+            "If you find something, handle it as a \"watch\" item (job 12 in the handover guide). "
+            "When you have looked, write \"checked\" in a comment here; the next reminder comes a month later. "
+            "This issue closes itself the day the robot can read every source again."]) + "\n")
+        print("WATCH_HAND")
+    else:
+        print("WATCH_HANDCLEAR")
     if catchup:
         if not skipped: print("WATCH_ALLREAD")   # still unread: say nothing new (no daily comment, no email)
         return
+    if not skipped: print("WATCH_ALLREAD")   # (a full pass run on a daily run, after a missed Sunday, closes the issue too)
     if skipped:
         pathlib.Path("/tmp/watch-unread.md").write_text("\n".join([
-            f"The weekly update check ({time.strftime('%d %b %Y')}) could not read these sites, directly or through the Internet Archive:", "",
+            f"The weekly update check ({today:%d %b %Y}) could not read these sites, directly or through the Internet Archive:", "",
             *[f"- **{n}**: {why}. Look at it by hand: {u}" for n, u, why in skipped], "",
             "Their email alerts (sent to updates@gamsa.au) still reach the admin inbox if you are subscribed. "
-            "The daily run tries these sites again, and this issue closes itself as soon as every one has been read."]) + "\n")
+            "The daily run tries these sites again, and this issue closes itself as soon as every one has been read. "
+            f"If one stays unreadable for {HAND_AFTER_DAYS} days, a separate \"watchhand\" issue asks a person to check it by hand each month."]) + "\n")
         print("WATCH_UNREAD")
 
 if __name__ == "__main__":
-    try: main(catchup="--catchup" in sys.argv[1:])
-    except Exception as e: print("watch failed:", e)
+    weekly = "--catchup" not in sys.argv[1:]
+    try:
+        main(catchup=not weekly)
+    except Exception as e:
+        traceback.print_exc()
+        print("watch failed:", e)
+        if weekly:   # a crash must not look like a quiet week: it opens the "watchfail" issue too
+            run = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', 'gamsa-au/gamsa')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+            pathlib.Path("/tmp/watch-unread.md").write_text(
+                f"The weekly update check itself stopped with an error ({type(e).__name__}: {str(e)[:200]}), so no source was checked this week. "
+                f"The details are in the run: {run}\n\nThis needs a developer (section 7 of the handover guide). Until then, check the sources by hand: see the list under "
+                "\"How GAMSA spots clinical updates\" in the guide. The next daily run tries again.\n")
+            print("WATCH_UNREAD")
     sys.exit(0)

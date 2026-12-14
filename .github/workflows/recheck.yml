@@ -16,7 +16,7 @@ name: Re-check open problems
 #   digest            close it once nothing it reported is still open or still failing (no comment, no email)
 #
 # Closed elsewhere, already promptly: down (uptime, every 15 minutes), ontime (next on-time run), links and
-# watchfail (the daily refresh re-checks only what failed), pbs, pi and watch (a person closes them once read).
+# watchfail and watchhand (the daily refresh re-checks only what failed), pbs, pi and watch (a person closes them once read).
 on:
   workflow_call:
   workflow_dispatch:

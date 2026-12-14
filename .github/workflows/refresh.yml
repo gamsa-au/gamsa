@@ -135,15 +135,18 @@ jobs:
           if [ "$KIND" = "daily" ] && [ "$(date -u -d '8 hours ago' +%u)" != "7" ]; then
             # Dec 2026: on the other days, read again only the sites last Sunday's check could not read. Once every one
             # has been read, the "watchfail" issue closes (rather than waiting a week). Still unread: no new comment.
+            # (watch.py does the full pass itself if the Sunday run was missed.)
             python scraper/watch.py --catchup | tee /tmp/watch.log
-            grep -q WATCH_NEW /tmp/watch.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
-            grep -q WATCH_ALLREAD /tmp/watch.log && echo "ran=true" >> "$GITHUB_OUTPUT" || true
-            exit 0
+          else
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+            python scraper/watch.py | tee /tmp/watch.log
           fi
-          echo "ran=true" >> "$GITHUB_OUTPUT"
-          python scraper/watch.py | tee /tmp/watch.log
           grep -q WATCH_NEW /tmp/watch.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
           grep -q WATCH_UNREAD /tmp/watch.log && echo "unread=true" >> "$GITHUB_OUTPUT" || true
+          grep -q WATCH_ALLREAD /tmp/watch.log && echo "ran=true" >> "$GITHUB_OUTPUT" || true
+          # 14 Dec 2026: a source unreadable for 21 days asks a person to check it by hand (a "watchhand" issue, reminded monthly)
+          grep -qx WATCH_HAND /tmp/watch.log && echo "hand=true" >> "$GITHUB_OUTPUT" || true
+          grep -qx WATCH_HANDCLEAR /tmp/watch.log && echo "handclear=true" >> "$GITHUB_OUTPUT" || true
 
       - name: Commit if anything changed
         id: commit
@@ -266,6 +269,33 @@ jobs:
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchfail"});
             for (const i of open) {
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "The update check has now read every site. Closing."});
+              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
+            }
+
+      # 14 Dec 2026 (Ted: "if a source truly can't be read automatically, say so and remind a person to check it by hand").
+      # A source unreadable for 21 days opens ONE "watchhand" issue with its links; a comment repeats the ask about once
+      # a month while it stays unreadable (only when the issue has been quiet for 28 days: a person's "checked" comment
+      # starts the month again). The daily run closes it the day every source reads again.
+      - name: Ask a person to check unreadable sources by hand
+        if: steps.watch.outputs.hand == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const body = require("fs").readFileSync("/tmp/watch-hand.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
+            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchhand"});
+            if (!open.length) { await github.rest.issues.create({owner: o, repo: r, labels: ["watchhand"], title: "Check these clinical-update sources by hand", body}); return; }
+            const quietDays = (Date.now() - new Date(open[0].updated_at).getTime()) / 864e5;
+            if (quietDays >= 28) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body: "Monthly reminder.\n\n" + body});
+
+      - name: Close the check-by-hand reminder once every source reads again
+        if: steps.watch.outputs.handclear == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const o = context.repo.owner, r = context.repo.repo;
+            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchhand"});
+            for (const i of open) {
+              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "The update check can read every source again. Closing."});
               await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
             }
 
