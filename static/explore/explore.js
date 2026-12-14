@@ -4,9 +4,9 @@
    the stamps and ticks live in this tab's sessionStorage only, and Quick exit clears them. */
 'use strict';
 const P=[
- {id:'start',name:'Start here',room:'Front desk',col:'#34667F',blurb:'First steps with hormones, working with your pharmacy, blood tests, health checks and travel.',
+ {id:'start',name:'Start here',room:'Front desk',col:'#34667F',blurb:'First steps with hormones, blood tests, health checks, travel, the latest news and how to contact us.',
   links:[['Your medicines: start here','/trans'],['Where to start with hormones','/where-to-start'],['Working with your pharmacy','/pharmacy'],['Blood tests and monitoring','/monitoring'],['Health checks and screening','/health-checks'],['Travelling with hormones','/travel'],['Harm reduction for DIY hormones','/diy-hormones']]},
- {id:'meds',name:'Medicines',room:'Pharmacy counter',col:'#0B5D7A',blurb:'A page for every medicine, how to use each form, and doses compared.',
+ {id:'meds',name:'Medicines',room:'Pharmacy counter',col:'#0B5D7A',blurb:'A page for every medicine, how to use each form, working with your pharmacy, and doses compared.',
   links:[['Medicines A–Z','/medicines'],['How to use your medicine','/using'],['Hormone doses and formulations','/doses']]},
  {id:'supply',name:'Supply & shortages',room:'Stock room',col:'#D5B64D',ink:'#735B0D',blurb:'Which medicines are short right now, checked daily, and where stock has been seen.',
   links:[['Supply & shortages','/supply'],['Shortage alerts','/alerts'],['Pharmacy stock reports','/pharmacy-reports'],['Stock seen by the community','/sightings']]},
@@ -16,7 +16,7 @@ const P=[
   links:[['Family & carers: start here','/allies'],['Parents and carers of under-18s','/parents'],['Words and terms','/terminology']]},
  {id:'clin',name:'Clinicians',room:'Consulting room',col:'#2E6B5E',blurb:'For prescribers, nurses and pharmacists: a GP guide and a clinician reference.',
   links:[['Clinicians: start here','/clinicians'],['Clinician reference','/clinician-guide'],['Starting hormones: a GP guide','/starting-hormones']]},
- {id:'guides',name:'Guides & Easy Read',room:'Reading corner',col:'#5D589D',blurb:'Easy Read guides, guides to print, other services, and about GAMSA.',
+ {id:'guides',name:'Guides & Easy Read',room:'Reading corner',col:'#5D589D',blurb:'Easy Read guides, guides to print, other services, about GAMSA and privacy.',
   links:[['Easy Read guides','/easy'],['Guides to print','/downloads'],['Other services and links','/resources'],['About GAMSA','/about']]}
 ];
 P.forEach(p=>p.ink=p.ink||p.col);
