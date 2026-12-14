@@ -613,6 +613,7 @@ def shell(top, body_html):
 _prev = re.sub(r'@font-face\{[^}]*\}', '', re.sub(r'<link rel="preload"[^>]*woff2[^>]*>\n?', '', html))  # file:// cannot load /fonts/; system fonts are fine locally
 # v19.8: file:// cannot load /flags/ either; the preview carries the Torres Strait Islander flag inline (same image, unaltered)
 _prev = _prev.replace('src="/flags/torres-strait-islander-flag.webp"', 'src="data:image/webp;base64,' + base64.b64encode((R/"static/flags/torres-strait-islander-flag.webp").read_bytes()).decode() + '"')
+_prev = _prev.replace('src="/explore/thumb.webp"', 'src="data:image/webp;base64,' + base64.b64encode((R/"static/explore/thumb.webp").read_bytes()).decode() + '"')   # the home page's clinic card picture, for the same reason
 (R/"preview.html").write_text(shell(head("Gender-Affirming Medicines South Australia", BASE_DESC, "/").replace("__ROUTING__", ""), _prev))
 
 # 2. hosted site ------------------------------------------------------------
@@ -1096,6 +1097,9 @@ write("/", TITLES["/"], BASE_DESC, "v-home",
       {"@context": "https://schema.org", "@graph": [dict(ORG, **{"@id": SITE + "/#org"}),
        {"@type": "WebSite", "name": ORG["name"], "url": SITE + "/", "inLanguage": "en-AU",
         "publisher": {"@id": SITE + "/#org"}}]})
+
+import explore_page   # /explore: the walk-round 3D clinic (Ted approved adding it, 14 Dec 2026)
+urls.append(explore_page.build(globals()))
 
 today = datetime.date.today().isoformat()
 (D/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
