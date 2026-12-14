@@ -210,3 +210,11 @@ header nav a.exit{display:inline-flex;align-items:center;gap:.35rem}
 .medc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem .8rem;margin:.5rem 0 .7rem}
 .medc dt{font-weight:800}
 .medc dd{margin:0}
+/* screen sizes (Ted, 14 Dec 2026: "is the 3d map optimised for all screen sizes?") */
+/* small phones: smaller name pills and bubble, and a taller map, so all seven room names fit; the hint wraps instead of running under Pause motion */
+@media (max-width:400px){.world{aspect-ratio:3/4}.pin{font-size:.6875rem}.pin .in{min-height:36px;gap:.3rem;padding:.15rem .5rem .15rem .15rem}.pin .n{width:1.4rem;height:1.4rem}.pin .n svg{width:.85rem;height:.85rem}.pin .t{max-width:5.4em}.bubble{max-width:9.5rem;font-size:.75rem}}
+@media (max-width:360px){.tip{font-size:.75rem;max-width:8.5rem;text-align:center;border-radius:12px;line-height:1.25}}
+/* phones turned sideways: the map fits the screen height */
+@media (orientation:landscape) and (max-height:520px){.world{aspect-ratio:auto;height:max(250px,calc(100svh - 1.5rem))}.pin{font-size:.75rem}.pin .in{min-height:30px;padding:.1rem .55rem .1rem .15rem}.pin .t{max-width:none;white-space:nowrap}.pin .n{width:1.4rem;height:1.4rem}.pin .n svg{width:.85rem;height:.85rem}.world>#motion{top:auto;right:auto;left:8px;bottom:8px}.bubble{max-width:12rem;font-size:.8125rem}}
+/* big screens: a bigger map, never taller than the screen */
+@media (min-width:1600px){main,footer{max-width:1520px}.game{grid-template-columns:minmax(0,1fr) 360px}.world{max-height:calc(100svh - 6rem)}}
