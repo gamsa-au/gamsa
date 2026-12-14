@@ -521,10 +521,17 @@ export function init(GX,world,cv,gl){
   const eyes=[];for(const s of[-1,1]){eyes.push(add(new THREE.SphereGeometry(.032,12,10),inkM,s*.07,.6,.172),add(new THREE.SphereGeometry(.011,8,6),whiteM,s*.07+.012,.612,.197));
     add(new THREE.SphereGeometry(.034,12,8),cheekM,s*.123,.54,.15).scale.set(1,.6,.5)}
   add(new THREE.TorusGeometry(.032,.008,6,16,Math.PI),inkM,0,.555,.187).rotation.z=Math.PI;
-  const sprout=new THREE.Group();sprout.position.set(0,.76,0);gbody.add(sprout);/* (the cap: named sprout so the idle code stays the same) */
-  add(new THREE.SphereGeometry(.13,26,14,0,Math.PI*2,0,Math.PI/2),capM,0,0,0,sprout).scale.set(1,.65,1);
-  add(new THREE.CylinderGeometry(.11,.11,.012,24,1,false,-Math.PI*.42,Math.PI*.84),capM,0,0,.08,sprout).scale.set(1,1,1.1);
-  add(new THREE.SphereGeometry(.018,10,8),cap2M,0,.085,0,sprout);
+  const sprout=new THREE.Group();sprout.position.set(0,.76,0);gbody.add(sprout);/* (empty since Cap lost the hat: kept so the idle code stays the same) */
+  /* Cap's look (Ted's pick, 14 Dec 2026): a pharmacist's white coat with a name badge, round glasses, and a clipboard in the left hand */
+  {const coatM=mm('#FFFFFF',.55,{side:THREE.DoubleSide}),lapM=mm('#EEF1F3',.5);
+    add(new THREE.CylinderGeometry(CR*1.07,CR*1.1,.27,32,1,true,Math.PI*.62,Math.PI*1.76),coatM,0,.37,0);
+    for(const s of[-1,1])add(new THREE.BoxGeometry(.05,.14,.01),lapM,s*.055,.45,CR*1.06).rotation.z=s*.35;
+    add(new THREE.BoxGeometry(.07,.04,.008),capM,.08,.4,CR*1.08);add(new THREE.BoxGeometry(.05,.008,.009),whiteM,.08,.405,CR*1.085);
+    for(const s of[-1,1])add(new THREE.TorusGeometry(.045,.007,8,24),inkM,s*.07,.6,.19);
+    add(new THREE.BoxGeometry(.05,.008,.008),inkM,0,.61,.2);
+    const cb=new THREE.Group();cb.position.set(-.08,-.08,.06);cb.rotation.set(-.2,.4,.15);arms[0].add(cb);
+    add(new THREE.BoxGeometry(.11,.15,.01),mm('#A9784E',.6),0,0,0,cb);add(new THREE.BoxGeometry(.09,.12,.004),whiteM,0,-.005,.007,cb);
+    add(new THREE.BoxGeometry(.04,.015,.012),mm('#8C99A3',.4),0,.07,.006,cb);for(let k=0;k<3;k++)add(new THREE.BoxGeometry(.06-k*.01,.006,.002),mm('#7FA7C9',.5),-.005,.03-k*.025,.01,cb)}
   guide.scale.setScalar(1.6);
   const HEAD=1.62;/* bubble height above the guide's feet */
 
