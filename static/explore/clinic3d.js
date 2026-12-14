@@ -572,7 +572,7 @@ export function init(GX,world,cv,gl){
     const az=controls.getAzimuthalAngle(),pol=controls.getPolarAngle();
     if(instant||GX.still){tw=null;controls.enabled=true;controls.target.copy(v.t);camera.position.copy(v.t).addScaledVector(dir.setFromSphericalCoords(1,pol,az),v.d);controls.update();invalidate();return}
     tw={t0:performance.now(),dur:1150,ft:controls.target.clone(),tt:v.t,fd:camera.position.distanceTo(controls.target),td:v.d};controls.enabled=false;invalidate()}
-  const overView=()=>{const ph=W<640;return fit(ph?OVRP:OVR,controls.getAzimuthalAngle(),controls.getPolarAngle(),ph?[.98,.96]:[.93,.88])};
+  const overView=()=>{const ph=W<640||H<420;/* phones, and phones turned sideways (short map): keep room above the back wall for the name pills */return fit(ph?OVRP:OVR,controls.getAzimuthalAngle(),controls.getPolarAngle(),ph?[.98,.96]:[.93,.88])};
   const roomView=i=>fit(roomPts(i),controls.getAzimuthalAngle(),controls.getPolarAngle(),[.95,.9]);
 
   /* ---------- the guide's walk (same route rules as the drawing) ---------- */
