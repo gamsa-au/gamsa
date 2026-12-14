@@ -18,11 +18,12 @@
 // admin pages keep the old lock instead: paste the admin key (ADMIN_TOKEN) once per tab.
 // Both can also be set as Cloudflare Pages variables of the same names, which win over the values here.
 
-// Set up 12 Dec 2026: Zero Trust team "dry-recipe-12a8", Access application "GAMSA admin" (gamsa.au/admin).
+// Moved 14 Dec 2026 to the GAMSA Cloudflare account: Zero Trust team "withered-dawn-87cb", Access application
+// "GAMSA admin" (gamsa.au/admin), policy "GAMSA admins".
 // If the application is ever made again, copy its new AUD tag here (Access > Applications > GAMSA admin >
 // Additional settings > Application Audience (AUD) Tag), or nobody can get into the admin pages.
-export const ACCESS_TEAM = "https://dry-recipe-12a8.cloudflareaccess.com";
-export const ACCESS_AUD = "b2ad636d2761e3782595537f3ab58b5dff4857412b5584b8a3f62b06a303e0b4";
+export const ACCESS_TEAM = "https://withered-dawn-87cb.cloudflareaccess.com";
+export const ACCESS_AUD = "f72ee835d21b84e8f09d3297cb2cffe98cbda66e9413c44d95b4ba4f005415cd";
 export const ADMIN_HOST = "gamsa.au";
 
 export function accessConfig(env = {}) {
