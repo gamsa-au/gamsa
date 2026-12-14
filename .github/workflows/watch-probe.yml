@@ -1,0 +1,21 @@
+name: Watch probe (temporary)
+
+# 14 Dec 2026: temporary test of which watched sites GitHub's servers can read. Deleted before the pull request merges.
+on:
+  push:
+    branches: [claude/project-thread-1lqnis]
+    paths: [.github/workflows/watch-probe.yml, tools/probe_watch.py]
+  workflow_dispatch:
+
+permissions: {contents: read}
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python tools/probe_watch.py
