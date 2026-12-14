@@ -26,10 +26,10 @@ repository (it is public).
 
 ### Making (or renewing) the GitHub token
 
-1. Open this link (signed in to GitHub as the repository owner). The name, expiry and permission are filled in:
-   <https://github.com/settings/personal-access-tokens/new?name=gamsa-helper+on-time+starter&description=Lets+the+gamsa-helper+Cloudflare+Worker+start+the+gamsa+workflows+on+time&target_name=teds096&expires_in=365&actions=write>
+1. Open this link (signed in to GitHub as gamsa-admin, the owner of the gamsa-au organisation). The name, expiry and permission are filled in:
+   <https://github.com/settings/personal-access-tokens/new?name=gamsa-helper+on-time+starter&description=Lets+the+gamsa-helper+Cloudflare+Worker+start+the+gamsa+workflows+on+time&target_name=gamsa-au&expires_in=365&actions=write>
 2. Under **Repository access**, choose **Only select repositories** and pick **gamsa**.
-3. Press **Generate token**, then copy it.
+3. Press **Generate token**, then copy it. The organisation asks an owner to approve new tokens: open github.com/organizations/gamsa-au/settings/personal-access-token-requests and approve it.
 4. In Cloudflare, open gamsa-helper > Settings > Variables and Secrets, and add (or edit) the secret
    `GITHUB_TOKEN`, pasting the token as its value. Save.
 
