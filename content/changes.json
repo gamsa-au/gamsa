@@ -1,4 +1,5 @@
 [
+ {"date": "2026-12-14", "version": "v21.5.5", "pages": ["/about"], "text": "Who made this site and why: a thanks line for Riley was added. No advice changed."},
  {"date": "2026-12-13", "version": "v21.5.4", "pages": ["/about"], "text": "Who made this site and why: reworded so it reads more smoothly, and the thanks line updated. No advice changed."},
  {"date": "2026-12-13", "version": "v21.5.3", "pages": ["/doses/androgen-blockers"], "text": "Bicalutamide: the page now says it is registered in Australia only for advanced prostate cancer, so using it as a blocker is off-label, with the TGA register as the source."},
  {"date": "2026-12-12", "version": "v21.5.2", "pages": ["/pharmacy"], "text": "Name on the label: lines with no source, about pharmacy software, were removed; the rest now cite their sources."},

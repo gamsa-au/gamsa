@@ -3,13 +3,14 @@
   "intro": [
     "Who made this site and why, what is on it, how the pages are written, checked and kept up to date, and what to do if something is wrong."
   ],
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "sections": [
     {
       "h": "Who made this site and why",
       "paras": [
         "Theodore South, BPharm (Hons), is a pharmacist in Adelaide and the person behind GAMSA. He writes and checks every page and keeps the site up to date. He is registered with the Pharmacy Board of Australia. You can check any pharmacist's registration on the [Ahpra register of practitioners](https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx) by searching their name.",
         "He set GAMSA up because two problems kept coming back. Clear information on gender-affirming hormone therapy was hard to find. And the medicines used for it, and alongside it, kept running short. GAMSA is here to fill those gaps. It is for trans and gender diverse people in South Australia, and for the families, friends and clinicians who support them. It puts reliable information in one place, in plain language. It is referenced to the Australian standards of care, the Product Information, the PBS and the TGA. GAMSA is independent, non-commercial and free to use. Built for the community, by a member of the community.",
+        "With special thanks to Riley, a sounding board throughout, for ideas, help with choices, and feedback on the site's design and wording.",
         "With special thanks to Theodore's brother, Tobin, for providing the software tools that help build this site."
       ]
     },
