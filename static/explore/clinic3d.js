@@ -522,11 +522,8 @@ export function init(GX,world,cv,gl){
     add(new THREE.SphereGeometry(.034,12,8),cheekM,s*.123,.54,.15).scale.set(1,.6,.5)}
   add(new THREE.TorusGeometry(.032,.008,6,16,Math.PI),inkM,0,.555,.187).rotation.z=Math.PI;
   const sprout=new THREE.Group();sprout.position.set(0,.76,0);gbody.add(sprout);/* (empty since Cap lost the hat: kept so the idle code stays the same) */
-  /* Cap's look (Ted's pick, 14 Dec 2026): a pharmacist's white coat with a name badge, round glasses, and a clipboard in the left hand */
-  {const coatM=mm('#FFFFFF',.55,{side:THREE.DoubleSide}),lapM=mm('#EEF1F3',.5);
-    add(new THREE.CylinderGeometry(CR*1.07,CR*1.1,.27,32,1,true,Math.PI*.62,Math.PI*1.76),coatM,0,.37,0);
-    for(const s of[-1,1])add(new THREE.BoxGeometry(.05,.14,.01),lapM,s*.055,.45,CR*1.06).rotation.z=s*.35;
-    add(new THREE.BoxGeometry(.07,.04,.008),capM,.08,.4,CR*1.08);add(new THREE.BoxGeometry(.05,.008,.009),whiteM,.08,.405,CR*1.085);
+  /* Cap's look (Ted's pick, 14 Dec 2026): a name badge, round glasses, and a clipboard in the left hand (no coat: Ted took it off) */
+  {add(new THREE.BoxGeometry(.07,.04,.008),capM,.08,.4,CR*1.02);add(new THREE.BoxGeometry(.05,.008,.009),whiteM,.08,.405,CR*1.025);
     for(const s of[-1,1])add(new THREE.TorusGeometry(.045,.007,8,24),inkM,s*.07,.6,.19);
     add(new THREE.BoxGeometry(.05,.008,.008),inkM,0,.61,.2);
     const cb=new THREE.Group();cb.position.set(-.08,-.08,.06);cb.rotation.set(-.2,.4,.15);arms[0].add(cb);
