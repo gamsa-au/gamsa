@@ -1,10 +1,11 @@
 name: Watch probe (temporary)
 
-# 14 Dec 2026: temporary test of which watched sites GitHub's servers can read. Deleted before the pull request merges.
+# 14 Dec 2026: temporary full test run of the changed update check, from GitHub's servers. Deleted before the pull request merges.
+# No ADMIN_TOKEN here on purpose: this test must not touch the live alert-email list.
 on:
   push:
     branches: [claude/project-thread-1lqnis]
-    paths: [.github/workflows/watch-probe.yml, tools/probe_watch.py]
+    paths: [.github/workflows/watch-probe.yml, scraper/watch.py]
   workflow_dispatch:
 
 permissions: {contents: read}
@@ -18,4 +19,11 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install requests
-      - run: python tools/probe_watch.py
+      - name: Full weekly pass
+        run: |
+          python scraper/watch.py | tee /tmp/watch.log
+          echo "=== /tmp/watch.md"; cat /tmp/watch.md || true
+          echo "=== /tmp/watch-hand.md"; cat /tmp/watch-hand.md 2>/dev/null || echo "(none)"
+          echo "=== /tmp/watch-unread.md"; cat /tmp/watch-unread.md 2>/dev/null || echo "(none)"
+          echo "=== state (how each source was read)"
+          python -c "import json;s=json.load(open('data/watch-state.json'));[print(v.get('name'),'|',v.get('how'),'|',v.get('copy'),'|',len(v.get('seen',[]))) for k,v in s.items() if k.startswith('http')]; print('firstFailed', s.get('_firstFailed'))"
