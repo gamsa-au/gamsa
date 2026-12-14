@@ -10,6 +10,7 @@ content/*.json     clinical text and figure definitions, written and reviewed by
 data/*.json        supply, PBS and run data written by the scrapers (data/manual.json is the hand-kept overlay)
 template.html      the page shell (design changes go here)
 figures.py         draws the infographics from the figure definitions in content/
+explore_page.py    the walk-round 3D clinic at /explore: explore/page.html + static/explore/ (three.js, MIT)
 site-config.json   public settings (the Turnstile site key for the forms)
 build.py           template + content + data  ->  dist/ (the hosted site), preview.html, index.html
 static/            copied into dist/ as is: downloads, share images, fonts, icons, _redirects
