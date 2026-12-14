@@ -27,8 +27,10 @@ export function clock(date, timeZone) {
   return { y: +p.year, m: +p.month, d: +p.day, hh: +p.hour % 24, mm: +p.minute, wd: p.weekday };
 }
 
-// The timer's own time, rounded to the minute, so a tick that starts a few seconds late still counts.
+// The timer's own time, rounded to the nearest quarter hour (the timer fires every 15 minutes and every job
+// starts on a quarter hour). Cloudflare can report a tick up to a minute late (14 Dec 2026: 43 seconds), and
+// rounding to the minute then missed every job but the uptime check, so a tick up to 7 minutes off still counts.
 export function due(date) {
-  const t = new Date(Math.round(date.getTime() / 60e3) * 60e3);
+  const t = new Date(Math.round(date.getTime() / 900e3) * 900e3);
   return JOBS.filter(([, zone, when]) => when(clock(t, zone))).map(([file, , , inputs]) => ({ file, inputs: { ...(inputs || {}) } }));
 }

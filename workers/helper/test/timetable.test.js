@@ -17,6 +17,14 @@ test("daily refresh at 19:00 UTC, monthly on the 1st at 19:30 UTC", () => {
   assert.deepEqual(files("2027-01-01T19:00:00Z"), ["uptime.yml", "refresh.yml:daily"]);
 });
 
+test("a tick that Cloudflare reports late still counts", () => {
+  // 14 Dec 2026: the GAMSA account's ticks arrived 43 to 51 seconds after the quarter hour
+  assert.deepEqual(files("2026-12-14T19:00:43Z"), ["uptime.yml", "refresh.yml:daily"]);
+  assert.deepEqual(files("2026-12-14T19:06:59Z"), ["uptime.yml", "refresh.yml:daily"]);
+  assert.deepEqual(files("2026-12-14T18:53:30Z"), ["uptime.yml", "refresh.yml:daily"]);
+  assert.deepEqual(files("2026-12-14T19:15:51Z"), ["uptime.yml"]);
+});
+
 test("Adelaide times follow daylight saving", () => {
   // Monday 14 Dec 2026 09:00 ACDT (UTC+10:30) = Sunday 13 Dec 22:30 UTC
   assert.deepEqual(files("2026-12-13T22:30:00Z"), ["uptime.yml", "weekly-digest.yml"]);
