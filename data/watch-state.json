@@ -1,4 +1,5 @@
 {
+ "_firstFailed": {},
  "_lastWeekly": "2026-12-13",
  "https://auspath.org.au/standards-of-care/": {
   "checked": "2026-12-13",
@@ -42,10 +43,14 @@
   "name": "Queensland Government statements",
   "seen": []
  },
- "https://www.health.gov.au/news": {
-  "checked": "2026-12-13",
+ "https://www.health.gov.au/news/rss.xml": {
+  "checked": "2026-12-14",
+  "copy": "2026-12-14",
+  "how": "archive",
   "name": "Australian Government health news",
-  "seen": []
+  "seen": [
+   "4a8a643722b22dc7"
+  ]
  },
  "https://www.hra.nhs.uk/about-us/news-updates/": {
   "checked": "2026-12-13",
