@@ -24,13 +24,13 @@ P.forEach(p=>p.ink=p.ink||p.col);
 const PG=window.SITE.pages,LIVE=window.SITE.live;PG.forEach((g,k)=>g.k=k);
 let DISCREET=false;try{DISCREET=sessionStorage.getItem('gamsa.dm')==='1'}catch(e){}
 const SP=[
- [['desk','Front desk','First steps',10.3,8.85,1.55],['wait','Waiting chairs','Health checks, travel and more',8.4,7.5,1.15],['tests','Health check corner','Blood tests and monitoring',8.45,6.25,1.5]],
+ [['desk','Front desk','First steps, news and contact',10.3,8.85,1.55],['wait','Waiting chairs','Health checks, travel and more',8.4,7.5,1.15],['tests','Health check corner','Blood tests and monitoring',8.45,6.25,1.5]],
  [['shelf','Medicine shelves','Every medicine, A to Z',4.75,.3,1.95],['counter','Counter','How to use your medicine',5.55,2.62,1.6],['doses','Doses table','Doses compared',4.6,1.55,.95]],
  [['racks','Stock racks','What is short right now',7.9,.4,1.95],['trolley','Reports trolley','Stock seen and reported',9.05,3.15,.6]],
  [['till','Payments desk','Costs, the PBS and paying less',10.8,1.7,1.25]],
  [['sofa','Family sofa','For family, friends and carers',4.5,8,1.1]],
  [['consult','Consulting desk','For prescribers and pharmacists',3.3,6.1,1.45]],
- [['books','Easy Read shelf','Easy Read guides',1.5,.3,1.95],['table','Reading table','Guides to print and other services',1.55,1.5,.95],['about','Armchair','About GAMSA, privacy and changes',.75,2.7,1.3]]];
+ [['books','Easy Read shelf','Easy Read guides',1.5,.3,1.95],['table','Reading table','Guides to print and other services',1.55,1.5,.95],['about','Armchair','About GAMSA and privacy',.75,2.7,1.3]]];
 P.forEach((p,i)=>{p.spots=SP[i].map(([id,name,sub,x,y,z])=>({id,name,sub,at:[x,y,z],pages:PG.filter(g=>g.r===i&&g.s===id)}));p.pages=PG.filter(g=>g.r===i);
   p.blurb=p.blurb+` ${p.pages.length} pages.`});
 let read=new Set();try{read=new Set(JSON.parse(sessionStorage.getItem('gx-read')||'[]'))}catch(e){}
@@ -139,12 +139,17 @@ drawLines();
 /* extra things in a room's panel: the same things you can tap in the 3D room, for keyboards and screen readers */
 function extras(i){let h='';
   if(i===2&&(LIVE.shortlist||[]).length){h+=`<details data-x="racks"><summary>On the racks now<small>${LIVE.shortlist.length} medicine${LIVE.shortlist.length>1?'s':''}</small></summary><ul>${LIVE.shortlist.map(m=>{const g=pgOf(m.u),n=(ST(m.u)||m).n;return g?`<li><a class="pg${read.has(g.u)?' read':''}" href="${g.u}" data-pg="${g.k}">${esc(n)}</a> ${chip(m.st)}${m.some?' <small>not every brand or strength</small>':''}</li>`:''}).join('')}</ul><p class="small">TGA records checked ${esc(LIVE.checked)}.</p></details>`}
+  if(i===0&&(LIVE.news||[]).length)h+=`<details data-x="news"><summary>Notice board: latest changes<small>${LIVE.news.length}</small></summary><ul>${LIVE.news.map(c=>{const g=pgOf(c.u);return `<li><span class="small">${esc(c.d)}</span> ${g?`<a class="pg" href="${g.u}" data-pg="${g.k}">${esc(c.t)}</a>`:esc(c.t)}</li>`}).join('')}</ul><p class="small">Every change is on <a class="pg" href="/changes" data-pg="${pgOf('/changes').k}">What’s changed</a>.</p></details>`;
+  if(i===2&&GX.seen&&GX.seen.length)h+=`<details data-x="seen"><summary>Stock reports lately<small>${GX.seen.length}</small></summary><ul>${GX.seen.slice(0,6).map(r=>`<li>${esc(r.m)}: ${esc(r.s)} <span class="small">${esc(r.w)}</span></li>`).join('')}</ul><p class="small">Reports from the last 14 days. Community reports are not checked. See <a class="pg" href="/sightings" data-pg="${pgOf('/sightings').k}">Stock seen by the community</a> and <a class="pg" href="/pharmacy-reports" data-pg="${pgOf('/pharmacy-reports').k}">Pharmacy stock reports</a>.</p></details>`;
   if(i===3&&(LIVE.quiz||[]).length)h+=`<p><button type="button" class="btn till" data-till>What will I pay? 4 questions</button></p>`;
+  if(i===3&&LIVE.sn&&pgOf('/costs/paying-less'))h+=`<p class="small">The jar on the desk is the PBS Safety Net: $${esc(LIVE.sn.g)} this year, or $${esc(LIVE.sn.c)} with a concession card. <a class="pg" href="/costs/paying-less" data-pg="${pgOf('/costs/paying-less').k}">How it builds up</a></p>`;
+  if(i===5){const al=['/monitoring','/pharmacy-reports','/alerts'].map(pgOf).filter(Boolean);if(al.length)h+=`<details data-x="also"><summary>Also useful here<small>${al.length} pages in other rooms</small></summary><ul>${al.map(g=>`<li>${pgb(g)} <span class="small">in ${esc(P[g.r].name)}</span></li>`).join('')}</ul></details>`}
+  if(i===6&&(LIVE.pdfs||[]).length)h+=`<details data-x="pdfs"><summary>Guides to print<small>${LIVE.pdfs.length} PDFs</small></summary><ul>${LIVE.pdfs.map(d=>`<li><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t)}</a> <span class="small">PDF</span></li>`).join('')}</ul></details>`;
   const fs=(LIVE.figs||[]).filter(f=>{const g=pgOf(f.u);return g&&g.r===i});
   if(fs.length)h+=`<details data-x="walls"><summary>Diagrams in this room<small>${fs.length}</small></summary><ul>${fs.map(f=>{const g=pgOf(f.u);return `<li><a class="pg" href="${f.u}" data-pg="${g.k}">${esc(f.t)}</a> <span class="small">on ${esc(g.t)}</span></li>`}).join('')}</ul></details>`;
   return h}
 document.addEventListener('click',e=>{if(e.target.closest('[data-till]'))till()});
-function openUrl(u){const g=pgOf(u);say(`Opening “${g?g.t:u}”…`);go(u)}
+function openUrl(u){const g=pgOf(u.split('#')[0]);say(`Opening “${g?g.t:u}”…`);go(u)}
 GX.openUrl=openUrl;
 /* the payments desk: the costs page's own four questions, one at a time */
 function till(){if(cur!==3)show(3,false);const Q=LIVE.quiz,pb=document.getElementById('pbody');let n=0;
@@ -161,6 +166,18 @@ function till(){if(cur!==3)show(3,false);const Q=LIVE.quiz,pb=document.getElemen
       nx.addEventListener('click',()=>{n++;box.innerHTML=step();box.querySelector('.qq').focus()});box.querySelector('.quiz').append(nx)}
     else{const d=document.createElement('p');d.className='note';d.textContent=end?'That is the end: without the PBS, the pharmacy sets the price.':'That is all four. Your pharmacy can always tell you the current figure.';box.querySelector('.quiz').append(d)}})}
 GX.till=till;
+/* a medicine box from the shelves: a small card from the medicine's own page, then the page */
+function medCard(u){const m=ST(u),g=pgOf(u);if(!m||!g){openUrl(u);return}if(cur!==1)show(1,false);
+  const sh=SHORT(u),pb=document.getElementById('pbody'),hit=m.st&&m.st!=='Available'&&m.st!=='Supply not confirmed';
+  pb.innerHTML=`<div class="medc" style="--pc:${P[1].ink}"><p class="mk">${esc(m.c||'Medicine')}</p><h3 class="qh" tabindex="-1">${esc(m.n)}</h3><dl>${m.f?`<dt>Form</dt><dd>${esc(m.f)}</dd>`:''}${(m.b||[]).length?`<dt>Sold as</dt><dd>${esc(m.b.join(', '))}</dd>`:''}<dt>Supply</dt><dd>${m.st?chip(m.st):'Not in the daily check: ask your pharmacist'}${hit&&sh&&sh.some?' <small>not every brand or strength</small>':''} <span class="small">TGA records checked ${esc(LIVE.checked)}</span></dd>${m.p?`<dt>PBS</dt><dd>${esc(m.p)}</dd>`:''}</dl><p><a class="btn go" href="${g.u}" data-pg="${g.k}">Open the page</a></p></div><p><button type="button" class="pg" data-room="1">Back to the Pharmacy counter</button></p>`;
+  pb.querySelector('h3').focus({preventScroll:true});say(`${m.n}.${m.st?' '+m.st+'.':''} The page has doses, costs and how to use it.`)}
+GX.medCard=medCard;
+/* the leaflet rack: every guide to print */
+function openX(i,k,msg){if(cur!==i)show(i,false);const d=k&&document.querySelector(`#pbody details[data-x="${k}"]`);if(d){d.open=true;d.querySelector('summary').focus({preventScroll:true})}
+  if(msg)say(msg)}
+GX.openX=openX;
+function leaflets(){openX(6,'pdfs',`${(LIVE.pdfs||[]).length} guides to print. Pick one to open it.`)}
+GX.leaflets=leaflets;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)show(+b.dataset.room,true)});
 function drawPanel(i,note){const p=P[i];
   document.getElementById('pbody').innerHTML=`<p>${esc(p.blurb)}</p><div class="spots">${p.spots.map((s,k)=>`<details data-s="${k}"${k===0?' open':''}><summary>${esc(s.name)}<small>${s.pages.length} page${s.pages.length>1?'s':''}</small></summary><ul>${s.pages.map(g=>`<li>${pgb(g)} ${pgSt(g)}</li>`).join('')}</ul></details>`).join('')}${extras(i)}</div>${note?`<p class="note">${note}</p>`:''}`}

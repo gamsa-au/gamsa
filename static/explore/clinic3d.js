@@ -206,7 +206,6 @@ export function init(GX,world,cv,gl){
     /* (the shelves are filled with one box per medicine on the site: see 'things from the site' below) */
     K.box(3.45,2.35,2.6,.6,F,F+.95,WHITE,{seg:2});K.box(3.4,2.3,2.7,.7,F+.95,F+1.02,WOODL,{r:.025});K.box(3.55,2.94,2.4,.03,F+.42,F+.6,acc,{r:.01});
     K.box(3.75,2.4,.5,.05,F+1.08,F+1.38,DARK,{r:.02});K.box(3.95,2.42,.1,.1,F+1.02,F+1.1,DARK,{r:.01});
-    for(let k=0;k<3;k++){K.cyl(5.25+k*.17,2.62,.05,F+1.02,F+1.15,WHITE,{s:12});K.cyl(5.25+k*.17,2.62,.054,F+1.15,F+1.19,PH[k],{s:12})}
     K.box(4.5,2.45,.42,.3,F+1.02,F+1.12,WOOD,{r:.02});K.box(4.55,2.5,.14,.2,F+1.1,F+1.2,PH[0],{r:.01});K.box(4.72,2.5,.14,.2,F+1.1,F+1.18,PH[1],{r:.01});
     K.cyl(4.6,1.55,.18,F+.55,F+.62,acc,{s:20});K.cyl(4.6,1.55,.035,F,F+.56,DARK,{s:8});K.cyl(4.6,1.55,.16,F,F+.03,DARK,{s:16});
     plant(K,grp,6.12,3.9,.72)},
@@ -227,7 +226,7 @@ export function init(GX,world,cv,gl){
     K.box(10.0,1.35,1.65,.75,F+.8,F+.87,WOOD,{r:.025});K.box(10.05,1.4,.07,.65,F,F+.8,WOODD,{r:.015});K.box(11.53,1.4,.07,.65,F,F+.8,WOODD,{r:.015});
     K.box(10.12,1.98,1.41,.04,F+.3,F+.8,WOODD,{r:.01});
     K.box(10.6,1.82,.17,.26,F+.87-sink,F+.94,DARK,{r:.025});K.box(10.625,1.85,.12,.1,F+.935,F+.946,SCREEN,{m:'screen',r:0});
-    K.box(11.05,1.55,.32,.24,F+.87-sink,F+.9,WHITE,{r:.01});K.cyl(10.3,1.62,.07,F+.87,F+1.03,GLASS,{m:'glass',s:16});K.cyl(10.3,1.62,.05,F+.87,F+.92,'#E6C36A',{s:12});
+    K.box(11.05,1.55,.32,.24,F+.87-sink,F+.9,WHITE,{r:.01});
     chair(K,10.6,2.55,.55,.55,acc,'y-');chair(K,10.55,.62,.55,.55,mix(acc,DARK,.3),'y+');
     plant(K,grp,11.55,.5,.9)},
   (K,grp,acc,p)=>{/* family lounge */
@@ -237,7 +236,7 @@ export function init(GX,world,cv,gl){
     K.box(4.1,6.85,.24,2.3,F+.3,F+.86,SOFA,{r:.08,seg:2});K.box(4.1,6.85,.85,.2,F+.3,F+.64,SOFA,{r:.07,seg:2});K.box(4.1,8.95,.85,.2,F+.3,F+.64,SOFA,{r:.07,seg:2});
     K.box(4.33,7.15,.15,.46,F+.44,F+.8,'#F3D27A',{r:.06,ry:.1});K.box(4.33,8.5,.15,.42,F+.44,F+.78,'#A9CF95',{r:.06,ry:-.12});
     K.box(5.55,7.75,1.0,.62,F+.38,F+.44,WOOD,{r:.03});for(const[a,b]of[[5.6,7.8],[6.48,7.8],[5.6,8.29],[6.48,8.29]])K.box(a,b,.05,.05,F,F+.38,WOODD,{r:.01});
-    K.cyl(5.82,8.02,.05,F+.44,F+.55,WHITE,{s:14});K.box(6.08,7.9,.3,.22,F+.44-sink,F+.47,'#5E9FB8',{r:.006,ry:.25});
+    K.cyl(5.82,8.02,.05,F+.44,F+.55,WHITE,{s:14});
     K.box(6.85,8.85,.18,.18,F,F+.18,'#E9806E',{r:.025});K.box(7.07,8.85,.18,.18,F,F+.18,'#F3D27A',{r:.025});K.box(6.95,8.86,.18,.18,F+.18-sink,F+.36,'#5E9FB8',{r:.025,ry:.3});
     K.box(7.2,9.15,.18,.18,F,F+.18,'#A9CF95',{r:.025,ry:.5});K.ball(6.7,9.35,F+.12,.12,'#F0A58F',{s:16});
     K.cyl(7.1,7.2,.26,F,F+.36,mix('#D5B64D','#FFFFFF',.25),{s:24});
@@ -256,7 +255,7 @@ export function init(GX,world,cv,gl){
   (K,grp,acc,p)=>{/* reading corner */
     shelfUnit(K,.16,.04,2.7,.48,1.6,WOOD,[.52,1.04]);
     const BK=['#5D589D','#884983','#D5B64D','#2E6B5E','#34667F','#E08E79','#7FA7C9','#E9DDC8'];
-    for(const z of[.08,.56,1.08]){let x=.26;while(x<2.72){const w=.06+rnd()*.05,h=.24+rnd()*.14;
+    for(const z of[.08,1.08]){let x=.26;while(x<2.72){const w=.06+rnd()*.05,h=.24+rnd()*.14;
       if(rnd()<.08){x+=.12;continue}K.box(x,.1,w,.36,F+z-sink,F+z+h,BK[(rnd()*8)|0],{r:.008});x+=w+.008}}
     K.cyl(1.35,2.75,.95,F-.005,F+.024,mix(p.col,'#FFFFFF',.72),{s:48});
     const CH=mix(p.col,'#FFFFFF',.38),CH2=mix(p.col,'#FFFFFF',.5);
@@ -337,7 +336,7 @@ export function init(GX,world,cv,gl){
         if(STC[m.st]){const band=new THREE.Mesh(rbox(w+.006,.06,.286,.01,1),sm(STC[m.st],.5));band.position.y=h*.62;g.add(band)}
         const lab=new THREE.Mesh(rbox(w*.7,h*.26,.006,.004,1),sm('#FFFDF7',.5));lab.position.set(0,h*.26,.142);g.add(lab);
         g.position.copy(V(x+w/2,.27,F+z-sink));rooms[1].grp.add(g);
-        addObj(g,1,`${m.n}: ${m.st||'see page'}`,()=>GX.openUrl(m.u),{noSpark:true})})})}
+        addObj(g,1,`${m.n}: ${m.st||'see page'}`,()=>GX.medCard?GX.medCard(m.u):GX.openUrl(m.u),{noSpark:true})})})}
   /* stock room: a labelled box for each medicine under a shortage notice */
   {const L=(LV.shortlist||[]).slice(0,6);L.forEach((m,j)=>{const rack=j<3?6.66:8.08,x=rack+.08+(j%3)*.385,g=new THREE.Group(),h=.3;
       const b=new THREE.Mesh(rbox(.34,h,.46,.02,2),sm(CARD2,.8));b.position.y=h/2;b.castShadow=true;g.add(b);
@@ -387,7 +386,120 @@ export function init(GX,world,cv,gl){
     const base=new THREE.Mesh(rbox(.36,.05,.16,.012,1),sm(WOODD,.6));base.position.y=.025;g.add(base);
     cols.forEach((c,j)=>{const l=new THREE.Mesh(rbox(.11,.17,.012,.004,1),sm(c,.6));l.position.set(-.13+j*.065,.12,.02-j*.012);l.rotation.x=-.18;g.add(l)});
     g.position.copy(V(1.55,1.45,F+.55));g.rotation.y=.3;g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[6].grp.add(g);
-    addObj(g,6,'Leaflet stand: guides to print',()=>GX.openUrl('/downloads'))}
+    addObj(g,6,'Leaflet stand: guides to print',()=>GX.leaflets?GX.leaflets():GX.openUrl('/downloads'))}
+  /* ---------- more of the site in the rooms (v5, 14 Dec 2026) ---------- */
+  const pageT=u=>{for(const p of GX.P)for(const g of(p.pages||[]))if(g.u===u)return g.t;return ''};
+  function canvasTex(w,h,draw,px=512){const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+    const run=()=>{const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);draw(x,c.width,c.height);t.needsUpdate=true;try{invalidate()}catch(e){}};
+    run();if(document.fonts)document.fonts.ready.then(run);t.redraw=run;return t}
+  function wrap(x,text,maxW,maxL){const out=[];let ln='';for(const wd of String(text).split(/\s+/)){const tt=ln?ln+' '+wd:wd;if(x.measureText(tt).width>maxW&&ln){out.push(ln);ln=wd;if(out.length===maxL)break}else ln=tt}
+    if(out.length<maxL&&ln)out.push(ln);else if(out.length===maxL&&ln&&out[maxL-1]!==ln){let l=out[maxL-1];while(l&&x.measureText(l+'…').width>maxW)l=l.slice(0,-1);out[maxL-1]=l.replace(/[\s,;:]+$/,'')+'…'}return out}
+  const FH=(wt,px)=>`${wt} ${Math.round(px)}px "Plus Jakarta Sans", Arial, sans-serif`,FB=(wt,px)=>`${wt} ${Math.round(px)}px "Public Sans", Arial, sans-serif`;
+  function plane3(w,h,tex,o={}){return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,roughness:o.r??.7,envMapIntensity:.25,emissive:new THREE.Color('#000'),transparent:!!o.tr,side:o.ds?THREE.DoubleSide:THREE.FrontSide}))}
+  function standBoard(i,x,y,z0,w,h,tex,label,act,o={}){const g=new THREE.Group(),f=plane3(w,h,tex);f.position.set(0,z0+h/2,.018);g.add(f);
+    const fr=new THREE.Mesh(rbox(w+.05,h+.05,.026,.012,1),sm(o.frame||WOODL,.6));fr.position.y=z0+h/2;g.add(fr);
+    for(const sx of[-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,z0+h*.3,8),sm(o.leg||DARK,.5));leg.position.set(sx*w*.4,(z0+h*.3)/2,-.01);g.add(leg)}
+    g.position.copy(V(x,y,F));g.rotation.y=o.ry||0;g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[i].grp.add(g);addObj(g,i,label,act);return g}
+  /* front desk: a notice board with the latest changes from the site */
+  {const N=(LV.news||[]).slice(0,3),w=.66,h=.6,t=canvasTex(w,h,(x,W,H)=>{x.fillStyle='#D8B07E';x.fillRect(0,0,W,H);
+      x.fillStyle='rgba(120,80,40,.18)';for(let k=0;k<260;k++)x.fillRect((k*97)%W,(k*61)%H,3,3);
+      x.fillStyle='#22313A';x.font=FH(800,H*.085);x.textAlign='left';x.textBaseline='middle';x.fillText('Notice board',W*.05,H*.08);
+      const cols=['#FFFFFF','#FFF3C4','#E5F3FA'];N.forEach((c,k)=>{const cx=W*(.04+k*.32),cy=H*.17,cw=W*.3,ch=H*.74;x.save();x.translate(cx+cw/2,cy+ch/2);x.rotate([-.03,.02,-.015][k]);
+        x.fillStyle='rgba(0,0,0,.18)';x.fillRect(-cw/2+4,-ch/2+6,cw,ch);x.fillStyle=cols[k];x.fillRect(-cw/2,-ch/2,cw,ch);x.fillStyle=['#D64545','#2E6B5E','#5D589D'][k];x.beginPath();x.arc(0,-ch/2+10,7,0,7);x.fill();
+        x.fillStyle=GX.P[0].ink;x.font=FB(800,H*.05);x.fillText(c.d,-cw/2+10,-ch/2+34);x.fillStyle='#22313A';x.font=FB(600,H*.045);
+        wrap(x,c.t,cw-20,8).forEach((l,j)=>x.fillText(l,-cw/2+10,-ch/2+62+j*H*.062));x.restore()});
+      if(!N.length){x.font=FB(700,H*.06);x.fillText('See what has changed',W*.05,H*.5)}});
+    standBoard(0,11.0,5.86,.5,w,h,t,'Notice board: the latest changes',()=>GX.openX?GX.openX(0,'news','The latest changes to the site, newest first.'):GX.openUrl('/changes'),{frame:WOODD})}
+  /* health check corner: a tube rack, one tube for each blood test page */
+  {const cab=new THREE.Group(),c1=new THREE.Mesh(rbox(.46,.74,.36,.03,2),sm(WHITE,.55));c1.position.y=.37;cab.add(c1);
+    const st=new THREE.Mesh(rbox(.47,.025,.37,.01,1),sm(WOODL,.6));st.position.y=.75;cab.add(st);
+    const rk=new THREE.Mesh(rbox(.4,.05,.12,.012,1),sm(WOOD,.6));rk.position.set(0,.79,0);cab.add(rk);
+    cab.position.copy(V(9.05,6.02,F));cab.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[0].grp.add(cab);
+    [['/monitoring/estradiol','#E8806A'],['/monitoring/blockers-and-progesterone','#9C78C2'],['/monitoring/testosterone','#4FA3C7'],['/monitoring/other-medicines','#62AD5F']].forEach(([u,col],k)=>{
+      const t=pageT(u);if(!t)return;const g=new THREE.Group();
+      const gl=new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.2,16),new THREE.MeshPhysicalMaterial({color:'#FFFFFF',roughness:.1,transmission:.6,transparent:true,opacity:.55,envMapIntensity:.8,emissive:new THREE.Color('#000')}));gl.position.y=.1;g.add(gl);
+      const lq=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.11,14),sm(col,.4));lq.position.y=.06;g.add(lq);
+      const cp=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.045,14),sm(col,.45));cp.position.y=.22;g.add(cp);
+      g.position.copy(V(8.92+k*.09,6.02,F+.79));g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[0].grp.add(g);
+      addObj(g,0,`Blood test tube: ${t}`,()=>GX.openUrl(u))})}
+  /* pharmacy counter: a demo tray, one thing for each "how to use" page */
+  {const tray=new THREE.Mesh(rbox(1.0,.025,.4,.012,1),sm('#E9EEF1',.5));tray.position.copy(V(5.52,2.64,F+1.033));tray.castShadow=true;rooms[1].grp.add(tray);
+    const T=F+1.045,mk=(u,x,build)=>{const t=pageT(u);if(!t)return;const g=new THREE.Group();build(g);g.position.copy(V(x,2.64,T));g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[1].grp.add(g);addObj(g,1,`How to use: ${t}`,()=>GX.openUrl(u))};
+    const M=(geo,col,r=.5)=>new THREE.Mesh(geo,sm(col,r));
+    mk('/using/patches',5.12,g=>{const a=M(rbox(.13,.008,.13,.02,1),'#F3E3CC',.6);a.position.y=.004;a.rotation.y=.3;g.add(a);const b=M(rbox(.09,.009,.09,.015,1),'#E8806A',.6);b.position.y=.006;b.rotation.y=.3;g.add(b)});
+    mk('/using/gel',5.32,g=>{const a=M(new THREE.CylinderGeometry(.042,.046,.15,18),'#FFFFFF',.35);a.position.y=.075;g.add(a);const b=M(new THREE.CylinderGeometry(.02,.02,.04,10),'#F0A58F');b.position.y=.17;g.add(b);
+      const c=M(rbox(.06,.015,.02,.006,1),'#F0A58F');c.position.set(.02,.19,0);g.add(c);const l=M(new THREE.CylinderGeometry(.0465,.0465,.05,18),'#F0A58F',.6);l.position.y=.07;g.add(l)});
+    mk('/using/clinic-injection',5.52,g=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.08,16),new THREE.MeshPhysicalMaterial({color:'#FFF3D6',roughness:.1,transmission:.5,transparent:true,opacity:.8,emissive:new THREE.Color('#000')}));a.position.y=.04;g.add(a);
+      const b=M(new THREE.CylinderGeometry(.032,.032,.025,16),'#5E9FB8',.4);b.position.y=.092;g.add(b)});
+    mk('/using/injecting-at-home',5.73,g=>{const b=M(new THREE.CylinderGeometry(.017,.017,.17,12),'#FFFFFF',.3);b.rotation.z=Math.PI/2;b.position.y=.02;g.add(b);
+      const p=M(new THREE.CylinderGeometry(.008,.008,.07,8),'#4FA3C7');p.rotation.z=Math.PI/2;p.position.set(-.115,.02,0);g.add(p);const q=M(new THREE.CylinderGeometry(.02,.02,.008,12),'#4FA3C7');q.rotation.z=Math.PI/2;q.position.set(-.15,.02,0);g.add(q);
+      const n=M(new THREE.CylinderGeometry(.002,.004,.06,6),'#AEBCC5',.2);n.rotation.z=Math.PI/2;n.position.set(.115,.02,0);g.add(n);g.rotation.y=-.35});
+    mk('/using/tablets-and-implants',5.93,g=>{const a=M(new THREE.CylinderGeometry(.045,.045,.11,18),'#E9A23B',.35);a.position.y=.055;g.add(a);const b=M(new THREE.CylinderGeometry(.048,.048,.03,18),'#FFFFFF',.5);b.position.y=.125;g.add(b);
+      const l=M(new THREE.CylinderGeometry(.0455,.0455,.05,18),'#FFFFFF',.6);l.position.y=.05;g.add(l)})}
+  /* stock room: a clipboard with the latest stock reports from the site (the same lists as /sightings and /pharmacy-reports) */
+  {const SL={in_stock:'In stock',limited_qty:'Low stock',out_of_stock:'None available',low:'Low stock',order:'Can order',none:'None'};
+    const w=.3,h=.4,t=canvasTex(w,h,(x,W,H)=>{x.fillStyle='#A9784E';x.beginPath();x.roundRect(0,0,W,H,18);x.fill();x.fillStyle='#FFFFFF';x.fillRect(W*.06,H*.07,W*.88,H*.9);
+      x.fillStyle='#8C99A3';x.beginPath();x.roundRect(W*.32,0,W*.36,H*.08,8);x.fill();
+      x.fillStyle=GX.P[2].ink;x.font=FH(800,H*.07);x.textAlign='left';x.textBaseline='middle';x.fillText('Stock reports',W*.11,H*.15);
+      x.fillStyle='#4A5866';x.font=FB(600,H*.04);x.fillText('Last 14 days',W*.11,H*.21);
+      const L=GX.seen;x.font=FB(700,H*.045);
+      if(!L)x.fillText('Checking…',W*.11,H*.32);else if(!L.length){x.fillStyle='#22313A';wrap(x,'No reports in the last 14 days. Seen it in stock? Tell us on the site.',W*.78,5).forEach((l,j)=>x.fillText(l,W*.11,H*(.32+j*.065)))}
+      else L.slice(0,5).forEach((r,j)=>{const y=H*(.31+j*.13);x.fillStyle='#22313A';x.font=FB(700,H*.045);x.fillText(wrap(x,r.m,W*.78,1)[0],W*.11,y);
+        x.fillStyle=/None/.test(r.s)?'#C23B3B':/Low|order/i.test(r.s)?'#A8731E':'#2E7D4F';x.font=FB(800,H*.04);x.fillText(r.s,W*.11,y+H*.052)});
+      x.fillStyle=GX.P[2].ink;x.font=FB(700,H*.038);x.fillText('Tap to see more',W*.11,H*.93)});
+    const g=new THREE.Group(),f=plane3(w,h,t);g.add(f);g.position.copy(V(8.78,3.12,F+.52+h*.42));g.rotation.x=-.55;f.castShadow=true;rooms[2].grp.add(g);
+    addObj(g,2,'Clipboard: stock reports from the last 14 days',()=>GX.seen&&GX.seen.length&&GX.openX?GX.openX(2,'seen',`${GX.seen.length} stock reports in the last 14 days.`):GX.openUrl('/sightings'));
+    Promise.all(['/api/reports','/api/pharmacy'].map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,b])=>{
+      GX.seen=[...(a.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.region?r.region+', ':'')+'community report',t:r.createdAt})),
+               ...(b.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.suburb?r.suburb+', ':'')+'pharmacist report',t:r.created}))].filter(r=>r.m&&r.s).sort((p,q)=>String(q.t).localeCompare(String(p.t)));
+      t.redraw()})}
+  /* payments desk: the Safety Net jar */
+  {const g=new THREE.Group(),SN=LV.sn||{};
+    const gl=new THREE.Mesh(new THREE.CylinderGeometry(.095,.09,.22,24,1,true),new THREE.MeshPhysicalMaterial({color:'#FFFFFF',roughness:.08,transmission:.7,transparent:true,opacity:.45,side:THREE.DoubleSide,envMapIntensity:.9,emissive:new THREE.Color('#000')}));gl.position.y=.11;g.add(gl);
+    const co=new THREE.Mesh(new THREE.CylinderGeometry(.085,.08,.12,24),sm('#E6C36A',.35,{metalness:.3}));co.position.y=.06;g.add(co);
+    for(let k=0;k<5;k++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.008,16),sm('#D9B24E',.35,{metalness:.3}));c.position.set(Math.cos(k*1.3)*.04,.125+k*.004,Math.sin(k*1.3)*.04);c.rotation.set(.3*Math.sin(k),0,.3*Math.cos(k));g.add(c)}
+    const lid=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.025,24),sm('#2E6B5E',.5));lid.position.y=.232;g.add(lid);
+    const tt=canvasTex(.17,.09,(x,W,H)=>{x.fillStyle='#FFFDF7';x.beginPath();x.roundRect(0,0,W,H,14);x.fill();x.fillStyle='#8C6E22';x.textAlign='center';x.textBaseline='middle';
+      x.font=FH(800,H*.3);x.fillText('SAFETY NET',W/2,H*.32,W*.9);x.fillStyle='#22313A';x.font=FB(700,H*.24);x.fillText(SN.g?'$'+SN.g:'',W/2,H*.72,W*.9)},256);
+    const tag=plane3(.17,.09,tt);tag.position.set(0,.1,.097);g.add(tag);
+    g.position.copy(V(10.3,1.66,F+.87));g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[3].grp.add(g);
+    addObj(g,3,`Safety Net jar: $${SN.g||''} this year`,()=>GX.openX?GX.openX(3,'',`The PBS Safety Net: $${SN.g} this year, or $${SN.c} with a concession card. The link in the panel shows how it builds up.`):GX.openUrl('/costs/paying-less'))}
+  /* consulting room: the monitoring schedule on a whiteboard */
+  {const w=.95,h=.6,t=canvasTex(w,h,(x,W,H)=>{x.fillStyle='#FFFFFF';x.fillRect(0,0,W,H);x.strokeStyle='#E2E6E3';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
+      x.fillStyle='#2A4E8A';x.font=FH(800,H*.1);x.textAlign='left';x.textBaseline='middle';x.fillText('Monitoring schedule',W*.05,H*.12);
+      const C=['Baseline','First year','Ongoing'];x.strokeStyle='#2A4E8A';x.lineWidth=5;x.lineCap='round';
+      C.forEach((c,k)=>{const cx=W*(.08+k*.31);x.fillStyle='#C23B3B';x.font=FB(800,H*.07);x.fillText(c,cx,H*.3);
+        for(let j=0;j<3;j++){const y=H*(.43+j*.13);x.strokeStyle='#2A4E8A';x.beginPath();x.moveTo(cx,y);x.lineTo(cx+W*(.2-(j+k)%3*.04),y);x.stroke();
+          x.strokeStyle='#2E7D4F';x.beginPath();x.moveTo(cx-W*.035,y);x.lineTo(cx-W*.025,y+8);x.lineTo(cx-W*.012,y-10);x.stroke()}});
+      x.fillStyle='#4A5866';x.font=FB(700,H*.06);x.fillText('In the clinician reference: tap to open',W*.05,H*.9)});
+    standBoard(5,.78,5.86,.55,w,h,t,'Whiteboard: monitoring schedule (clinician reference)',()=>GX.openUrl('/clinician-guide#monitoring-schedule'),{frame:'#C9D2D8',leg:'#8C99A3'})}
+  /* Easy Read: books face out on the reading corner shelf, and picture cards for helpers on the family lounge table */
+  const ICO=LV.icons||{};
+  function drawIcon(x,name,cx,cy,size,ink,acc,bg){const ops=ICO[name];if(!ops)return;const k=size/120;
+    for(const o of ops){x.save();x.translate(cx-size/2,cy-size/2);x.scale(k,k);x.transform(...o.m);const col=v=>v==='p'?acc:v==='k'?bg:ink;
+      const P2=new Path2D();if(o.t==='c')P2.arc(o.a[0],o.a[1],o.a[2],0,Math.PI*2);else if(o.t==='r'){if(P2.roundRect)P2.roundRect(o.a[0],o.a[1],o.a[2],o.a[3],o.a[4]);else P2.rect(o.a[0],o.a[1],o.a[2],o.a[3])}else if(o.t==='p'){try{P2.addPath(new Path2D(o.d))}catch(e){}}
+      if(o.f){x.fillStyle=col(o.f);x.fill(P2)}if(o.s&&o.w){x.strokeStyle=col(o.s);x.lineWidth=o.w;x.lineJoin='round';x.lineCap=o.j||'butt';x.stroke(P2)}x.restore()}}
+  const ERC=['#5D589D','#2E6B5E','#34667F','#884983','#A8731E','#C2563F','#2A7A96','#62AD5F'];
+  function coverTex(e,k,w,h){return canvasTex(w,h,(x,W,H)=>{const col=ERC[k%ERC.length];x.fillStyle=col;x.beginPath();x.roundRect(0,0,W,H,W*.06);x.fill();
+      x.fillStyle='rgba(255,255,255,.16)';x.fillRect(0,0,W*.07,H);x.fillStyle='#FFFFFF';x.beginPath();x.arc(W/2,H*.38,W*.3,0,Math.PI*2);x.fill();
+      drawIcon(x,e.ic,W/2,H*.38,W*.44,'#22313A','#F7B6C3','#FFFFFF');
+      x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';x.font=FH(800,H*.075);wrap(x,e.t,W*.86,2).forEach((l,j)=>x.fillText(l,W/2,H*(.76+j*.09)));
+      x.font=FB(800,H*.05);x.globalAlpha=.85;x.fillText('EASY READ',W/2,H*.08);x.globalAlpha=1},256)}
+  {const books=(LV.easy||[]).filter(e=>{for(const g of(GX.P[6].pages||[]))if(g.u===e.u)return true;return false}),n=books.length,w=Math.min(.19,2.52/Math.max(n,1)-.02),h=w*1.32;
+    books.forEach((e,k)=>{const g=new THREE.Group(),f=plane3(w,h,coverTex(e,k,w,h));f.position.set(0,h/2,.012);g.add(f);const b=new THREE.Mesh(rbox(w,h,.022,.006,1),sm(ERC[k%ERC.length],.6));b.position.y=h/2;g.add(b);
+      g.position.copy(V(.3+w/2+k*(w+.02),.36,F+.56));g.rotation.x=-.1;g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[6].grp.add(g);addObj(g,6,`Easy Read book: ${e.t}`,()=>GX.openUrl(e.u),{noSpark:k%3!==0})})}
+  {const cards=(LV.easy||[]).filter(e=>{for(const g of(GX.P[4].pages||[]))if(g.u===e.u)return true;return false}),w=.15,h=.2;
+    const at=[[5.98,7.98,.3],[6.16,8.12,-.15],[6.34,7.95,.12],[6.48,8.17,-.3],[6.2,7.85,.5]];
+    cards.slice(0,5).forEach((e,k)=>{const f=plane3(w,h,coverTex(e,k+3,w,h));f.rotation.x=-Math.PI/2;f.rotation.z=at[k][2];const g=new THREE.Group();g.add(f);
+      g.position.copy(V(at[k][0],at[k][1],F+.445+k*.0015));rooms[4].grp.add(g);addObj(g,4,`Easy Read card: ${e.t}`,()=>GX.openUrl(e.u),{noSpark:k>0})})}
+  /* reading corner: a leaflet rack with the guides to print */
+  {const g=new THREE.Group(),back=new THREE.Mesh(rbox(.44,1.0,.04,.015,1),sm(WOODL,.6));back.position.y=.55;g.add(back);
+    const base=new THREE.Mesh(rbox(.48,.05,.22,.015,1),sm(WOODD,.6));base.position.y=.025;g.add(base);
+    const LC=['#5D589D','#E08E79','#7FA7C9','#D5B64D','#2E6B5E','#C2563F','#34667F','#E9A23B','#884983'];
+    for(let r=0;r<3;r++){const lip=new THREE.Mesh(rbox(.42,.05,.03,.008,1),sm('#FFFFFF',.4,{transparent:true,opacity:.7}));lip.position.set(0,.2+r*.3,.05);g.add(lip);
+      for(let c=0;c<3;c++){const l=new THREE.Mesh(rbox(.11,.19,.01,.004,1),sm(LC[(r*3+c)%LC.length],.6));l.position.set(-.13+c*.13,.27+r*.3,.035);l.rotation.x=-.12;g.add(l)}}
+    g.position.copy(V(2.62,2.02,F));g.rotation.y=-.35;g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[6].grp.add(g);
+    addObj(g,6,`Leaflet rack: ${(LV.pdfs||[]).length} guides to print`,()=>GX.leaflets?GX.leaflets():GX.openUrl('/downloads'))}
   /* the wall boards open their pages too */
   rooms[1].grp.children.concat(rooms[2].grp.children,rooms[3].grp.children,rooms[6].grp.children).filter(m=>m.userData.board).forEach(m=>addObj(m,m.userData.bi,m.userData.board,()=>GX.openUrl(m.userData.bu),{noSpark:true}));
 
