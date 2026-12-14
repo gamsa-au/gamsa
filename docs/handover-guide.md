@@ -1,6 +1,6 @@
 # GAMSA handover guide
 
-Last updated 12 Dec 2026 · Ted South
+Last updated 14 Dec 2026 · Ted South
 
 *This file is the GAMSA handover guide. It is also shown, behind the admin email login, at gamsa.au/admin/guide. To change it, edit this file on GitHub (pencil button): the admin page updates a few minutes later. It is public, like the rest of this repository, so it never holds passwords, keys or private addresses, and its list of accounts is kept behind the admin login only.*
 
@@ -68,7 +68,7 @@ These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 
 
 - **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
-- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links and watchfail daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
+- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18).
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
 
@@ -84,7 +84,14 @@ Robots on GitHub check for news that could make a page out of date. They never c
 | 2nd of each month | The whole live site, and whether the daily robots are running | A "monthly" issue with a report |
 | Every Monday | Nothing new: it rolls up the week | The Monday digest email, listing every open issue and failed check |
 
-**Sites that block robots.** NHMRC, TGA and the Health Department turn away GitHub's and Cloudflare's servers. Since 12 Dec 2026 the weekly check reads them through a fresh Internet Archive copy, and TGA through its RSS feeds. In a test that day it read all 11 sources, 6 of them through the archive. If a source can't be read, a "watchfail" issue opens. It also reads government alert emails sent to updates@gamsa.au, but only from government senders that pass the sender check.
+**Sites that block robots.** NHMRC, the TGA and the Health Department block GitHub's servers (and Cloudflare's): their firewall sends back an "Access Denied" page whatever the robot calls itself. The block is deliberate, so the robot does not try to get round it. It keeps to the two ways these sites leave open:
+
+- Their RSS feeds and pages, read through a fresh copy saved by the Internet Archive (a public library of web pages). The robot checks that the copy is the real page, not a block page or an empty feed, and that it is under 8 days old. A test on 14 Dec 2026 read all 11 sources: 5 directly and 6 through the archive.
+- Their email alerts, sent to updates@gamsa.au (job 12). The robot reads these too, but only from government senders that pass the sender check.
+
+Every run of "Refresh site data" on GitHub (Actions, open a run, Summary) lists each source and how it was read, so you can see at a glance whether the archive route is being used.
+
+**If a source can't be read.** A "watchfail" issue opens that week and the daily run keeps trying; it closes itself when the source reads again. If a source stays unreadable for 21 days, a "watchhand" issue asks a person to open that source's link and look for anything new about hormones, puberty blockers, shortages or gender care, then write "checked" in a comment. It repeats about once a month while the source stays unreadable, and closes itself when the robot can read every source again. If the check itself breaks, a "watchfail" issue says it stopped with an error (that needs a developer, section 7). If the Sunday run is missed, the next daily run does the full check.
 
 **Who reads the flags after handover:** someone with clinical knowledge, ideally a registered pharmacist, because a flag can mean a change to a dose, a warning or who can get a medicine.
 
@@ -103,7 +110,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`.
 2. On Mondays a "Weekly digest" issue comes only when a problem is still unresolved: a failed check that has not recovered, or an open issue other than a "Preview ready" note. It lists those, and shows the week's already-recovered failures separately. No Monday email means nothing to do.
 3. For each open issue, follow the matching job below.
-4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
+4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "watchhand" (a source has been unreadable for 21 days, so a person must look at it by hand: see the section on clinical updates), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
 
 ### Job 3: form entries (10 minutes each time)
 
@@ -161,6 +168,7 @@ You hear about it in two ways: a "down" issue, which GitHub emails to updates@ga
 Each week, read the "watch" issue and follow the four steps under "Who reads the flags after handover" in the section How GAMSA spots clinical updates, above. Email alerts are a second net. They go to updates@gamsa.au, so the robot reads them too:
 
 - Email alerts are set up, all to updates@gamsa.au (confirmed 12 and 13 Dec 2026): TGA's Safety Information, Health professional update and Scheduling update (tga.gov.au/subscribe-updates), NHMRC's Tracker newsletter (nhmrc.gov.au/signup), PBS News (pbs.gov.au/subscribe) and the Health Department's Health Update (health.gov.au, Subscribe to Health Update). To change or stop one, use the manage preferences or unsubscribe link at the bottom of any of its emails. At handover nothing needs moving, because they go to a GAMSA address.
+- If a "watchhand" issue is open, a source can't be read by the robot (usually NHMRC, the TGA or the Health Department blocking it). Open each link in the issue, look for new items about GAMSA medicines or gender care, handle any as above, then write "checked" in a comment. It is about 10 minutes a month.
 - Every few months, read the AusPATH standards of care page in full. The robot watches it too, but a new version needs a person to read it.
 - When an alert touches a GAMSA medicine, read it and decide whether a page needs changing (job 13).
 

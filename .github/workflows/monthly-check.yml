@@ -8,7 +8,7 @@ name: Monthly check
 #      live part (it builds and tests the site locally with Chromium, axe and the iPhone/iPad checks).
 #   2. data/status.json: did the daily refresh finish in the last 36 hours, and did it pass?
 #   3. A list of every open alert issue (scraper, inbox, pbs, links, pi, down, live, browsers, backup; since Dec 2026
-#      also watch, watchfail, renewal, ontime).
+#      also watch, watchfail, watchhand, renewal, ontime).
 # The judgement parts of the monthly check (PI safety updates, Search Console figures) stay with Claude.
 #
 # GitHub cron runs in UTC. Adelaide is UTC+10:30 in daylight time (early Oct to early Apr) and UTC+9:30
@@ -88,7 +88,7 @@ jobs:
             const fs = require("fs"), o = context.repo.owner, r = context.repo.repo;
             const read = f => { try { return fs.readFileSync(f, "utf8"); } catch (e) { return "(no output: " + e.message + ")"; } };
             const bad = process.env.LIVE_FAILED === "true" || process.env.STATUS_FAILED === "true";
-            const labels = ["scraper", "inbox", "pbs", "links", "pi", "down", "live", "browsers", "backup", "watch", "watchfail", "renewal", "ontime"];
+            const labels = ["scraper", "inbox", "pbs", "links", "pi", "down", "live", "browsers", "backup", "watch", "watchfail", "watchhand", "renewal", "ontime"];
             const {data: all} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", per_page: 100});
             const alerts = all.filter(i => !i.pull_request && i.labels.some(l => labels.includes(l.name)));
             const month = new Date().toISOString().slice(0, 7);
