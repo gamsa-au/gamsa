@@ -45,6 +45,12 @@ MIN_VIEWS = 3      # list entries below this are folded into "(other)"
 TOP = 10           # entries kept per list
 BACKFILL = 12      # weeks fetched when the file is new or has gaps (Web Analytics keeps about six months)
 KEEP = 104         # weeks kept in the file
+# GAMSA moved to its own Cloudflare account on Monday 14 Dec 2026 (about 09:10 UTC, 7:40 PM Adelaide). Weeks that
+# started before that Monday are only in the old account's Web Analytics, which this token can't read, so they are
+# kept as recorded and never re-fetched (re-fetching would overwrite them with near-zero counts). The week of
+# 7 Dec 2026 was never recorded here; it can still be seen in the old account's dashboard.
+MOVED = dt.date(2026, 12, 14)
+MOVED_NOTE = "Counts start at the move to GAMSA's own Cloudflare account (14 Dec 2026, about 7:40 PM Adelaide)."
 SAFE_PATH = re.compile(r"^/[A-Za-z0-9/_.\-]{0,80}$")
 SAFE_HOST = re.compile(r"^[a-z0-9][a-z0-9.\-]{0,79}$")
 SAFE_COUNTRY = re.compile(r"^[A-Za-z][A-Za-z .'()\-]{0,59}$")
@@ -195,7 +201,10 @@ def main(argv=None):
     today = dt.datetime.now(TZ).date()
     last = today - dt.timedelta(days=today.weekday() + 7)          # Monday of the last complete week
     wanted = [last - dt.timedelta(weeks=i) for i in range(BACKFILL)]
-    todo = [m for i, m in enumerate(wanted) if i < max(args.weeks, 1) or m.isoformat() not in weeks]
+    todo = [m for i, m in enumerate(wanted)
+            if m >= MOVED and (i < max(args.weeks, 1) or m.isoformat() not in weeks)]
+    if not todo:
+        print("No week to fetch: the last complete week started before the account move (%s)." % MOVED)
 
     state = {"bots": False}
     fetched = 0
@@ -209,6 +218,8 @@ def main(argv=None):
             print("NOTE stopped back-filling at the week of %s: %s" % (monday, e))
             break
         weeks[monday.isoformat()] = summarise(node, monday, start, end, not state["bots"])
+        if monday == MOVED:
+            weeks[monday.isoformat()]["note"] = MOVED_NOTE
         fetched += 1
         w = weeks[monday.isoformat()]
         print("PASS week of %s: %d page views, %d visits" % (monday, w["pageViews"], w["visits"]))
