@@ -4157,13 +4157,14 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
   (function(){ var fb=document.getElementById("flagbar"), tr=document.getElementById("fbtrack"), pl=document.getElementById("fbpill"), de=document.documentElement,
       hd=document.querySelector("body>header"), nv=document.getElementById("nav"), rmq=matchMedia("(prefers-reduced-motion: reduce)"), raf=0, cur=null, last=0, gap=0, lt=0, top=0, open=0, fy=null, drag=0, off=0, mc=new MessageChannel();
     mc.port1.onmessage=function(){ open=0; };
-    function target(){ if(hd && !(nv && nv.classList.contains("open"))) top=Math.max(0,hd.getBoundingClientRect().bottom);
+    function target(){ if(hd && !drag && !(nv && nv.classList.contains("open"))) top=Math.max(0,hd.getBoundingClientRect().bottom);   /* Dec 2026: the track keeps its top for the whole drag; on phones the header shrinks 12 px once the page is scrolled past 240 px, which moved the finger-to-page mapping and made the page leap hundreds of px */
       var H=de.clientHeight, h=de.scrollHeight-H, f=h>0?Math.min(1,Math.max(0,scrollY/h)):0; return top+f*Math.max(0,H-top-22); }   /* A-12: clientHeight stays put while a phone's toolbar hides */
     function upd(now){ if(raf){ cancelAnimationFrame(raf); raf=0; } now=now||performance.now(); var T=target(), y=T, k=Math.min(1,Math.max(.05,(now-lt)/16.7));
       if(!open || fy===null){ open=1; fy=cur; mc.port2.postMessage(0); }   /* all calls before the next paint (scroll, resize observer) share one 40 px budget */
       if(cur!==null && !drag && !rmq.matches && !de.classList.contains("rm")){ if(Math.abs(T-last)>40) gap+=T-last;
         if(gap){ var s=gap*(1-Math.exp(-k*16.7/70)); gap-=Math.max(-36*k,Math.min(36*k,s)); if(Math.abs(gap)<.5) gap=0; }
         y=T-gap; var d=y-fy; if(Math.abs(d)>40){ y=fy+(d>0?40:-40); gap=T-y; } } else gap=0;
+      if(drag) y=fyp;   /* while dragging, the pill sits under the finger; the page eases to it (glide, below) */
       last=T; lt=now; cur=y=Math.max(top,y);
       fb.style.transform="translateY("+top+"px) scaleY("+((y-top)/Math.max(1,fb.offsetHeight)).toFixed(5)+")"; tr.style.transform="translateY("+top+"px)"; pl.style.transform="translateY("+(y-10)+"px)";
       if(gap) raf=requestAnimationFrame(upd); }
@@ -4171,11 +4172,18 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     addEventListener("scroll", req, {passive:true}); addEventListener("resize", req); addEventListener("load", req); if(document.fonts) document.fonts.ready.then(req);
     if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ upd(); }); ro.observe(de); if(hd) ro.observe(hd); }
     onNav(function(){ req(); setTimeout(req,60); });
-    /* v19.9 (Ted, 22 Nov): drag the pill to scroll the page */
-    function mv(cy){ var H=de.clientHeight, h=de.scrollHeight-H, f=Math.min(1,Math.max(0,(cy-off-top)/Math.max(1,H-top-22))); scrollTo({top:f*h,behavior:"instant"}); }
-    pl.addEventListener("pointerdown",function(e){ if(e.button) return; drag=1; off=e.clientY-(cur===null?top:cur); pl.classList.add("drag"); try{pl.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
+    /* v19.9 (Ted, 22 Nov): drag the pill to scroll the page. Dec 2026 (Ted: "still jumpy"): the pill stays under the finger and the page eases to it
+       (on a long page one px of finger is 30 to 200 px of page, so setting the scroll straight away made it hop); the header keeps its size until the drag is over. */
+    var want=0, sc=0, st=0, sraf=0, fyp=0;
+    function done(){ window.fbDrag=0; dispatchEvent(new Event("fbdrag")); }
+    function glide(now){ sraf=0; var dt=Math.min(64,Math.max(1,now-st)); st=now; sc+=(want-sc)*(1-Math.exp(-dt/45)); if(Math.abs(want-sc)<.5) sc=want;
+      scrollTo({top:sc,behavior:"instant"}); if(sc!==want) sraf=requestAnimationFrame(glide); else if(!drag) done(); }
+    function mv(cy){ var H=de.clientHeight, h=de.scrollHeight-H, r=Math.max(0,H-top-22), f=Math.min(1,Math.max(0,(cy-off-top)/Math.max(1,r))); want=f*h; fyp=top+f*r;
+      if(rmq.matches||de.classList.contains("rm")){ scrollTo({top:want,behavior:"instant"}); sc=want; } else if(!sraf){ sc=scrollY; st=performance.now(); sraf=requestAnimationFrame(glide); }
+      upd(); }
+    pl.addEventListener("pointerdown",function(e){ if(e.button) return; drag=1; window.fbDrag=1; off=e.clientY-(cur===null?top:cur); fyp=cur===null?top:cur; pl.classList.add("drag"); try{pl.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
     pl.addEventListener("pointermove",function(e){ if(drag) mv(e.clientY); });
-    function end(){ if(drag){ drag=0; pl.classList.remove("drag"); } } pl.addEventListener("pointerup",end); pl.addEventListener("pointercancel",end);
+    function end(){ if(drag){ drag=0; pl.classList.remove("drag"); if(!sraf) done(); req(); } } pl.addEventListener("pointerup",end); pl.addEventListener("pointercancel",end);
     upd(); })();
   /* wide screens: "On this page" and the page's downloads float on the left */
   /* "/clinicians/testosterone-undecanoate-im-competency-checklist.pdf" -> "Testosterone undecanoate IM competency checklist" */
@@ -5294,7 +5302,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     var l=e.target.closest&&e.target.closest("[data-listen]");if(l){var tb=document.getElementById("ttsBtn");if(tb)tb.click();}});
   /* C-11 option 3: "reading" once the page has scrolled (on above 240 px, off below 140 px); the header and help button slim down */
   (function(){var de=document.documentElement,hdr=document.querySelector("header"),on=false;
-    function f(){var y=scrollY,v=on?y>140:y>240;if(v!==on){on=v;de.classList.toggle("x-reading",on);requestAnimationFrame(function(){if(hdr)de.style.setProperty("--x-hh",hdr.offsetHeight+"px");});}}
-    addEventListener("scroll",f,{passive:true});f();})();
+    function f(){if(window.fbDrag)return;var y=scrollY,v=on?y>140:y>240;if(v!==on){on=v;de.classList.toggle("x-reading",on);requestAnimationFrame(function(){if(hdr)de.style.setProperty("--x-hh",hdr.offsetHeight+"px");});}}
+    addEventListener("scroll",f,{passive:true});addEventListener("fbdrag",f);f();})();   /* fbdrag: the scroll pill sets fbDrag while it is dragged (the header keeps its size), then fires this when the page has settled */
 })();
 </script>
