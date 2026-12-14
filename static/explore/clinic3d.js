@@ -760,7 +760,7 @@ export function init(GX,world,cv,gl){
     for(const k of[0,1,2])m(new THREE.BoxGeometry(.02,.01,.18),mm0('#D88A47'),.05+k*.06,.135-.012*k,0).rotation.y=.1;
     cat.position.copy(V(4.62,8.45,F+.46));cat.rotation.y=-.5;rooms[4].grp.add(cat);
     FX.push(t=>{bd.scale.y=1+Math.sin(t*1.6)*.035;bd.scale.x=1+Math.sin(t*1.6)*.012});
-    addObj(cat,4,'The clinic cat, fast asleep',()=>{if(sel!==4)GX.show(4,false);setTimeout(()=>api.say('Shh. The clinic cat is asleep. Everything else in this room is for families and carers.'),GX.still?0:50)})}
+    addObj(cat,4,'The cat, fast asleep',()=>{if(sel!==4)GX.show(4,false);setTimeout(()=>api.say('Shh. The cat is asleep. Everything else in this room is for families and carers.'),GX.still?0:50)})}
   /* sparkles over the things you can tap in the open room */
   const sparks=[];
   {const mkS=(i,x,y,z)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:stex,color:'#FFE7A3',transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));

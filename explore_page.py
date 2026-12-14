@@ -163,10 +163,10 @@ def build(g):
     (D/"explore/site.js").write_text("/* Written by build.py (explore_page.py) from this build's pages and data. Do not edit by hand. */\n"
                                     "window.SITE=" + json.dumps({"pages": pages, "live": live}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n")
     # the page itself
-    title = g["full_title"]("Explore the clinic")
-    desc = g["where_desc"]("Walk round a drawn clinic to find every page: medicines, supply, costs and guides. A plain list is below.")
+    title = g["full_title"]("Explore the site in 3D")
+    desc = g["where_desc"]("A 3D map of this website, with every page in a room: medicines, supply, costs and guides.")
     path = "/explore"
-    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore the clinic",
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore the site in 3D",
               "url": g["SITE"] + path, "description": desc, "inLanguage": "en-AU", "publisher": g["ORG"]}
     v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
     top = g["head"](title, desc, path, g["ld"](schema)).replace("__ROUTING__", "")
