@@ -1,7 +1,7 @@
 {
- "generatedAt": "15 Dec 2026",
+ "generatedAt": "16 Dec 2026",
  "source": "TGA medicine shortage records + manually maintained entries",
- "scrapedCount": 24,
+ "scrapedCount": 16,
  "medicines": [
   {
    "id": "epiduo",
@@ -22,7 +22,7 @@
     "Epiduo"
    ],
    "ingredient": "adapalene",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "epiduo-forte",
@@ -43,7 +43,7 @@
     "Epiduo Forte"
    ],
    "ingredient": "adapalene",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "premarin",
@@ -64,7 +64,7 @@
     "Premarin"
    ],
    "ingredient": "conjugated-estrogens",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "androcur",
@@ -85,7 +85,7 @@
     "Androcur"
    ],
    "ingredient": "cyproterone-acetate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "androcur-100",
@@ -106,7 +106,7 @@
     "Androcur-100"
    ],
    "ingredient": "cyproterone-acetate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "anterone",
@@ -127,7 +127,7 @@
     "Anterone"
    ],
    "ingredient": "cyproterone-acetate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "cyprostat",
@@ -169,7 +169,7 @@
     "Cyproterone Sandoz"
    ],
    "ingredient": "cyproterone-acetate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "apx-doxycycline",
@@ -190,7 +190,7 @@
     "APX-Doxycycline"
    ],
    "ingredient": "doxycycline",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "doryx",
@@ -211,7 +211,7 @@
     "Doryx"
    ],
    "ingredient": "doxycycline",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "doxsig",
@@ -232,7 +232,7 @@
     "Doxsig"
    ],
    "ingredient": "doxycycline",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "doxycycline-sandoz",
@@ -253,7 +253,7 @@
     "Doxycycline Sandoz"
    ],
    "ingredient": "doxycycline",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estraderm-mx-100",
@@ -274,7 +274,7 @@
     "Estraderm MX"
    ],
    "ingredient": "estradiol",
-   "lastVerified": "2026-12-15",
+   "lastVerified": "2026-12-16",
    "pin": true,
    "pinUntil": "2026-12-31"
   },
@@ -297,7 +297,7 @@
     "Estraderm MX"
    ],
    "ingredient": "estradiol-hemihydrate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estraderm-mx-50",
@@ -318,7 +318,7 @@
     "Estraderm MX"
    ],
    "ingredient": "estradiol-hemihydrate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estraderm-mx-75",
@@ -339,7 +339,7 @@
     "Estraderm MX"
    ],
    "ingredient": "estradiol-hemihydrate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estradot-100",
@@ -359,7 +359,7 @@
    "brands": [
     "Estradot"
    ],
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estradot-25",
@@ -379,7 +379,7 @@
    "brands": [
     "Estradot"
    ],
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estradot-50",
@@ -399,7 +399,7 @@
    "brands": [
     "Estradot"
    ],
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estradot-75",
@@ -419,7 +419,7 @@
    "brands": [
     "Estradot"
    ],
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estro-pess",
@@ -440,7 +440,7 @@
     "Estro-Pess"
    ],
    "ingredient": "estradiol-hemihydrate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estrogel",
@@ -462,7 +462,7 @@
     "Sandrena"
    ],
    "ingredient": "estradiol",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "vagifem-low",
@@ -483,7 +483,7 @@
     "Vagifem Low"
    ],
    "ingredient": "estradiol-hemihydrate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "zumenon-2",
@@ -504,7 +504,7 @@
     "Zumenon"
    ],
    "ingredient": "estradiol-hemihydrate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estalis-50-140",
@@ -525,7 +525,7 @@
     "Estalis Continuous"
    ],
    "ingredient": "estradiol",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "estalis-50-250",
@@ -546,21 +546,21 @@
     "Estalis Continuous"
    ],
    "ingredient": "estradiol",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "angeliq-1-2",
    "brand": "Angeliq 1/2",
    "strengthLabel": "1 mg / 2 mg tablet",
    "category": "estrogen",
-   "status": "in_supply",
-   "statusLabel": "No shortage reported to the TGA",
+   "status": "unverified",
+   "statusLabel": "No shortage found \u2014 ARTG listing active",
    "since": "\u2014",
    "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "No shortage or discontinuation notice is listed for this product on the TGA's medicine shortages database. Sponsors must report shortages, so this is a good sign, but it is not a guarantee that your pharmacy has it on the shelf.",
+   "note": "Checked daily against the TGA medicine shortages database. Added to the tracker in v19.6.",
    "sourceUrl": "https://apps.tga.gov.au/prod/msi/search",
-   "sourceLabel": "TGA shortage database (no notice)",
+   "sourceLabel": "TGA shortage database",
    "genericName": "Estradiol and drospirenone",
    "form": "oral tablet",
    "brands": [
@@ -588,7 +588,7 @@
     "Femoston 1/10"
    ],
    "ingredient": "dydrogesterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "femoston-2-10",
@@ -609,7 +609,7 @@
     "Femoston 2/10"
    ],
    "ingredient": "dydrogesterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "femoston-conti",
@@ -630,7 +630,7 @@
     "Femoston-Conti"
    ],
    "ingredient": "dydrogesterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "kliogest",
@@ -651,7 +651,7 @@
     "Kliogest"
    ],
    "ingredient": "norethisterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "kliovance",
@@ -672,7 +672,7 @@
     "Kliovance"
    ],
    "ingredient": "norethisterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "trisequens",
@@ -693,7 +693,7 @@
     "Trisequens"
    ],
    "ingredient": "norethisterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "progynova",
@@ -714,7 +714,7 @@
     "Progynova"
    ],
    "ingredient": "estradiol-valerate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "apo-finasteride-1",
@@ -735,7 +735,7 @@
     "APO-Finasteride 1"
    ],
    "ingredient": "finasteride",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "finapen-1",
@@ -756,7 +756,7 @@
     "Finapen"
    ],
    "ingredient": "finasteride",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "finasteride-gh-1",
@@ -777,7 +777,7 @@
     "Finasteride GH 1"
    ],
    "ingredient": "finasteride",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "propecia",
@@ -798,7 +798,7 @@
     "Propecia"
    ],
    "ingredient": "finasteride",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "zoladex",
@@ -818,7 +818,7 @@
    "brands": [
     "Zoladex"
    ],
-   "lastVerified": "2026-12-15",
+   "lastVerified": "2026-12-16",
    "ingredient": "goserelin",
    "pin": true,
    "pinUntil": "2027-04-30"
@@ -828,12 +828,12 @@
    "brand": "APO-Isotretinoin 10 mg",
    "strengthLabel": "10 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "28 Mar 2025",
-   "expectedReturn": "25 Dec 2026",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -852,12 +852,12 @@
    "brand": "APO-Isotretinoin 20 mg",
    "strengthLabel": "20 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "11 Jul 2025",
-   "expectedReturn": "25 Dec 2026",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -876,12 +876,12 @@
    "brand": "Isotretinoin Gx 10 mg",
    "strengthLabel": "10 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "27 Jul 2025",
-   "expectedReturn": "22 Feb 2027",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -900,12 +900,12 @@
    "brand": "Isotretinoin Gx 20 mg",
    "strengthLabel": "20 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "08 Jan 2026",
-   "expectedReturn": "26 Feb 2027",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -924,12 +924,12 @@
    "brand": "Isotretinoin Lupin 10 mg",
    "strengthLabel": "10 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "27 May 2025",
-   "expectedReturn": "26 Mar 2027",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -948,12 +948,12 @@
    "brand": "Isotretinoin Lupin 20 mg",
    "strengthLabel": "20 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "05 Nov 2025",
-   "expectedReturn": "26 Mar 2027",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -972,12 +972,12 @@
    "brand": "Isotretinoin-WGR 10 mg",
    "strengthLabel": "10 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "01 Dec 2025",
-   "expectedReturn": "08 Oct 2027",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -996,12 +996,12 @@
    "brand": "Isotretinoin-WGR 20 mg",
    "strengthLabel": "20 mg capsule",
    "category": "adjunct",
-   "status": "shortage",
-   "statusLabel": "Current shortage",
-   "since": "21 Oct 2025",
-   "expectedReturn": "08 Oct 2027",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
+   "since": "\u2014",
+   "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "Automatically pulled from the TGA shortage record.",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
    "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
@@ -1020,14 +1020,14 @@
    "brand": "Oratane",
    "strengthLabel": "5 mg to 40 mg capsules",
    "category": "adjunct",
-   "status": "in_supply",
-   "statusLabel": "No shortage reported to the TGA",
+   "status": "unverified",
+   "statusLabel": "Not yet checked",
    "since": "\u2014",
    "expectedReturn": "\u2014",
    "mechanism": "\u2014",
-   "note": "No shortage or discontinuation notice is listed for this product on the TGA's medicine shortages database. Sponsors must report shortages, so this is a good sign, but it is not a guarantee that your pharmacy has it on the shelf.",
-   "sourceUrl": "https://apps.tga.gov.au/prod/msi/Search/Details/isotretinoin",
-   "sourceLabel": "TGA shortage database (no notice)",
+   "note": "Added to the daily TGA check on 24 Oct 2026; the next refresh fills in the TGA status.",
+   "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/isotretinoin",
+   "sourceLabel": "TGA shortage record",
    "genericName": "Isotretinoin",
    "form": "oral capsule",
    "brands": [
@@ -1055,7 +1055,7 @@
     "Eligard"
    ],
    "ingredient": "leuprorelin",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "lucrin",
@@ -1077,7 +1077,7 @@
     "Eligard"
    ],
    "ingredient": "leuprorelin",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "mirena",
@@ -1098,7 +1098,7 @@
     "Mirena"
    ],
    "ingredient": "levonorgestrel",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "provera",
@@ -1120,7 +1120,7 @@
     "Depo-Provera"
    ],
    "ingredient": "medroxyprogesterone-acetate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "mens-regaine-extra-strength",
@@ -1141,7 +1141,7 @@
     "Men's Regaine Extra Strength"
    ],
    "ingredient": "minoxidil",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "womens-regaine",
@@ -1162,7 +1162,7 @@
     "Women's Regaine"
    ],
    "ingredient": "minoxidil",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "primolut-n",
@@ -1183,7 +1183,7 @@
     "Primolut N"
    ],
    "ingredient": "norethisterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "prometrium",
@@ -1206,7 +1206,7 @@
     "PROGESTERONE-APX"
    ],
    "ingredient": "progesterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "utrogestan",
@@ -1227,21 +1227,21 @@
     "Utrogestan"
    ],
    "ingredient": "progesterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "spironolactone",
    "brand": "Spironolactone",
    "strengthLabel": "25 mg tablets (also higher strengths)",
    "category": "anti-androgen",
-   "status": "in_supply",
+   "status": "unverified",
    "statusLabel": "No shortage reported to the TGA",
    "since": "\u2014",
    "expectedReturn": "\u2014",
    "mechanism": "A Section 19A approval for an overseas product has lapsed",
-   "note": "No shortage or discontinuation notice is listed for this product on the TGA's medicine shortages database. Sponsors must report shortages, so this is a good sign, but it is not a guarantee that your pharmacy has it on the shelf.",
-   "sourceUrl": "https://apps.tga.gov.au/prod/msi/search",
-   "sourceLabel": "TGA shortage database (no notice)",
+   "note": "No current TGA shortage record for spironolactone.",
+   "sourceUrl": "https://www.tga.gov.au/resources/section-19a-approvals/approval-lapsed-spironolactone-tablets-usp-25mg-oxford-pharmaceuticals-usa",
+   "sourceLabel": "TGA Section 19A record",
    "genericName": "Spironolactone",
    "form": "oral tablet",
    "brands": [
@@ -1271,7 +1271,7 @@
     "AndroFeme 1"
    ],
    "ingredient": "testosterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "androforte",
@@ -1292,7 +1292,7 @@
     "AndroForte 5"
    ],
    "ingredient": "testosterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "testavan",
@@ -1313,7 +1313,7 @@
     "Testavan"
    ],
    "ingredient": "testosterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "testogel",
@@ -1334,7 +1334,7 @@
     "Testogel"
    ],
    "ingredient": "testosterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "primoteston-depot",
@@ -1355,7 +1355,7 @@
     "Primoteston Depot"
    ],
    "ingredient": "testosterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "sustanon-250",
@@ -1376,7 +1376,7 @@
     "Sustanon 250"
    ],
    "ingredient": "testosterone",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "gonadron",
@@ -1397,7 +1397,7 @@
     "Gonadron"
    ],
    "ingredient": "testosterone-undecanoate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "reandron",
@@ -1418,7 +1418,7 @@
     "Reandron 1000"
    ],
    "ingredient": "testosterone-undecanoate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "rejunon-1000",
@@ -1439,7 +1439,7 @@
     "Rejunon 1000"
    ],
    "ingredient": "testosterone-undecanoate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "testosterone-advz-1000",
@@ -1449,7 +1449,7 @@
    "status": "shortage",
    "statusLabel": "Current shortage",
    "since": "09 Nov 2026",
-   "expectedReturn": "21 Dec 2026",
+   "expectedReturn": "30 Dec 2026",
    "mechanism": "\u2014",
    "note": "Automatically pulled from the TGA shortage record.",
    "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/testosterone-undecanoate",
@@ -1460,7 +1460,7 @@
     "Testosterone ADVZ 1000"
    ],
    "ingredient": "testosterone-undecanoate",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   },
   {
    "id": "diphereline",
@@ -1481,7 +1481,7 @@
     "Diphereline"
    ],
    "ingredient": "triptorelin",
-   "lastVerified": "2026-12-15"
+   "lastVerified": "2026-12-16"
   }
  ]
 }
