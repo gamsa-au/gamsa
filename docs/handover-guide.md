@@ -1,6 +1,6 @@
 # GAMSA handover guide
 
-Last updated 14 Dec 2026 · Ted South
+Last updated 19 Dec 2026 · Ted South
 
 *This file is the GAMSA handover guide. It is also shown, behind the admin email login, at gamsa.au/admin/guide. To change it, edit this file on GitHub (pencil button): the admin page updates a few minutes later. It is public, like the rest of this repository, so it never holds passwords, keys or private addresses, and its list of accounts is kept behind the admin login only.*
 
@@ -79,7 +79,8 @@ Robots on GitHub check for news that could make a page out of date. They never c
 | When | What the robot checks | What you get |
 | --- | --- | --- |
 | Every day | TGA medicine shortage data for the Supply page, and that this data still matches the medicine pages | A "scraper" issue, only if it fails |
-| Every Sunday (the email comes Monday morning) | Guideline, regulator and news sources, looking for new items that mention a GAMSA medicine or gender care: NHMRC guidelines and puberty suppressant advice, AusPATH standards of care, TGA safety alerts, TGA news, PBS news, Health Department news, Queensland Government statements, the RCH gender service, UK HRA news (PATHWAYS trial), TGA's RSS feeds, and government alert emails sent to updates@gamsa.au | A "watch" issue, "Clinical and policy updates to read", listing each new item with its link |
+| Every day (about 5:30 am Adelaide) | Government alert emails sent to updates@gamsa.au (TGA safety information and health professional updates, PBS news, NHMRC and Health Department updates): any that name a GAMSA medicine or care topic | A **"CLINICAL UPDATE: TGA email – check Finasteride page"** style issue (it names the source and the topic), which GitHub emails, listing the GAMSA pages it may affect. Nothing if nothing is relevant |
+| Every Sunday (the email comes Monday morning) | Guideline, regulator and news sources, looking for new items that mention a GAMSA medicine or gender care: NHMRC guidelines and puberty suppressant advice, AusPATH standards of care, TGA safety alerts, TGA news, PBS news, Health Department news, Queensland Government statements, the RCH gender service, UK HRA news (PATHWAYS trial), TGA's RSS feeds, and government alert emails sent to updates@gamsa.au | A **"CLINICAL UPDATE: ..."** issue (label "watch") listing each new item with its link and the GAMSA pages it may affect |
 | 1st of each month | PBS prices and Safety Net figures (the site updates these by itself), brand premiums and listings, revised product information and consumer leaflets, and broken outside links | "pbs", "pi" and "links" issues, when something changed |
 | 2nd of each month | The whole live site, and whether the daily robots are running | A "monthly" issue with a report |
 | Every Monday | Nothing new: it rolls up the week | The Monday digest email, listing every open issue and failed check |
@@ -92,6 +93,8 @@ Robots on GitHub check for news that could make a page out of date. They never c
 Every run of "Refresh site data" on GitHub (Actions, open a run, Summary) lists each source and how it was read, so you can see at a glance whether the archive route is being used.
 
 **If a source can't be read.** A "watchfail" issue opens that week and the daily run keeps trying; it closes itself when the source reads again. If a source stays unreadable for 21 days, a "watchhand" issue asks a person to open that source's link and look for anything new about hormones, puberty blockers, shortages or gender care, then write "checked" in a comment. It repeats about once a month while the source stays unreadable, and closes itself when the robot can read every source again. If the check itself breaks, a "watchfail" issue says it stopped with an error (that needs a developer, section 7). If the Sunday run is missed, the next daily run does the full check.
+
+**How to tell a real clinical update from the rest (since 19 Dec 2026).** Only an issue whose title starts **CLINICAL UPDATE:** needs clinical reading. It means an item names a GAMSA medicine (for example finasteride, testosterone, oestradiol) or a care topic (puberty blockers, the NHMRC guidelines, AusPATH), and the issue says which gamsa.au pages it may affect. Items that only matched a general word such as "shortage" or "hormone" are routine: they never open an issue, and are listed at the bottom of a clinical issue or on the run's Summary page. The weekly TGA shortage report is routine too, because the Supply page already follows the TGA's shortage database every day. The government's own emails are filed as read in the GAMSA/News label, so the CLINICAL UPDATE issue email is the one to watch for. To change what counts as clinical, or which pages a topic points to, edit `scraper/watch_topics.py` (job 13 has the steps for editing a file on GitHub).
 
 **Who reads the flags after handover:** someone with clinical knowledge, ideally a registered pharmacist, because a flag can mean a change to a dose, a warning or who can get a medicine.
 
@@ -125,7 +128,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 ### Job 4: GAMSA email (10 to 30 minutes a week)
 
 1. Open the GAMSA Gmail, or the Emails screen at gamsa.au/admin. Mail sent to enquiries@ and info@gamsa.au lands in both. **(Checked 12 Dec 2026: Cloudflare Email Routing sends enquiries@gamsa.au to the gamsa-helper Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen. The GAMSA Gmail forwards a copy to Ted's own Gmail. Ted replies from his own Gmail, using "Send mail as enquiries@gamsa.au". At handover, change that forward in the GAMSA Gmail's settings, Forwarding, to the new person, or have them use the GAMSA Gmail directly.)**
-2. Filters in Ted's own Gmail (set up 13 Dec 2026) give all GAMSA mail the "GAMSA" label. Routine mail skips the inbox and is marked read: GAMSA/GitHub (self-closing issues and pull request notices), GAMSA/News (TGA, PBS, Health Update and NHMRC alerts to updates@) and GAMSA/Automatic (DMARC reports, auto-replies, confirmations, VentraIP and Cloudflare marketing). Mail from real people, issues that need a person, held auto-fixes, and security, payment or expiry mail stay in the inbox. The filters match the GAMSA addresses, so the next maintainer can copy them into their own Gmail.
+2. Filters in Ted's own Gmail (set up 13 Dec 2026) give all GAMSA mail the "GAMSA" label. Routine mail skips the inbox and is marked read: GAMSA/GitHub (self-closing issues and pull request notices), GAMSA/News (TGA, PBS, Health Update and NHMRC alerts to updates@) and GAMSA/Automatic (DMARC reports, auto-replies, confirmations, VentraIP and Cloudflare marketing). Mail from real people, issues that need a person, held auto-fixes, and security, payment or expiry mail stay in the inbox. The filter for GitHub mail must let any email whose subject has "CLINICAL UPDATE" through to the inbox (added 19 Dec 2026), so those are never filed as read. The filters match the GAMSA addresses, so the next maintainer can copy them into their own Gmail.
 3. Reply from the GAMSA address with the GAMSA signature.
 4. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
 
@@ -165,7 +168,7 @@ You hear about it in two ways: a "down" issue, which GitHub emails to updates@ga
 
 ### Job 12: clinical and policy news (15 minutes a week)
 
-Each week, read the "watch" issue and follow the four steps under "Who reads the flags after handover" in the section How GAMSA spots clinical updates, above. Email alerts are a second net. They go to updates@gamsa.au, so the robot reads them too:
+Whenever a "CLINICAL UPDATE:" issue email arrives (about 5:30 am Adelaide, on the day after a government alert or Sunday check finds something), follow the four steps under "Who reads the flags after handover" in the section How GAMSA spots clinical updates, above. Email alerts are a second net. They go to updates@gamsa.au, so the robot reads them too:
 
 - Email alerts are set up, all to updates@gamsa.au (confirmed 12 and 13 Dec 2026): TGA's Safety Information, Health professional update and Scheduling update (tga.gov.au/subscribe-updates), NHMRC's Tracker newsletter (nhmrc.gov.au/signup), PBS News (pbs.gov.au/subscribe) and the Health Department's Health Update (health.gov.au, Subscribe to Health Update). To change or stop one, use the manage preferences or unsubscribe link at the bottom of any of its emails. At handover nothing needs moving, because they go to a GAMSA address.
 - If a "watchhand" issue is open, a source can't be read by the robot (usually NHMRC, the TGA or the Health Department blocking it). Open each link in the issue, look for new items about GAMSA medicines or gender care, handle any as above, then write "checked" in a comment. It is about 10 minutes a month.
