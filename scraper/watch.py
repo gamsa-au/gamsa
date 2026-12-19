@@ -68,7 +68,7 @@ SOURCES = [  # (name, url): listing or guideline pages, Australian sources first
 
 # What counts as relevant, and which gamsa.au pages it may affect, is in watch_topics.py (19 Dec 2026): KEYWORDS is everything
 # the robot picks up, CLINICAL is the part that is worth an email (a GAMSA medicine or care topic), the rest is routine.
-from watch_topics import CLINICAL, KEYWORDS, is_clinical, pages_for, topics_in  # noqa: E402
+from watch_topics import CLINICAL, KEYWORDS, ROUTINE_SUBJECT, is_clinical, pages_for, topics_in  # noqa: E402
 
 # Shortage alerts name every medicine in short supply: only GAMSA's own medicines count there, not the word "shortage".
 MEDICINES = CLINICAL
@@ -251,7 +251,7 @@ def short_source(name):
     return name.replace(" alert", "")
 
 
-def hit_lines(body, limit=3):
+def hit_lines(body, limit=12):
     """Up to `limit` short quotes from an email body: the lines that name a GAMSA medicine or care topic."""
     out = []
     for line in str(body or "").splitlines():
@@ -293,7 +293,7 @@ def alert_emails():
             continue
         body = str(m.get("body") or "")
         lines = hit_lines(body)
-        if is_clinical(subject) or lines:
+        if is_clinical(subject) or (lines and not ROUTINE_SUBJECT.search(subject)):
             out.append(Item(sender_name(dom), subject[:300], f"{SITE}/admin?show=mail", lines))
         elif KEYWORDS.search(subject + " " + body[:5000]):
             out.append(Item(sender_name(dom), subject[:300], f"{SITE}/admin?show=mail", ()))
@@ -357,7 +357,9 @@ def clinical_body(clinical, routine, today):
         pg = pages_for(it.text + " " + " ".join(it.detail), it.source)
         if pg and len(clinical) > 1:   # with one item, the "Pages that may need a look" line above already says it
             lines.append(f"  - May affect: {link_pages(pg)}")
-        lines += [f'  - From the email: "{d}"' for d in it.detail]
+        lines += [f'  - From the email: "{d}"' for d in it.detail[:2]]
+        if len(it.detail) > 2:
+            lines.append(f"  - ...and {len(it.detail) - 2} more mentions in the email")
     if len(clinical) > 40:
         lines.append(f"- ...and {len(clinical) - 40} more")
     lines += ["", "**What to do:**", "1. Open each link and read what changed.",

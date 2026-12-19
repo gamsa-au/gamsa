@@ -49,6 +49,10 @@ EXTRA = [
 # Generic words: on their own they make an item ROUTINE (worth a glance, never an email).
 GENERIC = r"puberty|gender|\btrans\b|hormone|shortage|doxycycline|retinoid"
 
+# Emails with these subjects list every medicine in short supply that week. The Supply page already follows the TGA's shortage
+# database every day, so such a report is routine unless its own subject names a GAMSA medicine.
+ROUTINE_SUBJECT = re.compile(r"shortages? information report|medicine shortages report", re.I)
+
 _TOPICS = [(k, label, re.compile(p, re.I), pages) for k, label, p, pages in TOPICS]
 _EXTRA = [(re.compile(p, re.I), pages) for p, pages in EXTRA]
 # Everything GAMSA treats as clinical (shortage alerts name every medicine in short supply, so that feed uses only this).

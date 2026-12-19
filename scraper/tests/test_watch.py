@@ -260,6 +260,8 @@ class Alerts(unittest.TestCase):
             mail(3, "notifications@github.com", "Re: [gamsa-au/gamsa] Make the 3D map load quicker", "finasteride testosterone", auth="spf=none dkim=pass dmarc=pass"),
             mail(4, "info@tga.gov.au", "Finasteride warning", "finasteride", auth="spf=fail dkim=none dmarc=fail"),
             mail(5, "subscription@pbs.gov.au", "PBS subsidy arrangements for nicorandil tablets SSSI", "nicorandil"),
+            mail(6, "info@tgamail.health.gov.au", "Medicine shortages information report for the week commencing Monday, 7 December 2026",
+                 "Medicine shortages report\nprogesterone, CYCLOGEST progesterone 400 mg shortage\nisotretinoin, ISOTRETINOIN LUPIN isotretinoin 10 mg"),
         ]
         class R:
             status_code = 200
@@ -279,9 +281,11 @@ class Alerts(unittest.TestCase):
         with redirect_stdout(out):
             got = watch.alert_emails()
         self.assertIn("WATCH_ACK", out.getvalue())
-        self.assertEqual([(i.source, bool(i.detail)) for i in got], [("TGA email alert", True), ("TGA email alert", False)])
+        # 1 is clinical (finasteride in its text); 2 (nicorandil shortage) and 6 (the weekly shortage report, which names
+        # GAMSA medicines in its text) are routine; 3 is not a government sender, 4 fails the sender check, 5 matches nothing.
+        self.assertEqual([(i.source, bool(i.detail)) for i in got], [("TGA email alert", True), ("TGA email alert", False), ("TGA email alert", False)])
         self.assertIn("finasteride", got[0].detail[0])
-        self.assertEqual(json.loads(watch.ACK_FILE.read_text()), [1, 2, 3, 4, 5])   # all of them are marked, later
+        self.assertEqual(json.loads(watch.ACK_FILE.read_text()), [1, 2, 3, 4, 5, 6])   # all of them are marked, later
 
     def test_nothing_is_marked_reported_until_ack(self):
         with redirect_stdout(io.StringIO()):
@@ -289,7 +293,7 @@ class Alerts(unittest.TestCase):
         self.assertEqual(self.posted, [])
         with redirect_stdout(io.StringIO()):
             watch.ack_alerts()
-        self.assertEqual(self.posted, [{"action": "mailack", "ids": [1, 2, 3, 4, 5]}])
+        self.assertEqual(self.posted, [{"action": "mailack", "ids": [1, 2, 3, 4, 5, 6]}])
         self.assertFalse(watch.ACK_FILE.exists())
 
     def test_a_daily_catchup_run_reports_a_clinical_alert_and_a_routine_one_alone_does_not(self):
