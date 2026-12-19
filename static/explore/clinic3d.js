@@ -1,13 +1,10 @@
-/* Explore GAMSA (/explore): the clinic as a small 3D model (three.js r160, MIT licence, copy in ./three/).
+/* Explore GAMSA (/explore): the clinic as a small 3D model (three.js r160, MIT licence: ./three/three-lib.min.js holds just the parts used here, made by explore/make_three.mjs).
    Cap the capsule guide, a spot for every group of pages, wall boards and things to tap, all from this build's own
    data (/explore/site.js, written by explore.py). The page (explore.js) owns the words, the panel and the buttons;
    this file only draws the model, moves the camera and the guide, and keeps the buttons over their rooms.
    Nothing here is sent anywhere. */
-import * as THREE from './three/three.module.min.js';
-import {OrbitControls} from './three/OrbitControls.js';
-import {RoundedBoxGeometry} from './three/RoundedBoxGeometry.js';
-import {RoomEnvironment} from './three/RoomEnvironment.js';
-import {mergeGeometries} from './three/BufferGeometryUtils.js';
+import * as THREE from './three/three-lib.min.js';
+import {OrbitControls,RoundedBoxGeometry,RoomEnvironment,mergeGeometries} from './three/three-lib.min.js';
 
 /* floor plan, same as the drawing: x 0..12, y 0..10, corridor y 4.3..5.7, entrance on the right (x 12) */
 const RM=[{x0:8,x1:12,y0:5.7,y1:10,cx:10,f:1},{x0:3,x1:6.5,y0:0,y1:4.3,cx:4.75,f:0},{x0:6.5,x1:9.5,y0:0,y1:4.3,cx:8,f:0},{x0:9.5,x1:12,y0:0,y1:4.3,cx:10.75,f:0},{x0:4,x1:8,y0:5.7,y1:10,cx:6,f:1},{x0:0,x1:4,y0:5.7,y1:10,cx:2,f:1},{x0:0,x1:3,y0:0,y1:4.3,cx:1.5,f:0}];
@@ -805,7 +802,7 @@ export function init(GX,world,cv,gl){
   resize();
   faceCam(true);placeGuide();
   if(sel>=0){mode='room';walkTo(sel,true);fly(roomView(sel),true);GX.mode('room');showSpots()}
-  else if(!GX.still){const o=overView();intro={t0:performance.now()+150,dur:1800,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
+  else if(!GX.still){const o=overView();intro={t0:performance.now()+150,dur:1000,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
   bub.classList.toggle('warn',GX.lastKind==='warn');bub.textContent=GX.lastSay||'Hi, I am Cap! Pick a room and I will walk you there.';
   /* get every shader ready before the first picture. Browsers that can (such as Chrome and Edge) build them side by side in the background,
      which is quicker and keeps the page responsive; other browsers draw at once, as before. After 4 seconds the map draws anyway, in case a browser never says it is done. */
