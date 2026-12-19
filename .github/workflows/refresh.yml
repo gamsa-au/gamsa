@@ -58,7 +58,10 @@ jobs:
         continue-on-error: true
         id: costs
         if: env.KIND != 'daily'
-        run: python scraper/costs.py
+        run: |
+          set -o pipefail
+          python scraper/costs.py | tee /tmp/costs.log
+          grep -q COSTS_CHANGED /tmp/costs.log && echo "changed=true" >> "$GITHUB_OUTPUT" || true
 
       - name: Brand premiums, listings and substitution (monthly)
         if: env.KIND != 'daily'
@@ -209,6 +212,24 @@ jobs:
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
               title: "PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
               body: "The monthly PBS check found changes. The figures on the site have updated automatically; read the costs page prose and the affected medicine pages in case the wording needs a human touch.\n\n```\n" + log + "\n```"});
+
+      # Dec 2026: the co-payment and Safety Net amounts change each January. The web pages update themselves
+      # ({{PBS:...}} in content/*.json); one printable still has them typed in, so a person is asked to redo it.
+      - name: Note when the PBS co-payment or Safety Net amounts changed
+        if: steps.costs.outputs.changed == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const log = require("fs").readFileSync("/tmp/costs.log", "utf8").split("\n").filter(l => l.startsWith("Updated:")).join("\n");
+            const body = "The PBS co-payment or Safety Net amounts changed this month. **The website has already updated itself** " +
+              "(gamsa.au/costs and every page that shows them).\n\n" + "```\n" + log + "\n```\n\n" +
+              "**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the amounts typed in " +
+              "(with the words \"2026 figures\"). Open its Word master (GAMSA Drive, GAMSA folder), change the amounts and the year, " +
+              "save as PDF with the same file name, and upload it over the old one in `static/allies/`. Then close this issue.";
+            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
+            if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
+              title: "New PBS co-payment amounts: update the pharmacy visit checklist", labels: ["pbs"], body});
 
       - name: Report broken outside links
         if: steps.links.outputs.broken == 'true'

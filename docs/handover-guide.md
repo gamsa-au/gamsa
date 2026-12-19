@@ -46,8 +46,8 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 | 12 | Clinical and policy news | Claude's Monday check from Ted's Mac | Weekly | Claude |
 | 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Claude builds, checks and uploads; Ted approves clinical wording |
 | 14 | Accept robot updates | Pull request from Dependabot | About monthly | Claude checks; Ted merges |
-| 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files; the database part needs two secrets added) |
-| 16 | New PBS figures | 1 January | Yearly | Claude (hub item D-03) |
+| 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files and the encrypted database) |
+| 16 | New PBS figures | "pbs" issue, about 2 January | Yearly | Robot updates the website; a person redoes one printable |
 | 17 | New admin key and two-factor check | July | Yearly | Ted (hub item D-04) |
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
 | 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted, with Claude's checks |
@@ -236,11 +236,11 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 3. "gamsa-d1-encrypted" (the form database) is made each month too (the backup secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are set; first full run 13 Dec 2026, and again on the GAMSA Cloudflare account on 14 Dec 2026). It opens only with the backup passphrase, which is in the GAMSA vault.
 4. Save both somewhere safe outside GitHub.
 
-### Job 16: new PBS figures each January (1 to 2 hours)
+### Job 16: new PBS figures each January (15 minutes)
 
-1. After the first monthly run in January (about 2 January), check gamsa.au/costs shows the new co-payment and Safety Net figures.
-2. About 31 places on the site still have the old figures typed in. Search GitHub for last year's figures (for example `25.00` and `7.70`) and change each one.
-3. Update the downloadable PDFs: edit the Word masters in the GAMSA folder, save as PDF, and upload them over the old files in `static/clinicians` or `static/allies` with the same file name.
+1. Nothing to do on the website: the monthly robot reads the new co-payment and Safety Net amounts from the PBS (about 2 January) and every page that shows them updates itself.
+2. When the amounts change, GitHub opens an issue labelled `pbs` called "New PBS co-payment amounts". It asks for one thing by hand: the printable pharmacy visit checklist (`static/allies/pharmacy-visit-checklist.pdf`) has the amounts typed in. Edit its Word master in the GAMSA folder (the amounts and the year), save as PDF with the same file name, upload it over the old file in `static/allies`, then close the issue.
+3. Glance at gamsa.au/costs to check the new amounts look right.
 
 ### Job 17: July key change and two-factor check (30 minutes)
 
@@ -326,7 +326,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 | --- | --- | --- |
 | Big releases and the full check | The 25-minute check runs only on Ted's Mac with special tools | Make small changes on GitHub. Try bigger ones on a branch preview. The robot checks run after every change |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
-| January PBS figures | About 31 figures are typed in by hand | **One-off fix now:** make them all draw from the PBS figures file, so January updates itself |
+| January PBS figures | One printable (the pharmacy visit checklist) still has them typed in | Done: the web pages update themselves, and GitHub opens a `pbs` issue asking for that one PDF to be redone |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |
 | 29 printables (PDFs) | Built and branded with tools on Ted's Mac | Edit the Word masters and save as PDF. Consider fewer printables |
 | Diagrams on pages | Drawn by code from definitions in the content files | Numbers can be edited in the file. New diagrams need a developer, or leave them out |
@@ -334,13 +334,13 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 | The hub | Lived in Ted's claude.ai account until 12 Dec 2026 | Now on the site at gamsa.au/admin/hub, behind the Cloudflare sign-in. Its lists are kept in the site's database and edited on the page, so it needs no AI |
 | Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher, and add them to UptimeRobot |
 
-**One-off fixes worth doing before a handover** (suggestions only; nothing has been changed):
+**One-off fixes worth doing before a handover:**
 
-1. Make every PBS figure on the site draw from the PBS figures file.
+1. ~~Make every PBS figure on the site draw from the PBS figures file.~~ Done (Dec 2026).
 2. Check Cloudflare branch previews are on, so changes can be tried safely.
-3. Add the two backup secrets, so the database is backed up monthly.
+3. ~~Add the two backup secrets, so the database is backed up monthly.~~ Done (Dec 2026).
 4. Release or write down the work that exists only on Ted's Mac.
-5. Add a short "which file holds which page" list to the repo's README.
+5. ~~Add a short "which file holds which page" list to the repo's README.~~ Done (Dec 2026).
 6. Name a backup person and give them GitHub, Cloudflare and VentraIP access (hub item HO-1).
 
 ## Guesses to check
