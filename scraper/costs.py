@@ -114,6 +114,10 @@ def main():
 
     print("Updated:" if changed else "No change — figures already current:",
           "; ".join(changed) if changed else ", ".join(f"{k}=${v}" for k, v in found.items()))
+    if changed:
+        # Dec 2026: the web pages fill these amounts in by themselves; the workflow opens a "pbs" issue on this
+        # marker so a person also updates the one printable that has them typed in (see the issue text).
+        print("COSTS_CHANGED")
     return 0
 
 

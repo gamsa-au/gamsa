@@ -16,7 +16,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
 3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
 4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with an emailed one-time code. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
-5. **Site-down alerts** come two ways: the robots' "down" issue (emailed like any issue) and a push alert from the UptimeRobot phone app, a free outside service. UptimeRobot sends no emails.
+5. **Site-down alerts** come as a "down" issue: a robot checks the site every 15 minutes and GitHub emails the issue like any other. (UptimeRobot, an outside service, was dropped in Dec 2026 to save an account.)
 
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
@@ -29,14 +29,14 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
-![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person adds new PBS figures in January, changes the admin key and checks two-factor in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
+![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person redoes one printable with the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 | # | Job | What starts it | How often | Done now by |
 | --- | --- | --- | --- | --- |
 | 1 | Read alert emails | A GitHub issue email | A few a month | Claude reads them daily; Ted closes them |
 | 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide (none in a quiet week) | Weekly | Robot writes it; Claude reads it |
 | 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Claude sorts and drafts; Ted approves and sends |
 | 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Claude sorts and drafts in Gmail; Ted sends |
-| 5 | Site is down | UptimeRobot phone alert or "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
+| 5 | Site is down | "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
 | 6 | Shortage data stopped updating | "scraper" issue | A few times a year, usually the TGA site being down | Claude re-runs or fixes |
 | 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Claude fixes |
 | 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Claude drafts wording; Ted checks |
@@ -46,9 +46,9 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 | 12 | Clinical and policy news | Claude's Monday check from Ted's Mac | Weekly | Claude |
 | 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Claude builds, checks and uploads; Ted approves clinical wording |
 | 14 | Accept robot updates | Pull request from Dependabot | About monthly | Claude checks; Ted merges |
-| 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files; the database part needs two secrets added) |
-| 16 | New PBS figures | 1 January | Yearly | Claude (hub item D-03) |
-| 17 | New admin key and two-factor check | July | Yearly | Ted (hub item D-04) |
+| 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files and the encrypted database) |
+| 16 | New PBS figures | "pbs" issue, about 2 January | Yearly | Robot updates the website; a person redoes one printable |
+| 17 | Two-factor check | July | Yearly | Ted (hub item D-04) |
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
 | 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted, with Claude's checks |
 | 20 | Keep the hub up to date | Any of the above | Weekly | Claude (moving onto gamsa.au, see section 4) |
@@ -134,7 +134,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ### Job 5: site is down (15 minutes)
 
-You hear about it in two ways: a "down" issue, which GitHub emails to updates@gamsa.au, or a push alert from the UptimeRobot phone app (it sends no emails).
+You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. The robot checks the site every 15 minutes, and the issue closes itself once the site is back.
 
 1. Open gamsa.au on your phone using mobile data. If it loads, it was a short blip.
 2. Look at [cloudflarestatus.com](https://www.cloudflarestatus.com) for a Cloudflare outage. If there is one, wait.
@@ -236,26 +236,30 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 3. "gamsa-d1-encrypted" (the form database) is made each month too (the backup secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are set; first full run 13 Dec 2026, and again on the GAMSA Cloudflare account on 14 Dec 2026). It opens only with the backup passphrase, which is in the GAMSA vault.
 4. Save both somewhere safe outside GitHub.
 
-### Job 16: new PBS figures each January (1 to 2 hours)
+### Job 16: new PBS figures each January (15 minutes)
 
-1. After the first monthly run in January (about 2 January), check gamsa.au/costs shows the new co-payment and Safety Net figures.
-2. About 31 places on the site still have the old figures typed in. Search GitHub for last year's figures (for example `25.00` and `7.70`) and change each one.
-3. Update the downloadable PDFs: edit the Word masters in the GAMSA folder, save as PDF, and upload them over the old files in `static/clinicians` or `static/allies` with the same file name.
+1. Nothing to do on the website: the monthly robot reads the new co-payment and Safety Net amounts from the PBS (about 2 January) and every page that shows them updates itself.
+2. When the amounts change, GitHub opens an issue labelled `pbs` called "New PBS co-payment amounts". It asks for one thing by hand: the printable pharmacy visit checklist (`static/allies/pharmacy-visit-checklist.pdf`) has the amounts typed in. Edit its Word master in the GAMSA folder (the amounts and the year), save as PDF with the same file name, upload it over the old file in `static/allies`, then close the issue.
+3. Glance at gamsa.au/costs to check the new amounts look right.
 
-### Job 17: July key change and two-factor check (30 minutes)
+### Job 17: July two-factor check (10 minutes)
+
+Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and Bitwarden. Any new recovery codes go in the GAMSA vault.
+
+**Changing the admin key: only at a handover, or if it may have leaked** (no longer yearly, Dec 2026)
 
 1. In the GAMSA vault, open "GAMSA admin token (ADMIN\_TOKEN)", generate a new password (length 40) and save it. This is ADMIN\_TOKEN, which the robots use to read the form database (people sign in with Cloudflare instead).
 2. Cloudflare, Workers & Pages, gamsa, Settings, Variables and Secrets: replace `ADMIN_TOKEN`.
 3. GitHub, the repo, Settings, Secrets and variables, Actions: replace `ADMIN_TOKEN` with the same key.
 4. Run Actions, Refresh site data, Run workflow. It goes red if the two keys differ. **Cloudflare only uses a new secret from its next deploy, so before running that check, save any small change on GitHub (for example a changes.json line) and wait about 5 minutes.**
-5. Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and UptimeRobot. Any new recovery codes go in the GAMSA vault.
 
 ### Job 18: renew the domain (10 minutes)
 
-1. Sign in to VentraIP and find gamsa.au.
+1. Sign in to VentraIP and find gamsa.au. GAMSA has its own VentraIP account on the GAMSA Gmail (since 19 Dec 2026): the password is in the GAMSA vault, and the sign-in code is emailed to the GAMSA Gmail.
 2. Auto-renew is on (checked 12 Dec 2026). It expires about 25 Sep 2027. VentraIP invoices 14 days before and charges the credit card saved in the account. If no card is saved, it only emails, and the site goes offline if nobody pays.
-3. Check a current credit card is saved in VentraIP, and watch for the invoice email in early September. **\[check the card\]**
+3. Check a current credit card is saved in VentraIP, and watch for the invoice email in early September. **\[check the card: none was saved when the GAMSA account was made\]**
 4. gamsa.au's name servers (set at VentraIP) point to Cloudflare, which runs the site's DNS since 14 Dec 2026. Leave them alone unless the site is being moved.
+5. The VentraIP account's contact details (name, address and mobile) are the current keeper's own, because VentraIP needs a person's details. At a handover, the new keeper changes them to their own (VentraIP, My Profile) and adds their own card.
 
 ### Job 19: yearly clinical review (several days)
 
@@ -324,23 +328,23 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 
 | Hard part | Why | Simpler way |
 | --- | --- | --- |
-| Big releases and the full check | The 25-minute check runs only on Ted's Mac with special tools | Make small changes on GitHub. Try bigger ones on a branch preview. The robot checks run after every change |
+| Big releases and the full check | The 25-minute full check used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
-| January PBS figures | About 31 figures are typed in by hand | **One-off fix now:** make them all draw from the PBS figures file, so January updates itself |
+| January PBS figures | One printable (the pharmacy visit checklist) still has them typed in | Done: the web pages update themselves, and GitHub opens a `pbs` issue asking for that one PDF to be redone |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |
 | 29 printables (PDFs) | Built and branded with tools on Ted's Mac | Edit the Word masters and save as PDF. Consider fewer printables |
 | Diagrams on pages | Drawn by code from definitions in the content files | Numbers can be edited in the file. New diagrams need a developer, or leave them out |
 | Clinical and policy news watch | Runs only from Ted's Mac | Email alerts from TGA, PBS and NHMRC (job 12) |
 | The hub | Lived in Ted's claude.ai account until 12 Dec 2026 | Now on the site at gamsa.au/admin/hub, behind the Cloudflare sign-in. Its lists are kept in the site's database and edited on the page, so it needs no AI |
-| Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher, and add them to UptimeRobot |
+| Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher |
 
-**One-off fixes worth doing before a handover** (suggestions only; nothing has been changed):
+**One-off fixes worth doing before a handover:**
 
-1. Make every PBS figure on the site draw from the PBS figures file.
+1. ~~Make every PBS figure on the site draw from the PBS figures file.~~ Done (Dec 2026).
 2. Check Cloudflare branch previews are on, so changes can be tried safely.
-3. Add the two backup secrets, so the database is backed up monthly.
+3. ~~Add the two backup secrets, so the database is backed up monthly.~~ Done (Dec 2026).
 4. Release or write down the work that exists only on Ted's Mac.
-5. Add a short "which file holds which page" list to the repo's README.
+5. ~~Add a short "which file holds which page" list to the repo's README.~~ Done (Dec 2026).
 6. Name a backup person and give them GitHub, Cloudflare and VentraIP access (hub item HO-1).
 
 ## Guesses to check

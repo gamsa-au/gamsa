@@ -1,0 +1,60 @@
+name: Full site check
+
+# Dec 2026 (Ted: move what is only on his Mac). The full local check, tools/site_check.py, used to run only on
+# Ted's Mac. It now runs on GitHub too, so nobody needs that Mac:
+#   - on every pull request that changes the site, before anyone merges it, and
+#   - by hand: Actions > Full site check > Run workflow.
+# It builds the site and runs every local check: data guard, build, links in the content, references, Easy Read
+# guides in step, behaviour tests, accessibility (axe) on every page in light and dark, phones and iPads, and the
+# extra checks (search, downloads, PDFs, wording, page weight, keyboard use, print, Safari and Firefox engines).
+# It only reads the repo: no secrets, nothing committed, no live-site calls. The PASS/FAIL list is on the run's
+# summary page; a failing check turns the run (and the pull request's check) red. About 25 minutes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "content/**"
+      - "data/manual.json"
+      - "template.html"
+      - "build.py"
+      - "figures.py"
+      - "levels.py"
+      - "easy_sync.py"
+      - "explore_page.py"
+      - "explore/**"
+      - "static/**"
+      - "site-config.json"
+      - "tools/**"
+      - ".github/workflows/full-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install requests beautifulsoup4 rjsmin rcssmin playwright pymupdf pillow
+      - run: python -m playwright install --with-deps chromium webkit firefox
+      - name: Run the full check
+        run: |
+          set -o pipefail
+          python tools/site_check.py 2>&1 | tee /tmp/check.log
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Full site check"
+            echo
+            grep -E '^(PASS|FAIL|SKIP|NOTE) ' /tmp/check.log | sed 's/^/- /' || echo "- The check did not start; open the log above."
+            echo
+            tail -1 /tmp/check.log
+          } >> "$GITHUB_STEP_SUMMARY"
