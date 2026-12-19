@@ -25,6 +25,7 @@ on:
       - "static/**"
       - "site-config.json"
       - "tools/**"
+      - ".github/workflows/full-check.yml"
 
 permissions:
   contents: read
