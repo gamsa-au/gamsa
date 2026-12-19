@@ -218,3 +218,12 @@ header nav a.exit{display:inline-flex;align-items:center;gap:.35rem}
 @media (orientation:landscape) and (max-height:520px){.world{aspect-ratio:auto;height:max(250px,calc(100svh - 1.5rem))}.pin{font-size:.75rem}.pin .in{min-height:30px;padding:.1rem .55rem .1rem .15rem}.pin .t{max-width:none;white-space:nowrap}.pin .n{width:1.4rem;height:1.4rem}.pin .n svg{width:.85rem;height:.85rem}.world>#motion{top:auto;right:auto;left:8px;bottom:8px}.bubble{max-width:12rem;font-size:.8125rem}}
 /* big screens: a bigger map, never taller than the screen */
 @media (min-width:1600px){main,footer{max-width:1520px}.game{grid-template-columns:minmax(0,1fr) 360px}.world{max-height:calc(100svh - 6rem)}}
+
+/* review fixes, 19 Dec 2026 */
+/* stamps: say what they count */
+.stamps .sn{margin-left:.35rem;font-size:.875rem;color:var(--muted)}
+/* the welcome box's Show me around button: for laptops, where the one under the map can sit below the screen; on narrower screens the box is under that button anyway */
+#pbody .tour{margin-top:.9rem}
+@media (max-width:900px){#pbody .tour{display:none}}
+/* room buttons on phones: a 44 px tall tap area round each pill, without making the pills themselves bigger */
+@media (max-width:640px),(orientation:landscape) and (max-height:520px){.pin .in::before{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:44px;margin-top:-22px}}

@@ -550,7 +550,10 @@ export function init(GX,world,cv,gl){
   for(const x of[-1.9,13.9])for(const y of[-1.9,11.9]){OVR.push(V(x,y,0));OVR.push(V(x,y,-.9))}
   for(const x of[1,11])for(const y of[1,9])OVR.push(V(x,y,-1.6));
   for(const x of[-.2,12.2])OVR.push(V(x,-.2,WH+.1));OVR.push(V(-.2,10.2,WH+.1));
-  const OVRP=OVR.concat([V(2,-.2,WH+4.5),V(10,-.2,WH+4.5)]);/* phones: room above the back wall for the name pills */
+  /* phones: the building and a strip of grass round it (not the whole island), so the rooms are bigger and the name pills less crowded,
+     plus room above the back wall for those pills */
+  const OVRP=[V(2,-.2,WH+4.5),V(10,-.2,WH+4.5)];for(const x of[-.7,12.7])for(const y of[-.7,10.7])OVRP.push(V(x,y,0));
+  for(const x of[-.2,12.2])OVRP.push(V(x,-.2,WH+.1));OVRP.push(V(-.2,10.2,WH+.1));
   const roomPts=i=>{const r=RM[i],m=W<640?1.2:.8,o=[];for(const x of[r.x0-m,r.x1+m])for(const y of[r.y0-m,r.y1+(r.f?m*.35:m)])for(const z of[0,r.f?1.8:WH])o.push(V(x,y,z));return o};
   const tmp=new THREE.PerspectiveCamera(),pv=new THREE.Vector3(),rt=new THREE.Vector3(),up=new THREE.Vector3(),dir=new THREE.Vector3();
   function fit(pts,az,pol,margin){
@@ -572,7 +575,7 @@ export function init(GX,world,cv,gl){
     const az=controls.getAzimuthalAngle(),pol=controls.getPolarAngle();
     if(instant||GX.still){tw=null;controls.enabled=true;controls.target.copy(v.t);camera.position.copy(v.t).addScaledVector(dir.setFromSphericalCoords(1,pol,az),v.d);controls.update();invalidate();return}
     tw={t0:performance.now(),dur:1150,ft:controls.target.clone(),tt:v.t,fd:camera.position.distanceTo(controls.target),td:v.d};controls.enabled=false;invalidate()}
-  const overView=()=>{const ph=W<640||H<420;/* phones, and phones turned sideways (short map): keep room above the back wall for the name pills */return fit(ph?OVRP:OVR,controls.getAzimuthalAngle(),controls.getPolarAngle(),ph?[.98,.96]:[.93,.88])};
+  const overView=()=>{const ph=W<640||H<420;/* phones, and phones turned sideways (short map): keep room above the back wall for the name pills */return fit(ph?OVRP:OVR,controls.getAzimuthalAngle(),controls.getPolarAngle(),ph?[.95,.96]:[.93,.88])};
   const roomView=i=>fit(roomPts(i),controls.getAzimuthalAngle(),controls.getPolarAngle(),[.95,.9]);
 
   /* ---------- the guide's walk (same route rules as the drawing) ---------- */
@@ -803,7 +806,7 @@ export function init(GX,world,cv,gl){
   faceCam(true);placeGuide();
   if(sel>=0){mode='room';walkTo(sel,true);fly(roomView(sel),true);GX.mode('room');showSpots()}
   else if(!GX.still){const o=overView();intro={t0:performance.now()+150,dur:1000,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
-  bub.classList.toggle('warn',GX.lastKind==='warn');bub.textContent=GX.lastSay||'Hi, I am Cap! Pick a room and I will walk you there.';
+  bub.classList.toggle('warn',GX.lastKind==='warn');bub.textContent=GX.lastSay||'';/* no opening line: the welcome box beside the map already says it */
   /* get every shader ready before the first picture. Browsers that can (such as Chrome and Edge) build them side by side in the background,
      which is quicker and keeps the page responsive; other browsers draw at once, as before. After 4 seconds the map draws anyway, in case a browser never says it is done. */
   {const go=()=>{if(!warm)return;warm=false;RB.clear();invalidate()};setTimeout(go,4000);
