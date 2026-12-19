@@ -83,7 +83,8 @@ python3 tools/site_check.py
 ```
 
 `site_check.py` runs the local checks (build, links, accessibility, phones). Some parts need extra tools
-(Playwright browsers, PyMuPDF) and skip themselves when those are missing; the GitHub checks cover them after a push.
+(Playwright browsers, PyMuPDF) and skip themselves when those are missing. The same check runs on GitHub for every
+pull request that changes the site, or by hand from Actions > Full site check (`full-check.yml`), so no particular computer is needed.
 
 ## Hosting
 
@@ -137,6 +138,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `on-time-gate.yml` | called by the others | Stops a late GitHub-timer run when gamsa-helper already started that job |
 | `preview.yml` | push to a `preview-` branch | Posts the test copy's link |
 | `autofix.yml` | pull request from an `autofix-` branch | The auto-fix lane for non-clinical fixes |
+| `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, about 25 minutes) on a GitHub machine |
 
 GitHub emails the people watching the repo about every new issue.
 

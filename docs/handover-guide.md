@@ -324,7 +324,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 
 | Hard part | Why | Simpler way |
 | --- | --- | --- |
-| Big releases and the full check | The 25-minute check runs only on Ted's Mac with special tools | Make small changes on GitHub. Try bigger ones on a branch preview. The robot checks run after every change |
+| Big releases and the full check | The 25-minute full check used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
 | January PBS figures | One printable (the pharmacy visit checklist) still has them typed in | Done: the web pages update themselves, and GitHub opens a `pbs` issue asking for that one PDF to be redone |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |
