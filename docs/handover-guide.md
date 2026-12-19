@@ -255,10 +255,11 @@ Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and
 
 ### Job 18: renew the domain (10 minutes)
 
-1. Sign in to VentraIP and find gamsa.au.
+1. Sign in to VentraIP and find gamsa.au. GAMSA has its own VentraIP account on the GAMSA Gmail (since 19 Dec 2026): the password is in the GAMSA vault, and the sign-in code is emailed to the GAMSA Gmail.
 2. Auto-renew is on (checked 12 Dec 2026). It expires about 25 Sep 2027. VentraIP invoices 14 days before and charges the credit card saved in the account. If no card is saved, it only emails, and the site goes offline if nobody pays.
-3. Check a current credit card is saved in VentraIP, and watch for the invoice email in early September. **\[check the card\]**
+3. Check a current credit card is saved in VentraIP, and watch for the invoice email in early September. **\[check the card: none was saved when the GAMSA account was made\]**
 4. gamsa.au's name servers (set at VentraIP) point to Cloudflare, which runs the site's DNS since 14 Dec 2026. Leave them alone unless the site is being moved.
+5. The VentraIP account's contact details (name, address and mobile) are the current keeper's own, because VentraIP needs a person's details. At a handover, the new keeper changes them to their own (VentraIP, My Profile) and adds their own card.
 
 ### Job 19: yearly clinical review (several days)
 
