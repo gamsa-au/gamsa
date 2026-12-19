@@ -26,7 +26,10 @@ const mix=(a,b,t)=>'#'+tc.set(a).lerp(tc2.set(b),t).getHexString();
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const rnd=rng(11);
 
-function rbox(w,h,d,r,seg){r=Math.min(r,w/2-.002,h/2-.002,d/2-.002);return r>.004?new RoundedBoxGeometry(w,h,d,seg,r):new THREE.BoxGeometry(w,h,d)}
+/* the same rounded box size comes up again and again: build each size once and copy it after that (quicker start, above all on phones) */
+const RB=new Map();
+function rbox(w,h,d,r,seg){r=Math.min(r,w/2-.002,h/2-.002,d/2-.002);if(r<=.004)return new THREE.BoxGeometry(w,h,d);
+  const k=w+','+h+','+d+','+r+','+seg;let g=RB.get(k);if(!g)RB.set(k,g=new RoundedBoxGeometry(w,h,d,seg,r));return new THREE.BufferGeometry().copy(g)}
 
 /* a "kit" gathers many small parts and merges them into one mesh per material (vertex colours) */
 class Kit{
@@ -668,8 +671,8 @@ export function init(GX,world,cv,gl){
   cv.addEventListener('pointerleave',()=>{setHover(-1);setObjHover(null)});
 
   /* ---------- render on demand ---------- */
-  let raf=0,lastT=0,onscreen=true,shown=!document.hidden,needShadow=true,ready=false;
-  function invalidate(){if(!raf&&!GX.dead)raf=requestAnimationFrame(frame)}
+  let raf=0,lastT=0,onscreen=true,shown=!document.hidden,needShadow=true,ready=false,warm=true;
+  function invalidate(){if(!raf&&!GX.dead&&!warm)raf=requestAnimationFrame(frame)}
   function lifts(dt){let busy=false;const k=GX.still?1:1-Math.exp(-dt*12);
     rooms.forEach((r,i)=>{const tl=(i===sel?.04:0)+(i===hov?.05:0),tg=i===sel?.55:i===hov?.2:0;
       r.lift+=(tl-r.lift)*k;r.glow+=(tg-r.glow)*k;if(Math.abs(tl-r.lift)<1e-4)r.lift=tl;else busy=true;if(Math.abs(tg-r.glow)<1e-3)r.glow=tg;else busy=true;
@@ -699,7 +702,7 @@ export function init(GX,world,cv,gl){
     if(!GX.still&&onscreen&&shown){ambient(now/1000,dt);busy=true}
     if(needShadow){renderer.shadowMap.needsUpdate=true;needShadow=false}
     renderer.render(scene,camera);placeLabels();placeSpots();
-    if(!ready){ready=true;world.classList.add('ready')}
+    if(!ready){ready=true;world.classList.add('ready');if(intro)intro.t0=performance.now()+150}/* the swoop starts once the map is on screen, so it never jumps */
     if(busy){if(!raf)raf=requestAnimationFrame(frame)}else lastT=0}/* the controls' change event may already have asked for the next frame: never ask twice, or frames double each tick */
 
   /* clouds */
@@ -802,9 +805,12 @@ export function init(GX,world,cv,gl){
   resize();
   faceCam(true);placeGuide();
   if(sel>=0){mode='room';walkTo(sel,true);fly(roomView(sel),true);GX.mode('room');showSpots()}
-  else if(!GX.still){const o=overView();intro={t0:performance.now()+250,dur:2600,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
+  else if(!GX.still){const o=overView();intro={t0:performance.now()+150,dur:1800,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
   bub.classList.toggle('warn',GX.lastKind==='warn');bub.textContent=GX.lastSay||'Hi, I am Cap! Pick a room and I will walk you there.';
-  invalidate();
+  /* get every shader ready before the first picture. Browsers that can (such as Chrome and Edge) build them side by side in the background,
+     which is quicker and keeps the page responsive; other browsers draw at once, as before. After 4 seconds the map draws anyway, in case a browser never says it is done. */
+  {const go=()=>{if(!warm)return;warm=false;RB.clear();invalidate()};setTimeout(go,4000);
+    if(renderer.extensions.has('KHR_parallel_shader_compile'))try{renderer.compileAsync(scene,camera).then(go,go)}catch(e){go()}else go()}
 
   const api={
     select(i,instant){if(intro){intro=null;controls.enabled=true}sel=i;mode='room';GX.mode('room');fly(roomView(i),instant);walkTo(i,instant);showSpots();invalidate()},
