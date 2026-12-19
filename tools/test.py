@@ -3,7 +3,7 @@ CHROME=os.environ.get("CHROME") or None
 _ax=_pl.Path("node_modules/axe-core/axe.min.js")
 AXE=_ax.read_text() if _ax.exists() else ""
 from playwright.sync_api import sync_playwright
-import pathlib, json
+import pathlib, json, re
 url="file://"+str(pathlib.Path("preview.html").resolve())
 B=CHROME
 ROUTES=["#/","#/supply","#/medicines","#/med/spironolactone","#/med/testosterone-undecanoate",
@@ -28,9 +28,12 @@ with sync_playwright() as pw:
     m=b.new_context(viewport={"width":390,"height":844},device_scale_factor=2,
                     is_mobile=True,has_touch=True,
                     user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+    # Dec 2026: the preview is a file:// page, so outside services (Turnstile, the analytics beacon) refuse it on GitHub
+    # with a 400 that reads as a page error. Cut them off, as the cloud sandbox does, so every machine tests the same page.
+    OFFLINE=re.compile(r"^https?://"); m.route(OFFLINE, lambda r: r.abort("connectionfailed"))
     pg=m.new_page(); errs=[]
     pg.on("pageerror", lambda e: errs.append("mobile: "+str(e)))
-    pg.on("console", lambda c: errs.append("mobile console: "+c.text) if (c.type=="error" and "TUNNEL" not in c.text) else None)
+    pg.on("console", lambda c: errs.append("mobile console: "+c.text) if (c.type=="error" and "TUNNEL" not in c.text and "ERR_CONNECTION_FAILED" not in c.text) else None)
     pg.goto(url); pg.wait_for_timeout(900)
 
     # pill visible + tap target size
@@ -119,9 +122,10 @@ with sync_playwright() as pw:
 
     # ---------- ALL ROUTES, DESKTOP + MOBILE ----------
     d=b.new_context(viewport={"width":1280,"height":900})
+    d.route(OFFLINE, lambda r: r.abort("connectionfailed"))
     dp=d.new_page()
     dp.on("pageerror", lambda e: errs.append("desktop: "+str(e)))
-    dp.on("console", lambda c: errs.append("desktop console: "+c.text) if (c.type=="error" and "TUNNEL" not in c.text) else None)
+    dp.on("console", lambda c: errs.append("desktop console: "+c.text) if (c.type=="error" and "TUNNEL" not in c.text and "ERR_CONNECTION_FAILED" not in c.text) else None)
     for r in ROUTES:
         for page,label,w in ((dp,"desktop",1280),(pg,"mobile",390)):
             page.goto(url+r); page.wait_for_timeout(500)
