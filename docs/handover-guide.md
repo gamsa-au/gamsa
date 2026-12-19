@@ -16,7 +16,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
 3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
 4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with an emailed one-time code. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
-5. **Site-down alerts** come two ways: the robots' "down" issue (emailed like any issue) and a push alert from the UptimeRobot phone app, a free outside service. UptimeRobot sends no emails.
+5. **Site-down alerts** come as a "down" issue: a robot checks the site every 15 minutes and GitHub emails the issue like any other. (UptimeRobot, an outside service, was dropped in Dec 2026 to save an account.)
 
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
@@ -29,14 +29,14 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
-![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person adds new PBS figures in January, changes the admin key and checks two-factor in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
+![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person redoes one printable with the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 | # | Job | What starts it | How often | Done now by |
 | --- | --- | --- | --- | --- |
 | 1 | Read alert emails | A GitHub issue email | A few a month | Claude reads them daily; Ted closes them |
 | 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide (none in a quiet week) | Weekly | Robot writes it; Claude reads it |
 | 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Claude sorts and drafts; Ted approves and sends |
 | 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Claude sorts and drafts in Gmail; Ted sends |
-| 5 | Site is down | UptimeRobot phone alert or "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
+| 5 | Site is down | "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
 | 6 | Shortage data stopped updating | "scraper" issue | A few times a year, usually the TGA site being down | Claude re-runs or fixes |
 | 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Claude fixes |
 | 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Claude drafts wording; Ted checks |
@@ -48,7 +48,7 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 | 14 | Accept robot updates | Pull request from Dependabot | About monthly | Claude checks; Ted merges |
 | 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files and the encrypted database) |
 | 16 | New PBS figures | "pbs" issue, about 2 January | Yearly | Robot updates the website; a person redoes one printable |
-| 17 | New admin key and two-factor check | July | Yearly | Ted (hub item D-04) |
+| 17 | Two-factor check | July | Yearly | Ted (hub item D-04) |
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
 | 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted, with Claude's checks |
 | 20 | Keep the hub up to date | Any of the above | Weekly | Claude (moving onto gamsa.au, see section 4) |
@@ -134,7 +134,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ### Job 5: site is down (15 minutes)
 
-You hear about it in two ways: a "down" issue, which GitHub emails to updates@gamsa.au, or a push alert from the UptimeRobot phone app (it sends no emails).
+You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. The robot checks the site every 15 minutes, and the issue closes itself once the site is back.
 
 1. Open gamsa.au on your phone using mobile data. If it loads, it was a short blip.
 2. Look at [cloudflarestatus.com](https://www.cloudflarestatus.com) for a Cloudflare outage. If there is one, wait.
@@ -242,13 +242,16 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 2. When the amounts change, GitHub opens an issue labelled `pbs` called "New PBS co-payment amounts". It asks for one thing by hand: the printable pharmacy visit checklist (`static/allies/pharmacy-visit-checklist.pdf`) has the amounts typed in. Edit its Word master in the GAMSA folder (the amounts and the year), save as PDF with the same file name, upload it over the old file in `static/allies`, then close the issue.
 3. Glance at gamsa.au/costs to check the new amounts look right.
 
-### Job 17: July key change and two-factor check (30 minutes)
+### Job 17: July two-factor check (10 minutes)
+
+Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and Bitwarden. Any new recovery codes go in the GAMSA vault.
+
+**Changing the admin key: only at a handover, or if it may have leaked** (no longer yearly, Dec 2026)
 
 1. In the GAMSA vault, open "GAMSA admin token (ADMIN\_TOKEN)", generate a new password (length 40) and save it. This is ADMIN\_TOKEN, which the robots use to read the form database (people sign in with Cloudflare instead).
 2. Cloudflare, Workers & Pages, gamsa, Settings, Variables and Secrets: replace `ADMIN_TOKEN`.
 3. GitHub, the repo, Settings, Secrets and variables, Actions: replace `ADMIN_TOKEN` with the same key.
 4. Run Actions, Refresh site data, Run workflow. It goes red if the two keys differ. **Cloudflare only uses a new secret from its next deploy, so before running that check, save any small change on GitHub (for example a changes.json line) and wait about 5 minutes.**
-5. Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and UptimeRobot. Any new recovery codes go in the GAMSA vault.
 
 ### Job 18: renew the domain (10 minutes)
 
@@ -332,7 +335,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 | Diagrams on pages | Drawn by code from definitions in the content files | Numbers can be edited in the file. New diagrams need a developer, or leave them out |
 | Clinical and policy news watch | Runs only from Ted's Mac | Email alerts from TGA, PBS and NHMRC (job 12) |
 | The hub | Lived in Ted's claude.ai account until 12 Dec 2026 | Now on the site at gamsa.au/admin/hub, behind the Cloudflare sign-in. Its lists are kept in the site's database and edited on the page, so it needs no AI |
-| Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher, and add them to UptimeRobot |
+| Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher |
 
 **One-off fixes worth doing before a handover:**
 
