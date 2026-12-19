@@ -97,6 +97,7 @@ def build(g):
     pages = []
     for u in g["urls"]:
         t, d = _page(D, u); r, s = place(u)
+        if u == "/": t = "Home page"   # its own heading is the long site name, which reads oddly in the room list and search
         pages.append({"u": u, "t": t, "d": d, "r": r, "s": s})
     rows = meds["medicines"]; GEN = str(meds.get("generatedAt", ""))
     # each medicine's supply word, as its own page shows it (build.py _hd_med)
@@ -172,10 +173,10 @@ def build(g):
         raise SystemExit("FAIL: the 3D map (static/explore/clinic3d.js) uses three.js parts missing from static/explore/three/three-lib.min.js: "
                          + ", ".join(sorted(need - have)) + ". Remake it: see the note at the top of explore/make_three.mjs")
     # the page itself
-    title = g["full_title"]("Explore the site in 3D")
+    title = g["full_title"]("Explore this site in 3D")
     desc = g["where_desc"]("A 3D map of this website, with every page in a room: medicines, supply, costs and guides.")
     path = "/explore"
-    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore the site in 3D",
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore this site in 3D",
               "url": g["SITE"] + path, "description": desc, "inLanguage": "en-AU", "publisher": g["ORG"]}
     v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
     top = g["head"](title, desc, path, g["ld"](schema)).replace("__ROUTING__", "")
