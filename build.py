@@ -128,11 +128,15 @@ content["changes"] = [e for e in _changes() if NEW_PAGES or not set(e["pages"]) 
 try: content["about"] = json.loads((R/"content/about.json").read_text())
 except (FileNotFoundError, ValueError): pass
 # B-20 (24 Oct 2026): "Sources and copyright" on the Disclaimer page, added here unless the page already has that section.
-# No licence is named yet (Ted to choose). The footer line "© 2026 GAMSA" links to this section ({{COPYRIGHT_SEC}}).
+# Licence (Ted, 19 Dec 2026): GAMSA's own words, pictures and printables are CC BY-NC-SA 4.0. The footer line
+# "© 2026 GAMSA. Text and printables CC BY-NC-SA 4.0" links to this section ({{COPYRIGHT_SEC}}). The PDFs still print
+# "All rights reserved" until each is next redone; the first paragraph below says the licence covers them too.
 _disc = content["disclaimer"]["sections"]
 if not any(s.get("h") == "Sources and copyright" for s in _disc):
     _disc.append({"h": "Sources and copyright", "body": [
-        "The words, pictures and figures on this site are © 2026 GAMSA, unless a page says otherwise. All rights reserved.",
+        "The words, pictures and printables on this site are © 2026 GAMSA, unless a page says otherwise. They are shared under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). This means you may copy, share and adapt them for non-commercial use, as long as you credit GAMSA (gamsa.au), say what you changed, and share your version under the same licence. This also covers printables that still say \"All rights reserved\".",
+        "Clinics, pharmacies and community services may also print, hand out and adapt GAMSA's printables for the people they care for, even if they charge for that care, as long as they do not sell the printables themselves.",
+        "The licence covers only GAMSA's own material. It does not cover the medicine companies' documents, TGA or PBS information, anything quoted from other organisations, the Aboriginal and Torres Strait Islander flags or the fonts. These belong to their owners, as set out below.",
         "The Product Information (PI) and Consumer Medicine Information (CMI) for each medicine belong to the company that supplies that medicine in Australia (the sponsor). This site does not copy them: it puts what they say into plain words, and each medicine page links to the full documents.",
         "Supply status comes from the Therapeutic Goods Administration (TGA). Prices and PBS listings come from the Pharmaceutical Benefits Scheme (PBS) Schedule, www.pbs.gov.au; that material is © Commonwealth of Australia, reproduced with permission of the Department of Health, Disability and Ageing, and is not GAMSA's own: it is shown unaltered, marked \"PBS information\", with the date it was extracted. The PBS Schedule in force on the day governs. Each page names its sources, with the date they were checked, and links to them.",
         "To ask about using something from this site, [send feedback](#/feedback)."]})
