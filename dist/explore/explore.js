@@ -103,7 +103,7 @@ let bt=0;function banner(i){const b=document.getElementById('banner');if(!b||GX.
 /* stamps (kept only in this browser tab) */
 let got=new Set();try{got=new Set(JSON.parse(sessionStorage.getItem('gx-stamps')||'[]'))}catch(e){}
 const stampsEl=document.getElementById('stamps');
-function drawStamps(){stampsEl.innerHTML=`<b aria-hidden="true">Stamps</b>`+P.map(p=>`<span class="stamp${got.has(p.id)?' got':''}" style="--pc:${p.ink}" aria-hidden="true">${ic(p.id)}</span>`).join('')+`<span class="sr">Rooms visited: ${got.size} of ${P.length}</span>`}
+function drawStamps(){stampsEl.innerHTML=`<b aria-hidden="true">Stamps</b>`+P.map(p=>`<span class="stamp${got.has(p.id)?' got':''}" style="--pc:${p.ink}" aria-hidden="true">${ic(p.id)}</span>`).join('')+`<span class="sn">${got.size} of ${P.length} rooms visited</span>`}
 drawStamps();
 
 /* the dialog */
@@ -188,6 +188,7 @@ GX.spot=openSpot;
 const sayRoom=i=>{const p=P[i];return `This is the ${p.room}. ${p.pages.length} pages live here. Tap a spot to see them.`};
 function say(t,kind){GX.lastSay=t;GX.lastKind=kind||'';if(GX.view)GX.view.say(t,kind)}
 document.getElementById('next').addEventListener('click',()=>show(cur<0?0:(cur+1)%P.length,false));
+document.getElementById('pbody').addEventListener('click',e=>{if(e.target.closest('[data-tour]'))document.getElementById('next').click()});/* the welcome box's own Show me around button */
 document.getElementById('prev').addEventListener('click',()=>show(cur<=0?P.length-1:cur-1,false));
 
 /* search */
@@ -195,7 +196,10 @@ const IDX=PG.map(g=>[g.t,g.u,g.r,(g.t+' '+g.d+' '+P[g.r].name+' '+P[g.r].room+' 
 const qi=document.getElementById('q'),qr=document.getElementById('qr'),qn=document.getElementById('qn');
 qi.addEventListener('input',()=>{const w=qi.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if(!w.length||qi.value.trim().length<2){qr.innerHTML='';qn.textContent='';return}
-  const r=IDX.filter(x=>w.every(v=>x[3].includes(v)));
+  /* best match first: the whole search in a page title counts most, then each word in the title (more at the start of a word);
+     pages that match only in their description or keywords keep the site's own order after those */
+  const q=w.join(' '),r=IDX.filter(x=>w.every(v=>x[3].includes(v))).map((x,n)=>{const t=x[0].toLowerCase();let s=t===q?300:t.startsWith(q)?200:t.includes(q)?120:0;
+    for(const v of w){const i=t.indexOf(v);if(i===0||(i>0&&!/[a-z0-9]/.test(t[i-1])))s+=20;else if(i>0)s+=8}return[s,n,x]}).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(a=>a[2]);
   qn.textContent=r.length?`${r.length} page${r.length>1?'s':''} found`+(r.length>8?', showing the first 8':''):'No pages match. Try a medicine name, “cost” or “shortage”.';
   qr.innerHTML=r.slice(0,8).map(([t,u,i,,k])=>`<li><a class="pg" href="${u}" data-pg="${k}">${esc(t)}</a><button type="button" class="where" data-go="${i}" aria-label="Show the ${esc(P[i].room)} on the map" style="color:${P[i].ink}">${ic(P[i].id)}${esc(P[i].room)}</button></li>`).join('')});
 qr.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(+b.dataset.go,true);qr.innerHTML='';qn.textContent=''}});

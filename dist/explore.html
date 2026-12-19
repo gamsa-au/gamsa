@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://gamsa.au/explore">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GAMSA — Gender-Affirming Medicines South Australia">
-<meta property="og:title" content="Explore the site in 3D · GAMSA, South Australia">
+<meta property="og:title" content="Explore this site in 3D · GAMSA, South Australia">
 <meta property="og:description" content="GAMSA (Gender-Affirming Medicines South Australia): A 3D map of this website, with every page in a room: medicines, supply, costs and guides.">
 <meta property="og:url" content="https://gamsa.au/explore">
 <meta property="og:image" content="https://gamsa.au/og-image.png">
@@ -17,13 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Explore the site in 3D", "url": "https://gamsa.au/explore", "description": "GAMSA (Gender-Affirming Medicines South Australia): A 3D map of this website, with every page in a room: medicines, supply, costs and guides.", "inLanguage": "en-AU", "publisher": {"@type": "Organization", "name": "Gender-Affirming Medicines South Australia", "alternateName": "GAMSA", "url": "https://gamsa.au/", "logo": "https://gamsa.au/og-image.png", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "enquiries@gamsa.au", "availableLanguage": "en-AU"}, "@id": "https://gamsa.au/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Explore this site in 3D", "url": "https://gamsa.au/explore", "description": "GAMSA (Gender-Affirming Medicines South Australia): A 3D map of this website, with every page in a room: medicines, supply, costs and guides.", "inLanguage": "en-AU", "publisher": {"@type": "Organization", "name": "Gender-Affirming Medicines South Australia", "alternateName": "GAMSA", "url": "https://gamsa.au/", "logo": "https://gamsa.au/og-image.png", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "enquiries@gamsa.au", "availableLanguage": "en-AU"}, "@id": "https://gamsa.au/#org"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="mask-icon" href="/mask-icon.svg" color="#0B5D7A">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="/explore/three/three.module.min.js">
-<link rel="stylesheet" href="/explore/explore.css?v=68a98a514a">
-<title>Explore the site in 3D · GAMSA, South Australia</title>
+<link rel="modulepreload" href="/explore/three/three-lib.min.js">
+<link rel="modulepreload" href="/explore/clinic3d.js" fetchpriority="low">
+<link rel="stylesheet" href="/explore/explore.css?v=92013a8611">
+<title>Explore this site in 3D · GAMSA, South Australia</title>
 </head>
 <body>
 <a class="skip" href="#lines-sec">Skip to the list of every room</a>
@@ -35,7 +36,7 @@
 <main class="view on" id="v-explore">
   <div class="top">
     <div>
-      <h1>Explore GAMSA</h1>
+      <h1>Explore this site in 3D</h1>
       <p>A 3D map of this website. Every page of gamsa.au has its own room. Open a room, pick a spot, then open the page you need. It is only a drawing: GAMSA is a website, not a real clinic.</p>
       <p class="intro-note">Prefer a plain list? <a href="#lines-sec">Every room and page</a> is listed under the map.</p>
     </div>
@@ -58,7 +59,7 @@
     <section class="dialog" id="panel">
       <div class="who"><span class="badge" id="pbadge" aria-hidden="true"><svg viewBox="-14 -36 28 40" width="30" height="40"><rect x="-8" y="-31" width="16" height="31" rx="8" fill="#F5B3C2" stroke="#22313A" stroke-width="1.8"/><path d="M-8-15V-23a8 8 0 0 1 16 0v8z" fill="#7FD0F0"/><path d="M-8.4-15.6h16.8" stroke="#fff" stroke-width="2.2"/><rect x="2.2" y="-11" width="4" height="2.4" rx=".6" fill="#0B5D7A"/><rect x="-8" y="-31" width="16" height="31" rx="8" fill="none" stroke="#22313A" stroke-width="1.8"/><circle cx="-3" cy="-22" r="1.7" fill="#22313A"/><circle cx="3" cy="-22" r="1.7" fill="#22313A"/><path d="M-2.6-18.6q2.6 2 5.2 0" stroke="#22313A" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-3" cy="-22" r="2.9" fill="none" stroke="#22313A" stroke-width="1"/><circle cx="3" cy="-22" r="2.9" fill="none" stroke="#22313A" stroke-width="1"/></svg></span>
         <div><h2 id="ptitle" tabindex="-1">Welcome in!</h2><span class="meta" id="pmeta">Your guide</span></div></div>
-      <div id="pbody"><p>Hi, I am Cap, your guide. Every page of GAMSA is somewhere on this map.</p><p>Pick a room and I will walk you there. Or press <b>Show me around</b>. In a hurry? Use <b>Find a page</b> at the top.</p></div>
+      <div id="pbody"><p>Hi, I am Cap, your guide. Every page of GAMSA is somewhere on this map.</p><p>Pick a room and I will walk you there. Or press <b>Show me around</b>. In a hurry? Use <b>Find a page</b> at the top.</p><p class="tour"><button type="button" class="btn go" data-tour>Show me around</button></p></div>
     </section>
     <p class="sr" role="status" id="say"></p>
   </section>
@@ -69,7 +70,7 @@
   </section>
 </main>
 <footer>The information lives on the pages of gamsa.au, where it is checked and kept up to date. This drawing only helps you find it.<br><a href="/">Home page</a><a href="/accessibility">Accessibility</a><a href="/privacy">Privacy</a><a href="/feedback">Tell us about a problem</a></footer>
-<script src="/explore/site.js?v=68a98a514a"></script>
-<script src="/explore/explore.js?v=68a98a514a"></script>
+<script src="/explore/site.js?v=92013a8611"></script>
+<script src="/explore/explore.js?v=92013a8611"></script>
 </body>
 </html>
