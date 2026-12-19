@@ -61,7 +61,7 @@ for f in pathlib.Path("static").rglob("*"):
         d = D/f.relative_to("static")
         if not d.exists() or d.stat().st_size != f.stat().st_size: step("static file copied", False, str(f))
 
-c, o = run("python3 tools/test.py", 600); step("preview behaviour tests", "0 failed" in o, (re.findall(r"\d+ passed, \d+ failed", o) or [o[-200:]])[-1])
+c, o = run("python3 tools/test.py", 600); step("preview behaviour tests", "0 failed" in o, "; ".join((re.findall(r"\d+ passed, \d+ failed", o) or [o[-200:]])[-1:] + [l[5:] for l in o.splitlines() if l.startswith("FAIL ")][:5]))   # Dec 2026: name the failing tests (GitHub log)
 srv = subprocess.Popen([sys.executable, "tools/pages_gz.py"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
 try:
     c, o = run("python3 tools/pathtest.py", 600); fails = [l for l in o.splitlines() if l.startswith("FAIL")]
