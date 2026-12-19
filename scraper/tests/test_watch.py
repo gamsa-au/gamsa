@@ -235,7 +235,10 @@ class Report(unittest.TestCase):
     def test_body_names_pages_quotes_and_lists_routine_quietly(self):
         body = watch.clinical_body([self.TGA], [self.ROUTINE], dt.date(2026, 12, 19))
         self.assertIn("https://gamsa.au/medicines/finasteride", body)
-        self.assertIn("May affect:", body)
+        self.assertIn("Pages that may need a look:", body)
+        self.assertNotIn("May affect:", body)        # one item: the line above already says it
+        two = watch.clinical_body([self.TGA, self.NHMRC], [], dt.date(2026, 12, 19))
+        self.assertEqual(two.count("May affect:"), 2)
         self.assertIn("From the email:", body)
         self.assertIn("<details>", body); self.assertIn("nicorandil", body)
         self.assertIn("Close this issue", body)
