@@ -1,0 +1,29 @@
+name: Watch probe (temporary)
+
+# 19 Dec 2026: temporary dry run of the changed update check on real alert emails. It only READS the alert list
+# (never marks anything reported and never opens an issue). Deleted before the pull request merges.
+on:
+  push:
+    branches: [claude/project-thread-1lqnis]
+    paths: [.github/workflows/watch-probe.yml, scraper/watch.py, scraper/watch_topics.py]
+  workflow_dispatch:
+
+permissions: {contents: read}
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: Dry run (daily mode)
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          python scraper/watch.py --catchup | tee /tmp/watch.log
+          echo "=== title"; cat /tmp/watch-title.txt 2>/dev/null || echo "(no clinical issue)"
+          echo "=== body"; cat /tmp/watch.md 2>/dev/null || echo "(none)"
+          echo "=== ack file"; cat /tmp/watch-ack.json 2>/dev/null || echo "(none)"

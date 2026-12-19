@@ -33,9 +33,10 @@ email alerts) and now also:
     source reads again (WATCH_HANDCLEAR);
   - runs the full pass on the next daily run if the Sunday run was missed, and reports its own crash as a "watchfail".
 """
-import datetime as dt, hashlib, html, json, os, pathlib, re, sys, time, traceback, urllib.parse, urllib.robotparser
+import collections, datetime as dt, hashlib, html, json, os, pathlib, re, sys, time, traceback, urllib.parse, urllib.robotparser
 import requests
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 R = pathlib.Path(__file__).resolve().parents[1]
 STATE = R / "data/watch-state.json"
 BUDGET = 600  # seconds (Dec 2026: was 300; reading through the Internet Archive takes up to a minute a page)
@@ -65,14 +66,12 @@ SOURCES = [  # (name, url): listing or guideline pages, Australian sources first
     ("UK PATHWAYS trial updates", "https://www.hra.nhs.uk/about-us/news-updates/"),
 ]
 
-KEYWORDS = re.compile(
-    r"puberty|gender|\btrans\b|transgender|non-binary|testosteron|estradiol|oestradiol|estrogen|oestrogen|"
-    r"progesteron|spironolacton|cyproterone|androcur|bicalutamide|finasteride|dutasteride|gnrh|goserelin|"
-    r"zoladex|leuprorelin|lucrin|eligard|triptorelin|reandron|testogel|androforte|primoteston|estradot|"
-    r"estraderm|climara|sandrena|estrogel|progynova|zumenon|shortage|auspath|hormone", re.I)
+# What counts as relevant, and which gamsa.au pages it may affect, is in watch_topics.py (19 Dec 2026): KEYWORDS is everything
+# the robot picks up, CLINICAL is the part that is worth an email (a GAMSA medicine or care topic), the rest is routine.
+from watch_topics import CLINICAL, KEYWORDS, is_clinical, pages_for, topics_in  # noqa: E402
 
 # Shortage alerts name every medicine in short supply: only GAMSA's own medicines count there, not the word "shortage".
-MEDICINES = re.compile(KEYWORDS.pattern.replace("shortage|auspath|hormone", "auspath"), re.I)
+MEDICINES = CLINICAL
 STRICT = {"https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml"}
 # Alert emails are only listed (in the public issue) when they come from these senders and pass Cloudflare's DMARC check.
 ALERT_SENDERS = ("tga.gov.au", "health.gov.au", "nhmrc.gov.au", "pbs.gov.au", "govdelivery.com")
@@ -233,9 +232,46 @@ def archive_copy(url, why):
     raise RuntimeError(f"{why}, and {reason}")
 
 
+ACK_FILE = pathlib.Path("/tmp/watch-ack.json")   # ids of alert emails to mark as reported once their issue exists
+SENDER_NAMES = (("tgamail.health.gov.au", "TGA email alert"), ("tga.gov.au", "TGA email alert"), ("pbs.gov.au", "PBS email alert"), ("healthupdates.net.au", "Health Dept email alert"),
+                ("health.gov.au", "Health Dept email alert"), ("nhmrc.gov.au", "NHMRC email alert"), ("govdelivery.com", "Government email alert"))
+Item = collections.namedtuple("Item", "source text link detail")   # detail: lines quoted from an email
+
+
+def sender_name(dom):
+    return next((n for d, n in SENDER_NAMES if dom == d or dom.endswith("." + d)), f"Email alert from {dom}")
+
+
+def short_source(name):
+    """A short name for an issue title."""
+    for start, short in (("NHMRC", "NHMRC"), ("TGA", "TGA"), ("PBS", "PBS"), ("AusPATH", "AusPATH"), ("Australian Government", "Health Dept"),
+                         ("Queensland", "Qld Govt"), ("RCH", "RCH"), ("UK ", "UK HRA")):
+        if name.startswith(start):
+            return short + (" email" if name.endswith("email alert") else "")
+    return name.replace(" alert", "")
+
+
+def hit_lines(body, limit=3):
+    """Up to `limit` short quotes from an email body: the lines that name a GAMSA medicine or care topic."""
+    out = []
+    for line in str(body or "").splitlines():
+        line = re.sub(r"\s+", " ", line).strip()
+        m = CLINICAL.search(line)
+        if not m or len(line) < 12:
+            continue
+        a, z = max(0, m.start() - 90), min(len(line), m.end() + 150)
+        snip = ("..." if a else "") + line[a:z].strip() + ("..." if z < len(line) else "")
+        if snip not in out:
+            out.append(snip)
+        if len(out) >= limit:
+            break
+    return tuple(out)
+
+
 def alert_emails():
-    """New government alert emails sent to updates@gamsa.au, as (source, subject, link) for those about GAMSA topics.
-    Every new alert email is then marked as reported. Subjects only: the issue is public."""
+    """New government alert emails sent to updates@gamsa.au, as Items for those about GAMSA topics (subjects and short quotes
+    only: the issue is public). They are NOT marked as reported here: the workflow does that with --ack once the issue exists
+    (19 Dec 2026), so an alert is never lost if opening the issue fails. Runs every day, not only on Sundays."""
     token = os.environ.get("ADMIN_TOKEN", "").strip()
     if not token:
         print("watch: alert emails not read (no ADMIN_TOKEN set)"); return []
@@ -253,14 +289,87 @@ def alert_emails():
         dom = str(m.get("from_addr", "")).rsplit("@", 1)[-1].lower()
         trusted = any(dom == d or dom.endswith("." + d) for d in ALERT_SENDERS) and "dmarc=pass" in str(m.get("auth") or "")
         subject = clean(m.get("subject"))
-        if trusted and subject and KEYWORDS.search(subject + " " + str(m.get("body") or "")[:5000]):
-            out.append((f"Email alert from {dom}", subject[:300], f"{SITE}/admin?show=mail"))
+        if not (trusted and subject):
+            continue
+        body = str(m.get("body") or "")
+        lines = hit_lines(body)
+        if is_clinical(subject) or lines:
+            out.append(Item(sender_name(dom), subject[:300], f"{SITE}/admin?show=mail", lines))
+        elif KEYWORDS.search(subject + " " + body[:5000]):
+            out.append(Item(sender_name(dom), subject[:300], f"{SITE}/admin?show=mail", ()))
     if rows:
-        try:
-            requests.post(f"{SITE}/api/admin", json={"action": "mailack", "ids": [int(m["id"]) for m in rows]}, headers=auth, timeout=30)
-        except Exception as e:
-            print(f"watch: could not mark alert emails as reported ({type(e).__name__})")
+        ACK_FILE.write_text(json.dumps([int(m["id"]) for m in rows]))
+        print("WATCH_ACK")
     return out
+
+
+def ack_alerts():
+    """Mark the alert emails read by the last run as reported (run by the workflow after the issue was opened)."""
+    token = os.environ.get("ADMIN_TOKEN", "").strip()
+    if not token or not ACK_FILE.exists():
+        print("watch: no alert emails to mark as reported"); return
+    ids = json.loads(ACK_FILE.read_text())
+    try:
+        requests.post(f"{SITE}/api/admin", json={"action": "mailack", "ids": ids}, headers={"Authorization": f"Bearer {token}"}, timeout=30).raise_for_status()
+        ACK_FILE.unlink()
+        print(f"watch: marked {len(ids)} alert emails as reported")
+    except Exception as e:
+        print(f"watch: could not mark alert emails as reported ({type(e).__name__}); they will be read again tomorrow")
+
+
+def split_items(new):
+    """(clinical, routine): an item is clinical when it, or the lines quoted from its email, name a GAMSA medicine or care topic."""
+    clinical, routine = [], []
+    for it in new:
+        (clinical if is_clinical(it.text + " " + " ".join(it.detail)) else routine).append(it)
+    return clinical, routine
+
+
+def link_pages(pages):
+    return ", ".join(f"[{name}]({SITE}{path})" for path, name in pages)
+
+
+def issue_title(clinical):
+    """The subject Ted sees in his inbox: CLINICAL UPDATE: <sources> – check <topics> page(s)."""
+    sources, labels = [], []
+    for it in clinical:
+        if short_source(it.source) not in sources:
+            sources.append(short_source(it.source))
+        for t in topics_in(it.text + " " + " ".join(it.detail)):
+            if t[1] not in labels:
+                labels.append(t[1])
+    more = lambda xs: ", ".join(xs[:3]) + (f" +{len(xs) - 3} more" if len(xs) > 3 else "")
+    return f"CLINICAL UPDATE: {more(sources)} – check {more(labels)} page{'' if len(labels) == 1 else 's'}"[:140]
+
+
+def clinical_body(clinical, routine, today):
+    """The issue text: what was found, which gamsa.au pages it may affect, what to do."""
+    allpages, seen = [], set()
+    for it in clinical:
+        for pg in pages_for(it.text + " " + " ".join(it.detail), it.source):
+            if pg[0] not in seen:
+                seen.add(pg[0]); allpages.append(pg)
+    lines = [f"**New clinical updates found on {today:%d %b %Y}.** Each item below names a GAMSA medicine or care topic. "
+             "Read the link, then decide whether the pages listed need changing (job 12 in the handover guide).", "",
+             "**Pages that may need a look:** " + (link_pages(allpages) or "none worked out; read the items"), "", "**Found:**"]
+    for it in clinical[:40]:
+        lines.append(f"- **{it.source}**: {it.text} ([open]({it.link}))")
+        pg = pages_for(it.text + " " + " ".join(it.detail), it.source)
+        if pg and len(clinical) > 1:   # with one item, the "Pages that may need a look" line above already says it
+            lines.append(f"  - May affect: {link_pages(pg)}")
+        lines += [f'  - From the email: "{d}"' for d in it.detail]
+    if len(clinical) > 40:
+        lines.append(f"- ...and {len(clinical) - 40} more")
+    lines += ["", "**What to do:**", "1. Open each link and read what changed.",
+              "2. If a GAMSA page now says something out of date or wrong, change it (job 13), with a source for every clinical fact.",
+              "3. Close this issue with a one-line comment: what you changed, or \"Read, nothing to change\"."]
+    if routine:
+        lines += ["", f"<details><summary>Also seen, routine (only a general word matched, probably nothing to do): {len(routine)}</summary>", ""]
+        lines += [f"- **{it.source}**: {it.text} ([open]({it.link}))" for it in routine[:10]]
+        if len(routine) > 10:
+            lines.append(f"- ...and {len(routine) - 10} more")
+        lines += ["", "</details>"]
+    return "\n".join(lines) + "\n"
 
 
 def hand_list(state, today=None):
@@ -279,7 +388,8 @@ def hand_list(state, today=None):
 def main(catchup=False, today=None):
     """Weekly (Sunday): every source. With catchup (the other days, Dec 2026): only the sources the last weekly run
     could not read; once all are read it prints WATCH_ALLREAD, so the "watchfail" issue closes the same day.
-    If the Sunday run was missed (no weekly run for over 7 days), the catchup run does the full weekly pass instead."""
+    If the Sunday run was missed (no weekly run for over 7 days), the catchup run does the full weekly pass instead.
+    Every run, weekly or not, also reads the government alert emails (19 Dec 2026: they used to wait for Sunday)."""
     today = today or dt.date.today()
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     state.setdefault("_firstFailed", {})
@@ -287,18 +397,14 @@ def main(catchup=False, today=None):
         del state[k]   # a source that was dropped or changed address (Dec 2026: Health news moved to its RSS feed)
     start, new, skipped, via, report = time.time(), [], [], [], []
     todo = sorted(SOURCES, key=lambda s: state.get(s[1], {}).get("checked", ""))
+    last = state.get("_lastWeekly", "")
+    if catchup and (not last or (today - dt.date.fromisoformat(last)).days > 7):
+        print(f"watch: the weekly check has not run since {last or 'ever'}, so this run does the full pass")
+        catchup = False
     if catchup:
-        last = state.get("_lastWeekly", "")
-        if last and (today - dt.date.fromisoformat(last)).days > 7:
-            print(f"watch: the weekly check has not run since {last}, so this run does the full pass")
-            catchup = False
-    if catchup:
-        last = state.get("_lastWeekly", "")
-        if not last:
-            print("watch: no weekly run recorded yet, nothing to catch up"); return
         todo = [s for s in todo if state.get(s[1], {}).get("checked", "") < last]
         if not todo:
-            print("watch: nothing to catch up"); print("WATCH_ALLREAD"); print("WATCH_HANDCLEAR"); return
+            print("watch: nothing to catch up")
     else:
         state["_lastWeekly"] = today.isoformat()
         STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
@@ -323,7 +429,7 @@ def main(catchup=False, today=None):
             seen = set(old.get("seen", []))
             for k, (s, link) in found.items():
                 if k not in seen:
-                    new.append((name, s, link))
+                    new.append(Item(name, s, link, ()))
             seen |= set(found)
         else:
             seen = set(found)
@@ -331,26 +437,27 @@ def main(catchup=False, today=None):
         state["_firstFailed"].pop(url, None)
         STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
         time.sleep(3)
-    if not catchup:
-        new += alert_emails()
-    lines = []
-    if new:
-        lines += [f"New items on pages GAMSA watches ({today:%d %b %Y}). Read each and decide whether a page needs updating:", ""]
-        for name, s, link in new[:60]:
-            lines.append(f"- **{name}**: {s} ({link})")
-        if len(new) > 60: lines.append(f"- ...and {len(new) - 60} more")
-    if via:
-        lines += ["", "Read through the Internet Archive (the site turns GitHub's servers away): " + "; ".join(via)]
-    if skipped:
-        lines += ["", "Not checked this time (tried again tomorrow): " + "; ".join(f"{n} ({why})" for n, _, why in skipped)]
-    pathlib.Path("/tmp/watch.md").write_text("\n".join(lines) + "\n")
-    print(f"watch: {len(new)} new, {len(via)} read through the Internet Archive, {len(skipped)} not read")
+    new += alert_emails()
+    clinical, routine = split_items(new)
+    pathlib.Path("/tmp/watch.md").unlink(missing_ok=True)
+    if clinical:
+        extra = []
+        if via:
+            extra += ["", "Read through the Internet Archive (the site turns GitHub's servers away): " + "; ".join(via)]
+        if skipped:
+            extra += ["", "Not checked this time (tried again tomorrow): " + "; ".join(f"{n} ({why})" for n, _, why in skipped)]
+        pathlib.Path("/tmp/watch.md").write_text(clinical_body(clinical, routine, today) + "\n".join(extra) + "\n")
+        pathlib.Path("/tmp/watch-title.txt").write_text(issue_title(clinical) + "\n")
+    print(f"watch: {len(clinical)} clinical, {len(routine)} routine, {len(via)} read through the Internet Archive, {len(skipped)} not read")
     for n, _, why in skipped: print(f"watch: not read: {n}: {why}")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary and report:   # shown on the run's page; no email
+    if summary and (report or new):   # shown on the run's page; no email
         with open(summary, "a") as f:
-            f.write(f"### Clinical and policy update check, {today:%d %b %Y}\n\n| Source | How it was read | Result |\n| --- | --- | --- |\n" + "\n".join(report) + "\n")
-    if new: print("WATCH_NEW")
+            if report:
+                f.write(f"### Clinical and policy update check, {today:%d %b %Y}\n\n| Source | How it was read | Result |\n| --- | --- | --- |\n" + "\n".join(report) + "\n")
+            if new:
+                f.write("\n**Found:**\n" + "\n".join(f"- {'CLINICAL' if it in clinical else 'routine'}: {it.source}: {it.text}" for it in new) + "\n")
+    if clinical: print("WATCH_NEW")
     hand = hand_list(state, today)
     if hand:
         pathlib.Path("/tmp/watch-hand.md").write_text("\n".join([
@@ -378,6 +485,8 @@ def main(catchup=False, today=None):
         print("WATCH_UNREAD")
 
 if __name__ == "__main__":
+    if "--ack" in sys.argv[1:]:
+        ack_alerts(); sys.exit(0)
     weekly = "--catchup" not in sys.argv[1:]
     try:
         main(catchup=not weekly)
