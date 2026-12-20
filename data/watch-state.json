@@ -1,8 +1,12 @@
 {
- "_firstFailed": {},
- "_lastWeekly": "2026-12-13",
+ "_firstFailed": {
+  "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml": "2026-12-20"
+ },
+ "_lastWeekly": "2026-12-20",
  "https://auspath.org.au/standards-of-care/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "",
+  "how": "direct",
   "name": "AusPATH standards of care",
   "seen": [
    "125695aa6309ee92",
@@ -16,6 +20,7 @@
    "351b8852646c92bc",
    "3ee589ede5a39c6e",
    "463dc89faa830f79",
+   "490d0cf311f62459",
    "545d062ed631f889",
    "5e8ddc08c0214320",
    "5eed3f4165c033f6",
@@ -39,26 +44,33 @@
   ]
  },
  "https://statements.qld.gov.au/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "",
+  "how": "direct",
   "name": "Queensland Government statements",
   "seen": []
  },
  "https://www.health.gov.au/news/rss.xml": {
-  "checked": "2026-12-14",
-  "copy": "2026-12-14",
+  "checked": "2026-12-20",
+  "copy": "2026-12-20",
   "how": "archive",
   "name": "Australian Government health news",
   "seen": [
+   "3dccf0886834eae1",
    "4a8a643722b22dc7"
   ]
  },
  "https://www.hra.nhs.uk/about-us/news-updates/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "",
+  "how": "direct",
   "name": "UK PATHWAYS trial updates",
   "seen": []
  },
  "https://www.nhmrc.gov.au/health-advice/guidelines-care-trans-and-gender-diverse-people": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "2026-12-20",
+  "how": "archive",
   "name": "NHMRC under-18 guidelines",
   "seen": [
    "0e81dd95cbd15ed5",
@@ -91,7 +103,9 @@
   ]
  },
  "https://www.nhmrc.gov.au/health-advice/guidelines-care-trans-and-gender-diverse-people/advice-puberty-suppressants": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "2026-12-20",
+  "how": "archive",
   "name": "NHMRC puberty suppressant advice",
   "seen": [
    "14377499500dfa79",
@@ -122,7 +136,9 @@
   ]
  },
  "https://www.pbs.gov.au/info/news": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "",
+  "how": "direct",
   "name": "PBS news",
   "seen": [
    "027401683c2f9d6a",
@@ -150,7 +166,9 @@
   ]
  },
  "https://www.rch.org.au/adolescent-medicine/gender-service/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "",
+  "how": "direct",
   "name": "RCH gender service",
   "seen": [
    "0465b3815239d769",
@@ -206,6 +224,7 @@
    "a8dacccff52442c3",
    "b7492cde320eb8cc",
    "c26d89004a2c6da2",
+   "c49d0e1b266baf44",
    "cbe1e573d74dfb76",
    "dd77168fc9e3d503",
    "e1e34448a58948a0",
@@ -223,14 +242,19 @@
   "seen": []
  },
  "https://www.tga.gov.au/feeds/alert/safety-alerts.xml": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "2026-12-20",
+  "how": "archive",
   "name": "TGA safety alerts",
   "seen": [
-   "0ad7487fbd72536d"
+   "0ad7487fbd72536d",
+   "b719a817e4cc79a7"
   ]
  },
  "https://www.tga.gov.au/feeds/article/news.xml": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
+  "copy": "2026-12-20",
+  "how": "archive",
   "name": "TGA news",
   "seen": [
    "0f62e451c6cb6cd0"
