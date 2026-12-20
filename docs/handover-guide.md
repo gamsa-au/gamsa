@@ -1,6 +1,6 @@
 # GAMSA handover guide
 
-Last updated 19 Dec 2026 · Ted South
+Last updated 20 Dec 2026 · Ted South
 
 *This file is the GAMSA handover guide. It is also shown, behind the admin email login, at gamsa.au/admin/guide. To change it, edit this file on GitHub (pencil button): the admin page updates a few minutes later. It is public, like the rest of this repository, so it never holds passwords, keys or private addresses, and its list of accounts is kept behind the admin login only.*
 
@@ -352,7 +352,8 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 Each **\[check\]** above is listed here. Tick one off once it is confirmed, and the guide is updated to match.
 
 - [ ] Time needed: about an hour a week plus page edits, and a developer for a few hours a year.
-- [ ] A credit card is saved in VentraIP for the auto-renew, and whether to keep gamsa.site (auto-renew is off).
+- [ ] A credit card is saved in VentraIP for the auto-renew of gamsa.au.
+- [x] gamsa.site is not kept. Ted decided to let it lapse: auto-renew is already off, nothing uses it, and it stops on about 25 September 2027. Nothing to do. (If a keeper wants it, turn auto-renew on in VentraIP before then.)
 - [ ] The clinical review of every page is yearly.
 - [ ] Who can sign in to the GAMSA Gmail (how mail reaches it was checked on 12 Dec 2026: see job 4).
 - [x] Where the GAMSA sign-ins and recovery codes are kept. In the GAMSA vault, opened with the printed GAMSA card (set up 13 Dec 2026).
