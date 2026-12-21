@@ -49,6 +49,7 @@
       "nav": "On your device",
       "body": [
         "The Accessibility panel and the light and dark buttons save your choices in this browser's local storage (names starting `gamsa.`); Discreet browsing uses only this tab's session storage and ends when the tab closes. None of it identifies you or leaves your device. Reset all clears saved choices but not Discreet browsing; Quick exit or clearing your browser data removes everything.",
+        "If gamsa.au can't be reached, pages you opened before can still be shown from copies this browser keeps for the site (the last 30 pages, with the date each was saved). They stay on your device, are not kept with Discreet browsing on, and Quick exit or clearing your browser data removes them.",
         "Pharmacists: the stock report form remembers your registration number, name, pharmacy, suburb and report key in this browser. They leave your device only when you post a report; Forget them, under the form, removes them, and they are not kept with Discreet browsing on.",
         "Search runs in your browser and is not sent to a server. Read aloud uses your device's voices; some browsers' online voices (such as Chrome's Google voices) send the text to the browser maker."
       ]
@@ -66,13 +67,13 @@
         "Sell, rent or trade information about you.",
         "Advertise or share data with advertising networks.",
         "Require an account.",
-        "Keep a record when you use Quick exit (or press Esc twice). It clears this site's saved settings and replaces the page with the Bureau of Meteorology weather site, so Back does not return to it; earlier gamsa.au pages in the same tab can still be reached unless Discreet browsing (Accessibility panel) was on. It cannot erase your browser history: use a private window (Safari: File → New Private Window; Chrome: New Incognito Window), or delete gamsa.au from your history afterwards (Safari: History → Show All History; Chrome: History; search gamsa and delete)."
+        "Keep a record when you use Quick exit (or press Esc twice). It clears this site's saved settings and saved pages, and replaces the page with the Bureau of Meteorology weather site, so Back does not return to it; earlier gamsa.au pages in the same tab can still be reached unless Discreet browsing (Accessibility panel) was on. It cannot erase your browser history: use a private window (Safari: File → New Private Window; Chrome: New Incognito Window), or delete gamsa.au from your history afterwards (Safari: History → Show All History; Chrome: History; search gamsa and delete)."
       ]
     },
     {
       "h": "Changes and contact",
       "body": [
-        "This page changes whenever data collection is added or removed. Questions or removal requests: [send feedback](#/feedback). Last reviewed 14 December 2026.",
+        "This page changes whenever data collection is added or removed. Questions or removal requests: [send feedback](#/feedback). Last reviewed 22 December 2026.",
         "If you are unhappy with how your information has been handled, tell the author first through the [feedback page](#/feedback). To ask about or correct your personal information, you can also email enquiries@gamsa.au. If that does not resolve it, contact the Office of the Australian Information Commissioner (OAIC) at [oaic.gov.au](https://www.oaic.gov.au). For a concern about a health service, including a pharmacist, contact South Australia's Health and Community Services Complaints Commissioner (HCSCC) at [hcscc.sa.gov.au](https://www.hcscc.sa.gov.au)."
       ]
     }

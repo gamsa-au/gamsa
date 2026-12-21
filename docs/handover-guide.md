@@ -71,6 +71,8 @@ These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 
 - **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18).
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
+- **Automatic undo (22 Dec 2026).** After each release the live check looks at every page. If pages don't load or don't draw, it looks again 2 minutes later, and if they are still broken it puts every file (except the robots' own settings in .github) back as it was at the last release that passed, with one "Undo release" commit. Cloudflare publishes that in about 5 minutes and another live check confirms it. It never undoes an undo, a re-check or a check started by hand, and does nothing when the whole site is down (that is Cloudflare, not a release). Each checked commit gets a "Live check" tick or cross on GitHub; the undo goes back to the newest commit with a tick.
+- **Saved copies for visitors (22 Dec 2026).** Each visitor's browser keeps a copy of the last 30 pages they opened. If gamsa.au can't be reached, a page they opened before is shown from that copy with a dated "Saved copy" strip; any other page shows a short "can't be reached right now" page with emergency and pharmacist advice. Discreet browsing and Quick exit clear the copies. `"savedCopy": false` in site-config.json switches this off (see "Site notices and the offline switch").
 - **Page speed (21 Dec 2026).** The Monday visitor robot (Weekly analytics) also reads how fast pages loaded for real visitors. A slow week opens a "speed" issue, which closes itself after a week that is fine again. The hub's Checks page shows the figures.
 
 ## How GAMSA spots clinical updates
@@ -155,7 +157,7 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 ### Job 7: a page broke after a change
 
 1. Open the "live" or "browsers" issue. It names the page and the problem.
-2. If readers cannot use the page, roll back in Cloudflare (job 5, step 3).
+2. If pages stopped loading after a release, the live check has usually undone it already: the issue starts with **Automatic undo** and main has a new "Undo release" commit. The undone change is still in the history; fix it and release it again. If the issue says the undo did not happen or did not fix it, or readers still cannot use the page, roll back in Cloudflare (job 5, step 3).
 3. If it is a wording or link mistake, fix the file (job 13). Anything else needs a developer.
 4. The issue closes itself when the next check passes.
 
@@ -219,10 +221,11 @@ Anything else (numbers, doses, new wording, page design, review dates, deleted f
 
 ### Site notices and the offline switch
 
-Three settings at the top of `site-config.json` change what every page shows. Change them on GitHub like any file (job 13); the site updates in about 5 minutes.
+Four settings in `site-config.json` change what every page shows. Change them on GitHub like any file (job 13); the site updates in about 5 minutes.
 
 - `"notice"`: type a sentence between the quote marks to show it in an amber strip on every page (for example a holiday message). Empty quotes remove it.
 - `"autoNotice"`: `true` (the default) shows a strip by itself when the TGA supply data is over 2 days old, naming the TGA database when it can't be reached. It clears at the next good refresh. `false` turns this off.
+- `"savedCopy"` (add it only to switch the saved copies off): `false` removes them from visitors' browsers at their next visit. Leave it out, or `true`, to keep them.
 - `"offline"`: `true` replaces every page with a GAMSA maintenance page, while forms, the admin pages and the robots keep working. Set it back to `false` to bring the site back. This is the switch for the emergency pack's "take the site offline" step.
 
 ### Job 14: robot updates (2 minutes)

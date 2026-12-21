@@ -210,6 +210,15 @@ def _why_attr():
 SITE_NOTICE = (('<div class="site-notice" role="status"><strong>Notice:</strong> ' + _html.escape(CFG["notice"].strip()) + '</div>')
                if str(CFG.get("notice") or "").strip() else
                ('<div class="site-notice" id="autoNotice" role="status"' + _why_attr() + ' hidden></div>' if CFG.get("autoNotice", True) is not False else ""))
+# Dec 2026: saved copies for returning visitors when gamsa.au can't be reached (static/sw.js). "savedCopy": false in
+# site-config.json switches them off: sw.js is then replaced by one that deletes the saved copies and removes itself.
+SAVED_COPY = CFG.get("savedCopy", True) is not False
+SW_OFF = """/* site-config.json "savedCopy" is false: delete the saved copies and remove this worker. */
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
+  .then((ks) => Promise.all(ks.filter((k) => k.startsWith("gamsa-")).map((k) => caches.delete(k))))
+  .then(() => self.registration.unregister())));
+"""
 def _np(s):
     """With NEW_PAGES off, drop every trace of the two new routes from template text."""
     if NEW_PAGES: return s
@@ -548,7 +557,8 @@ def _fill(c, mi, txh):
         .replace("__TXH__", json.dumps(txh, separators=(",", ":"))) \
         .replace("__CONTENT__", _jp(c)) \
         .replace("__MEDINFO__", _jp(mi)) \
-        .replace("__PREMIUMS__", _jp(json.loads((R/"data/premiums.json").read_text())))
+        .replace("__PREMIUMS__", _jp(json.loads((R/"data/premiums.json").read_text()))) \
+        .replace("__SW__", "1" if SAVED_COPY else "0")
 html = _fill(content, medinfo, {})   # preview.html, index.html: every page's text inline
 html_d = _fill(_CONTENT_D, _MEDINFO_D, TXH)   # dist: shared text only
 def _dl_sizes(x):
@@ -1132,6 +1142,7 @@ _rss()
 (D/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 if (R/"static").exists():
     shutil.copytree(R/"static", D, dirs_exist_ok=True)
+    if not SAVED_COPY: (D/"sw.js").write_text(SW_OFF)
 if "/about" in TITLES and (D/"_redirects").exists():   # B-09: the About page takes over /about (static/_redirects sends it to /disclaimer otherwise)
     (D/"_redirects").write_text("".join(l for l in (D/"_redirects").read_text().splitlines(True) if l.split()[:1] != ["/about"]))
 # v19.5: the download counter (functions/_lib/download.js) answers /guides|clinicians|allies/<file>, where _redirects may not
