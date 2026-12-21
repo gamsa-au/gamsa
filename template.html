@@ -4295,6 +4295,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     // A website cannot erase the browser's own history list; the Privacy page explains how.
     try { Object.keys(localStorage).forEach(function(k){ if(/^gamsa\./.test(k)) localStorage.removeItem(k); }); } catch(_) {}
     try { sessionStorage.clear(); } catch(_) {}
+    savedForget();   // and the saved copies of pages (the worker finishes this after the page has gone)
     try { history.replaceState(null, "", "/"); } catch(_) {}
     location.replace("https://www.bom.gov.au/");
   });
@@ -4308,8 +4309,23 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
   });
   (function(){ var b=document.getElementById("dmBtn"); if(!b) return;
     function show(){ b.setAttribute("aria-pressed", DISCREET?"true":"false"); b.textContent=DISCREET?"Turn off":"Turn on"; }
-    b.addEventListener("click", function(){ DISCREET=!DISCREET; try{ if(DISCREET) sessionStorage.setItem("gamsa.dm","1"); else sessionStorage.removeItem("gamsa.dm"); }catch(_){} show(); });
+    b.addEventListener("click", function(){ DISCREET=!DISCREET; try{ if(DISCREET) sessionStorage.setItem("gamsa.dm","1"); else sessionStorage.removeItem("gamsa.dm"); }catch(_){} if(DISCREET) savedForget(); show(); });
     show(); })();
+
+  /* Saved copies (Dec 2026): /sw.js keeps a copy of each page opened, so a returning visitor still sees it, dated, if
+     gamsa.au can't be reached. Only on the real site (https), never with Discreet browsing on; Quick exit and turning
+     Discreet browsing on make it forget everything and remove itself. With site-config.json "savedCopy": false, build.py
+     fills in 0 below: then any worker left from before is removed. */
+  function savedForget(){
+    try{ var c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c) c.postMessage("forget"); }catch(_){ }
+    try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); }catch(_){ }
+    try{ if(window.caches) caches.keys().then(function(ks){ ks.forEach(function(k){ if(/^gamsa-/.test(k)) caches.delete(k); }); }); }catch(_){ }
+  }
+  if(location.protocol==="https:" && "serviceWorker" in navigator){
+    if("__SW__"==="1" && !DISCREET){ var swGo=function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); };
+      if(document.readyState==="complete") swGo(); else addEventListener("load", swGo); }
+    else savedForget();
+  }
 
   /* -- reading modes -- */
   function mode(btn, cls, key, onLabel, offLabel, whenOn){
