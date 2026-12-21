@@ -1217,6 +1217,41 @@
     .x-ot .x-otc{color:var(--x-brand);transform:rotate(90deg);} .onthis.x-open .x-ot .x-otc{transform:rotate(-90deg);}
   }
   .x-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:56px 0 10px;}
+  /* Navigation pass (Dec 2026): a "Back to ..." link the breadcrumb replaces stays hidden (its display:inline-block beat [hidden], so it showed under the breadcrumb) */
+  .backlink[hidden]{display:none!important;}
+  /* Navigation pass (Dec 2026): under 1100 px, long pages get a "Sections" button beside "Top"; it opens the page's sections as a sheet, the one you are reading marked */
+  .x-secfab{display:none;}
+  /* Navigation pass (Dec 2026), in-text: words from the Easy Read word list show their meaning on tap (dotted underline); the meaning opens under the word */
+  .x-term{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:var(--x-brand);cursor:help;border-radius:3px;}
+  .x-term:hover,.x-term[aria-expanded="true"]{background:var(--x-soft);}
+  .x-term:focus-visible{outline:3px solid var(--x-focus);outline-offset:2px;}
+  .x-termp[hidden]{display:none!important;}
+  .x-termp{position:absolute;z-index:70;max-width:min(22em,calc(100vw - 32px));box-sizing:border-box;background:var(--x-surface);color:var(--x-ink);border:1px solid var(--x-line);border-radius:14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.35);padding:12px 14px;font-size:calc(15px * var(--fs,1));line-height:1.45;text-align:left;}
+  .x-termp b{display:block;margin:0 0 2px;color:var(--x-brand);}
+  html.hc .x-termp{background:#fff;color:#000;border:2px solid #000;}
+  @media print{.x-termp{display:none!important;} .x-term{text-decoration:none;}}
+  @media (max-width:1099px){
+    .x-secfab:not([hidden]){display:inline-flex;align-items:center;gap:8px;position:fixed;right:96px;bottom:16px;z-index:30;font:inherit;font-size:14.5px;font-weight:700;color:var(--x-on-brand);background:var(--x-brand);border:0;border-radius:999px;padding:11px 16px;box-shadow:0 4px 14px rgba(16,24,31,.22);cursor:pointer;min-height:44px;}
+    .x-secfab svg{width:18px;height:18px;flex:none;}
+    body:has(#ttsBar:not([hidden])) .x-secfab{display:none!important;}
+  }
+  .x-secs[hidden]{display:none!important;}
+  .x-secs{position:fixed;inset:0;z-index:80;}
+  .x-secs-bg{position:absolute;inset:0;background:rgba(9,20,28,.48);}
+  .x-secs-p{position:absolute;left:0;right:0;bottom:0;max-height:75vh;max-height:75dvh;overflow:auto;overscroll-behavior:contain;background:var(--x-surface);color:var(--x-ink);border-radius:26px 26px 0 0;padding:10px 18px 22px;box-sizing:border-box;box-shadow:0 -20px 60px -20px rgba(0,0,0,.45);animation:xup .24s cubic-bezier(.2,.8,.2,1);}
+  .x-secs-p::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--x-line);margin:0 auto 10px;}
+  .x-secs-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;}
+  .x-secs-top h2{margin:0;font:800 13px/1 var(--x-fb);text-transform:uppercase;letter-spacing:.14em;color:var(--x-ink2);}
+  .x-secs-top button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--x-soft);color:var(--x-ink);cursor:pointer;}
+  .x-secs-top button svg{width:20px;height:20px;}
+  .x-secs ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--x-line);}
+  .x-secs li{margin:0;}
+  .x-secs ol a{display:block;padding:11px 12px 11px 16px;margin-left:-2px;border-left:3px solid transparent;color:var(--x-ink);text-decoration:none;font-size:calc(16px * var(--fs,1));line-height:1.35;}
+  .x-secs ol a.x-here{border-left-color:var(--x-brand);color:var(--x-brand);font-weight:800;background:var(--x-soft);}
+  .x-secs ol a:hover{text-decoration:underline;}
+  html.hc .x-secs-p{background:#fff;color:#000;border:2px solid #000;}
+  html.rm .x-secs-p{animation:none;}
+  @media print{.x-secfab,.x-secs{display:none!important;}}
   .x-pager a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--x-r);border:1px solid var(--x-line);background:var(--x-surface);text-decoration:none;color:var(--x-ink);}
   .x-pager a:hover{border-color:var(--x-brand);} .x-pager .n{justify-content:flex-end;text-align:right;}
   .x-pager svg{width:22px;height:22px;color:var(--x-brand);flex:none;}
@@ -2449,7 +2484,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     </div>
     <div class="foot-row">
       <div class="ack">
-        <p>GAMSA acknowledges the Kaurna People, the Traditional Owners of the Adelaide Plains where this site is made, and the Traditional Owners of Country across South Australia and all of Australia. We pay our respects to Elders past, present and emerging, and to all Aboriginal and Torres Strait Islander peoples, and recognise that sovereignty was never ceded. GAMSA welcomes everyone, and stands with trans and gender diverse people of every background.</p>
+        <p>GAMSA acknowledges the Kaurna People, the Traditional Custodians of the Adelaide Plains where this site is made, and the Traditional Custodians of Country across South Australia and all of Australia. We pay our respects to Elders past, present and emerging, and to all Aboriginal and Torres Strait Islander peoples, and recognise that sovereignty was never ceded. GAMSA welcomes everyone, and stands with trans and gender diverse people of every background.</p>
         <div class="flags" aria-hidden="true">
           <svg viewBox="0 0 48 30"><rect width="48" height="15" fill="#000"/><rect y="15" width="48" height="15" fill="#CC0000"/><circle cx="24" cy="15" r="8" fill="#FFCC00"/></svg>
           <img src="/flags/torres-strait-islander-flag.webp" width="57" height="38" alt="" decoding="async" loading="lazy">
@@ -3937,11 +3972,16 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     g.classList.toggle("open", on); g.querySelector(".ng-btn").setAttribute("aria-expanded", on?"true":"false");
   }
   nav.querySelectorAll(".ng").forEach(function(g){
-    var btn=g.querySelector(".ng-btn"), timer;
+    var btn=g.querySelector(".ng-btn"), timer, sw;
     var hov=false;
-    btn.addEventListener("click", function(){ var on=hov||!g.classList.contains("open"); hov=false; ngClose(g); ngOpen(g,on); });
-    g.addEventListener("mouseenter", function(){ if(window.innerWidth>860 && matchMedia("(hover:hover)").matches){ clearTimeout(timer); hov=!g.classList.contains("open"); ngClose(g); ngOpen(g,true); } });
-    g.addEventListener("mouseleave", function(){ hov=false; if(window.innerWidth>860){ timer=setTimeout(function(){ ngOpen(g,false); },180); } });
+    btn.addEventListener("click", function(){ clearTimeout(sw); var on=hov||!g.classList.contains("open"); hov=false; ngClose(g); ngOpen(g,on); });
+    /* Ted, 21 Dec 2026 ("hard to move onto from the edges without it disappearing"): the open panel is centred under the header, so a slanting
+       move from a menu name to the far side of its panel crosses the other menu names, and each one used to take over at once. Now, while
+       one menu is open, another takes over only if the pointer rests on its name for 0.22 s; leaving a menu gives 0.35 s (was 0.18 s) to reach the panel */
+    function show(){ hov=!g.classList.contains("open"); ngClose(g); ngOpen(g,true); }
+    g.addEventListener("mouseenter", function(){ if(window.innerWidth>860 && matchMedia("(hover:hover)").matches){ clearTimeout(timer); clearTimeout(sw);
+      var o=nav.querySelector(".ng.open"); if(o&&o!==g) sw=setTimeout(show,220); else show(); } });
+    g.addEventListener("mouseleave", function(){ clearTimeout(sw); hov=false; if(window.innerWidth>860){ timer=setTimeout(function(){ ngOpen(g,false); },350); } });
     g.addEventListener("focusout", function(e){ if(!g.contains(e.relatedTarget) && window.innerWidth>860) ngOpen(g,false); });
   });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ var o=nav.querySelector(".ng.open"); if(o){ e.preventDefault(); ngClose(); o.querySelector(".ng-btn").focus({preventScroll:true}); } } });
@@ -4419,7 +4459,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
   }
 
   /* ---- reading plan from the rendered page ---- */
-  var SKIP="script,style,noscript,template,nav,button,form[role=search],input,select,textarea,label,.sr-only,.fig-open,.figzoom-hint,.er-actions,.x-pager,.x-fb,.totop,.backlink,.side,.side-res,.onthis,.x-crumb,.hs-pop,.x-hero-a,.x-pmore,.tts-bar";
+  var SKIP="script,style,noscript,template,nav,button,.x-termp,form[role=search],input,select,textarea,label,.sr-only,.fig-open,.figzoom-hint,.er-actions,.x-pager,.x-fb,.totop,.backlink,.side,.side-res,.onthis,.x-crumb,.hs-pop,.x-hero-a,.x-pmore,.tts-bar";
   var CARD=".tile,.mcard,.er-card,.x-task,.sr";
   var WARN=/need attention|emergenc|urgent|warning|danger|red flag|get help (?:now|straight away)|when to (?:get|seek) help/i;
   var B=null, GID=0;
@@ -5222,10 +5262,11 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
         io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var a=map[e.target.id]; if(a){ links.forEach(function(x){ x.classList.remove("x-here"); }); a.classList.add("x-here"); } } }); },{rootMargin:"-20% 0px -70% 0px"});
         v.querySelectorAll(":scope > section.block[id]").forEach(function(s){ io.observe(s); }); }
       if(!me && v.id==="v-med" && !v.querySelector(".x-pager")){   /* A-12: previous/next medicine at the foot, in Medicines A-Z order */
-        var ML=MEDINFO.medicines.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }), mi=-1;
+        var MO=["oestrogen","progestogen","testosterone","anti-androgen","gnrh-analogue","adjunct"], MT={oestrogen:"Oestrogen",progestogen:"Progestogen",testosterone:"Testosterone","anti-androgen":"Blocker","gnrh-analogue":"Puberty blocker",adjunct:"Used alongside"};   /* navigation pass (Dec 2026): by type, then A-Z */
+        var ML=MEDINFO.medicines.slice().sort(function(a,b){ return (MO.indexOf(a.category)-MO.indexOf(b.category))||a.name.localeCompare(b.name); }), mi=-1;
         ML.forEach(function(x,i){ if(x.name===CURRENT_MED) mi=i; });
         if(mi>=0){ var mp=ML[mi-1], mn2=ML[mi+1], mg=document.createElement("nav"); mg.className="x-pager"; mg.setAttribute("aria-label","Previous and next medicine");
-          mg.innerHTML=(mp?'<a class="p" href="#/med/'+esc(mp.id)+'">'+IB+'<span><small>Previous medicine</small><b>'+esc(mp.name)+'</b></span></a>':'<i></i>')+(mn2?'<a class="n" href="#/med/'+esc(mn2.id)+'"><span><small>Next medicine</small><b>'+esc(mn2.name)+'</b></span>'+IA+'</a>':'');
+          mg.innerHTML=(mp?'<a class="p" href="#/med/'+esc(mp.id)+'">'+IB+'<span><small>Previous · '+esc(MT[mp.category]||"medicine")+'</small><b>'+esc(mp.name)+'</b></span></a>':'<i></i>')+(mn2?'<a class="n" href="#/med/'+esc(mn2.id)+'"><span><small>Next · '+esc(MT[mn2.category]||"medicine")+'</small><b>'+esc(mn2.name)+'</b></span>'+IA+'</a>':'');
           v.appendChild(mg); fixLinks(mg); } }
       /* v19.9 (Ted, 22 Nov), v20.1: previous and next follow the menu, with each starting page's sub-pages straight after it (one chain from How to use through its pages to Blood tests and its pages) */
       var SEQ=[]; ALL.forEach(function(x){ SEQ.push(x); var sp=SPL[x.h.slice(1)]; if(sp) sp.kids.forEach(function(c){ SEQ.push({t:c[1], h:"#"+c[0], g:x.g}); }); });
@@ -5234,10 +5275,98 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
         var pg=document.createElement("nav");   /* Ted, 10 Nov 2026: no jumping into another audience */ pg.className="x-pager"; pg.setAttribute("aria-label","Previous and next page");
         pg.innerHTML=(p?'<a class="p" href="'+p.h+'">'+IB+'<span><small>Previous</small><b>'+esc(p.t)+'</b></span></a>':'<i></i>')+(nx?'<a class="n" href="'+nx.h+'"><span><small>Next</small><b>'+esc(nx.t)+'</b></span>'+IA+'</a>':'');
         if(p||nx){ v.appendChild(pg); fixLinks(pg); } }
+      if(v.id==="v-easy-guide" && !v.querySelector(".x-pager")){   /* navigation pass (Dec 2026): Easy Read guides lead on to the next guide for the same readers */
+        var eg=(CONTENT.easyread&&CONTENT.easyread.guides)||[], ec=null; eg.forEach(function(x){ if("#/easy/"+x.id===h) ec=x; });
+        if(ec){ var EL=eg.filter(function(x){ return (x.audience||"you")===(ec.audience||"you"); }), ei=EL.indexOf(ec), ep=EL[ei-1], en=EL[ei+1];
+          if(ep||en){ var eq=document.createElement("nav"); eq.className="x-pager"; eq.setAttribute("aria-label","Previous and next Easy Read guide");
+            eq.innerHTML=(ep?'<a class="p" href="#/easy/'+esc(ep.id)+'">'+IB+'<span><small>Previous guide</small><b>'+esc(ep.title)+'</b></span></a>':'<i></i>')+(en?'<a class="n" href="#/easy/'+esc(en.id)+'"><span><small>Next guide</small><b>'+esc(en.title)+'</b></span>'+IA+'</a>':'');
+            v.appendChild(eq); fixLinks(eq); } } }
       if(!v.querySelector(".x-fb") && v.id!=="v-feedback"){ var fb=document.createElement("p"); fb.className="x-fb"; fb.innerHTML='Something missing or wrong on this page? <a href="#/feedback">Let us know</a>'; v.appendChild(fb); fixLinks(fb); }
     }
     /* run once straight away (before first paint) so the breadcrumb, folded contents, pager and feedback line do not push the page and footer down later (layout shift); the 60 ms pass catches views drawn after the route event */
     onNav(function(){ furnish(); setTimeout(furnish,60); }); furnish(); setTimeout(furnish,60);
+    /* navigation pass (Dec 2026): "Sections" beside "Top" under 1100 px, where "On this page" is folded at the top of the page; shown once the reader is past
+       that box on a page with 3 or more sections. Opens the sections as a sheet from the bottom, the one being read marked; a tap jumps there and closes it */
+    (function(){
+      var tt=document.getElementById("toTop"); if(!tt) return;
+      var sb=document.createElement("button"); sb.type="button"; sb.className="x-secfab"; sb.id="xSecBtn"; sb.hidden=true; sb.setAttribute("aria-haspopup","dialog"); sb.setAttribute("aria-expanded","false");
+      sb.innerHTML=sv("M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",2.6)+'<span>Sections</span>';
+      tt.parentNode.insertBefore(sb,tt);
+      var sh=document.createElement("div"); sh.className="x-secs"; sh.id="xSecs"; sh.hidden=true;
+      sh.innerHTML='<div class="x-secs-bg"></div><div class="x-secs-p" role="dialog" aria-modal="true" aria-labelledby="xSecsH"><div class="x-secs-top"><h2 id="xSecsH">On this page</h2><button type="button" class="x-secs-x" aria-label="Close">'+IX+'</button></div><ol></ol></div>';
+      document.body.appendChild(sh);
+      var ol=sh.querySelector("ol"), src=[];
+      function box(){ var v=document.querySelector("#main .view.on"); return v&&v.querySelector(".onthis"); }
+      function vis(){ var b=box(); src=b?[].slice.call(b.querySelectorAll("ol a")):[];
+        var past=b&&b.getBoundingClientRect().bottom<0;
+        sb.hidden=!(src.length>=3 && past && innerWidth<1100);
+        if(!sb.hidden){ var cs=getComputedStyle(tt), r=tt.getBoundingClientRect(); sb.style.bottom=cs.bottom;   /* sits just left of "Top", or in its place while "Top" is hidden */
+          sb.style.right=(!tt.hidden&&r.width?Math.round(innerWidth-r.left+10):parseFloat(cs.right)||16)+"px"; } }
+      function open(){ ol.innerHTML=""; var cur=null;
+        src.forEach(function(a,i){ var li=document.createElement("li"), c=document.createElement("a"); c.href=a.getAttribute("href"); c.textContent=a.textContent.trim();
+          if(a.classList.contains("x-here")){ c.classList.add("x-here"); c.setAttribute("aria-current","location"); cur=c; }
+          c.addEventListener("click",function(e){ e.preventDefault(); close(true); a.click(); }); li.appendChild(c); ol.appendChild(li); });
+        sh.hidden=false; sb.setAttribute("aria-expanded","true"); (cur||ol.querySelector("a")).focus({preventScroll:true}); if(cur) cur.scrollIntoView({block:"nearest"}); }
+      function close(away){ if(sh.hidden) return; sh.hidden=true; sb.setAttribute("aria-expanded","false"); if(!away) sb.focus({preventScroll:true}); }
+      sb.addEventListener("click",open);
+      sh.querySelector(".x-secs-bg").addEventListener("click",function(){ close(); });
+      sh.querySelector(".x-secs-x").addEventListener("click",function(){ close(); });
+      addEventListener("keydown",function(e){ if(e.key==="Escape"&&!sh.hidden){ e.stopImmediatePropagation(); close(); } },true);   /* as the menu: Esc closes the sheet first, before Quick exit's double-Esc counts */
+      sh.addEventListener("keydown",function(e){ if(e.key!=="Tab") return; var f=[].slice.call(sh.querySelectorAll("a,button")), a=f[0], z=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } });
+      addEventListener("scroll",vis,{passive:true}); addEventListener("resize",vis);
+      onNav(function(){ close(true); setTimeout(vis,80); }); vis();
+    })();
+    /* navigation pass (Dec 2026), in-text: the first time a medicine with its own page is named in a section, the name links to that page
+       (not on its own page, not in headings, figures or links, not where the section already links there); words from the Easy Read
+       word list get a dotted underline the first time on a page, and a tap shows the meaning from that list */
+    (function(){
+      var MEDL=[["estradiol and norethisterone patches|estalis","estalis-patches"],["kliogest|kliovance","kliogest-kliovance"],["trisequens","trisequens"],["femoston","femoston"],["angeliq","angeliq"],
+        ["spironolactone|aldactone|spiractin","spironolactone"],["cyproterone acetate|cyproterone|androcur","cyproterone-acetate"],
+        ["estradiol patches|estradiol patch|estradot|estraderm","estradiol-patches"],["estradiol gel|estrogel|sandrena","estradiol-gel"],["estradiol tablets|estradiol tablet|progynova|zumenon","estradiol-tablets"],
+        ["micronised progesterone|prometrium|utrogestan","micronised-progesterone"],["testosterone undecanoate|reandron","testosterone-undecanoate"],
+        ["testosterone enantate|testosterone esters|sustanon|primoteston","testosterone-esters"],["testosterone gel|testogel|testavan","testosterone-gel"],["testosterone cream|androforte","testosterone-cream"],
+        ["gnrh analogues|gnrh analogue","gnrh-analogues"],["finasteride","finasteride"],["minoxidil","minoxidil-topical"],["isotretinoin","isotretinoin"],["doxycycline","doxycycline"],
+        ["norethisterone","norethisterone"],["medroxyprogesterone acetate|medroxyprogesterone","medroxyprogesterone-acetate"],["levonorgestrel iud|levonorgestrel intrauterine device|levonorgestrel|mirena","levonorgestrel-iud"],["vaginal oestrogen","vaginal-oestrogen"]];
+      var MRX=MEDL.map(function(x){ return [new RegExp("^(?:"+x[0]+")$","i"),x[1]]; });
+      var ALLRX=new RegExp("\\b("+MEDL.map(function(x){ return x[0]; }).join("|")+")\\b","gi");
+      var WORDS=["PBS","Co-payment","Concession card","Safety Net","E-script","Brand premium","Closing the Gap","PATS","Telehealth","60-day","Referral","NHMRC"], WD={};
+      ((CONTENT.easyread&&CONTENT.easyread.wordlist)||[]).forEach(function(w){ if(WORDS.indexOf(w.w)>-1) WD[w.w.toLowerCase()]=w; });
+      var WRX=new RegExp("\\b("+WORDS.filter(function(w){ return WD[w.toLowerCase()]; }).map(function(w){ return w.replace(/-/g,"[- ]?"); }).join("|")+")(?![\\w-])","gi");
+      var NOPE="a,button,h1,h2,h3,h4,figure,.refs,.x-pager,.onthis,.side,.side-res,.quick,.x-crumb,.backlink,sup,code,.x-term,.x-termp,.upd-b,.stamp,.statusline,[data-noal]";
+      var SKIPV=/^v-(home|changes|easy|easy-guide|supply|medicines|feedback|privacy|disclaimer|accessibility|explore|search|alerts|sightings|pharmacy-reports)$/;
+      function medOf(t){ for(var i=0;i<MRX.length;i++) if(MRX[i][0].test(t)) return MRX[i][1]; return null; }
+      function texts(sec){ var out=[], w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ var e=n.parentElement; if(!e||!n.nodeValue.trim()) return 2; if(e.closest(NOPE)) return 2; if(!e.closest("p,li,dd,td,blockquote,.callout")) return 2; return 1; }}); var n; while((n=w.nextNode())) out.push(n); return out; }
+      function wrap(n,i,len,el){ var mid=n.splitText(i); mid.splitText(len); el.textContent=mid.nodeValue; mid.parentNode.replaceChild(el,mid); return el; }
+      var pop=null, popFor=null, live=null;
+      function closePop(back){ if(!pop||pop.hidden) return; pop.hidden=true; if(popFor){ popFor.setAttribute("aria-expanded","false"); if(back) popFor.focus({preventScroll:true}); } popFor=null; }
+      function openPop(t){ if(popFor===t){ closePop(); return; } closePop(); var w=WD[t.dataset.w]; if(!w) return;
+        if(!pop){ pop=document.createElement("span"); pop.className="x-termp"; pop.id="xTermP"; pop.setAttribute("role","note"); pop.hidden=true; document.body.appendChild(pop);
+          live=document.createElement("span"); live.className="sr-only"; live.setAttribute("aria-live","polite"); document.body.appendChild(live); }
+        pop.innerHTML='<b>'+esc(w.w)+'</b>'+esc(w.d); pop.hidden=false; live.textContent=""; setTimeout(function(){ live.textContent=w.w+": "+w.d; },30);   /* screen readers hear the meaning */ popFor=t; t.setAttribute("aria-expanded","true");
+        var r=t.getBoundingClientRect(), pw=pop.offsetWidth, x=Math.max(16,Math.min(r.left+scrollX, scrollX+innerWidth-pw-16));
+        pop.style.left=x+"px"; pop.style.top=(r.bottom+scrollY+8)+"px"; }
+      document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest(".x-term"); if(t){ e.preventDefault(); openPop(t); return; } if(pop&&!pop.hidden&&!e.target.closest(".x-termp")) closePop(); });
+      document.addEventListener("keydown",function(e){ var t=e.target.closest&&e.target.closest(".x-term");
+        if(t&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); openPop(t); } else if(e.key==="Escape"&&pop&&!pop.hidden){ e.stopImmediatePropagation(); closePop(true); } },true);
+      addEventListener("resize",function(){ closePop(); });
+      function link(){ var v=document.querySelector("#main .view.on"); if(!v||SKIPV.test(v.id)) return;
+        var own=null; if(v.id==="v-med"){ var m=/\/med(?:icines)?\/([a-z0-9-]+)/.exec(location.pathname+location.hash); own=m&&m[1]; }
+        var seenW={}; v.querySelectorAll(".x-term").forEach(function(x){ seenW[x.dataset.w]=1; });   /* a word's meaning is offered once a page; a medicine links once a section */
+        v.querySelectorAll(":scope > section.block").forEach(function(sec){ if(sec.dataset.xl) return; sec.dataset.xl="1";
+          var have={}; sec.querySelectorAll("a[href]").forEach(function(a){ var m=/\/med(?:icines)?\/([a-z0-9-]+)/.exec(a.getAttribute("href")); if(m) have[m[1]]=1; });
+          texts(sec).forEach(function(n){ var t=n, m, safety=0;
+            while(t && safety++<20){ var s=t.nodeValue, best=null;
+              ALLRX.lastIndex=0; while((m=ALLRX.exec(s))){ var id=medOf(m[1]); if(!id||id===own||have[id]) continue; if(/(oral|estradiol and|and) $/i.test(s.slice(Math.max(0,m.index-14),m.index))) continue; best={i:m.index,len:m[1].length,id:id,k:"m"}; break; }
+              WRX.lastIndex=0; while((m=WRX.exec(s))){ var k=m[1].toLowerCase().replace(/[- ]/g,"-"), key=Object.keys(WD).filter(function(x){ return x.replace(/[- ]/g,"-")===k; })[0]; if(!key||seenW[key]) continue; if(/^[A-Z]+$/.test(WD[key].w)&&m[1]!==WD[key].w) continue; if(!best||m.index<best.i) best={i:m.index,len:m[1].length,w:key,k:"w"}; break; }
+              if(!best) break;
+              var el; if(best.k==="m"){ have[best.id]=1; el=document.createElement("a"); el.href="#/med/"+best.id; el.className="x-al"; }
+              else { seenW[best.w]=1; el=document.createElement("span"); el.className="x-term"; el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-expanded","false"); el.setAttribute("aria-controls","xTermP"); el.dataset.w=best.w; }
+              wrap(t,best.i,best.len,el); t=el.nextSibling&&el.nextSibling.nodeType===3?el.nextSibling:null; } });
+          fixLinks(sec); });
+      }
+      onNav(function(){ closePop(); link(); setTimeout(link,90); }); link(); setTimeout(link,90);
+    })();
   })();
   /* Ted, 10 Nov 2026: the Guides "Start here" links line up across each row (any width or text size) */
   (function(){var ro=null,w0=null;function eq(){var w=document.querySelector("#v-home .x-paths.gd");if(!w)return;var cs=w.querySelectorAll(".x-path"),rows={};

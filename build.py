@@ -33,8 +33,8 @@ USPLIT = [("patches", "Estradiol patches", [1], "Estradot, Estraderm MX and othe
            "How to apply hormone gel or cream in Australia: when to use it, letting it dry, and keeping it off partners, children and pets."),
           ("clinic-injection", "Long-acting testosterone injection (at the clinic)", [3, 4], "Testosterone undecanoate (Reandron): finding the right spot, and what happens at the appointment.", "Long-acting testosterone injection",
            "What to expect with a long-acting testosterone injection in Australia: the hip injection site, the appointment, the wait afterwards and your next doses."),
-          ("injecting-at-home", "Injecting testosterone at home", [5, 6], "Testosterone you inject yourself: learning to inject, doing the injection, and what to watch for.", "Injecting testosterone at home",
-           "How to inject testosterone at home in Australia: step by step, choosing sites, rotating them, and what soreness or lumps to expect."),
+          ("injecting-at-home", "Injecting testosterone at home", [5, 13, 6], "Testosterone you inject yourself: learning to inject, needle sizes and supplies, doing the injection, and what to watch for.", "Injecting testosterone at home",
+           "How to inject testosterone at home in Australia: needle and syringe sizes, what you need, step by step, choosing and rotating sites, and what to watch for."),
           ("tablets-and-implants", "Tablets, capsules and implants", [7, 8], "Estradiol, progesterone and spironolactone tablets and capsules, and estradiol or testosterone implants.", "Tablets, capsules and implants",
            "How to take hormone tablets and capsules, and what to expect when an implant is put in, for gender-affirming care in Australia.")]
 _KORD = {"h": 0, "body": 1, "downloads": 2, "listh": 3, "list": 4, "after": 5, "table": 6, "read": 7, "clin": 8, "figure": 9, "note": 10}
