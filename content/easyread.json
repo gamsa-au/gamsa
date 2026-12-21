@@ -1761,13 +1761,13 @@
         }
       ],
       "synced": {
-        "date": "2026-12-11",
+        "date": "2026-12-21",
         "fp": {
           "content/terminology.json#Where should I start?": "243aa0cbea44",
           "content/terminology.json#Are sex, gender and sexual orientation the same thing?": "02aad74cf9bc",
           "content/terminology.json#Words about gender": "1213cd6bf8d8",
           "content/terminology.json#Pronouns, names and titles": "016b6314d465",
-          "content/terminology.json#Do all cultures use the same words?": "06ce374e6e29",
+          "content/terminology.json#Do all cultures use the same words?": "fa2edb85e8aa",
           "content/terminology.json#How have the words changed?": "719b22d67f32"
         }
       }
