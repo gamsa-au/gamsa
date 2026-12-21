@@ -3972,11 +3972,16 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     g.classList.toggle("open", on); g.querySelector(".ng-btn").setAttribute("aria-expanded", on?"true":"false");
   }
   nav.querySelectorAll(".ng").forEach(function(g){
-    var btn=g.querySelector(".ng-btn"), timer;
+    var btn=g.querySelector(".ng-btn"), timer, sw;
     var hov=false;
-    btn.addEventListener("click", function(){ var on=hov||!g.classList.contains("open"); hov=false; ngClose(g); ngOpen(g,on); });
-    g.addEventListener("mouseenter", function(){ if(window.innerWidth>860 && matchMedia("(hover:hover)").matches){ clearTimeout(timer); hov=!g.classList.contains("open"); ngClose(g); ngOpen(g,true); } });
-    g.addEventListener("mouseleave", function(){ hov=false; if(window.innerWidth>860){ timer=setTimeout(function(){ ngOpen(g,false); },180); } });
+    btn.addEventListener("click", function(){ clearTimeout(sw); var on=hov||!g.classList.contains("open"); hov=false; ngClose(g); ngOpen(g,on); });
+    /* Ted, 21 Dec 2026 ("hard to move onto from the edges without it disappearing"): the open panel is centred under the header, so a slanting
+       move from a menu name to the far side of its panel crosses the other menu names, and each one used to take over at once. Now, while
+       one menu is open, another takes over only if the pointer rests on its name for 0.22 s; leaving a menu gives 0.35 s (was 0.18 s) to reach the panel */
+    function show(){ hov=!g.classList.contains("open"); ngClose(g); ngOpen(g,true); }
+    g.addEventListener("mouseenter", function(){ if(window.innerWidth>860 && matchMedia("(hover:hover)").matches){ clearTimeout(timer); clearTimeout(sw);
+      var o=nav.querySelector(".ng.open"); if(o&&o!==g) sw=setTimeout(show,220); else show(); } });
+    g.addEventListener("mouseleave", function(){ clearTimeout(sw); hov=false; if(window.innerWidth>860){ timer=setTimeout(function(){ ngOpen(g,false); },350); } });
     g.addEventListener("focusout", function(e){ if(!g.contains(e.relatedTarget) && window.innerWidth>860) ngOpen(g,false); });
   });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ var o=nav.querySelector(".ng.open"); if(o){ e.preventDefault(); ngClose(); o.querySelector(".ng-btn").focus({preventScroll:true}); } } });
