@@ -134,7 +134,7 @@ jobs:
             // The digest closes once nothing it reported needs a person: no other problem issue is open, and every
             // workflow that failed in its week has run successfully since. Closed without a comment (no email).
             await step("digest", async () => {
-              const others = issues.filter(i => !labelsOf(i).some(l => l === "digest" || l === "preview"));
+              const others = issues.filter(i => !labelsOf(i).some(l => l === "digest" || l === "preview" || l === "refreview"));   // refreview: open for weeks by design
               if (others.length) return core.info(`Digest stays open: ${others.length} other issue(s) open`);
               for (const d of open("digest")) {
                 const made = new Date(d.created_at), since = new Date(made - 7 * 864e5);
