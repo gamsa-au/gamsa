@@ -43,7 +43,7 @@ LABEL = "refreview"
 FULL_EVERY_DAYS = 365    # even with no change on either side, a person re-reads each source at least once a year
 ARCHIVE_DAYS = 31        # an Internet Archive copy older than this does not count as this quarter's reading
 MIN_TEXT = 500           # less text than this is a block page or a page that needs a browser: check by hand
-BUDGET = 2700            # seconds for all the reading (the workflow allows 60 minutes)
+BUDGET = 7200            # seconds for all the reading (the workflow allows 150 minutes; it runs 4 times a year)
 ISSUE_MAX = 60000        # GitHub refuses an issue or comment over 65,536 characters
 AGENT = "GAMSA-reference-review"
 UA = {"User-Agent": f"Mozilla/5.0 (compatible; {AGENT}; quarterly check of sources cited on gamsa.au; +https://gamsa.au/about)",
@@ -290,7 +290,8 @@ def direct(url):
 
 
 def archive(url):
-    """A fresh Internet Archive copy ("Save Page Now"), or the newest copy under ARCHIVE_DAYS old. (bytes, type, date)."""
+    """(bytes, type, date) of an Internet Archive copy under ARCHIVE_DAYS old: the newest one it already has (a quick
+    look-up), or else a fresh one made now with its "Save Page Now" service (up to a minute or two)."""
     def saved():
         try:
             r = requests.get("https://web.archive.org/save/" + url, headers=ARCHIVE_UA, timeout=120, allow_redirects=False)
@@ -308,7 +309,7 @@ def archive(url):
             return []
 
     reason, tried = "the Internet Archive has no copy", set()
-    for find in (saved, newest):
+    for find in (newest, saved):
         for ts in find():
             if ts in tried:
                 continue
@@ -339,35 +340,57 @@ def read_archive(url, why):
         return {"status": "unread", "why": f"{why}, and {e}"}
 
 
+START = time.time()
+
+
+def say(k, src, r):
+    """One line per source in the run's log, as it is read."""
+    host = urllib.parse.urlsplit(src[k]["url"]).netloc or "(no link)"
+    how = r.get("how", "") + (" " + r["copy"] if r.get("copy") else "")
+    print(f"{int(time.time() - START):>5}s {k} {r['status']:<6} {how:<18} {host} {r.get('why', '')}", flush=True)
+
+
 def read_all(src, deadline):
-    """Every source once: one site at a time per thread (with pauses), then the Internet Archive for what failed."""
+    """Every source once: one site at a time per thread (with pauses), then the Internet Archive for what failed,
+    the most-cited sources first."""
     hosts, res = {}, {}
-    for k, s in src.items():
-        hosts.setdefault(urllib.parse.urlsplit(s["url"]).netloc, []).append(k)
+    for k in sorted(src, key=lambda k: -len(src[k]["cites"])):
+        hosts.setdefault(urllib.parse.urlsplit(src[k]["url"]).netloc, []).append(k)
 
     def by_host(keys):
-        out, strikes = {}, 0
+        out, strikes, last = {}, 0, ""
         for k in keys:
             if time.time() > deadline:
                 out[k] = {"status": "unread", "why": "the robot ran out of time"}
             elif strikes >= 2:   # turned GitHub away twice in a row: the rest of this site goes through the archive
-                out[k] = {"status": "unread", "blocked": True, "why": "the site turned GitHub away"}
+                out[k] = {"status": "unread", "blocked": True, "why": last}
             else:
                 out[k] = read_direct(src[k]["url"])
-                strikes = strikes + 1 if out[k].get("blocked") else 0
+                strikes, last = (strikes + 1, out[k]["why"]) if out[k].get("blocked") else (0, "")
                 time.sleep(1.5)
+            if not out[k].get("blocked"):
+                say(k, src, out[k])
         return out
 
     with cf.ThreadPoolExecutor(8) as ex:
         for part in ex.map(by_host, hosts.values()):
             res.update(part)
-    for k, r in res.items():   # then the archive, one page at a time: it is one shared, free service
-        if r.get("blocked"):
-            if time.time() > deadline:
-                res[k] = {"status": "unread", "why": r["why"] + ", and the robot ran out of time"}
-                continue
-            res[k] = read_archive(src[k]["url"], r["why"])
-            time.sleep(8)
+    def via_archive(k):   # then the archive, three pages at a time with pauses: it is one shared, free service
+        r = res[k]
+        if time.time() > deadline:
+            out = {"status": "unread", "why": r["why"] + ", and the robot ran out of time"}
+        else:
+            out = read_archive(src[k]["url"], r["why"])
+            time.sleep(4)
+        say(k, src, out)
+        return k, out
+
+    todo = sorted((k for k, r in res.items() if r.get("blocked")), key=lambda k: -len(src[k]["cites"]))
+    print(f"{int(time.time() - START):>5}s read directly: {sum(1 for r in res.values() if r['status'] == 'read')}; "
+          f"through the Internet Archive next: {len(todo)}", flush=True)
+    with cf.ThreadPoolExecutor(3) as ex:
+        for k, out in ex.map(via_archive, todo):
+            res[k] = out
     return res
 
 
@@ -717,7 +740,17 @@ def main(argv=None):
     title, body, more = write_issue(src, run, repo, at)
     (OUT / "issue.json").write_text(json.dumps({"title": title, "body": body, "more": more}))
     summary = "| Group | Sources |\n| --- | --- |\n" + "\n".join(f"| {h} | {counts[g]} |" for g, h, _ in GROUPS)
-    (OUT / "summary.md").write_text(f"### Reference review {run}\n\n{summary}\n")
+    byhost = {}
+    for s in src.values():
+        h = byhost.setdefault(urllib.parse.urlsplit(s["url"]).netloc or "(no link)", {"direct": 0, "archive": 0, "not read": 0, "why": set()})
+        h[s["how"] or "not read"] += 1
+        if not s["how"] and s.get("why"):
+            h["why"].add(re.sub(r"\d+ characters", "few characters", s["why"])[:120])
+    hosts = "| Site | Direct | Internet Archive | Not read | Why not read |\n| --- | --- | --- | --- | --- |\n" + "\n".join(
+        f"| {n} | {h['direct']} | {h['archive']} | {h['not read']} | {'; '.join(sorted(h['why']))[:300]} |"
+        for n, h in sorted(byhost.items(), key=lambda x: -(x[1]["direct"] + x[1]["archive"] + x[1]["not read"])))
+    (OUT / "summary.md").write_text(f"### Reference review {run}\n\n{summary}\n\n#### How each site was read\n\n{hosts}\n")
+    print(hosts)
     if a.dry_run:
         write_files(OUT / "reference-review", files)
         save_state(OUT / "refs-state.json", state)

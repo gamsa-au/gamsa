@@ -27,7 +27,7 @@ concurrency: {group: ref-review, cancel-in-progress: false}
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -42,7 +42,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python scraper/ref_review.py ${{ inputs.again && '--force' || '' }} | tee /tmp/refreview.log
+          python -u scraper/ref_review.py ${{ inputs.again && '--force' || '' }} | tee /tmp/refreview.log
           grep -qx REFREVIEW_READY /tmp/refreview.log && echo "ready=true" >> "$GITHUB_OUTPUT" || true
           if [ -f /tmp/refreview/summary.md ]; then cat /tmp/refreview/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
 
