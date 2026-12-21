@@ -45,7 +45,7 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 | 11 | Monthly check | "monthly" issue on the 2nd | Monthly | Robot, plus Claude's monthly check on Ted's Mac |
 | 12 | Clinical and policy news | Claude's Monday check from Ted's Mac | Weekly | Claude |
 | 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Claude builds, checks and uploads; Ted approves clinical wording |
-| 14 | Accept robot updates | Pull request from Dependabot | About monthly | Claude checks; Ted merges |
+| 14 | Accept robot updates | One grouped pull request from Dependabot | At most monthly | Ted merges |
 | 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files and the encrypted database) |
 | 16 | New PBS figures | "pbs" issue, about 2 January | Yearly | Robot updates the website; a person redoes one printable |
 | 17 | Two-factor check | July | Yearly | Ted (hub item D-04) |
@@ -71,6 +71,7 @@ These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 
 - **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18).
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
+- **Page speed (21 Dec 2026).** The Monday visitor robot (Weekly analytics) also reads how fast pages loaded for real visitors. A slow week opens a "speed" issue, which closes itself after a week that is fine again. The hub's Checks page shows the figures.
 
 ## How GAMSA spots clinical updates
 
@@ -123,7 +124,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 4. **Report held:** publish it if it looks genuine; otherwise delete it.
 5. **Spam sighting or message:** press Open, then Delete.
 6. **Real feedback:** reply from the GAMSA mailbox if they left an email. If it points to a wrong fact, fix the page (job 13).
-7. Close the "inbox" issue.
+7. The "inbox" issue closes itself the next day once nothing is waiting. Emails are listed in it too, but they never keep it open: answer them in Gmail (job 4).
 
 ### Job 4: GAMSA email (10 to 30 minutes a week)
 
@@ -226,7 +227,7 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 
 ### Job 14: robot updates (2 minutes)
 
-1. Dependabot opens a pull request when a newer version of a GitHub tool is out. It changes only the robots, not the site.
+1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site.
 2. Open it, wait for the checks to show green ticks, press Merge pull request, then Confirm merge.
 
 ### Job 15: backups (5 minutes a month)
@@ -243,6 +244,9 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 3. Glance at gamsa.au/costs to check the new amounts look right.
 
 ### Job 17: July two-factor check (10 minutes)
+
+A "renewal" issue reminds you about 1 July each year and closes itself about a month later (tools/renewals.json, Dec 2026).
+
 
 Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and Bitwarden. Any new recovery codes go in the GAMSA vault.
 
@@ -275,9 +279,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 | --- | --- | --- |
 | Releases | Edits files in the `repo` folder on Ted's Mac, runs a 25-minute full check, builds a zip and uploads it to GitHub with a script | Edit on the GitHub website (job 13). The robot checks after each change still run |
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
-| Daily watch | Runs each morning on Ted's Mac: reads GitHub, re-runs failed checks, fixes robot files, sorts GAMSA mail, drafts replies, and writes its rows in the hub on gamsa.au. Needs the Mac awake and the Claude app open | Jobs 1, 2 and 4. The Monday digest covers most of it |
-| Monday jobs | Drive copy, clinical news watch, downloads count, page speed. The hub snapshot stopped on 12 Dec 2026, because the monthly database backup now covers the hub | News: email alerts (job 12). The rest can stop |
-| Monthly check (2nd, 8:50 am) | Product information dates, TGA safety, Search Console figures | The "monthly" issue plus job 11, step 5 |
+| Monday drafts | Since 21 Dec 2026 one Claude run each Monday, in the cloud (no Mac needed): drafts replies to unanswered GAMSA email in Gmail (never sends) and suggests wording for any open clinical issue ("watch", "pbs", "pi"), then tells Ted what is waiting. It replaced the daily watch and the monthly check that ran on Ted's Mac, whose checks the GitHub robots already do | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |
 | After-release steps | Live check, sitemap resubmit, Drive copy | The "Live check after release" robot. Google re-reads the sitemap by itself |
 | Outreach emails | Drafts emails in Gmail; Ted sends | Ted writes and sends; keep a simple list |
@@ -296,7 +298,7 @@ Since 12 Dec 2026 the hub is part of the website, at **gamsa.au/admin/hub**, nex
 
 ![The hub, at gamsa.au/admin/hub behind a Cloudflare sign-in: what updates itself and what needs a person. Updates itself: form entries, downloads and outreach visits, supply data, and robot check results. A person keeps: to-do lists and plans, notes and handover pages, outreach email tracking, Google search figures, and yearly dates.](handover-pictures/5-hub-parts.svg)
 - **Updates itself:** form entries, downloads and outreach visits, supply data and robot check results, all read from the site's own database and GitHub.
-- **Still by hand:** the to-do lists, notes and plans, outreach tracking, Google search figures, and the yearly dates (January, July, domain).
+- **Still by hand:** the to-do lists, notes and plans, outreach tracking, and Google search figures. Web traffic and page speed come from the weekly visitor robot (Dec 2026), and the July and domain dates from the renewal robot.
 
 The hub's Handover tab has a section, "Without Claude: what updates itself", with steps and links for each part. This guide is on the site too. The copy it shows is docs/handover-guide.md in the repo, so edit that file like any page (job 13). The accounts section below is the exception: it is kept only behind the sign-in, and you change it with the "Change this part" box on gamsa.au/admin/guide.
 

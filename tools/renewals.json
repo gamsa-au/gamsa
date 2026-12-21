@@ -8,5 +8,13 @@
     "name": "Cloudflare token for the monthly backup (GitHub secret CLOUDFLARE_API_TOKEN)",
     "expires": "2027-07-31",
     "note": "Hand-kept back-up date, used only if Cloudflare cannot be asked. Update it when the token is replaced."
+  },
+  {
+    "name": "Yearly two-factor check (handover guide job 17)",
+    "expires": "2027-07-01",
+    "every": "yearly",
+    "warn_days": 7,
+    "how": "Check two-factor sign-in still works on GitHub (gamsa-admin), Cloudflare, VentraIP, the GAMSA Gmail and Bitwarden, and put any new recovery codes in the GAMSA vault. Nothing to edit afterwards: this reminder closes itself about 30 days after its date and comes back next July.",
+    "note": "Not an expiry: a yearly reminder. The date moves on by itself."
   }
 ]

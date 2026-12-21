@@ -88,7 +88,7 @@ jobs:
             const fs = require("fs"), o = context.repo.owner, r = context.repo.repo;
             const read = f => { try { return fs.readFileSync(f, "utf8"); } catch (e) { return "(no output: " + e.message + ")"; } };
             const bad = process.env.LIVE_FAILED === "true" || process.env.STATUS_FAILED === "true";
-            const labels = ["scraper", "inbox", "pbs", "links", "pi", "down", "live", "browsers", "backup", "watch", "watchfail", "watchhand", "renewal", "ontime"];
+            const labels = ["scraper", "inbox", "pbs", "links", "pi", "down", "live", "browsers", "backup", "watch", "watchfail", "watchhand", "renewal", "ontime", "speed"];
             const {data: all} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", per_page: 100});
             const alerts = all.filter(i => !i.pull_request && i.labels.some(l => labels.includes(l.name)));
             const month = new Date().toISOString().slice(0, 7);
