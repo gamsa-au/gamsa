@@ -358,7 +358,7 @@ Each **\[check\]** above is listed here. Tick one off once it is confirmed, and 
 - [x] Whether Healthchecks.io is set up. No, and it isn't needed: the uptime robot, the Cloudflare watchdog (job 5, since 21 Dec 2026) and the Monday digest cover what it would. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
 - [ ] Whether Bing Webmaster Tools is set up.
 - [x] How to sign in to Resend (job 4). With Google, as the GAMSA Gmail (checked 21 Dec 2026).
-- [x] The GAMSA Gmail's backup codes are in the GAMSA Bitwarden. 2-step sign-in is on, with a passkey and a phone; Ted made 10 backup codes and saved them there on 21 Dec 2026.
+- [x] The GAMSA Gmail's backup codes are in the GAMSA Bitwarden. 2-step sign-in is on, with a passkey and a phone; Ted made 10 backup codes and saved them there on 21 Dec 2026. It has no app passwords (an unused one from 7 Dec 2026 was removed on 21 Dec 2026); don't make one, since it gets round 2-step sign-in.
 - [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
 - [x] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in. Yes: it is on in the GAMSA Cloudflare account (checked 14 Dec 2026).
 - [x] Whether TGA, PBS and NHMRC still offer email alerts. Yes, checked 12 Dec 2026.
