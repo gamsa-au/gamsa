@@ -514,13 +514,13 @@
       "h": "Doing the injection, and what to watch for",
       "body": [
         "This part is for injections you give yourself at home, such as short-acting testosterone; the long-acting injection is always given at a clinic. Wash your hands with soap and water, or use alcohol-based hand rub, and set out everything you need before you open anything [36]. Use the sizes your prescriber or trainer chose for you. Their instruction wins over anything on this page.",
-        "1. Check the medicine: right product, right strength, in date, and the oil clear rather than cloudy or full of particles [15]. Check that your last injection site has settled, and note any side effects since your last dose to tell your prescriber.",
-        "2. Draw up. A glass ampoule snaps open; a rubber-topped vial gets wiped with an alcohol swab first. Draw slowly, because thick oil takes its time [15][44].",
-        "3. Swap needles. Take the drawing-up needle off and put a fresh injecting needle on. A new needle is sharper and has no oil on the outside, so it hurts less [15].",
+        "1. Check the medicine: right product, right strength, in date, and the oil clear rather than cloudy or full of particles [15]. Check that your last injection site has settled, and note any side effects since your last dose to tell your prescriber. Warm it a little in your hand first: slightly warm oil is easier to draw up and inject [45]. Do not keep Sustanon in the fridge, because cold makes it hard to inject [44].",
+        "2. Get the dose ready. Primoteston Depot is already in its syringe [39]: put your injecting needle on, then go to step 4. Sustanon is in a glass ampoule: cover the top with gauze or a tissue to protect your fingers, snap it open, and draw it up with the drawing-up needle [45]. Draw slowly, because thick oil takes its time [15][44]. Use it straight away, because an open ampoule cannot be closed again [45].",
+        "3. Swap needles (Sustanon). Take the drawing-up needle off and put a fresh injecting needle on. A new needle is sharper and has no oil on the outside, so it hurts less [15].",
         "4. Clear the air. Hold the syringe needle-up, tap until the bubbles rise, and press the plunger gently until they are gone and you are on your dose mark [15].",
         "5. Clean the site with an alcohol swab and let it dry properly.",
-        "6. Insert. Intramuscular is straight in at ninety degrees. Subcutaneous is shallower: pinch up a fold of skin if you are lean. For an injection into the muscle, the person who trains you may teach you the Z-track technique [32]. With this technique, you pull the skin firmly to one side before the needle goes in, and hold it there until the needle is out [32].",
-        "7. Inject slowly and steadily [16].",
+        "6. Insert. Intramuscular is straight in at ninety degrees. Subcutaneous is shallower: pinch up a fold of skin if you are lean. For an injection into the muscle, the person who trains you may teach you the Z-track technique [32]. With this technique, you pull the skin firmly to one side before the needle goes in, and hold it there until the needle is out [32]. Ask the person who trains you whether to pull back on the plunger first to check for blood (aspirating). Guidance differs: Canberra Health Services' procedure does this for injections into muscle, and if blood appears, starts again with new equipment [32]. The Royal Children's Hospital's guideline does not [16].",
+        "7. Inject slowly and steadily [16]. Canberra Health Services' procedure allows about 10 seconds for each 1 mL [32].",
         "8. If you are using the Z-track technique, keep holding the skin to the side, wait about 10 seconds, take the needle out, then let go of the skin. Otherwise, take the needle out. Then press gently with clean gauze and cover it [32].",
         "9. Drop the whole syringe and needle straight into the sharps container [15][16].",
         "Rotate your sites so no patch of skin is used twice in a row [15]. Subcutaneous injections generally go into the stomach, keeping clear of the belly button, or the thigh [15]. For intramuscular injections at home, overseas guidance gives the outer thigh as the usual site [15], and Canberra Health Services' intramuscular injection procedure lists the outer thigh as an intramuscular site [32]. Australian injection guidance no longer treats the buttock as a preferred site, because of how close it sits to the sciatic nerve and large blood vessels [16]. Use the sites the person who trains you shows you.",
@@ -529,7 +529,7 @@
         "If you get hormones without a prescription, [Harm reduction for DIY hormones](#/diy-hormones#sec-diy-hormones-6) explains where to get clean needles and syringes."
       ],
       "list": [
-        "Ask your prescriber or the person who trains you which syringe, drawing-up needle and injecting needle to use, and write it down [15]",
+        "Ask your prescriber or the person who trains you which syringe, drawing-up needle and injecting needle to use, and write it down [15]. [Needles and supplies](#/using/injecting-at-home#sec-using-injecting-at-home-1) has the usual sizes",
         "Alcohol swabs, clean gauze or cotton, and a plastic bandage",
         "A proper sharps container, within reach before you start"
       ],
@@ -741,6 +741,52 @@
           ]
         }
       ]
+    },
+    {
+      "h": "What you need, and which needle sizes",
+      "nav": "Needles and supplies",
+      "body": [
+        "What you need depends on your product. Primoteston Depot comes ready to use: each pack has one 1 mL pre-filled syringe, so there is nothing to draw up [39]. You add an injecting needle. Sustanon 250 comes in a 1 mL glass ampoule [44], so you also need an empty syringe and a separate needle to draw it up with [45].",
+        "Needle sizes have two numbers. The gauge, written G, is how thick the needle is: the higher the number, the thinner the needle. The length is in millimetres. Needles are colour-coded where they join the syringe: for example, green is 21 G, blue is 23 G and orange is 25 G [16].",
+        "The table shows the sizes that Australian and New Zealand guidance gives for adults. Use it to talk through your own kit with the person who trains you. It is not a prescription. The injecting needle has to be long enough to reach the muscle through the fat under your skin, so the right length depends on your body [32][16].",
+        "Your dose is usually 0.5 to 1 mL (125 to 250 mg), every two to four weeks [25]. Your prescriber sets yours.",
+        "Write down the sizes you are given, so you can ask for the same ones each time. Pharmacies sell needles and syringes, and South Australia's Needle and Syringe Program gives them out free, along with sharps containers: see [where to get clean needles and syringes](#/diy-hormones#sec-diy-hormones-6). Ask for the exact sizes on your list."
+      ],
+      "table": {
+        "stack": true,
+        "head": [
+          "What",
+          "Sizes in the guidance",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Syringe (Sustanon only)",
+            "3 mL, or 1 mL [45]",
+            "A 3 mL syringe is usually easier to fill with a 1 mL dose [45]."
+          ],
+          [
+            "Drawing-up needle (Sustanon only)",
+            "18 G, blunt [32]. For a glass ampoule, a blunt filter needle [45]",
+            "A filter needle stops tiny pieces of glass from the ampoule getting into the syringe [45]. Swap to your injecting needle before you inject [45][15]."
+          ],
+          [
+            "Needle into the muscle",
+            "21 G or 22 G, 38 mm long, for most adults [32][45]",
+            "Canberra Health Services uses a 50 mm needle if your BMI is over 30 [32]. Children's hospital guidance also lists 23 G × 25 mm, and prefers 38 mm in larger people [16]. Only use a shorter needle if the person who trains you chooses it."
+          ],
+          [
+            "Needle under the skin",
+            "A short, fine needle, only if your prescriber has chosen this",
+            "Your prescriber chooses the size. There is not yet enough evidence on giving Sustanon under the skin [45]."
+          ],
+          [
+            "Every time",
+            "Alcohol swabs, gauze or cotton wool, a small plaster, and a sharps container [32][15]",
+            "Use a new needle and syringe for every injection [15]. For Sustanon, gauze or a tissue to protect your fingers when you snap the ampoule [45]."
+          ]
+        ]
+      }
     }
   ],
   "references": [
@@ -963,6 +1009,11 @@
       "n": 44,
       "text": "Sustanon 250 (testosterone esters 250 mg/1 mL) injection, Australian Consumer Medicine Information. Therapeutic Goods Administration Product Information and Consumer Medicine Information search (sustanon). Accessed September 2026; listing checked 20 November 2026.",
       "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=sustanon"
+    },
+    {
+      "n": 45,
+      "text": "Professional Association for Transgender Health Aotearoa (PATHA). Testosterone administration: practical tips for health professionals. In: Aotearoa New Zealand guidelines for commencing gender affirming hormone therapy for adults in primary care, pp. 57–58. Accessed 21 December 2026.",
+      "url": "https://patha.nz/assets/Primary-Care-GAHT-Guidelines_Testosterone-Administration-v2.pdf"
     }
   ]
 }
