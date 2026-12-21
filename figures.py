@@ -96,31 +96,30 @@ def svg(vb, inner, cls="", label=None, desc=None, uid=""):
 # =====================================================================================================  body (front/back)
 # One neutral standing figure, drawn from the centre line (x = 0); y runs down from the top of the head.
 # v21.6 (Dec 2026): traced from a real 3D human body, the MakeHuman base mesh (CC0, github.com/makehumancommunity),
-# a neutral average adult build. Arms straightened and lowered to hang 12 degrees from the body, upper arm and forearm
-# lengthened to the standard tables (the model's are short), plain hands, feet brought in; then seen front-on and
-# traced as smooth curves (tools/body_outline.py makes _CURVE and _GELZONE below). H = 276 units, head top y 5, soles 281;
+# a neutral average adult build. Arms straightened and lowered to hang 8 degrees from the body, upper arm and forearm
+# lengthened to the standard tables (the model's are short), plain hands, feet in and toes turned out 15 degrees; seen
+# front-on, arms and legs smoothed (Ted chose look C, 22 Dec 2026) and traced as smooth curves (tools/body_outline.py
+# UP=8 FORE=8 LEG=1.5 BLUR=1.5 HB=8.5 TOL=0.6 LIMB=4 TOEOUT=15 makes _CURVE and _GELZONE below). H = 276 units, head top y 5, soles 281;
 # the proportions match the standard body-measurement tables (Drillis and Contini 1966): hands reach the thigh,
 # crotch at 0.47 H, knee at 0.27 H. One outline includes the head. Neutral build: no gendered cues.
 # Landmarks: shoulders 58, armpit 82, waist (narrowest) 100, navel 115, hip joint 137, hips widest 149, crotch 152,
-# fingertips 167 (arms out 12 degrees), knee 206.
+# fingertips about 168, knee 206.
 BODY_W, BODY_H, BODY_GAP = 124, 286, 16
 LM = {"navel": (0, 115), "crotch": (0, 152), "waist": 100}
 # the right half as cubic curves from the top of the head (0, 5) down to the crotch: (c1x, c1y, c2x, c2y, x, y)
-_CURVE = [(7.6, 5, 12.4, 11.3, 12.4, 18.6), (12.4, 19.8, 12, 21, 12.2, 22.1), (12.5, 24.3, 14.8, 24.6, 14, 27.1),
-          (12.2, 33, 3.7, 40.5, 9.4, 46.8), (15.2, 53.2, 27.4, 45.1, 33.2, 54.1), (38.4, 62.3, 36.5, 72.4, 38, 81.4),
-          (39.6, 90.5, 42.4, 99.4, 44.1, 108.5), (45.3, 115.1, 45, 122.4, 46.7, 128.9),
-          (47.7, 132.7, 49.5, 136.2, 50.5, 140), (51.6, 144.4, 56.9, 163.6, 52.5, 166.3),
-          (47.8, 169.2, 44.3, 155.2, 43.6, 152.4), (42.2, 146.5, 41.6, 140.4, 40.1, 134.6),
-          (38.2, 127.4, 34.8, 120.5, 32.8, 113.2), (31.4, 108.2, 31.4, 103, 29.6, 98.1),
-          (28.7, 95.5, 24.5, 75.2, 22.8, 78.3), (21.8, 80, 22, 82.8, 21.5, 84.8),
-          (15.9, 108.3, 25.4, 107.9, 27.7, 126.2), (28.4, 131.9, 28.2, 137.7, 28.6, 143.4),
-          (29.1, 151.2, 30.4, 158.5, 30.1, 166.4), (29.7, 176.7, 26.9, 187.1, 27.1, 197.4),
-          (27.5, 213.7, 34, 219.7, 31.7, 237.1), (30.6, 245.8, 29.3, 255.7, 30.8, 264.4),
-          (31.1, 266.4, 31.8, 268.4, 31.4, 270.5), (30.6, 275.2, 33.6, 279.4, 30.9, 280.6),
-          (28.6, 281.6, 17.9, 280.8, 17.1, 278.1), (16.4, 275.7, 19.2, 272.8, 19.8, 270.5),
-          (21.1, 265.4, 21.1, 260.3, 20.4, 255.1), (19.1, 244.9, 16.7, 239.4, 15.2, 230.7),
-          (14.3, 225.9, 14.2, 220.9, 13.7, 216), (13.4, 213.2, 12.2, 210.8, 11.6, 208.1),
-          (10, 199.8, 9.5, 190.9, 8.3, 182.5), (7.3, 174.6, 6, 166.7, 4.1, 159), (3.5, 156.5, 3.4, 152.1, 0, 152.1)]
+_CURVE = [(11.2, 5.1, 11.1, 13.5, 12.3, 21.8), (12.6, 24.2, 14.5, 25.3, 13.6, 28),
+          (11.8, 33.7, 5.2, 38.8, 8.6, 45.2), (12.9, 53.6, 27.7, 44.6, 33.5, 54.6),
+          (38, 62.6, 35.6, 72.6, 36.4, 81.2), (37.1, 90.1, 39, 98.8, 40, 107.6),
+          (41.3, 117.9, 40.9, 127.7, 43.3, 137.8), (44.3, 142.2, 47.2, 161, 43.1, 163.5),
+          (38.2, 166.4, 36.6, 153.4, 36.2, 150.9), (34, 134.6, 29.7, 118.7, 27.7, 102.4),
+          (27.5, 100.5, 24, 78.4, 21.5, 85.4), (14.8, 103.9, 27.1, 112.6, 28, 128.8),
+          (28.5, 137.8, 30.1, 152.3, 29.8, 160.5), (29.2, 173.6, 25.5, 186.5, 25.6, 199.6),
+          (25.8, 216.5, 31.3, 219.2, 28.7, 239.6), (27.4, 249.8, 27.1, 259.3, 28, 269.5),
+          (28.3, 273, 35.7, 279, 32, 280.5), (29.5, 281.6, 17.1, 280.7, 15.9, 278.1),
+          (15.8, 278.1, 15.8, 278, 15.8, 278), (15, 276, 16, 273.8, 16.6, 271.9),
+          (18.4, 265.8, 17.7, 258.7, 17, 252.5), (16.2, 244.6, 13.7, 237.1, 12.6, 229.2),
+          (10.3, 214, 9, 198.5, 7.2, 183.1), (6.2, 175.2, 5.3, 167.3, 3.6, 159.5),
+          (3.1, 157.4, 2.9, 152.5, 0, 152.5)]
 
 
 def _sample(curves, n=3):
@@ -136,8 +135,8 @@ def _sample(curves, n=3):
 
 
 _HALF = _sample(_CURVE, 2)
-_GELZONE = [(21.6, 50.5), (18.6, 58.8), (21.8, 62.4), (29.6, 94.8), (31.8, 100.5), (37.9, 100.2), (40.2, 97.5),
-            (36.8, 81), (35, 61.5), (31.4, 53.6), (27.1, 50.8)]   # shoulder cap and upper arm, viewer's right
+_GELZONE = [(21.8, 50.4), (18.8, 58.4), (21.8, 62.5), (22.9, 74), (28.5, 100.2), (34.9, 100.8), (37.4, 97.4),
+            (35.2, 82.4), (34.1, 59.5), (32.4, 54.9), (26.9, 50.6)]   # shoulder cap and upper arm, viewer's right
 
 
 def body_path(cx):

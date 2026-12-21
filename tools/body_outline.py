@@ -5,10 +5,10 @@ project, github.com/makehumancommunity/makehuman (makehuman/data/3dobjs/base.obj
 default_weights.mhw). The model is a neutral average adult. This script:
   1. straightens its bent elbows, lengthens its upper arms and forearms to the standard body-measurement tables
      (Drillis and Contini 1966: shoulder joint to elbow about 0.16 H, forearm 0.146 H; the model's are 0.137 H and
-     0.136 H), lowers the arms to hang 12 degrees from the body and brings the feet in to 3 degrees;
+     0.136 H), lowers the arms to hang 8 degrees from the body, brings the feet in and turns the toes out;
   2. looks at it front-on, scaled so the head top is at y 5 and the soles at y 281 (H = 276 units);
   3. replaces the half-closed hands with plain hands of standard size (length 0.108 H), in line with the forearm;
-  4. traces the outline and fits smooth curves to the right half (head top to crotch), within 0.5 units;
+  4. smooths the arms and legs, traces the outline and fits smooth curves to the right half (head top to crotch);
   5. traces the shoulder-and-upper-arm area (the skin moved by those bones) for the gel diagram.
 Run it only to remake the outline; the site build does not use it. Needs numpy and opencv-python-headless.
     python3 tools/body_outline.py            # prints the two lists to paste into figures.py
@@ -17,7 +17,11 @@ import json, math, pathlib, sys, tempfile, urllib.request
 import numpy as np, cv2
 
 SRC = "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/"
-UP, FORE, LEG, BEND = 12, 13, 3, 6          # arm, forearm and leg angles from the vertical; elbow bend left in (degrees)
+# defaults = the look on the site (look C, Ted 22 Dec 2026)
+UP, FORE, LEG, BEND = 8, 8, 1.5, 6          # arm, forearm and leg angles from the vertical; elbow bend left in (degrees)
+BLUR, HB, TOL = 1.5, 8.5, 0.6               # edge smoothing (units), hand breadth, curve fit tolerance
+LIMB = 4.0                                  # extra smoothing on the arms and legs only (units; 0 = none)
+TOEOUT = 15.0                               # turn the feet out at the ankle (degrees)
 K1, K2 = 44 / 37.7, 40 / 37.5               # upper arm and forearm stretch to the standard lengths
 H, TOP, R = 276, 5, 8                       # figure height, head top, raster pixels per figure unit
 
@@ -65,12 +69,20 @@ def main():
                 F.append(idx)
     V = np.array(V); W = json.load(open(fetch("rigs/default_weights.mhw")))["weights"]
     jc = lambda k: V[sorted(G[k])].mean(0)
-    out = V.copy()
+    out, ankles = V.copy(), {}
     for side, sg in (("L", 1), ("R", -1)):  # feet in
         Hj, Aj = jc(f"joint-{side.lower()}-upper-leg"), jc(f"joint-{side.lower()}-ankle")
         a = math.degrees(math.atan2(abs(Aj[0] - Hj[0]), Hj[1] - Aj[1]))
         skin(out, V, W, side, [(("upperleg", "lowerleg", "foot", "toe"), lambda P, Hj=Hj, r=-sg * (a - LEG): rot(P, Hj, r))])
-    V0, wrists = out.copy(), []
+        ankles[side] = rot(Aj[None], Hj, -sg * (a - LEG))[0]
+    V1 = out.copy()
+    for side, sg in (("L", 1), ("R", -1)):  # toes out: turn the feet about the ankle around the up-down axis
+        def toe(P, c=ankles[side], a=math.radians(sg * TOEOUT)):
+            Q = P.copy(); x, z = P[:, 0] - c[0], P[:, 2] - c[2]
+            Q[:, 0] = c[0] + x * math.cos(a) + z * math.sin(a); Q[:, 2] = c[2] - x * math.sin(a) + z * math.cos(a)
+            return Q
+        skin(out, V1, W, side, [(("foot", "toe"), toe)])
+    V0, wrists = out.copy(), []                 # (after the feet)
     for side, sg in (("L", 1), ("R", -1)):  # arms
         S, E, Wr = (jc(f"joint-{side.lower()}-{j}") for j in ("shoulder", "elbow", "hand"))
         au, bf = (E - S) / np.linalg.norm(E - S), (Wr - E) / np.linalg.norm(Wr - E)
@@ -102,7 +114,7 @@ def main():
     for f in F:                             # everything but the model's own hands
         if np.mean(hw[f]) <= .5:
             cv2.fillPoly(img, [np.array([P2(out[i]) for i in f], np.int32)], 255)
-    HL, HB = 0.108 * H, 9.5                 # plain hands: standard length, breadth as seen a little turned
+    HL = 0.108 * H                          # plain hands: standard length, breadth (HB) as seen a little turned
     prof = [(-14, 2.5), (-4, 4.2), (2, 4.7), (8, HB / 2), (15, HB / 2), (21, HB / 2 * .92), (26, HB / 2 * .74),
             (29, HB / 2 * .42), (30, 0)]
     for (wx, wy), (ex, ey) in wrists:
@@ -116,7 +128,13 @@ def main():
         cv2.circle(wm, (int((wx * s + 80) * R), int((TOP + (y1 - wy) * s) * R)), 11 * R, 255, -1)
     cl = cv2.morphologyEx(img, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5 * R | 1,) * 2))
     img = np.where(wm > 0, cl, img).astype(np.uint8)
-    img = (cv2.GaussianBlur(img, (0, 0), 1.0 * R) > 127).astype(np.uint8) * 255   # soften tiny bumps
+    soft = cv2.GaussianBlur(img, (0, 0), BLUR * R).astype(float)
+    if LIMB:                                # limbs: smooth tapers (knee and calf bumps read as wobbles at this size)
+        yy, xx = np.mgrid[0:img.shape[0], 0:img.shape[1]] / R
+        legs = np.clip((yy - 150) / 12, 0, 1) * np.clip((268 - yy) / 8, 0, 1); arms = np.clip((np.abs(xx - 80) - 30) / 6, 0, 1) * np.clip((yy - 75) / 10, 0, 1) * np.clip((138 - yy) / 8, 0, 1)
+        m = np.maximum(legs, arms)
+        soft = soft * (1 - m) + cv2.GaussianBlur(img, (0, 0), LIMB * R).astype(float) * m
+    img = (soft > 127).astype(np.uint8) * 255   # soften tiny bumps
     c = max(cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
     Q = [(x / R - 80, y / R) for x, y in c[:, 0, :].astype(float)]
     t = min(range(len(Q)), key=lambda i: (Q[i][1], abs(Q[i][0]))); Q = Q[t:] + Q[:t]
@@ -129,7 +147,7 @@ def main():
     Q = np.stack([np.convolve(pad[:, i], np.ones(k) / k, "valid") for i in (0, 1)], 1)[:len(Q)]
     Q[:, 0] = np.maximum(Q[:, 0], 0); Q[0, 0] = Q[-1, 0] = 0
     Q = Q[np.r_[True, np.linalg.norm(np.diff(Q, axis=0), axis=1) > 0.05]]
-    curves = [[round(float(v), 1) + 0.0 for v in np.r_[sg[1], sg[2], sg[3]]] for sg in fit(Q, np.array([1.0, 0]), np.array([1.0, 0]), 0.5)]
+    curves = [[round(float(v), 1) + 0.0 for v in np.r_[sg[1], sg[2], sg[3]]] for sg in fit(Q, np.array([1.0, 0]), np.array([1.0, 0]), TOL)]
     zw = np.zeros(len(V))                   # gel area: skin moved by the shoulder cap and upper arm bones
     for b in ("shoulder01.L", "upperarm01.L", "upperarm02.L"):
         for i, w in W[b]:
@@ -193,4 +211,6 @@ def fit(P, t1, t2, tol):
 
 
 if __name__ == "__main__":
+    for a in sys.argv[1:]:                  # optional overrides, e.g. UP=10 BLUR=2
+        k, v = a.split("="); globals()[k] = float(v)
     main()
