@@ -6,6 +6,9 @@
    no template tokens), 404s, security headers, every inline script hashed, no cookies,
    only allowed outside hosts referenced, downloads, a few redirects and /api/reports.
 Prints PASS/FAIL lines; exit code 1 if anything failed. Standard library only.
+Dec 2026: also prints one "BROKEN ..." line when visitors would see broken pages (a sitemap page that does not
+answer 200 or does not draw its page) while the site itself is reachable (/robots.txt answers). live.yml looks
+again 2 minutes later and, if the pages are still broken, puts the site back as it was at the last good release.
 """
 import base64, hashlib, re, sys, time, urllib.error, urllib.request
 
@@ -81,12 +84,14 @@ def main():
     # Pages
     st, _, body, _ = get("/sitemap.xml")
     paths = [re.sub(r"^https?://[^/]+", "", u) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", body.decode())]
-    bad, titles, dl = [], {}, set()
+    bad, titles, dl, broken = [], {}, set(), []
     for p in paths:
         s, h, b, _ = get(p)
         t = b.decode("utf-8", "replace")
         title = (re.search(r"<title>([^<]*)</title>", t) or [None, ""])[1]
         can = (re.search(r'rel="canonical" href="([^"]+)"', t) or [None, ""])[1]
+        if s != 200 or not re.search(r'class="view on[ "]', t):
+            broken.append(f"{p} ({s})")
         if s != 200 or not re.search(r'class="view on[ "]', t) or "{{" in t or "__TOKEN__" in t \
                 or (can and re.sub(r"^https?://[^/]+", "", can) != p):
             bad.append(f"{p} ({s})")
@@ -97,6 +102,13 @@ def main():
     dup = [ps for ps in titles.values() if len(ps) > 1]
     result(st == 200 and paths and not bad, f"pages — {len(paths)} sitemap pages", "; ".join(bad[:8]))
     result(not dup, "unique titles", "; ".join(", ".join(d) for d in dup[:3]))
+    if st != 200 or not paths:
+        broken.append(f"/sitemap.xml ({st})")
+    if broken:   # a site-wide outage (Cloudflare down, no connection) is not a bad release: nothing to undo
+        if get("/robots.txt")[0] == 200:
+            print(f"BROKEN {len(broken)} page(s): " + ", ".join(broken[:8]))
+        else:
+            print("OUTAGE gamsa.au does not answer at all (not a bad release)")
     for p in ("/no-such-page", "/medicines/nope"):
         s = get(p)[0]
         result(s == 404, f"404 for {p}", f"got {s}")
