@@ -1,6 +1,6 @@
 # GAMSA handover guide
 
-Last updated 20 Dec 2026 · Ted South
+Last updated 21 Dec 2026 · Ted South
 
 *This file is the GAMSA handover guide. It is also shown, behind the admin email login, at gamsa.au/admin/guide. To change it, edit this file on GitHub (pencil button): the admin page updates a few minutes later. It is public, like the rest of this repository, so it never holds passwords, keys or private addresses, and its list of accounts is kept behind the admin login only.*
 
@@ -27,7 +27,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 ## Every recurring job
 
-There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
+There are 21 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
 ![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person redoes one printable with the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 | # | Job | What starts it | How often | Done now by |
@@ -52,6 +52,7 @@ There are 20 recurring jobs. Most start with an email from GitHub, so the main h
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
 | 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted, with Claude's checks |
 | 20 | Keep the hub up to date | Any of the above | Weekly | Claude (moving onto gamsa.au, see section 4) |
+| 21 | Check cited sources still say what the pages say | "refreview" issue, about the 5th of January, April, July and October | Every 3 months (from January 2027) | Robot lists what changed; a person reads and ticks |
 
 **Dates coming up.**
 
@@ -68,7 +69,7 @@ These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 
 
 - **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
-- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
+- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi", "watch" and "refreview" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18).
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
 
@@ -84,6 +85,7 @@ Robots on GitHub check for news that could make a page out of date. They never c
 | 1st of each month | PBS prices and Safety Net figures (the site updates these by itself), brand premiums and listings, revised product information and consumer leaflets, and broken outside links | "pbs", "pi" and "links" issues, when something changed |
 | 2nd of each month | The whole live site, and whether the daily robots are running | A "monthly" issue with a report |
 | Every Monday | Nothing new: it rolls up the week | The Monday digest email, listing every open issue and failed check |
+| About the 5th of January, April, July and October | Every source cited on gamsa.au (about 275): whether its text, or the gamsa.au sentences that cite it, changed since a person last checked it, and whether its link still works | A **"Reference review"** issue (label "refreview") with a tick box for each source to check, and a review sheet. Job 21 |
 
 **Sites that block robots.** NHMRC, the TGA and the Health Department block GitHub's servers (and Cloudflare's): their firewall sends back an "Access Denied" page whatever the robot calls itself. The block is deliberate, so the robot does not try to get round it. It keeps to the two ways these sites leave open:
 
@@ -110,7 +112,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 ### Jobs 1 and 2: alert emails and the Monday digest (10 minutes a week)
 
 ![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, browsers, backup, renewal, pbs, links, pi, monthly, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
-1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`.
+1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`, and every 3 months `refreview` (job 21).
 2. On Mondays a "Weekly digest" issue comes only when a problem is still unresolved: a failed check that has not recovered, or an open issue other than a "Preview ready" note. It lists those, and shows the week's already-recovered failures separately. No Monday email means nothing to do.
 3. For each open issue, follow the matching job below.
 4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "watchhand" (a source has been unreadable for 21 days, so a person must look at it by hand: see the section on clinical updates), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
@@ -196,7 +198,7 @@ There is no date to change inside a page's own file (the About page, with its "u
 
 **A bigger change, tried first:** when you press Commit changes, choose "Create a new branch" instead. Cloudflare builds a private preview copy of the site at its own address (shown in Cloudflare, Workers & Pages, gamsa, Deployments). Check it there, then open the pull request on GitHub and press Merge. **(Branch previews are on: Cloudflare built one for a branch on 12 Dec 2026.)**
 
-**Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `pi-state.json`, `analytics.json` and `watch-state.json`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
+**Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `pi-state.json`, `analytics.json`, `watch-state.json` and `refs-state.json`, or the review sheet in `docs/reference-review`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
 
 **Clinical wording rules** (Ted's): use Australian sources first, cite a source for every clinical fact, and remove anything without a reputable source.
 
@@ -266,6 +268,31 @@ Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and
 1. Read each page against the current guidelines and product information it cites.
 2. Fix what is out of date (job 13).
 3. Set each checked page's date and evidence in `content/review-dates.json`. The page then shows "Last reviewed" with that date.
+
+Job 21 (every 3 months) checks the sources themselves. This yearly review is the wider read: is the page still the right advice, and is anything missing?
+
+### Job 21: quarterly reference review (1 to 3 hours a quarter; the first one, in January 2027, takes longer)
+
+Each page's facts are backed by numbered references. This job checks that each source still says what the page says it does. The daily link check only tells you a link is broken, and the weekly watch only spots news, so this is the one that catches a source quietly changing.
+
+**What the robot does (about the 5th of January, April, July and October).** "Quarterly reference review" on GitHub reads every source cited on gamsa.au (about 275), directly or through an Internet Archive copy for the sites that block GitHub. It compares each one with the copy that a person last ticked off, and opens one "Reference review" issue (label `refreview`), which GitHub emails. The issue sorts the sources into groups:
+
+- **The link no longer works:** find the source's new address, or another source, and update the page.
+- **Changed since a person last checked it:** the source's text changed, or gamsa.au's sentences that cite it changed. The review sheet shows the new text.
+- **Due for its yearly read:** nothing changed, but no one has read it for a year.
+- **Not checked by a person yet:** every source, the first time (January 2027), then only sources new to the site.
+- **The robot could not read it:** open the link yourself.
+- **No change:** listed at the bottom with no tick box. A person checked it and nothing changed on either side, so there is nothing to do.
+
+**Steps.**
+
+1. Open the issue from the email, then its **review sheet** link. For each source the sheet gives the link, why it is listed, any new text on the source, and every sentence on gamsa.au that cites it, with the page and the reference number.
+2. Open the source and check that each sentence still matches it. For a long document (for example the AusPATH standards or a product information), go straight to the part named in the reference, such as a page or section number.
+3. If a sentence no longer matches, fix the page (job 13) and update the reference's details and "Accessed" date. Clinical changes need someone with clinical knowledge, ideally a registered pharmacist, as in job 12.
+4. Tick the source's box in the issue. You can tick a few at a time over the quarter.
+5. Close the issue when you are done. Anything not ticked is listed again next quarter.
+
+The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "The quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer (section 7).
 
 ## What depends on Claude today
 
