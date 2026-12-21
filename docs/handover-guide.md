@@ -1,6 +1,6 @@
 # GAMSA handover guide
 
-Last updated 20 Dec 2026 · Ted South
+Last updated 22 Dec 2026 · Ted South
 
 *This file is the GAMSA handover guide. It is also shown, behind the admin email login, at gamsa.au/admin/guide. To change it, edit this file on GitHub (pencil button): the admin page updates a few minutes later. It is public, like the rest of this repository, so it never holds passwords, keys or private addresses, and its list of accounts is kept behind the admin login only.*
 
@@ -236,6 +236,8 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 2. Under Artifacts, download "gamsa-repo" (all site files). Downloads are kept for 90 days.
 3. "gamsa-d1-encrypted" (the form database) is made each month too (the backup secrets CLOUDFLARE\_API\_TOKEN and BACKUP\_PASSPHRASE are set; first full run 13 Dec 2026, and again on the GAMSA Cloudflare account on 14 Dec 2026). It opens only with the backup passphrase, which is in the GAMSA vault.
 4. Save both somewhere safe outside GitHub.
+5. Each run also proves the database copy can be restored: it opens the encrypted file again, loads it into a fresh, empty database and counts the rows in the four form tables. The run's log ends with "Restore test passed". If it fails, a "backup" issue opens.
+6. To put the form database back after a loss (a technical job: ask someone who knows Cloudflare if you can): download "gamsa-d1-encrypted", open it with the backup passphrase (`gpg --decrypt gamsa-d1-DATE.sql.gpg > gamsa.sql`), then load it into an empty D1 database called gamsa with `npx wrangler d1 execute gamsa --remote --file gamsa.sql`.
 
 ### Job 16: new PBS figures each January (15 minutes)
 

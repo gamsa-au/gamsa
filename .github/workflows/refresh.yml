@@ -22,7 +22,8 @@ on:
 
 run-name: "${{ inputs.started_by == 'cloudflare' && format('On time: {0} refresh', inputs.kind) || '' }}"
 
-permissions: {contents: write, issues: write}
+# actions: write (Dec 2026) lets this start the live check after a data update (see "Live check after a data update")
+permissions: {contents: write, issues: write, actions: write}
 
 jobs:
   gate:
@@ -164,6 +165,19 @@ jobs:
             for try in 1 2 3; do if git pull --rebase --autostash -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Dec 2026 (outside review): a data-only commit never started the live check, because a push made with
+      # this workflow's own token does not start other workflows. Starting it by hand (workflow_dispatch) does.
+      # live.yml waits for Cloudflare to publish this commit, checks every page, and opens a "live" issue if not.
+      - name: Live check after a data update
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({owner: context.repo.owner, repo: context.repo.repo,
+              workflow_id: "live.yml", ref: "main", inputs: {started_by: "refresh"}});
+            core.info("Started the live check for this data update.");
 
       - name: Tell search engines what changed (IndexNow)
         if: steps.commit.outputs.changed == 'true' || env.KIND == 'all'
