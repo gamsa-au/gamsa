@@ -137,7 +137,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 3. Reply from the GAMSA address with the GAMSA signature.
 4. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
 
-**How replies from enquiries@gamsa.au are sent (Resend).** Cloudflare can only receive GAMSA mail, not send it. Replies "from enquiries@gamsa.au" go out through Resend (resend.com), a sending service, set up 8 Dec 2026. Gmail's "Send mail as" setting for enquiries@gamsa.au holds a Resend key, so Gmail hands each reply to Resend, which sends it signed as gamsa.au. Its login is in the GAMSA Bitwarden **\[check: Ted to confirm it is there\]**. Resend keys do not expire.
+**How replies from enquiries@gamsa.au are sent (Resend).** Cloudflare can only receive GAMSA mail, not send it. Replies "from enquiries@gamsa.au" go out through Resend (resend.com), a sending service, set up 8 Dec 2026. Gmail's "Send mail as" setting for enquiries@gamsa.au holds a Resend key, so Gmail hands each reply to Resend, which sends it signed as gamsa.au. Resend has no password of its own: it signs in with Google, using the GAMSA Gmail (checked 21 Dec 2026: Resend is listed under the GAMSA Google account's linked apps). Resend keys do not expire.
 
 - Keep the three Cloudflare DNS records named send, rsend and resend.\_domainkey (each has a comment saying so). Deleting them makes replies fail or land in spam, because gamsa.au now tells other mail servers to set aside mail that fails its checks (DMARC "quarantine", since 21 Dec 2026; to undo, edit the \_dmarc record back to p=none).
 - If Resend stops: replies bounce back to you with an error. Reply from the GAMSA Gmail itself until it is fixed.
@@ -357,7 +357,8 @@ Each **\[check\]** above is listed here. Tick one off once it is confirmed, and 
 - [x] Where the GAMSA sign-ins and recovery codes are kept. In the GAMSA vault, opened with the printed GAMSA card (set up 13 Dec 2026).
 - [x] Whether Healthchecks.io is set up. No, and it isn't needed: the uptime robot, the Cloudflare watchdog (job 5, since 21 Dec 2026) and the Monday digest cover what it would. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
 - [ ] Whether Bing Webmaster Tools is set up.
-- [ ] The Resend login (job 4, replies from enquiries@gamsa.au) is in the GAMSA Bitwarden, and its account email is the GAMSA Gmail's current address.
+- [x] How to sign in to Resend (job 4). With Google, as the GAMSA Gmail (checked 21 Dec 2026).
+- [ ] The GAMSA Gmail's backup codes are in the GAMSA Bitwarden. (Checked 21 Dec 2026: 2-step sign-in is on, with a passkey and a phone, but no backup codes had been made.)
 - [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
 - [x] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in. Yes: it is on in the GAMSA Cloudflare account (checked 14 Dec 2026).
 - [x] Whether TGA, PBS and NHMRC still offer email alerts. Yes, checked 12 Dec 2026.
