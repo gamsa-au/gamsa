@@ -95,45 +95,71 @@ def svg(vb, inner, cls="", label=None, desc=None, uid=""):
 
 # =====================================================================================================  body (front/back)
 # One neutral standing figure, drawn from the centre line (x = 0); y runs down from the top of the head.
-# v21.6 (Dec 2026): redrawn to adult proportions. Heights and widths are fractions of standing height (H = 276 units,
-# head top y 5, soles y 281) from the anthropometric segment table of Drillis and Contini (1966), as used in Winter,
-# Biomechanics and Motor Control of Human Movement: head 0.130 H (7.7 heads tall), shoulder 0.818, chest 0.720,
-# elbow 0.630, hip joint 0.530, wrist 0.485, fingertip 0.377 (hands reach mid-thigh), knee 0.285, ankle 0.039;
-# shoulder width 0.26 H, hip width 0.21 H, head width 0.09 H. Neutral build: no gendered cues.
-# Landmarks: chin 41, shoulders 55, armpit 69, chest line 82, waist 108, navel 115, hips widest 140, crotch 152,
-# fingertips 177, knee 202, ankle 270, feet 281.
+# v21.6 (Dec 2026): traced from a real 3D human body, the MakeHuman base mesh (CC0, github.com/makehumancommunity),
+# a neutral average adult build. Arms straightened and lowered to hang 12 degrees from the body, upper arm and forearm
+# lengthened to the standard tables (the model's are short), plain hands, feet brought in; then seen front-on and
+# traced as smooth curves (tools/body_outline.py makes _CURVE and _GELZONE below). H = 276 units, head top y 5, soles 281;
+# the proportions match the standard body-measurement tables (Drillis and Contini 1966): hands reach the thigh,
+# crotch at 0.47 H, knee at 0.27 H. One outline includes the head. Neutral build: no gendered cues.
+# Landmarks: shoulders 58, armpit 82, waist (narrowest) 100, navel 115, hip joint 137, hips widest 149, crotch 152,
+# fingertips 167 (arms out 12 degrees), knee 206.
 BODY_W, BODY_H, BODY_GAP = 124, 286, 16
-LM = {"navel": (0, 115), "crotch": (0, 152), "waist": 108}
-_HEAD = [(0, 5), (8.4, 7.4), (12.6, 15.8), (12.5, 25), (10.4, 33), (6.2, 38.8), (0, 41.2)]
-_HALF = [(7.6, 33), (8.3, 43), (11, 48), (19, 51.6), (30.5, 54.6), (35.8, 57.8), (38.8, 66),                 # neck, shoulder
-         (38.9, 87), (39.6, 104), (40.8, 121), (40.4, 140), (41.7, 158), (40.4, 172), (37.4, 177.4),       # arm, hand
-         (33.4, 173), (32.4, 161), (32.8, 147), (31.4, 127), (29.4, 108), (27.2, 90), (26, 74), (25.4, 68.8),
-         (24.3, 73), (24.3, 86), (22.3, 102), (22.6, 113), (25.8, 128), (28.5, 141),                        # side, hip
-         (27.4, 157), (24.8, 178), (20.9, 199), (21, 217), (18.6, 245), (16.2, 267),                        # outer leg
-         (18.8, 276), (17.8, 281.4), (7.8, 281.6), (5.8, 278.6), (8.4, 271),                                # foot
-         (8.2, 258), (5.6, 232), (4.5, 214), (3.8, 199), (2.9, 175), (1.6, 159), (0, 152.6)]                # inner leg
-_ARM = (5, 22)        # _HALF[5:22] is the arm (shoulder to armpit); _HALF[27] is the widest point of the hips
+LM = {"navel": (0, 115), "crotch": (0, 152), "waist": 100}
+# the right half as cubic curves from the top of the head (0, 5) down to the crotch: (c1x, c1y, c2x, c2y, x, y)
+_CURVE = [(7.6, 5, 12.4, 11.3, 12.4, 18.6), (12.4, 19.8, 12, 21, 12.2, 22.1), (12.5, 24.3, 14.8, 24.6, 14, 27.1),
+          (12.2, 33, 3.7, 40.5, 9.4, 46.8), (15.2, 53.2, 27.4, 45.1, 33.2, 54.1), (38.4, 62.3, 36.5, 72.4, 38, 81.4),
+          (39.6, 90.5, 42.4, 99.4, 44.1, 108.5), (45.3, 115.1, 45, 122.4, 46.7, 128.9),
+          (47.7, 132.7, 49.5, 136.2, 50.5, 140), (51.6, 144.4, 56.9, 163.6, 52.5, 166.3),
+          (47.8, 169.2, 44.3, 155.2, 43.6, 152.4), (42.2, 146.5, 41.6, 140.4, 40.1, 134.6),
+          (38.2, 127.4, 34.8, 120.5, 32.8, 113.2), (31.4, 108.2, 31.4, 103, 29.6, 98.1),
+          (28.7, 95.5, 24.5, 75.2, 22.8, 78.3), (21.8, 80, 22, 82.8, 21.5, 84.8),
+          (15.9, 108.3, 25.4, 107.9, 27.7, 126.2), (28.4, 131.9, 28.2, 137.7, 28.6, 143.4),
+          (29.1, 151.2, 30.4, 158.5, 30.1, 166.4), (29.7, 176.7, 26.9, 187.1, 27.1, 197.4),
+          (27.5, 213.7, 34, 219.7, 31.7, 237.1), (30.6, 245.8, 29.3, 255.7, 30.8, 264.4),
+          (31.1, 266.4, 31.8, 268.4, 31.4, 270.5), (30.6, 275.2, 33.6, 279.4, 30.9, 280.6),
+          (28.6, 281.6, 17.9, 280.8, 17.1, 278.1), (16.4, 275.7, 19.2, 272.8, 19.8, 270.5),
+          (21.1, 265.4, 21.1, 260.3, 20.4, 255.1), (19.1, 244.9, 16.7, 239.4, 15.2, 230.7),
+          (14.3, 225.9, 14.2, 220.9, 13.7, 216), (13.4, 213.2, 12.2, 210.8, 11.6, 208.1),
+          (10, 199.8, 9.5, 190.9, 8.3, 182.5), (7.3, 174.6, 6, 166.7, 4.1, 159), (3.5, 156.5, 3.4, 152.1, 0, 152.1)]
+
+
+def _sample(curves, n=3):
+    """points along the half outline (for the small icons)"""
+    pts, p0 = [(0.0, 5.0)], (0.0, 5.0)
+    for c in curves:
+        P = [p0, c[0:2], c[2:4], c[4:6]]
+        for k in range(1, n + 1):
+            t = k / n; m = 1 - t
+            pts.append(tuple(m**3 * P[0][i] + 3 * m * m * t * P[1][i] + 3 * m * t * t * P[2][i] + t**3 * P[3][i] for i in (0, 1)))
+        p0 = tuple(c[4:6])
+    return pts
+
+
+_HALF = _sample(_CURVE, 2)
+_GELZONE = [(21.6, 50.5), (18.6, 58.8), (21.8, 62.4), (29.6, 94.8), (31.8, 100.5), (37.9, 100.2), (40.2, 97.5),
+            (36.8, 81), (35, 61.5), (31.4, 53.6), (27.1, 50.8)]   # shoulder cap and upper arm, viewer's right
 
 
 def body_path(cx):
-    L = [(cx - x, y) for x, y in _HALF]
-    R = [(cx + x, y) for x, y in reversed(_HALF[:-1])]
-    return smooth(L + R)
-
-
-def head_path(cx):
-    return smooth([(cx + x, y) for x, y in _HEAD] + [(cx - x, y) for x, y in reversed(_HEAD[1:])])
+    """the whole outline: the right half's curves, then the same curves mirrored and run backwards for the left half"""
+    segs = [((0, 5),) + tuple(zip(c[0::2], c[1::2])) for c in _CURVE]
+    segs = [(s[0] if i == 0 else segs[i - 1][3], s[1], s[2], s[3]) for i, s in enumerate(segs)]
+    left = [tuple((-x, y) for x, y in reversed(s)) for s in reversed(segs)]
+    d, cur = [f"M{nums(cx, 5)}"], (cx, 5.0)
+    for _, c1, c2, p3 in segs + left:
+        a = [(cx + x, y) for x, y in (c1, c2, p3)]
+        d.append("c" + nums(*[v for q in a for v in (q[0] - cur[0], q[1] - cur[1])]))
+        cur = (cur[0] + float(n(a[2][0] - cur[0])), cur[1] + float(n(a[2][1] - cur[1])))
+    return "".join(d) + "z"
 
 
 # named regions on the body (front view unless said); x is from the centre line
 REGION = {
-    "chest": lambda cx: f'<rect x="{f(cx - 21)}" y="64" width="42" height="28" rx="9"/>',
-    "upper-chest": lambda cx: f'<rect x="{f(cx - 19)}" y="64" width="38" height="23" rx="9"/>',
+    "chest": lambda cx: f'<rect x="{f(cx - 18)}" y="66" width="36" height="26" rx="9"/>',
+    "upper-chest": lambda cx: f'<rect x="{f(cx - 17)}" y="66" width="34" height="21" rx="9"/>',
     "groin": lambda cx: f'<rect x="{f(cx - 11)}" y="138" width="22" height="13" rx="6"/>',
-    "belly": lambda cx: f'<rect x="{f(cx - 19)}" y="99" width="38" height="37" rx="13"/>',
-    "shoulders": lambda cx: "".join(
-        f'<path d="{smooth([(cx + s * 11, 50.6), (cx + s * 22, 53.4), (cx + s * 31, 55.8), (cx + s * 35.8, 59), (cx + s * 37.8, 65), (cx + s * 37.9, 76), (cx + s * 37.8, 88), (cx + s * 37.9, 98.5), (cx + s * 33.2, 100.5), (cx + s * 28.9, 98.5), (cx + s * 27.9, 88), (cx + s * 26.9, 78), (cx + s * 25.6, 71), (cx + s * 22, 63.5), (cx + s * 15.5, 57.5), (cx + s * 11, 55.4)])}"/>'
-        for s in (-1, 1)),
+    "belly": lambda cx: f'<rect x="{f(cx - 17)}" y="98" width="34" height="37" rx="13"/>',
+    "shoulders": lambda cx: "".join(f'<path d="{smooth([(cx + s * x, y) for x, y in _GELZONE])}"/>' for s in (-1, 1)),
 }
 
 
@@ -142,11 +168,11 @@ def body_view(view, cx, uid, g):
     o = []
     if g.get("arch", True):
         o.append(f'<path class="k-soft" d="M{f(cx - 58)} 281V96A58 58 0 0 1 {f(cx + 58)} 96V281Z"/>')
-    o.append(f'<g class="k-body"><path d="{body_path(cx)}"/><path d="{head_path(cx)}"/></g>')
+    o.append(f'<g class="k-body"><path d="{body_path(cx)}"/></g>')
     if view == "front":
         o.append(f'<circle class="k-mark" cx="{f(cx)}" cy="{LM["navel"][1]}" r="2.4"/>')
     else:
-        o.append(f'<path class="k-bone" d="M{f(cx)} 131V152"/>')
+        o.append(f'<path class="k-bone" d="M{f(cx)} 130V151"/>')
     for z in g.get("zones", []):
         if z.get("view", "front") != view:
             continue
@@ -166,7 +192,7 @@ def body_view(view, cx, uid, g):
     for b in g.get("bands", []):
         if b.get("view", "front") == view:
             y = b.get("y", LM["waist"])
-            o.append(f'<path class="k-band" d="M{f(cx - 24)} {f(y)}h48"/>')
+            o.append(f'<path class="k-band" d="M{f(cx - 21)} {f(y)}h42"/>')
     for s in g.get("spots", []):
         if s.get("view", "front") == view:
             o.append(f'<circle class="k-spot" cx="{f(cx + s["x"])}" cy="{f(s["y"])}" r="9"/>')
@@ -295,20 +321,9 @@ def layers_art(d, uid, U):
 
 # =====================================================================================================  pictograms
 # Line pictograms for steps and Easy Read panels (same line as the diagrams). 64 x 64 unless the body crops (64 x 70).
-# v21.6 (Dec 2026): the small body is the big figure above, scaled down (head to mid-thigh), with the arms turned out
-# 15 degrees so a gap shows between arm and body at icon size. Marks are placed in the big figure's units, so the
-# icons and the diagrams always agree.
-PIC_K, PIC_TOP, PIC_CUT = 0.38, 2.0, 179.0     # scale, head top in the icon, where the legs are cut (big-figure y)
-
-
-def _arms_out(deg=15.0, pivot=(31.0, 62.0)):
-    i0, i1 = _ARM
-    c, s_ = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-    out = list(_HALF)
-    for i in range(i0, i1):
-        dx, dy = _HALF[i][0] - pivot[0], _HALF[i][1] - pivot[1]
-        out[i] = (pivot[0] + dx * c + dy * s_, pivot[1] - dx * s_ + dy * c)
-    return out
+# v21.6 (Dec 2026): the small body is the big figure above, scaled down and cut at mid-thigh. Marks are placed in
+# the big figure's units, so the icons and the diagrams always agree.
+PIC_K, PIC_TOP, PIC_CUT = 0.38, 2.0, 180.0     # scale, head top in the icon, where the legs are cut (big-figure y)
 
 
 def _pt(x, y, side=1):
@@ -322,19 +337,16 @@ def _cutat(p, q, y):
 
 
 def _pic_body():
-    h = _arms_out()
-    hip = 27
-    io = next(i for i in range(hip, len(h)) if h[i][1] > PIC_CUT)
-    ii = next(i for i in range(len(h) - 1, 0, -1) if h[i][1] > PIC_CUT)
+    h, legs = _HALF, [i for i in range(1, len(_HALF)) if (_HALF[i - 1][1] - PIC_CUT) * (_HALF[i][1] - PIC_CUT) < 0 and _HALF[i][0] < 32]
+    io, ii = legs[0], legs[-1]                 # outer and inner edge of the leg cross the cut line
     outer = h[:io] + [_cutat(h[io - 1], h[io], PIC_CUT)]
-    inner = [_cutat(h[ii], h[ii + 1], PIC_CUT)] + h[ii + 1:]
-    a = [_pt(x, y, -1) for x, y in reversed(outer)] + [_pt(x, y) for x, y in outer]
+    inner = [_cutat(h[ii - 1], h[ii], PIC_CUT)] + h[ii:]
+    a = [_pt(x, y, -1) for x, y in reversed(outer[1:])] + [_pt(x, y) for x, y in outer]
     b = [_pt(x, y) for x, y in inner] + [_pt(x, y, -1) for x, y in reversed(inner[:-1])]
-    head = [_pt(x, y) for x, y in _HEAD] + [_pt(x, y, -1) for x, y in reversed(_HEAD[1:])]
-    return smooth(a, False, 0) + "L" + smooth(b, False, 0)[1:] + "Z", smooth(head, nd=0)
+    return smooth(a, False, 0) + "L" + smooth(b, False, 0)[1:] + "Z"
 
 
-_PIC_BODY, _PIC_HEAD = _pic_body()
+_PIC_BODY = _pic_body()
 
 
 def _pic_rect(x0, y0, x1, y1, r):
@@ -372,37 +384,26 @@ PICS = {
 def _bodypic(view, mode):
     """small body (head to mid-thigh) for Easy Read panels and step icons"""
     dot = lambda x, y, c="k-pf", r=3: f'<circle class="{c}" cx="{f(_pt(x, y)[0])}" cy="{f(_pt(x, y)[1])}" r="{r}"/>'
-    o = [f'<path class="k-p" d="{_PIC_BODY}"/>', f'<path class="k-p" d="{_PIC_HEAD}"/>']
+    o = [f'<path class="k-p" d="{_PIC_BODY}"/>']
     if view == "front":
         o.append(dot(*LM["navel"], "k-pm", 1.6))
     else:
-        o.append(f'<path class="k-pl" d="M32 {f(_pt(0, 132)[1])}V{f(_pt(0, 151)[1])}" stroke-dasharray="1 3"/>')
+        o.append(f'<path class="k-pl" d="M32 {f(_pt(0, 131)[1])}V{f(_pt(0, 150)[1])}" stroke-dasharray="1 3"/>')
     if mode in ("patch", "patch-nc"):   # lower belly / buttocks: the same spots as the patch diagram
-        o += [dot(x, 130 if view == "front" else 142) for x in ((-14, 14) if view == "front" else (-16, 16))]
+        o += [dot(x, 128 if view == "front" else 143) for x in ((-13, 13) if view == "front" else (-16, 16))]
     if mode in ("not-chest", "patch-nc"):
-        o.append(f'<g class="k-pn"><rect {_pic_rect(-21, 63, 21, 92, 4)}/><path d="M28 {f(_pt(0, 77.5)[1] - 4)}l8 8m0-8-8 8"/></g>')
+        o.append(f'<g class="k-pn"><rect {_pic_rect(-18, 65, 18, 92, 4)}/><path d="M28 {f(_pt(0, 77.5)[1] - 4)}l8 8m0-8-8 8"/></g>')
     elif mode == "not-gel":
-        o.append(f'<g class="k-pn"><rect {_pic_rect(-19, 63, 19, 87, 4)}/><path d="M29 {f(_pt(0, 75)[1] - 3)}l6 6m0-6-6 6"/>'
+        o.append(f'<g class="k-pn"><rect {_pic_rect(-17, 65, 17, 87, 4)}/><path d="M29 {f(_pt(0, 75)[1] - 3)}l6 6m0-6-6 6"/>'
                  f'<rect {_pic_rect(-13, 136, 13, 154, 3)}/></g>')
     elif mode == "gel":
-        sh = [(11, 50.6), (22, 53.4), (31, 55.8), (35.8, 59), (37.8, 65), (37.9, 76), (37.8, 88), (37.9, 98.5), (33.2, 100.5),
-              (28.9, 98.5), (27.9, 88), (26.9, 78), (25.6, 71), (22, 63.5), (15.5, 57.5), (11, 55.4)]
-        o += [f'<path class="k-za" d="{smooth([_pt(*_turn(x, y), s_) for x, y in sh])}"/>' for s_ in (-1, 1)]
-        o.append(f'<rect class="k-za" {_pic_rect(-19, 99, 19, 136, 5)}/>')
+        o += [f'<path class="k-za" d="{smooth([_pt(x, y, s_) for x, y in _GELZONE], nd=0)}"/>' for s_ in (-1, 1)]
+        o.append(f'<rect class="k-za" {_pic_rect(-17, 98, 17, 135, 5)}/>')
     elif mode == "belly":
-        o += [dot(x, y) for y in (100, 130) for x in (-14, 14)]
+        o += [dot(x, y) for x, y in ((-12, 105), (12, 105), (-13, 128), (13, 128))]
     elif mode == "thigh":
-        o += [dot(x, 170) for x in (-16, 16)]
+        o += [dot(x, 172) for x in (-19, 19)]
     return '<svg viewBox="0 0 64 70" aria-hidden="true" focusable="false">' + "".join(o) + "</svg>"
-
-
-def _turn(x, y, deg=15.0, pivot=(31.0, 62.0)):
-    """turn a point on the upper arm out with the arm (as _arms_out), more the further down the arm it is"""
-    if y < 60 or x < 25:
-        return x, y
-    c, s_ = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-    dx, dy = x - pivot[0], y - pivot[1]
-    return pivot[0] + dx * c + dy * s_, pivot[1] - dx * s_ + dy * c
 
 
 def picto(name):
