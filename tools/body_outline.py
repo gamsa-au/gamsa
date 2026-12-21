@@ -17,11 +17,13 @@ import json, math, pathlib, sys, tempfile, urllib.request
 import numpy as np, cv2
 
 SRC = "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/"
-# defaults = the look on the site (look C, Ted 22 Dec 2026)
+# defaults = the look on the site (look C, Ted 22 Dec 2026; neutral torso and toes out 30, Ted 22 Dec)
 UP, FORE, LEG, BEND = 8, 8, 1.5, 6          # arm, forearm and leg angles from the vertical; elbow bend left in (degrees)
 BLUR, HB, TOL = 1.5, 8.5, 0.6               # edge smoothing (units), hand breadth, curve fit tolerance
 LIMB = 4.0                                  # extra smoothing on the arms and legs only (units; 0 = none)
-TOEOUT = 15.0                               # turn the feet out at the ankle (degrees)
+TOEOUT = 30.0                               # turn the feet out at the ankle (degrees)
+NEU, CHEST, HIP = 1.0, 23.0, 28.0           # neutral torso: blend (0-1) of the side towards a straight line from
+                                            # CHEST half-width at y 90 to HIP at y 150 (no waist pinch or hip flare)
 K1, K2 = 44 / 37.7, 40 / 37.5               # upper arm and forearm stretch to the standard lengths
 H, TOP, R = 276, 5, 8                       # figure height, head top, raster pixels per figure unit
 
@@ -142,6 +144,15 @@ def main():
         Q = [Q[0]] + Q[1:][::-1]            # down the right side first
     cq = next(i for i in range(50, len(Q)) if Q[i][0] <= 0 and Q[i][1] > 140)
     Q = np.array(Q[:cq + 1]); Q[0, 0] = Q[-1, 0] = 0
+    if NEU:                                 # neutral torso side: armpit down to the outer thigh
+        ih = max((i for i in range(len(Q)) if Q[i, 0] > 32 and Q[i, 1] < 200), key=lambda i: Q[i, 1])
+        ia = min((i for i in range(ih, len(Q)) if Q[i, 1] < 110), key=lambda i: Q[i, 1])
+        for i in range(ia, len(Q)):
+            y = Q[i, 1]
+            if y > 178:
+                break
+            w = NEU * np.clip((y - 86) / 8, 0, 1) * np.clip((178 - y) / 28, 0, 1)
+            Q[i, 0] += w * (CHEST + (HIP - CHEST) * (y - 90) / 60 - Q[i, 0])
     Q = Q[np.r_[True, np.linalg.norm(np.diff(Q, axis=0), axis=1) > 0.05]]
     k = 13; pad = np.r_[Q[k - 1:0:-1] * [-1, 1], Q, Q[-2:-k - 1:-1] * [-1, 1]]   # mirror at the centre line
     Q = np.stack([np.convolve(pad[:, i], np.ones(k) / k, "valid") for i in (0, 1)], 1)[:len(Q)]

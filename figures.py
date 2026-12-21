@@ -97,13 +97,15 @@ def svg(vb, inner, cls="", label=None, desc=None, uid=""):
 # One neutral standing figure, drawn from the centre line (x = 0); y runs down from the top of the head.
 # v21.6 (Dec 2026): traced from a real 3D human body, the MakeHuman base mesh (CC0, github.com/makehumancommunity),
 # a neutral average adult build. Arms straightened and lowered to hang 8 degrees from the body, upper arm and forearm
-# lengthened to the standard tables (the model's are short), plain hands, feet in and toes turned out 15 degrees; seen
-# front-on, arms and legs smoothed (Ted chose look C, 22 Dec 2026) and traced as smooth curves (tools/body_outline.py
-# UP=8 FORE=8 LEG=1.5 BLUR=1.5 HB=8.5 TOL=0.6 LIMB=4 TOEOUT=15 makes _CURVE and _GELZONE below). H = 276 units, head top y 5, soles 281;
-# the proportions match the standard body-measurement tables (Drillis and Contini 1966): hands reach the thigh,
-# crotch at 0.47 H, knee at 0.27 H. One outline includes the head. Neutral build: no gendered cues.
-# Landmarks: shoulders 58, armpit 82, waist (narrowest) 100, navel 115, hip joint 137, hips widest 149, crotch 152,
-# fingertips about 168, knee 206.
+# lengthened to the standard tables (the model's are short), plain hands, feet in and toes turned out 30 degrees;
+# seen front-on, arms and legs smoothed (Ted chose look C, 22 Dec 2026), torso sides straightened (no waist pinch or
+# hip flare) so the body reads as neither male nor female (Ted, 22 Dec), then traced as smooth curves:
+#   tools/body_outline.py   (its defaults: UP=8 FORE=8 LEG=1.5 BLUR=1.5 HB=8.5 TOL=0.6 LIMB=4 TOEOUT=30 NEU=1
+#                            CHEST=23 HIP=28) prints _CURVE and _GELZONE below.
+# H = 276 units, head top y 5, soles 281; the proportions match the standard body-measurement tables (Drillis and
+# Contini 1966): hands reach the thigh, crotch at 0.47 H, knee at 0.27 H. One outline includes the head.
+# Landmarks: shoulders 58, armpit 85, waist band 100, navel 115, hip joint 137, crotch 152, fingertips about 168,
+# knee 206.
 BODY_W, BODY_H, BODY_GAP = 124, 286, 16
 LM = {"navel": (0, 115), "crotch": (0, 152), "waist": 100}
 # the right half as cubic curves from the top of the head (0, 5) down to the crotch: (c1x, c1y, c2x, c2y, x, y)
@@ -112,14 +114,15 @@ _CURVE = [(11.2, 5.1, 11.1, 13.5, 12.3, 21.8), (12.6, 24.2, 14.5, 25.3, 13.6, 28
           (38, 62.6, 35.6, 72.6, 36.4, 81.2), (37.1, 90.1, 39, 98.8, 40, 107.6),
           (41.3, 117.9, 40.9, 127.7, 43.3, 137.8), (44.3, 142.2, 47.2, 161, 43.1, 163.5),
           (38.2, 166.4, 36.6, 153.4, 36.2, 150.9), (34, 134.6, 29.7, 118.7, 27.7, 102.4),
-          (27.5, 100.5, 24, 78.4, 21.5, 85.4), (14.8, 103.9, 27.1, 112.6, 28, 128.8),
-          (28.5, 137.8, 30.1, 152.3, 29.8, 160.5), (29.2, 173.6, 25.5, 186.5, 25.6, 199.6),
-          (25.8, 216.5, 31.3, 219.2, 28.7, 239.6), (27.4, 249.8, 27.1, 259.3, 28, 269.5),
-          (28.3, 273, 35.7, 279, 32, 280.5), (29.5, 281.6, 17.1, 280.7, 15.9, 278.1),
-          (15.8, 278.1, 15.8, 278, 15.8, 278), (15, 276, 16, 273.8, 16.6, 271.9),
-          (18.4, 265.8, 17.7, 258.7, 17, 252.5), (16.2, 244.6, 13.7, 237.1, 12.6, 229.2),
-          (10.3, 214, 9, 198.5, 7.2, 183.1), (6.2, 175.2, 5.3, 167.3, 3.6, 159.5),
-          (3.1, 157.4, 2.9, 152.5, 0, 152.5)]
+          (27.5, 100.7, 23.8, 78, 21.5, 85.4), (20.3, 89.2, 23.3, 94, 23.7, 97.9),
+          (24.6, 109.8, 25.6, 121.6, 26.6, 133.5), (27.6, 144.8, 29.7, 156.4, 29.3, 167.7),
+          (28.8, 178.4, 25.5, 188.9, 25.6, 199.6), (25.7, 208.6, 29.4, 216.9, 29.8, 225.8),
+          (30, 231.4, 28.9, 237, 28.3, 242.6), (27.5, 250.5, 24.9, 261.5, 28.3, 269.1),
+          (29.8, 272.6, 41.2, 278.7, 37.2, 280.4), (34.7, 281.6, 16.7, 280.7, 15.2, 278.4),
+          (15.2, 278.3, 15.1, 278.1, 15, 278), (14.2, 276.1, 15.3, 273.8, 16, 272),
+          (18.2, 266.4, 17.8, 260.6, 17.3, 254.8), (16.4, 246, 13.8, 237.8, 12.6, 229.2),
+          (10.3, 214.4, 9.1, 199.2, 7.3, 184.2), (6.4, 176, 5.4, 167.8, 3.6, 159.8),
+          (3.2, 157.6, 2.9, 152.5, 0, 152.5)]
 
 
 def _sample(curves, n=3):

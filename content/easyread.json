@@ -939,9 +939,9 @@
         "content/administration.json#Applying gel, and keeping it off other people"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-21",
         "fp": {
-          "content/administration.json#Putting on and changing a patch": "4d8fe043ddf3",
+          "content/administration.json#Putting on and changing a patch": "4156303bcbce",
           "content/administration.json#Applying gel, and keeping it off other people": "3ae1604ea2cc"
         }
       }
