@@ -9,6 +9,8 @@ name: Weekly analytics
 # data/analytics.json is a data file for the hub: never in a release zip and never read by build.py.
 # Runs at a quiet hour so its commit does not race the daily refresh (19:00 UTC).
 # A failed run shows up in the Weekly digest issue.
+# Dec 2026: also page speed. When real visitors found last week slow (tools/analytics.py prints SPEED_SLOW) it
+# opens one "speed" issue, or comments on the open one; a fine week closes it. This replaced the Mac's Chrome check.
 # Dec 2026: Cloudflare's gamsa-helper Worker starts this on time ("On time: ..." runs); the late GitHub back-up stops at the gate.
 on:
   schedule:
@@ -24,6 +26,7 @@ run-name: "${{ inputs.started_by == 'cloudflare' && 'On time: weekly analytics' 
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: analytics
@@ -72,7 +75,29 @@ jobs:
           CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_ANALYTICS_SITE_TAG: ${{ vars.CLOUDFLARE_ANALYTICS_SITE_TAG }}
-        run: python tools/analytics.py
+        run: python tools/analytics.py | tee /tmp/analytics.log
+
+      - name: Open or close the page speed issue
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require("fs");
+            const log = fs.existsSync("/tmp/analytics.log") ? fs.readFileSync("/tmp/analytics.log", "utf8") : "";
+            const slow = log.includes("SPEED_SLOW"), ok = log.includes("SPEED_OK");
+            const {owner: o, repo: r} = context.repo;
+            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "speed"});
+            const run = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
+            if (slow) {
+              const body = fs.readFileSync("/tmp/speed.md", "utf8") + `\n[This week's run](${run})`;
+              if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
+              else await github.rest.issues.create({owner: o, repo: r, labels: ["speed"], title: "gamsa.au was slow for visitors last week", body});
+            } else if (ok) {
+              for (const i of open) {
+                await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: `Last week was fine again, so this closes itself. [Run](${run})`});
+                await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed", state_reason: "completed"});
+              }
+            }
 
       - name: Commit if anything changed
         if: steps.secrets.outputs.ready == 'true'
