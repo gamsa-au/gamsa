@@ -17,13 +17,15 @@ import json, math, pathlib, sys, tempfile, urllib.request
 import numpy as np, cv2
 
 SRC = "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/"
-# defaults = the look on the site (look C, Ted 22 Dec 2026; neutral torso and toes out 30, Ted 22 Dec)
+# defaults = the look on the site (look C, Ted 22 Dec 2026; neutral torso, Ted 22 Dec)
 UP, FORE, LEG, BEND = 8, 8, 1.5, 6          # arm, forearm and leg angles from the vertical; elbow bend left in (degrees)
 BLUR, HB, TOL = 1.5, 8.5, 0.6               # edge smoothing (units), hand breadth, curve fit tolerance
 LIMB = 4.0                                  # extra smoothing on the arms and legs only (units; 0 = none)
-TOEOUT = 30.0                               # turn the feet out at the ankle (degrees)
+TOEOUT = 15.0                               # turn the feet out at the ankle (degrees)
 NEU, CHEST, HIP = 1.0, 23.0, 28.0           # neutral torso: blend (0-1) of the side towards a straight line from
                                             # CHEST half-width at y 90 to HIP at y 150 (no waist pinch or hip flare)
+FOOT, FW, YF = 0, 7.5, 262.0                # 1 = plain upright feet seen front-on: from the ankle (y YF) out to
+                                            # FW half-width, flat sole (the traced feet can look tilted)
 K1, K2 = 44 / 37.7, 40 / 37.5               # upper arm and forearm stretch to the standard lengths
 H, TOP, R = 276, 5, 8                       # figure height, head top, raster pixels per figure unit
 
@@ -154,6 +156,14 @@ def main():
             w = NEU * np.clip((y - 86) / 8, 0, 1) * np.clip((178 - y) / 28, 0, 1)
             Q[i, 0] += w * (CHEST + (HIP - CHEST) * (y - 90) / 60 - Q[i, 0])
     Q = Q[np.r_[True, np.linalg.norm(np.diff(Q, axis=0), axis=1) > 0.05]]
+    if FOOT:                                # upright feet, centred under the ankle
+        ft = [i for i in range(len(Q)) if Q[i, 1] >= YF and Q[i, 0] > 4]
+        i0, i1 = ft[0], ft[-1]; xo, xi = Q[i0, 0], Q[i1, 0]; cx, h0, r = (xo + xi) / 2, (xo - xi) / 2, 2.5
+        ys = np.linspace(YF, 281 - r, 60); e = (ys - YF) / (281 - r - YF); hw = h0 + (FW - h0) * e * e * (3 - 2 * e)
+        a = np.linspace(0, np.pi / 2, 12); sole = np.linspace(cx + FW - r, cx - FW + r, 40)
+        out_ = np.c_[cx + hw, ys]; c1 = np.c_[cx + FW - r + r * np.cos(a), 281 - r + r * np.sin(a)]
+        c2 = np.c_[cx - FW + r - r * np.sin(a), 281 - r + r * np.cos(a)]
+        Q = np.r_[Q[:i0], out_, c1[1:], np.c_[sole, np.full(40, 281.0)][1:-1], c2, np.c_[cx - hw, ys][::-1][1:], Q[i1 + 1:]]
     k = 13; pad = np.r_[Q[k - 1:0:-1] * [-1, 1], Q, Q[-2:-k - 1:-1] * [-1, 1]]   # mirror at the centre line
     Q = np.stack([np.convolve(pad[:, i], np.ones(k) / k, "valid") for i in (0, 1)], 1)[:len(Q)]
     Q[:, 0] = np.maximum(Q[:, 0], 0); Q[0, 0] = Q[-1, 0] = 0
