@@ -7,7 +7,8 @@ name: Monthly backup
 #
 # Once a month, at a quiet hour, it:
 #   1. exports the D1 database "gamsa" with wrangler (feedback, pharmacists, reports, sightings),
-#   2. encrypts it with gpg (AES-256, BACKUP_PASSPHRASE), checks it decrypts again, and destroys the plain copy,
+#   2. encrypts it with gpg (AES-256, BACKUP_PASSPHRASE), checks it decrypts again, proves it restores into a fresh
+#      database (Dec 2026), and destroys the plain copies,
 #   3. uploads the encrypted file as a workflow artifact kept for 90 days,
 #   4. uploads a zip of the repo (public anyway) as a second artifact, also kept for 90 days.
 # PRIVACY: the database holds feedback emails and pharmacists' names, AHPRA numbers and emails. The repo is
@@ -104,6 +105,30 @@ jobs:
             echo "::error::The backup file looks unencrypted; not uploading"; exit 1
           fi
           echo "Encrypted backup: $(du -h "$out/gamsa-d1-$day.sql.gpg" | cut -f1), tables: $(grep -c '^CREATE TABLE' "$plain/gamsa.sql")"
+          # Dec 2026 (outside review): prove the backup can really be restored. The encrypted file is opened again and
+          # loaded into a fresh, empty SQLite database (D1 is SQLite), then the four form tables are counted. Only the
+          # row counts are printed: a restore error's details stay hidden, because they could quote stored text.
+          gpg --batch --quiet --pinentry-mode loopback --passphrase-file <(printf '%s' "$BACKUP_PASSPHRASE") \
+              --decrypt "$out/gamsa-d1-$day.sql.gpg" > "$plain/restore.sql"
+          python3 -I - "$plain/restore.sql" "$plain/restore.db" <<'PY'
+          import sqlite3, sys
+          db = sqlite3.connect(sys.argv[2])
+          try:
+              db.executescript(open(sys.argv[1], encoding="utf-8").read())
+          except Exception as e:
+              print(f"::error::The backup could not be restored into a fresh database ({type(e).__name__}; details hidden)")
+              sys.exit(1)
+          have = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+          need = ["feedback", "pharmacists", "pharmacy_reports", "sightings"]
+          missing = [n for n in need if n not in have]
+          if missing:
+              print("::error::The restored backup is missing table(s): " + ", ".join(missing))
+              sys.exit(1)
+          counts = []
+          for n in need:
+              counts.append(f"{n} {db.execute('SELECT COUNT(*) FROM ' + n).fetchone()[0]}")
+          print("Restore test passed: " + ", ".join(counts) + " rows")
+          PY
 
       - name: Upload the encrypted database backup
         if: steps.secrets.outputs.ready == 'true'

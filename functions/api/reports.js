@@ -1,5 +1,6 @@
 // Patient sightings (v12; v19 security release). POST — record what a patient saw on a pharmacy shelf
-// (Turnstile-checked, honeypot, nothing identifying). GET — public list, newest first, last 14 days.
+// (Turnstile-checked, honeypot, nothing identifying). GET — public list, newest first: "none available" for 14 days,
+// "in stock" and "low stock" for 7 days (Dec 2026 audit: what is on a shelf changes fastest).
 // Same D1 binding (DB) and TURNSTILE_SECRET as the other forms. Admin list and delete moved to /api/admin.
 import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, ensureSchema } from "../_lib/util.js";
 //
@@ -8,7 +9,7 @@ import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, ensu
 // Publish on /admin (they are stored with published = 0). false = they show straight away, labelled unverified.
 const HOLD_FOR_REVIEW = false;
 
-const DAYS = 14, MAX = 60;
+const DAYS = 14, SEEN_DAYS = 7, MAX = 60;   // SEEN_DAYS: in_stock and limited_qty drop off sooner
 const STATUS = new Set(["in_stock", "limited_qty", "out_of_stock"]);
 
 export async function onRequestPost({ request, env }) {
@@ -38,10 +39,11 @@ export async function onRequestPost({ request, env }) {
 export async function onRequestGet({ env }) {
   if (!env.DB) return json({ reports: [] });
   await ensureSchema(env);
-  const since = new Date(Date.now() - DAYS * 864e5).toISOString();
+  const since = new Date(Date.now() - DAYS * 864e5).toISOString(), seenSince = new Date(Date.now() - SEEN_DAYS * 864e5).toISOString();
   const { results } = await env.DB.prepare(
-    "SELECT created, medicine, pharmacy, region, status, note FROM sightings WHERE published = 1 AND created >= ? ORDER BY created DESC LIMIT ?")
-    .bind(since, MAX).all();
+    "SELECT created, medicine, pharmacy, region, status, note FROM sightings WHERE published = 1 AND created >= ? " +
+    "AND (status = 'out_of_stock' OR created >= ?) ORDER BY created DESC LIMIT ?")
+    .bind(since, seenSince, MAX).all();
   return json({ reports: results.map((r) => ({ channel: "patient", medicine: r.medicine, pharmacy: r.pharmacy, region: r.region,
     status: r.status, note: factsOnly(r.note), createdAt: r.created, verified: false, label: "Unverified" })) });
 }

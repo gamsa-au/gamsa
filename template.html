@@ -2397,10 +2397,12 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
       <div class="f"><label for="fbTopic">What is it about?</label>
         <select id="fbTopic">
           <option value="wrong">Something is wrong or out of date</option>
+          <option value="safety">A safety concern about medicine information</option>
           <option value="missing">Something is missing</option>
           <option value="access">An accessibility problem</option>
           <option value="other">Something else</option>
-        </select></div>
+        </select>
+        <p class="muted small" id="fbSafe" hidden style="margin:6px 0 0;">This form is not watched around the clock. In an emergency, call 000. For other health worries, call healthdirect on 1800 022 222.</p></div>
       <div class="f"><label for="fbMsg">Your message</label>
         <textarea id="fbMsg" rows="6" maxlength="4000" required></textarea></div>
       <div class="f"><label for="fbEmail">Email (optional &mdash; only if you would like a reply)</label>
@@ -2903,6 +2905,10 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
   var TURNSTILE_SITEKEY="__TURNSTILE_SITEKEY__", fbWidget=null, fbLoaded=false, fbFrom="/";
   var fbForm=document.getElementById("fbForm"), fbStatus=document.getElementById("fbStatus");
   function fbSay(t,cls){ fbStatus.textContent=t; fbStatus.className="muted small "+(cls||""); }
+  /* Dec 2026 audit: a safety concern says how fast it is read and where to go for urgent help */
+  function fbSafeShow(){ document.getElementById("fbSafe").hidden=document.getElementById("fbTopic").value!=="safety"; }
+  document.getElementById("fbTopic").addEventListener("change",fbSafeShow);
+  fbForm.addEventListener("reset",function(){ setTimeout(fbSafeShow,0); });
   function fbPrepare(){
     if(!TURNSTILE_SITEKEY || /^__/.test(TURNSTILE_SITEKEY)){
       tsFail("fbTurnstile","Feedback is not switched on yet. It will be soon."); document.getElementById("fbSend").disabled=true; return; }
@@ -3482,7 +3488,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
         feed.innerHTML = rs.map(function(r){
           return '<div class="rep-item"><div class="rep-top"><span>'+esc(r.medicine)+'</span>'+
             '<span>'+esc(SLBL[r.status]||r.status)+'</span></div>'+
-            '<div class="rep-meta">'+esc(r.region||"")+' · '+esc(ago(r.createdAt))+
+            '<div class="rep-meta">'+esc(r.region||"")+' · '+esc(ago(r.createdAt))+' · unverified'+
             (r.note?' · '+esc(r.note):'')+'</div></div>';
         }).join("");
       }).catch(function(){});
@@ -3696,7 +3702,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     var inner='<span class="nm">'+esc(r.medicine)+'</span>'+
       '<span>'+esc(SLBL[r.status]||r.status)+'</span>'+
       '<span class="who">'+esc([r.pharmacy,r.region].filter(Boolean).join(", "))+
-      ' \u00b7 '+esc(ago(r.createdAt))+(r.note?' \u00b7 '+esc(r.note):'')+'</span>';
+      ' \u00b7 '+esc(ago(r.createdAt))+' \u00b7 unverified'+(r.note?' \u00b7 '+esc(r.note):'')+'</span>';
     return '<li>'+(mid?'<a class="row" href="#/med/'+esc(mid)+'">'+inner+'</a>'
                       :'<span class="row">'+inner+'</span>')+'</li>';
   }

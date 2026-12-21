@@ -25,6 +25,11 @@ on:
       - "static/**"
       - "site-config.json"
       - "tools/**"
+      # Dec 2026 (outside review): the robot, form and helper code also start this check, and the "code" job below
+      # runs their own tests, which no pull request ran before
+      - "scraper/**"
+      - "functions/**"
+      - "workers/**"
       - ".github/workflows/full-check.yml"
 
 permissions:
@@ -35,6 +40,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  code:
+    name: Robot, form and helper code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v7
+        with: {node-version: "22"}
+      - run: pip install -q requests beautifulsoup4 rjsmin rcssmin pyyaml
+      - name: Robot tests (scraper)
+        run: python -m unittest discover -s scraper/tests
+      - name: Form tests (functions/api, with a stand-in database)
+        run: node --test tools/test_functions.mjs
+      - name: Helper Worker tests (workers/helper)
+        working-directory: workers/helper
+        run: npm ci --omit=dev --no-audit --no-fund && npm test
+      - name: Every form and helper file is valid JavaScript
+        run: |
+          bad=0
+          for f in $(find functions workers/helper/src -name '*.js'); do
+            node --input-type=module --check < "$f" || { echo "::error file=$f::$f is not valid JavaScript"; bad=1; }
+          done
+          exit $bad
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 75
