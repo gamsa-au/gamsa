@@ -4,6 +4,7 @@ name: Live check after release
 # then checks the live gamsa.au: all pages, 404s, security headers, script hashes, no cookies,
 # no outside services, downloads, redirects and the reports API.
 # Opens a "live" issue (GitHub emails Ted) if anything fails; closes it when a later run passes.
+# Dec 2026: refresh.yml also starts it after each data update (started_by: refresh), since a robot's push can't.
 on:
   push:
     branches: [main]
@@ -11,9 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       started_by:
-        description: "Leave as it is (recheck.yml sets this to recheck while a live issue is open)"
+        description: "Leave as it is (recheck.yml sets this to recheck while a live issue is open; refresh.yml to refresh)"
         type: string
         default: hand
+
+run-name: "${{ inputs.started_by == 'refresh' && 'Live check after data update' || '' }}"
 
 permissions:
   issues: write
