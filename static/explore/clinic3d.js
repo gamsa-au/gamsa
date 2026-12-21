@@ -450,7 +450,7 @@ export function init(GX,world,cv,gl){
     const g=new THREE.Group(),f=plane3(w,h,t);g.add(f);g.position.copy(V(8.78,3.12,F+.52+h*.42));g.rotation.x=-.55;f.castShadow=true;rooms[2].grp.add(g);
     addObj(g,2,'Clipboard: stock reports from the last 14 days',()=>GX.seen&&GX.seen.length&&GX.openX?GX.openX(2,'seen',`${GX.seen.length} stock reports in the last 14 days.`):GX.openUrl('/sightings'));
     Promise.all(['/api/reports','/api/pharmacy'].map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,b])=>{
-      GX.seen=[...(a.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.region?r.region+', ':'')+'community report',t:r.createdAt})),
+      GX.seen=[...(a.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.region?r.region+', ':'')+'community report, unverified',t:r.createdAt})),
                ...(b.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.suburb?r.suburb+', ':'')+'pharmacist report',t:r.created}))].filter(r=>r.m&&r.s).sort((p,q)=>String(q.t).localeCompare(String(p.t)));
       t.redraw()})}
   /* payments desk: the Safety Net jar */

@@ -74,6 +74,10 @@ def body(new_fb, new_pd, new_si=(), new_hd=()):
     Never a message, email, name, AHPRA number, pharmacy, suburb or note (see the module docstring)."""
     out = ["Counts only: the details stay in the site's database. Each link opens the admin page; sign in with your "
            "email address (or paste the admin key if the page asks for it), then follow the steps on screen.\n"]
+    safe = [f for f in new_fb if f.get("topic") == "safety"]   # Dec 2026 audit: the form's "safety concern" choice
+    if safe:
+        out.append(f"- **Safety concern about medicine information: {len(safe)}** (ids {ids(safe)}). Read these first: "
+                   f"{link(feedback=ids(safe).replace(', ', ','))}")
     if new_fb:
         out.append(f"- **New feedback: {len(new_fb)}** (ids {ids(new_fb)}). Read or delete: {link(feedback=ids(new_fb).replace(', ', ','))}")
     if new_pd:
@@ -173,7 +177,9 @@ def inbox(token, auth):
                  f"Read, then mark done or delete: {link(show='mail')}\n")
     pathlib.Path("/tmp/inbox.md").write_text(text)
     spam = len(new_si) >= 10 or len(new_pd) >= 5 or len(new_fb) >= 15   # far above normal daily volume: possible spam or a bot
-    pathlib.Path("/tmp/inbox-title.txt").write_text(("UNUSUAL VOLUME — check for spam: " if spam else "") +
+    safety = any(f.get("topic") == "safety" for f in new_fb)
+    pathlib.Path("/tmp/inbox-title.txt").write_text(("SAFETY CONCERN — read first: " if safety else "") +
+        ("UNUSUAL VOLUME — check for spam: " if spam else "") +
         " / ".join(x for x in [f"New feedback ({len(new_fb)})" if new_fb else "", f"pending pharmacist ({len(new_pd)})" if new_pd else "",
                             f"held pharmacist reports ({len(new_hd)})" if new_hd else "",
                             f"New sightings ({len(new_si)})" if new_si else "", f"New emails ({len(new_ml)})" if new_ml else ""] if x))
