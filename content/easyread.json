@@ -1068,6 +1068,16 @@
               ]
             },
             {
+              "icon": "doc",
+              "lines": [
+                "Your nurse or doctor tells you which needles and syringe to use.",
+                "Ask them to write the sizes down.",
+                "Use a new needle and syringe every time.",
+                "Primoteston comes ready in its own syringe.",
+                "Sustanon comes in a small glass bottle that you snap open."
+              ]
+            },
+            {
               "icon": "warn",
               "lines": [
                 "Just after an injection, a few people have a rare reaction.",
@@ -1094,11 +1104,11 @@
         "content/medicines.json#testosterone-undecanoate"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-21",
         "fp": {
           "content/administration.json#Your long-acting injection: finding the right spot": "3b1be5fa5b2b",
           "content/administration.json#What happens at the injection appointment": "ba8842db84e6",
-          "content/administration.json#Learning to inject testosterone yourself": "d8c546ea526b",
+          "content/administration.json#Learning to inject testosterone yourself": "3d657b7e1f6e",
           "content/administration.json#Disposing of needles and leftover medicine": "fae7666b4ae1",
           "content/medicines.json#gnrh-analogues": "cbd122084d9b",
           "content/medicines.json#testosterone-undecanoate": "38482508d6c2"
@@ -1631,7 +1641,7 @@
       "synced": {
         "date": "2026-12-21",
         "fp": {
-          "content/diyhormones.json": "82658a387888"
+          "content/diyhormones.json": "42c510fb15a2"
         }
       }
     },
