@@ -1,0 +1,23 @@
+name: TEMP reference review dry run
+# Temporary (21 Dec 2026): tests scraper/ref_review.py from GitHub's servers before the PR is merged. Removed before merge.
+on:
+  push:
+    branches: [claude/project-thread-gxayfx]
+    paths: ["scraper/ref_review.py", ".github/workflows/ref-review-test.yml"]
+permissions: {contents: read}
+jobs:
+  dry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install requests beautifulsoup4 rjsmin rcssmin pymupdf
+      - run: python build.py > /tmp/build.log 2>&1 || { tail -40 /tmp/build.log; exit 1; }
+      - run: |
+          python scraper/ref_review.py --dry-run | tee /tmp/run.log || true; cp /tmp/run.log /tmp/refreview/ || true
+          cat /tmp/refreview/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: refreview, path: /tmp/refreview, retention-days: 5}
