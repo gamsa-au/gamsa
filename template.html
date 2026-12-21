@@ -5294,7 +5294,9 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
       function box(){ var v=document.querySelector("#main .view.on"); return v&&v.querySelector(".onthis"); }
       function vis(){ var b=box(); src=b?[].slice.call(b.querySelectorAll("ol a")):[];
         var past=b&&b.getBoundingClientRect().bottom<0;
-        sb.hidden=!(src.length>=3 && past && innerWidth<1100); }
+        sb.hidden=!(src.length>=3 && past && innerWidth<1100);
+        if(!sb.hidden){ var cs=getComputedStyle(tt), r=tt.getBoundingClientRect(); sb.style.bottom=cs.bottom;   /* sits just left of "Top", or in its place while "Top" is hidden */
+          sb.style.right=(!tt.hidden&&r.width?Math.round(innerWidth-r.left+10):parseFloat(cs.right)||16)+"px"; } }
       function open(){ ol.innerHTML=""; var cur=null;
         src.forEach(function(a,i){ var li=document.createElement("li"), c=document.createElement("a"); c.href=a.getAttribute("href"); c.textContent=a.textContent.trim();
           if(a.classList.contains("x-here")){ c.classList.add("x-here"); c.setAttribute("aria-current","location"); cur=c; }
@@ -5304,8 +5306,8 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
       sb.addEventListener("click",open);
       sh.querySelector(".x-secs-bg").addEventListener("click",function(){ close(); });
       sh.querySelector(".x-secs-x").addEventListener("click",function(){ close(); });
-      sh.addEventListener("keydown",function(e){ if(e.key==="Escape"){ e.stopPropagation(); close(); return; }
-        if(e.key!=="Tab") return; var f=[].slice.call(sh.querySelectorAll("a,button")), a=f[0], z=f[f.length-1];
+      addEventListener("keydown",function(e){ if(e.key==="Escape"&&!sh.hidden){ e.stopImmediatePropagation(); close(); } },true);   /* as the menu: Esc closes the sheet first, before Quick exit's double-Esc counts */
+      sh.addEventListener("keydown",function(e){ if(e.key!=="Tab") return; var f=[].slice.call(sh.querySelectorAll("a,button")), a=f[0], z=f[f.length-1];
         if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } });
       addEventListener("scroll",vis,{passive:true}); addEventListener("resize",vis);
       onNav(function(){ close(true); setTimeout(vis,80); }); vis();
