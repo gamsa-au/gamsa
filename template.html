@@ -5333,11 +5333,12 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
       function medOf(t){ for(var i=0;i<MRX.length;i++) if(MRX[i][0].test(t)) return MRX[i][1]; return null; }
       function texts(sec){ var out=[], w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ var e=n.parentElement; if(!e||!n.nodeValue.trim()) return 2; if(e.closest(NOPE)) return 2; if(!e.closest("p,li,dd,td,blockquote,.callout")) return 2; return 1; }}); var n; while((n=w.nextNode())) out.push(n); return out; }
       function wrap(n,i,len,el){ var mid=n.splitText(i); mid.splitText(len); el.textContent=mid.nodeValue; mid.parentNode.replaceChild(el,mid); return el; }
-      var pop=null, popFor=null;
+      var pop=null, popFor=null, live=null;
       function closePop(back){ if(!pop||pop.hidden) return; pop.hidden=true; if(popFor){ popFor.setAttribute("aria-expanded","false"); if(back) popFor.focus({preventScroll:true}); } popFor=null; }
       function openPop(t){ if(popFor===t){ closePop(); return; } closePop(); var w=WD[t.dataset.w]; if(!w) return;
-        if(!pop){ pop=document.createElement("span"); pop.className="x-termp"; pop.id="xTermP"; pop.setAttribute("role","note"); pop.hidden=true; document.body.appendChild(pop); }
-        pop.innerHTML='<b>'+esc(w.w)+'</b>'+esc(w.d); pop.hidden=false; popFor=t; t.setAttribute("aria-expanded","true");
+        if(!pop){ pop=document.createElement("span"); pop.className="x-termp"; pop.id="xTermP"; pop.setAttribute("role","note"); pop.hidden=true; document.body.appendChild(pop);
+          live=document.createElement("span"); live.className="sr-only"; live.setAttribute("aria-live","polite"); document.body.appendChild(live); }
+        pop.innerHTML='<b>'+esc(w.w)+'</b>'+esc(w.d); pop.hidden=false; live.textContent=""; setTimeout(function(){ live.textContent=w.w+": "+w.d; },30);   /* screen readers hear the meaning */ popFor=t; t.setAttribute("aria-expanded","true");
         var r=t.getBoundingClientRect(), pw=pop.offsetWidth, x=Math.max(16,Math.min(r.left+scrollX, scrollX+innerWidth-pw-16));
         pop.style.left=x+"px"; pop.style.top=(r.bottom+scrollY+8)+"px"; }
       document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest(".x-term"); if(t){ e.preventDefault(); openPop(t); return; } if(pop&&!pop.hidden&&!e.target.closest(".x-termp")) closePop(); });
