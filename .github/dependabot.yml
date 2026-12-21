@@ -1,12 +1,17 @@
-# A-05 (24 Oct 2026): Dependabot checks the GitHub Actions used in .github/workflows once a week
+# A-05 (24 Oct 2026): Dependabot checks the GitHub Actions used in .github/workflows
 # (actions/checkout, actions/setup-python, actions/github-script and so on) and opens a pull request
-# when a newer version is out. Nothing changes on the site until Ted merges a pull request.
+# when a newer version is out. Nothing changes on the site until someone merges a pull request.
+# 21 Dec 2026 (fewer clicks): checked once a month, and every update found comes in ONE pull request,
+# so there is at most one robot-update merge a month (handover guide job 14).
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      robot-updates:
+        patterns: ["*"]
     commit-message:
       prefix: "Actions"

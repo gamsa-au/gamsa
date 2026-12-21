@@ -10,7 +10,9 @@ It reads each date from the source itself where it can, so a renewal is noticed 
   - Cloudflare API tokens saved in GitHub (CLOUDFLARE_API_TOKEN for the monthly backup, CLOUDFLARE_ANALYTICS_TOKEN):
     Cloudflare's "verify token" answer.
   - the GitHub token inside the gamsa-helper Worker: passed in by the Worker itself (HELPER_TOKEN_EXPIRES).
-  - anything else: tools/renewals.json (name, date, what to do), used when the source cannot be read.
+  - anything else: tools/renewals.json (name, date, what to do), used when the source cannot be read. An entry
+    with "every": "yearly" is a yearly reminder (Dec 2026: the July two-factor check, which used to come from a
+    Claude task on Ted's Mac): it is due from warn_days before its date until 30 days after, then moves on a year.
 Writes /tmp/expiry.md (the issue text) and a table for the run summary, and prints RENEW_DUE when something is due
 within its warning time. The workflow keeps one "renewal" issue open while anything is due and closes it by itself
 once every date has moved on. Never prints a token. Always exits 0.
@@ -138,6 +140,9 @@ def main():
         when = parse(m.get("expires"))
         if not when:
             continue
+        if m.get("every") == "yearly":   # a yearly check, not an expiry: due from warn_days before until 30 days
+            while (when - NOW).days < -30:   # after, then it moves itself on a year (nobody edits the file)
+                when = when.replace(year=when.year + 1)
         days = (when - NOW).days
         rows.append((m["name"], when.strftime("%d %b %Y"), f"{days} days left (from tools/renewals.json)"))
         if days <= int(m.get("warn_days", 31)):
@@ -152,7 +157,10 @@ def main():
     if due:
         lines = ["Something GAMSA depends on runs out soon. Renew it, and this issue closes itself at the next weekly check.", ""]
         for name, when, days, how in sorted(due, key=lambda x: x[1]):
-            lines.append(f"- **{name}**: runs out {when.strftime('%d %b %Y')} ({'already ran out' if days < 0 else f'{days} days'}). {how}")
+            if any(m.get("name") == name and m.get("every") == "yearly" for m in manual):
+                lines.append(f"- **{name}**: due {when.strftime('%d %b %Y')}. {how}")
+            else:
+                lines.append(f"- **{name}**: runs out {when.strftime('%d %b %Y')} ({'already ran out' if days < 0 else f'{days} days'}). {how}")
         lines += ["", "All dates:", "", *table]
         pathlib.Path("/tmp/expiry.md").write_text("\n".join(lines) + "\n")
         print("RENEW_DUE")
