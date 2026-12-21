@@ -1,0 +1,76 @@
+name: Quarterly reference review
+
+# Dec 2026 (Ted said yes to a regular check that every source cited on gamsa.au still says what the page says it does,
+# beyond the daily link check and the weekly clinical-update watch). Four times a year it:
+#   - saves the sources ticked in last quarter's "refreview" issue as checked by a person, and closes that issue;
+#   - builds the site, reads every cited source (directly, or through the Internet Archive for sites that block GitHub)
+#     and compares it with the copy a person last ticked off (data/refs-state.json);
+#   - writes the review sheet, docs/reference-review/ (per source: its link, any new text, every sentence on
+#     gamsa.au that cites it), and opens one "refreview" issue with a tick box for each source that needs a person.
+# It never changes a page. A person does the reading: handover guide, job 21. Details: scraper/ref_review.py.
+# GitHub's timer sometimes skips a day, so it tries every day from the 4th to the 10th; once this quarter's review
+# exists, the later tries stop straight away. To make one now: Actions, Quarterly reference review, Run workflow.
+on:
+  schedule:
+    - cron: "30 23 4-10 1,4,7,10 *"   # 23:30 UTC = 10:00 am Adelaide (summer) on the 5th to 11th
+  workflow_dispatch:
+    inputs:
+      again:
+        description: "Make a new review even if this quarter's already exists"
+        type: boolean
+        default: false
+
+permissions: {contents: write, issues: write}
+
+concurrency: {group: ref-review, cancel-in-progress: false}
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install requests beautifulsoup4 rjsmin rcssmin pymupdf
+
+      - name: Build the site (each page's words and references, numbered as readers see them)
+        run: python build.py > /tmp/build.log 2>&1 || { tail -40 /tmp/build.log; exit 1; }
+
+      - name: Read every cited source and write the review
+        id: r
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -u scraper/ref_review.py ${{ inputs.again && '--force' || '' }} | tee /tmp/refreview.log
+          grep -qx REFREVIEW_READY /tmp/refreview.log && echo "ready=true" >> "$GITHUB_OUTPUT" || true
+          if [ -f /tmp/refreview/summary.md ]; then cat /tmp/refreview/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Save the review sheet and the ticks
+        if: steps.r.outputs.ready == 'true'
+        run: |
+          git config user.name "site-bot"
+          git config user.email "actions@github.com"
+          git add data/refs-state.json docs/reference-review
+          git commit -q -m "Reference review ($(date -u +%Y-%m-%d))"
+          git reset -q --hard && git clean -fdq   # drop the build's own files: only the review is saved
+          for try in 1 2 3; do if git pull --rebase -q origin main && git push -q; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
+
+      - name: Open the review issue (and close last quarter's)
+        if: steps.r.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scraper/ref_review.py --post
+
+      - name: Say so if the review stopped with an error
+        if: failure()
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const o = context.repo.owner, r = context.repo.repo;
+            const url = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
+            await github.rest.issues.create({owner: o, repo: r, labels: ["refreview"],
+              title: "Needs a look: the quarterly reference review stopped with an error",
+              body: `The robot that lists cited sources to check stopped before it finished: [see the run](${url}).\n\n` +
+                    "Try it again: Actions, Quarterly reference review, Run workflow. If it fails again, it needs a developer " +
+                    "(handover guide, section 7). Close this issue once a run has worked."});
