@@ -246,7 +246,7 @@
             {
               "icon": "people",
               "lines": [
-                "Aboriginal and Torres Strait Islander people can also go to an Aboriginal community controlled health service.",
+                "Aboriginal and Torres Strait Islander people can also go to an Aboriginal Community Controlled Health Service.",
                 "In Adelaide, **Nunkuwarrin Yunti** has a GP clinic."
               ]
             },
@@ -518,13 +518,13 @@
         }
       ],
       "synced": {
-        "date": "2026-12-11",
+        "date": "2026-12-21",
         "fp": {
           "content/wheretostart.json#The steps at a glance": "9ad14785130b",
           "content/wheretostart.json#Do I need a letter from a psychiatrist?": "526a496fbf14",
           "content/wheretostart.json#Two main paths, and lower doses": "74b4723140a1",
           "content/wheretostart.json#Where does the path differ by medicine?": "96b82ba504ed",
-          "content/wheretostart.json#1. Find a GP or another prescriber": "cceb300a25c4",
+          "content/wheretostart.json#1. Find a GP or another prescriber": "01e891c9fddf",
           "content/wheretostart.json#If a GP says no, or is not sure": "53657dbf98cb",
           "content/wheretostart.json#Telehealth and living outside Adelaide": "49b6200fb2b1",
           "content/wheretostart.json#2. Book a long appointment": "249c3d115f91",
@@ -543,7 +543,7 @@
           "content/wheretostart.json#If you already take hormones": "e8c04a2636c8",
           "content/wheretostart.json#What changes to expect, and when": "58bfece00a93",
           "content/wheretostart.json#If you are under 18": "4a9089134d54",
-          "content/wheretostart.json#What else is useful to know?": "ae0b5d22a8b5",
+          "content/wheretostart.json#What else is useful to know?": "926875381b92",
           "content/wheretostart.json#Support while you start": "ac060a0d604e"
         }
       }
@@ -849,12 +849,12 @@
         "content/costs.json#If cost is a barrier"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-21",
         "fp": {
           "content/costs.json#What the PBS is": "7653c096838b",
           "content/costs.json#What you pay at the counter": "369e69633241",
           "content/costs.json#The PBS Safety Net": "0093a943e456",
-          "content/costs.json#Closing the Gap: lower costs for Aboriginal and Torres Strait Islander people": "9bd754cf7eef",
+          "content/costs.json#Closing the Gap: lower costs for Aboriginal and Torres Strait Islander people": "82ca3a183342",
           "content/costs.json#Brand premiums: being aware of them": "6b5555020feb",
           "content/costs.json#If cost is a barrier": "151a65669142"
         }
@@ -1388,7 +1388,7 @@
               "icon": "people",
               "lines": [
                 "Aboriginal and Torres Strait Islander people can see a doctor at **Nunkuwarrin Yunti** in Adelaide.",
-                "It is an Aboriginal community controlled health service.",
+                "It is an Aboriginal Community Controlled Health Service.",
                 "The Aboriginal Health Council of South Australia has a list of other services."
               ]
             },
@@ -1629,9 +1629,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-21",
         "fp": {
-          "content/diyhormones.json": "05ee469608a3"
+          "content/diyhormones.json": "82658a387888"
         }
       }
     },
@@ -2293,7 +2293,7 @@
             {
               "icon": "people",
               "lines": [
-                "Aboriginal and Torres Strait Islander families can go to an Aboriginal community controlled health service.",
+                "Aboriginal and Torres Strait Islander families can go to an Aboriginal Community Controlled Health Service.",
                 "In Adelaide, one is **Nunkuwarrin Yunti**."
               ]
             },
@@ -2311,9 +2311,9 @@
         "content/parents.json"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-21",
         "fp": {
-          "content/parents.json": "22472cabc129"
+          "content/parents.json": "47b4953a70a0"
         }
       }
     }
