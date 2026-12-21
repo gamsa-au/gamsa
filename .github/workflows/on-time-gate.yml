@@ -1,6 +1,6 @@
 name: On-time gate
 
-# Dec 2026. Shared first step for the scheduled workflows (refresh, digest, monthly check, backup, browsers,
+# Dec 2026. Shared first step for the scheduled workflows (refresh, digest, backup, browsers,
 # analytics, renewal reminders). Not run on its own: each of those workflows calls it as its first job.
 #
 # Why: GitHub starts scheduled runs hours late (the daily refresh ran 9 to 14 hours late in Dec 2026). The
@@ -83,5 +83,5 @@ jobs:
                 `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
               const open = await ontimeIssues();
               if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["ontime"], title: "Checks are running late again: on-time starter stopped", body});
+              else await github.rest.issues.create({owner: o, repo: r, labels: ["ontime"], title: "Needs a look: Checks are running late again: on-time starter stopped", body});
             }

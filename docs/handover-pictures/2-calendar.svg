@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 666" width="1200" height="666" role="img" aria-labelledby="t d">
 <title id="t">Your GAMSA calendar</title>
-<desc id="d">Every day: shortage data refresh and uptime checks run by themselves; you glance at GitHub alert emails and answer GAMSA email. Every week: a Monday digest email and visitor totals run by themselves; you read the digest and clinical news alerts. Every month: on the 1st PBS prices, outside links and medicine leaflets are checked, on the 2nd a monthly check and backup, on the 3rd a Safari and Firefox check; you read the resulting emails, download the backup and accept robot updates. Every year: January new PBS figures, July two-factor check, September renew gamsa.au, and a review of every page. Whenever it comes up: form entries, page changes, site-down emails and checks that stay failed.</desc>
+<desc id="d">Every day: shortage data refresh and uptime checks run by themselves; you glance at GitHub alert emails and answer GAMSA email. Every week: a Monday digest email and visitor totals run by themselves; you read the digest and clinical news alerts. Every month: on the 1st PBS prices, outside links and medicine leaflets are checked, on the 2nd a backup, on the 3rd a Safari and Firefox check; you read the resulting emails, download the backup and accept robot updates. Every year: January new PBS figures, July two-factor check, September renew gamsa.au, and a review of every page. Whenever it comes up: form entries, page changes, site-down emails and checks that stay failed.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5966"/></marker></defs>
 <rect width="1200" height="666" fill="#FFFFFF"/>
 <text x="30" y="44.0" font-family="'Plus Jakarta Sans', 'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#10181F" text-anchor="start">Your GAMSA calendar</text>
@@ -50,16 +50,16 @@
 <text x="624" y="229.8" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">links, medicine leaflets</text>
 <rect x="610" y="246" width="270" height="70" rx="10" fill="#E6F3EB" stroke="#1F6B43" stroke-width="2"/>
 <text x="624" y="268.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1F6B43" text-anchor="start">RUNS BY ITSELF</text>
-<text x="624" y="290.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">2nd: monthly check</text>
-<text x="624" y="309.8" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">and backup</text>
+<text x="624" y="290.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">2nd: database</text>
+<text x="624" y="309.8" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">backup</text>
 <rect x="610" y="326" width="270" height="70" rx="10" fill="#E6F3EB" stroke="#1F6B43" stroke-width="2"/>
 <text x="624" y="348.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1F6B43" text-anchor="start">RUNS BY ITSELF</text>
 <text x="624" y="370.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">3rd: Safari and</text>
 <text x="624" y="389.8" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">Firefox check</text>
 <rect x="610" y="406" width="270" height="70" rx="10" fill="#FDF1DC" stroke="#8A5B08" stroke-width="2"/>
 <text x="624" y="428.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#8A5B08" text-anchor="start">YOU</text>
-<text x="624" y="450.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">Read the pbs, links, pi</text>
-<text x="624" y="469.8" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">and monthly emails</text>
+<text x="624" y="450.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">Read the pbs, links</text>
+<text x="624" y="469.8" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">and pi emails</text>
 <rect x="610" y="486" width="270" height="70" rx="10" fill="#FDF1DC" stroke="#8A5B08" stroke-width="2"/>
 <text x="624" y="508.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#8A5B08" text-anchor="start">YOU</text>
 <text x="624" y="530.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#10181F" text-anchor="start">Download the backup;</text>

@@ -29,29 +29,31 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 There are 20 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
-![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the monthly check, backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person redoes one printable with the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
+![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person redoes one printable with the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
+Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Claude for help when he wants it, for example to draft wording, replies or a release.
+
 | # | Job | What starts it | How often | Done now by |
 | --- | --- | --- | --- | --- |
-| 1 | Read alert emails | A GitHub issue email | A few a month | Claude reads them daily; Ted closes them |
-| 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide (none in a quiet week) | Weekly | Robot writes it; Claude reads it |
-| 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Claude sorts and drafts; Ted approves and sends |
-| 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Claude sorts and drafts in Gmail; Ted sends |
+| 1 | Read alert emails | A GitHub issue email | A few a month | Ted. Most close themselves |
+| 2 | Read the weekly digest | "Weekly digest" issue, Monday about 9 am Adelaide (none in a quiet week) | Weekly | Robot writes it; Ted reads it |
+| 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Ted |
+| 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Ted |
 | 5 | Site is down | "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
-| 6 | Shortage data stopped updating | "scraper" issue | A few times a year, usually the TGA site being down | Claude re-runs or fixes |
-| 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Claude fixes |
-| 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Claude drafts wording; Ted checks |
-| 9 | Outside links broken | "links" issue, after the 1st | Most months | Claude fixes |
-| 10 | Medicine leaflet (product information) revised | "pi" issue, after the 1st | Some months | Claude re-reads pages; Ted checks |
-| 11 | Monthly check | "monthly" issue on the 2nd | Monthly | Robot, plus Claude's monthly check on Ted's Mac |
-| 12 | Clinical and policy news | Claude's Monday check from Ted's Mac | Weekly | Claude |
-| 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Claude builds, checks and uploads; Ted approves clinical wording |
+| 6 | Shortage data stopped updating | "scraper" issue | A few times a year, usually the TGA site being down | Usually fixes itself; otherwise Ted |
+| 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Ted |
+| 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Ted |
+| 9 | Outside links broken | "links" issue, after the 1st | Most months | Ted |
+| 10 | Medicine leaflet (product information) revised | "pi" issue, after the 1st | Some months | Ted |
+| 11 | Monthly check | Retired 21 Dec 2026: the live check after every change and data update, and the Monday digest, cover it | None | Nobody |
+| 12 | Clinical and policy news | "CLINICAL UPDATE" issue from the weekly robot | When something new turns up | Ted |
+| 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Ted |
 | 14 | Accept robot updates | One grouped pull request from Dependabot | At most monthly | Ted merges |
 | 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files and the encrypted database) |
 | 16 | New PBS figures | "pbs" issue, about 2 January | Yearly | Robot updates the website; a person redoes one printable |
 | 17 | Two-factor check | July | Yearly | Ted (hub item D-04) |
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
-| 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted, with Claude's checks |
-| 20 | Keep the hub up to date | Any of the above | Weekly | Claude (moving onto gamsa.au, see section 4) |
+| 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted |
+| 20 | Keep the hub up to date | Any of the above | Weekly | Ted. Its checks update by themselves |
 
 **Dates coming up.**
 
@@ -68,11 +70,12 @@ These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 
 
 - **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
-- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers and monthly every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
+- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi" and "watch" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18).
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
 - **Automatic undo (22 Dec 2026).** After each release the live check looks at every page. If pages don't load or don't draw, it looks again 2 minutes later, and if they are still broken it puts every file (except the robots' own settings in .github) back as it was at the last release that passed, with one "Undo release" commit. Cloudflare publishes that in about 5 minutes and another live check confirms it. It never undoes an undo, a re-check or a check started by hand, and does nothing when the whole site is down (that is Cloudflare, not a release). Each checked commit gets a "Live check" tick or cross on GitHub; the undo goes back to the newest commit with a tick.
 - **Saved copies for visitors (22 Dec 2026).** Each visitor's browser keeps a copy of the last 30 pages they opened. If gamsa.au can't be reached, a page they opened before is shown from that copy with a dated "Saved copy" strip; any other page shows a short "can't be reached right now" page with emergency and pharmacist advice. Discreet browsing and Quick exit clear the copies. `"savedCopy": false` in site-config.json switches this off (see "Site notices and the offline switch").
+- **Cloudflare watchdog (21 Dec 2026).** Every 15 minutes the gamsa-helper Worker also checks three things on its own, without GitHub: that gamsa.au loads (an email after two failed checks in a row), that GitHub's 15-minute site check has run in the last 2 hours, and that the daily data refresh has finished in the last 36 hours. It sends one "Needs a look: ..." email when something goes wrong and one "Fixed: ..." email when it comes right, to the GAMSA Gmail. So if GitHub itself stops, someone still hears about it.
 - **Page speed (21 Dec 2026).** The Monday visitor robot (Weekly analytics) also reads how fast pages loaded for real visitors. A slow week opens a "speed" issue, which closes itself after a week that is fine again. The hub's Checks page shows the figures.
 
 ## How GAMSA spots clinical updates
@@ -85,7 +88,6 @@ Robots on GitHub check for news that could make a page out of date. They never c
 | Every day (about 5:30 am Adelaide) | Government alert emails sent to updates@gamsa.au (TGA safety information and health professional updates, PBS news, NHMRC and Health Department updates): any that name a GAMSA medicine or care topic | A **"CLINICAL UPDATE: TGA email – check Finasteride page"** style issue (it names the source and the topic), which GitHub emails, listing the GAMSA pages it may affect. Nothing if nothing is relevant |
 | Every Sunday (the email comes Monday morning) | Guideline, regulator and news sources, looking for new items that mention a GAMSA medicine or gender care: NHMRC guidelines and puberty suppressant advice, AusPATH standards of care, TGA safety alerts, TGA news, PBS news, Health Department news, Queensland Government statements, the RCH gender service, UK HRA news (PATHWAYS trial), TGA's RSS feeds, and government alert emails sent to updates@gamsa.au | A **"CLINICAL UPDATE: ..."** issue (label "watch") listing each new item with its link and the GAMSA pages it may affect |
 | 1st of each month | PBS prices and Safety Net figures (the site updates these by itself), brand premiums and listings, revised product information and consumer leaflets, and broken outside links | "pbs", "pi" and "links" issues, when something changed |
-| 2nd of each month | The whole live site, and whether the daily robots are running | A "monthly" issue with a report |
 | Every Monday | Nothing new: it rolls up the week | The Monday digest email, listing every open issue and failed check |
 
 **Sites that block robots.** NHMRC, the TGA and the Health Department block GitHub's servers (and Cloudflare's): their firewall sends back an "Access Denied" page whatever the robot calls itself. The block is deliberate, so the robot does not try to get round it. It keeps to the two ways these sites leave open:
@@ -112,8 +114,8 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ### Jobs 1 and 2: alert emails and the Monday digest (10 minutes a week)
 
-![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, browsers, backup, renewal, pbs, links, pi, monthly, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
-1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `monthly`, `digest`.
+![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, browsers, backup, renewal, pbs, links, pi, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
+1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `digest`.
 2. On Mondays a "Weekly digest" issue comes only when a problem is still unresolved: a failed check that has not recovered, or an open issue other than a "Preview ready" note. It lists those, and shows the week's already-recovered failures separately. No Monday email means nothing to do.
 3. For each open issue, follow the matching job below.
 4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "watchhand" (a source has been unreadable for 21 days, so a person must look at it by hand: see the section on clinical updates), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
@@ -131,13 +133,19 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 ### Job 4: GAMSA email (10 to 30 minutes a week)
 
 1. Open the GAMSA Gmail, or the Emails screen at gamsa.au/admin. Mail sent to enquiries@ and info@gamsa.au lands in both. **(Checked 12 Dec 2026: Cloudflare Email Routing sends enquiries@gamsa.au to the gamsa-helper Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen. The GAMSA Gmail forwards a copy to Ted's own Gmail. Ted replies from his own Gmail, using "Send mail as enquiries@gamsa.au". At handover, change that forward in the GAMSA Gmail's settings, Forwarding, to the new person, or have them use the GAMSA Gmail directly.)**
-2. Filters in Ted's own Gmail (set up 13 Dec 2026) give all GAMSA mail the "GAMSA" label. Routine mail skips the inbox and is marked read: GAMSA/GitHub (self-closing issues and pull request notices), GAMSA/News (TGA, PBS, Health Update and NHMRC alerts to updates@) and GAMSA/Automatic (DMARC reports, auto-replies, confirmations, VentraIP and Cloudflare marketing). Mail from real people, issues that need a person, held auto-fixes, and security, payment or expiry mail stay in the inbox. The filter for GitHub mail must let any email whose subject has "CLINICAL UPDATE" through to the inbox (added 19 Dec 2026), so those are never filed as read. The filters match the GAMSA addresses, so the next maintainer can copy them into their own Gmail.
+2. Filters in Ted's own Gmail (set up 13 Dec 2026) give all GAMSA mail the "GAMSA" label. Routine mail skips the inbox and is marked read: GAMSA/GitHub (self-closing issues and pull request notices), GAMSA/News (TGA, PBS, Health Update and NHMRC alerts to updates@) and GAMSA/Automatic (DMARC reports, auto-replies, confirmations, VentraIP and Cloudflare marketing). Mail from real people, issues that need a person, and security, payment or expiry mail stay in the inbox. The filter for GitHub mail must let any email whose subject has "CLINICAL UPDATE" (added 19 Dec 2026) or "Needs a look" (added 21 Dec 2026) through to the inbox, so those are never filed as read. Since 21 Dec 2026 every issue that needs a person starts with "Needs a look:", and so do the Cloudflare watchdog's emails (job 5). The filters match the GAMSA addresses, so the next maintainer can copy them into their own Gmail.
 3. Reply from the GAMSA address with the GAMSA signature.
 4. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
 
+**How replies from enquiries@gamsa.au are sent (Resend).** Cloudflare can only receive GAMSA mail, not send it. Replies "from enquiries@gamsa.au" go out through Resend (resend.com), a sending service, set up 8 Dec 2026. Gmail's "Send mail as" setting for enquiries@gamsa.au holds a Resend key, so Gmail hands each reply to Resend, which sends it signed as gamsa.au. Resend has no password of its own: it signs in with Google, using the GAMSA Gmail (checked 21 Dec 2026: Resend is listed under the GAMSA Google account's linked apps). Resend keys do not expire.
+
+- Keep the three Cloudflare DNS records named send, rsend and resend.\_domainkey (each has a comment saying so). Deleting them makes replies fail or land in spam, because gamsa.au now tells other mail servers to set aside mail that fails its checks (DMARC "quarantine", since 21 Dec 2026; to undo, edit the \_dmarc record back to p=none).
+- If Resend stops: replies bounce back to you with an error. Reply from the GAMSA Gmail itself until it is fixed.
+- At handover: the new person signs in to Resend, makes a new key (API Keys, Create API key, Sending access, domain gamsa.au), puts it in their own Gmail's "Send mail as" (server smtp.resend.com, port 465, user name resend, password = the new key), then deletes the old key.
+
 ### Job 5: site is down (15 minutes)
 
-You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. The robot checks the site every 15 minutes, and the issue closes itself once the site is back.
+You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. The robot checks the site every 15 minutes, and the issue closes itself once the site is back. A second watcher in Cloudflare (below) also emails "Needs a look: gamsa.au is down" if GitHub is the thing that has stopped.
 
 1. Open gamsa.au on your phone using mobile data. If it loads, it was a short blip.
 2. Look at [cloudflarestatus.com](https://www.cloudflarestatus.com) for a Cloudflare outage. If there is one, wait.
@@ -161,13 +169,12 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 3. If it is a wording or link mistake, fix the file (job 13). Anything else needs a developer.
 4. The issue closes itself when the next check passes.
 
-### Jobs 8, 9, 10 and 11: the monthly issues (1 to 2 hours a month)
+### Jobs 8, 9 and 10: the monthly issues (1 to 2 hours a month)
 
 1. **"pbs" issue:** it names the PBS items whose prices or listings changed. The dollar figures on the site update by themselves. Read the Costs page and the named medicine pages for any sentence that no longer fits, and fix it (job 13).
 2. **"links" issue:** it lists each broken outside link and the page it is on. Find the new address on the other organisation's site, then change it in the content file (job 13). If the document is gone, remove the link. Until it is fixed, the page shows a small "This link isn't working right now" note beside that link. The links are re-checked every day, and the note and the issue clear by themselves once the link works.
 3. **"pi" issue:** a medicine's product information or consumer leaflet was revised. Open the new version (link in the issue) and read its "Summary table of changes" at the end. If a warning or dose changed, update the medicine page and its reference date (job 13). This needs a pharmacist.
-4. **"monthly" issue (the 2nd):** it reports the live site check, whether the daily refresh is running, and all open alerts. "All good" means close it. Otherwise work through what it lists.
-5. Also once a month, look at TGA safety alerts and Google Search Console (Performance, last 28 days). **\[check: this is the part Claude's monthly check does now\]**
+4. TGA safety alerts reach the weekly robot by email (job 12), so they need no separate monthly look. Google Search Console (Performance, last 28 days) is optional: open it when you want to know how people find the site.
 
 ### Job 12: clinical and policy news (15 minutes a week)
 
@@ -203,22 +210,6 @@ There is no date to change inside a page's own file (the About page, with its "u
 
 **Clinical wording rules** (Ted's): use Australian sources first, cite a source for every clinical fact, and remove anything without a reputable source.
 
-### Automatic fixes (the auto-fix lane)
-
-Small non-clinical fixes go live without anyone pressing Merge. A pull request from a branch whose name starts with `autofix-` merges itself when a guard robot (`tools/autofix_guard.py`, always run from main) finds that every change is one of these:
-
-- a link moved, to the same site or to a site GAMSA already cites
-- a date changed
-- a misspelling, capital letter, repeated word or spacing fixed
-- new lines at the top of `content/changes.json`
-- robot files (`scraper/`, `tools/`)
-
-The site must also build, the robot tests must pass and every new link must answer. The robot then merges it, adds the label `autofix`, comments with what changed and starts the live check. Cloudflare publishes it a few minutes later.
-
-Anything else (numbers, doses, new wording, page design, review dates, deleted files, workflow files) gets the label `autofix-held` and a comment saying why. It then waits for a person like any other pull request. If GitHub refuses the merge (for example because main moved on), the pull request also gets `autofix-held` with a comment saying why.
-
-**Undo:** open the merged pull request, press Revert, then merge the pull request that Revert makes. **See them all:** filter pull requests by the label `autofix`. **Without Claude:** make the fix yourself on a branch named `autofix-` plus a short name (for example `autofix-broken-link`) and open a pull request. The guard treats it the same way.
-
 ### Site notices and the offline switch
 
 Four settings in `site-config.json` change what every page shows. Change them on GitHub like any file (job 13); the site updates in about 5 minutes.
@@ -230,8 +221,8 @@ Four settings in `site-config.json` change what every page shows. Change them on
 
 ### Job 14: robot updates (2 minutes)
 
-1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site.
-2. Open it, wait for the checks to show green ticks, press Merge pull request, then Confirm merge.
+1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site. Since 21 Dec 2026 it does the same for the Python helpers the robots install (requirements.txt) and for the gamsa-helper Worker's packages (workers/helper/package-lock.json, which also gives the backup its copy of wrangler). Those are held at known-good versions, so nothing changes until a pull request is merged. That makes up to three pull requests a month.
+2. Open it, wait for the checks to show green ticks, press Merge pull request, then Confirm merge. GitHub then deletes the pull request's branch by itself. If a check fails, leave it open and ask for help; the robots keep the versions they had.
 
 ### Job 15: backups (5 minutes a month)
 
@@ -282,11 +273,11 @@ The website and its robots need no AI. What depends on Claude is the people work
 
 | Part | What Claude does now | Without Claude |
 | --- | --- | --- |
-| Releases | Edits files in the `repo` folder on Ted's Mac, runs a 25-minute full check, builds a zip and uploads it to GitHub with a script | Edit on the GitHub website (job 13). The robot checks after each change still run |
+| Releases | When Ted asks: makes the change on a branch and opens a pull request (the 25-minute full check runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
 | Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |
-| After-release steps | Live check, sitemap resubmit, Drive copy | The "Live check after release" robot. Google re-reads the sitemap by itself |
+| After-release steps | Checks the live site after a release | The "Live check after release" robot. Google re-reads the sitemap by itself |
 | Outreach emails | Drafts emails in Gmail; Ted sends | Ted writes and sends; keep a simple list |
 | Design, diagrams, printables | Builds and brands them with tools on the Mac | A developer or designer; or edit the Word masters and save as PDF |
 | GitHub and Cloudflare settings | Changes settings for Ted and logs each one | A person with account access, using the click guides in the GAMSA folder |
@@ -341,7 +332,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |
 | 29 printables (PDFs) | Built and branded with tools on Ted's Mac | Edit the Word masters and save as PDF. Consider fewer printables |
 | Diagrams on pages | Drawn by code from definitions in the content files | Numbers can be edited in the file. New diagrams need a developer, or leave them out |
-| Clinical and policy news watch | Runs only from Ted's Mac | Email alerts from TGA, PBS and NHMRC (job 12) |
+| Clinical and policy news watch | Used to run only from Ted's Mac | Done: a GitHub robot reads the sources every week and opens a "CLINICAL UPDATE" issue; email alerts from TGA, PBS and NHMRC are a second net (job 12) |
 | The hub | Lived in Ted's claude.ai account until 12 Dec 2026 | Now on the site at gamsa.au/admin/hub, behind the Cloudflare sign-in. Its lists are kept in the site's database and edited on the page, so it needs no AI |
 | Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher |
 
@@ -364,8 +355,10 @@ Each **\[check\]** above is listed here. Tick one off once it is confirmed, and 
 - [ ] The clinical review of every page is yearly.
 - [ ] Who can sign in to the GAMSA Gmail (how mail reaches it was checked on 12 Dec 2026: see job 4).
 - [x] Where the GAMSA sign-ins and recovery codes are kept. In the GAMSA vault, opened with the printed GAMSA card (set up 13 Dec 2026).
-- [ ] Whether Healthchecks.io is set up. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
+- [x] Whether Healthchecks.io is set up. No, and it isn't needed: the uptime robot, the Cloudflare watchdog (job 5, since 21 Dec 2026) and the Monday digest cover what it would. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
 - [ ] Whether Bing Webmaster Tools is set up.
+- [x] How to sign in to Resend (job 4). With Google, as the GAMSA Gmail (checked 21 Dec 2026).
+- [x] The GAMSA Gmail's backup codes are in the GAMSA Bitwarden. 2-step sign-in is on, with a passkey and a phone; Ted made 10 backup codes and saved them there on 21 Dec 2026. It has no app passwords (an unused one from 7 Dec 2026 was removed on 21 Dec 2026); don't make one, since it gets round 2-step sign-in.
 - [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
 - [x] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in. Yes: it is on in the GAMSA Cloudflare account (checked 14 Dec 2026).
 - [x] Whether TGA, PBS and NHMRC still offer email alerts. Yes, checked 12 Dec 2026.

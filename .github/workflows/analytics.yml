@@ -91,7 +91,7 @@ jobs:
             if (slow) {
               const body = fs.readFileSync("/tmp/speed.md", "utf8") + `\n[This week's run](${run})`;
               if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["speed"], title: "gamsa.au was slow for visitors last week", body});
+              else await github.rest.issues.create({owner: o, repo: r, labels: ["speed"], title: "Needs a look: gamsa.au was slow for visitors last week", body});
             } else if (ok) {
               for (const i of open) {
                 await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: `Last week was fine again, so this closes itself. [Run](${run})`});

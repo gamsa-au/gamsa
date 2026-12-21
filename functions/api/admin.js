@@ -21,6 +21,7 @@
 //            state (name and email emptied), so the block still works. dry:true only counts. Returns counts only.
 // A new report key is returned once, in the reply to approve/newkey; only its SHA-256 hash is stored.
 import { json, readJson, isAdmin, tooMany, ensureSchema, sha256hex, newReportKey } from "../_lib/util.js";
+import { CREATE as SIGNINS_TABLE } from "../_lib/signins.js";
 
 const DAYS = 14;
 const since = () => new Date(Date.now() - DAYS * 864e5).toISOString();
@@ -215,11 +216,13 @@ const TIDY = [
   ["sightings", "FROM sightings WHERE created < ?1", "DELETE"],
   ["reports", "FROM pharmacy_reports WHERE created < ?1", "DELETE"],
   ["csp", "FROM csp_reports WHERE day < substr(?1, 1, 10)", "DELETE"],
+  ["signins", "FROM admin_signins WHERE at < ?1", "DELETE"],   // 21 Dec 2026: admin sign-in log (internet address, browser)
   ["pharmacists", "FROM pharmacists WHERE " + INACTIVE, "DELETE"],
   ["blockedTrimmed", "pharmacists SET name = '', email = NULL WHERE " + BLOCKED_OLD, "UPDATE"],
 ];
 export async function tidy(DB, dry = true) {
   const cut = cutoff(), counts = {};
+  await DB.prepare(SIGNINS_TABLE).run();   // the sign-in log only exists after the first admin sign-in
   // counts first (pharmacists before reports are removed, so "no report for 12 months" is judged on the same data)
   for (const [k, tail, verb] of TIDY) {
     const from = verb === "UPDATE" ? "FROM " + tail.replace(/ SET .*? WHERE /, " WHERE ") : tail;

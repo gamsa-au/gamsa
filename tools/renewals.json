@@ -6,8 +6,8 @@
   },
   {
     "name": "Cloudflare token for the monthly backup (GitHub secret CLOUDFLARE_API_TOKEN)",
-    "expires": "2027-07-31",
-    "note": "Hand-kept back-up date, used only if Cloudflare cannot be asked. Update it when the token is replaced."
+    "expires": "2027-12-13",
+    "note": "Hand-kept back-up date, used only if Cloudflare cannot be asked (the token was made on 14 Dec 2026 for one year). Update it when the token is replaced."
   },
   {
     "name": "Yearly two-factor check (handover guide job 17)",

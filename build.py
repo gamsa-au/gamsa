@@ -1224,9 +1224,8 @@ if not _gmf.exists() or _gmf.read_text(encoding="utf-8") != _gms: _gmf.write_tex
 
 # v19 security (24 Oct 2026). Browsers report anything this policy blocks to /api/csp-report (functions/api/csp-report.js);
 # Ted reads the totals on /admin -> "Blocked-content reports". 'unsafe-inline' stays in style-src because the pages and
-# their script use many style="" attributes. The Report-Only trial checks whether the <style> blocks could be locked to
-# this build's own hashes (style="" attributes still allowed): if /admin shows no "style-src-elem" lines for a few weeks,
-# that rule can be moved into the enforced policy.
+# their script use many style="" attributes. A Report-Only trial (2 Nov to 21 Dec 2026) tested locking the <style> blocks
+# to this build's own hashes; it was ended because browser add-ons that inject styles kept it from giving a clear answer.
 CSP_BASE = [
     "default-src 'self'",
     "script-src 'self' " + SCRIPT_HASH + " https://static.cloudflareinsights.com https://challenges.cloudflare.com",
@@ -1239,15 +1238,10 @@ CSP_BASE = [
     "upgrade-insecure-requests",
 ]
 CSP_REPORT = ["report-uri /api/csp-report"]   # report-uri: sent at once by Chrome, Safari and Firefox (report-to was not delivered in tests)
-_STYLE_HASHES = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(_s.encode()).digest()).decode() + "'"
-                        for _f in D.rglob("*.html") for _s in re.findall(r"<style[^>]*>(.*?)</style>", _f.read_text(), re.S)})
 csp = "; ".join(CSP_BASE + CSP_REPORT)
-csp_trial = "; ".join([d for d in CSP_BASE if d != "upgrade-insecure-requests"] +   # not allowed in a Report-Only policy
-                      ["style-src-elem 'self' " + " ".join(_STYLE_HASHES), "style-src-attr 'unsafe-inline'"] + CSP_REPORT)
 (D/"_headers").write_text("\n".join([
     "/*",
     "  Content-Security-Policy: " + csp,
-    "  Content-Security-Policy-Report-Only: " + csp_trial,
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
     "  X-Content-Type-Options: nosniff",
     "  X-Frame-Options: DENY",

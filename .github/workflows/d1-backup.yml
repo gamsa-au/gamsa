@@ -77,6 +77,13 @@ jobs:
         with:
           node-version: "22"
 
+      # wrangler comes from workers/helper/package-lock.json (known-good versions, checked by their fingerprints),
+      # installed here before any secret is in reach (since 21 Dec 2026; it was "npx wrangler@4", i.e. the newest).
+      - name: Install wrangler (pinned)
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: workers/helper
+        run: npm ci --no-audit --no-fund
+
       - name: Export, encrypt and check the database backup
         if: steps.secrets.outputs.ready == 'true'
         env:
@@ -92,7 +99,7 @@ jobs:
           mkdir -p "$plain" "$out"
           trap 'shred -u "$plain"/* 2>/dev/null || rm -f "$plain"/*' EXIT
           # wrangler finds the database by name with the account token; the output is never printed
-          npx --yes wrangler@4 d1 export gamsa --remote --output "$plain/gamsa.sql" > /dev/null
+          workers/helper/node_modules/.bin/wrangler d1 export gamsa --remote --output "$plain/gamsa.sql" > /dev/null
           [ -s "$plain/gamsa.sql" ] || { echo "::error::The export is empty"; exit 1; }
           gpg --batch --yes --pinentry-mode loopback --passphrase-file <(printf '%s' "$BACKUP_PASSPHRASE") \
               --symmetric --cipher-algo AES256 --output "$out/gamsa-d1-$day.sql.gpg" "$plain/gamsa.sql"
@@ -171,7 +178,7 @@ jobs:
               const body = "The monthly backup failed, so there is no new database copy this month. Details: " + run;
               if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["backup"], title: "Monthly backup failed", body});
+              else await github.rest.issues.create({owner: o, repo: r, labels: ["backup"], title: "Needs a look: Monthly backup failed", body});
             } else if (process.env.DB !== "true") {
               core.info("Database backup skipped (secrets not set); leaving any backup issue as it is.");
             } else for (const i of open) {

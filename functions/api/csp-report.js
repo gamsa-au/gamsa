@@ -1,5 +1,5 @@
 // /api/csp-report (v19) — browsers post here when the site's Content-Security-Policy blocks something
-// (enforced policy) or would block it (Report-Only trial policy). Ted reads the totals on /admin.
+// (enforced policy; a Report-Only trial ran 2 Nov to 21 Dec 2026). Ted reads the totals on /admin.
 //
 // Stored per day: the rule that fired, the blocked address reduced to its site (no path or query), the page path,
 // and a count. No IP address, user agent, cookie or query string is stored. Browser add-ons cause noise, so their

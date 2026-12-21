@@ -30,11 +30,11 @@ test("Adelaide times follow daylight saving", () => {
   assert.deepEqual(files("2026-12-13T22:30:00Z"), ["uptime.yml", "weekly-digest.yml"]);
   // Monday 15 Jun 2026 09:00 ACST (UTC+9:30) = Sunday 14 Jun 23:30 UTC
   assert.deepEqual(files("2026-06-14T23:30:00Z"), ["uptime.yml", "weekly-digest.yml"]);
-  // 2 Jan 2027 03:15 ACDT = 1 Jan 16:45 UTC backup; 09:00 ACDT = 1 Jan 22:30 UTC monthly check
+  // 2 Jan 2027 03:15 ACDT = 1 Jan 16:45 UTC backup (the monthly check, 09:00 on the 2nd, was retired 21 Dec 2026)
   assert.deepEqual(files("2027-01-01T16:45:00Z"), ["uptime.yml", "d1-backup.yml"]);
-  assert.deepEqual(files("2027-01-01T22:30:00Z"), ["uptime.yml", "monthly-check.yml"]);
-  // 2 Jul 2027 09:00 ACST = 1 Jul 23:30 UTC
-  assert.deepEqual(files("2027-07-01T23:30:00Z"), ["uptime.yml", "monthly-check.yml"]);
+  assert.deepEqual(files("2027-01-01T22:30:00Z"), ["uptime.yml"]);
+  // 2 Jul 2027 03:15 ACST = 1 Jul 17:45 UTC
+  assert.deepEqual(files("2027-07-01T17:45:00Z"), ["uptime.yml", "d1-backup.yml"]);
 });
 
 test("expiry check asks for the token date; analytics Monday afternoon", () => {
@@ -51,7 +51,7 @@ test("every job fires exactly once over a year (except uptime)", () => {
   assert.equal(n["refresh.ymldaily"], 365);
   assert.equal(n["refresh.ymlmonthly"], 12);
   assert.equal(n["d1-backup.yml"], 12);
-  assert.equal(n["monthly-check.yml"], 12);
+  assert.equal(n["monthly-check.yml"], undefined);
   assert.equal(n["browsers.yml"], 12);
   assert.equal(n["weekly-digest.yml"], 52);
   assert.equal(n["expiry.yml"], 52);
