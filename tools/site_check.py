@@ -36,7 +36,8 @@ miss = [u for u in sm if not (D/("index.html" if u == "/" else u.strip("/")+".ht
 step("sitemap pages exist", not miss, f"{len(sm)} URLs" + (f", missing {miss}" if miss else ""))
 try: n = len(m.parse(str(D/"feed.xml")).getElementsByTagName("item")); step("feed.xml valid", True, f"{n} items")
 except Exception as e: step("feed.xml valid", False, str(e))
-step("CSP script hashes", (D/"_headers").read_text().count("sha256-") >= 2)
+_csp = re.search(r"^\s*Content-Security-Policy: (.*)$", (D/"_headers").read_text(), re.M)   # 21 Dec 2026: the enforced policy only; it was ">= 2 sha256-" while the Report-Only trial copied the hash
+step("CSP script hashes", bool(_csp) and "'sha256-" in _csp.group(1).split("script-src", 1)[-1].split(";", 1)[0])
 tok = [f.name for f in D.rglob("*.html") if re.search(r"\{\{|__[A-Z]+__", f.read_text())]
 step("no leftover template tokens", not tok, ", ".join(tok[:5]))
 pat = re.compile(r"\[(?!\d[\d,\s]*\])[^\]]+\]\((#/[a-z0-9/-]*(#[a-z0-9-]+)?|/(clinicians|allies|guides)/[a-z0-9-]+\.(pdf|zip)|https://[^\s)]+|/medicines/[a-z0-9-]+(#[a-z0-9-]+)?)\)")
