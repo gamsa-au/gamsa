@@ -1221,6 +1221,15 @@
   .backlink[hidden]{display:none!important;}
   /* Navigation pass (Dec 2026): under 1100 px, long pages get a "Sections" button beside "Top"; it opens the page's sections as a sheet, the one you are reading marked */
   .x-secfab{display:none;}
+  /* Navigation pass (Dec 2026), in-text: words from the Easy Read word list show their meaning on tap (dotted underline); the meaning opens under the word */
+  .x-term{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:var(--x-brand);cursor:help;border-radius:3px;}
+  .x-term:hover,.x-term[aria-expanded="true"]{background:var(--x-soft);}
+  .x-term:focus-visible{outline:3px solid var(--x-focus);outline-offset:2px;}
+  .x-termp[hidden]{display:none!important;}
+  .x-termp{position:absolute;z-index:70;max-width:min(22em,calc(100vw - 32px));box-sizing:border-box;background:var(--x-surface);color:var(--x-ink);border:1px solid var(--x-line);border-radius:14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.35);padding:12px 14px;font-size:calc(15px * var(--fs,1));line-height:1.45;text-align:left;}
+  .x-termp b{display:block;margin:0 0 2px;color:var(--x-brand);}
+  html.hc .x-termp{background:#fff;color:#000;border:2px solid #000;}
+  @media print{.x-termp{display:none!important;} .x-term{text-decoration:none;}}
   @media (max-width:1099px){
     .x-secfab:not([hidden]){display:inline-flex;align-items:center;gap:8px;position:fixed;right:96px;bottom:16px;z-index:30;font:inherit;font-size:14.5px;font-weight:700;color:var(--x-on-brand);background:var(--x-brand);border:0;border-radius:999px;padding:11px 16px;box-shadow:0 4px 14px rgba(16,24,31,.22);cursor:pointer;min-height:44px;}
     .x-secfab svg{width:18px;height:18px;flex:none;}
@@ -4445,7 +4454,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
   }
 
   /* ---- reading plan from the rendered page ---- */
-  var SKIP="script,style,noscript,template,nav,button,form[role=search],input,select,textarea,label,.sr-only,.fig-open,.figzoom-hint,.er-actions,.x-pager,.x-fb,.totop,.backlink,.side,.side-res,.onthis,.x-crumb,.hs-pop,.x-hero-a,.x-pmore,.tts-bar";
+  var SKIP="script,style,noscript,template,nav,button,.x-termp,form[role=search],input,select,textarea,label,.sr-only,.fig-open,.figzoom-hint,.er-actions,.x-pager,.x-fb,.totop,.backlink,.side,.side-res,.onthis,.x-crumb,.hs-pop,.x-hero-a,.x-pmore,.tts-bar";
   var CARD=".tile,.mcard,.er-card,.x-task,.sr";
   var WARN=/need attention|emergenc|urgent|warning|danger|red flag|get help (?:now|straight away)|when to (?:get|seek) help/i;
   var B=null, GID=0;
@@ -5300,6 +5309,55 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
         if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } });
       addEventListener("scroll",vis,{passive:true}); addEventListener("resize",vis);
       onNav(function(){ close(true); setTimeout(vis,80); }); vis();
+    })();
+    /* navigation pass (Dec 2026), in-text: the first time a medicine with its own page is named in a section, the name links to that page
+       (not on its own page, not in headings, figures or links, not where the section already links there); words from the Easy Read
+       word list get a dotted underline the first time on a page, and a tap shows the meaning from that list */
+    (function(){
+      var MEDL=[["estradiol and norethisterone patches|estalis","estalis-patches"],["kliogest|kliovance","kliogest-kliovance"],["trisequens","trisequens"],["femoston","femoston"],["angeliq","angeliq"],
+        ["spironolactone|aldactone|spiractin","spironolactone"],["cyproterone acetate|cyproterone|androcur","cyproterone-acetate"],
+        ["estradiol patches|estradiol patch|estradot|estraderm","estradiol-patches"],["estradiol gel|estrogel|sandrena","estradiol-gel"],["estradiol tablets|estradiol tablet|progynova|zumenon","estradiol-tablets"],
+        ["micronised progesterone|prometrium|utrogestan","micronised-progesterone"],["testosterone undecanoate|reandron","testosterone-undecanoate"],
+        ["testosterone enantate|testosterone esters|sustanon|primoteston","testosterone-esters"],["testosterone gel|testogel|testavan","testosterone-gel"],["testosterone cream|androforte","testosterone-cream"],
+        ["gnrh analogues|gnrh analogue","gnrh-analogues"],["finasteride","finasteride"],["minoxidil","minoxidil-topical"],["isotretinoin","isotretinoin"],["doxycycline","doxycycline"],
+        ["norethisterone","norethisterone"],["medroxyprogesterone acetate|medroxyprogesterone","medroxyprogesterone-acetate"],["levonorgestrel iud|levonorgestrel intrauterine device|levonorgestrel|mirena","levonorgestrel-iud"],["vaginal oestrogen","vaginal-oestrogen"]];
+      var MRX=MEDL.map(function(x){ return [new RegExp("^(?:"+x[0]+")$","i"),x[1]]; });
+      var ALLRX=new RegExp("\\b("+MEDL.map(function(x){ return x[0]; }).join("|")+")\\b","gi");
+      var WORDS=["PBS","Co-payment","Concession card","Safety Net","E-script","Brand premium","Closing the Gap","PATS","Telehealth","60-day","Referral","NHMRC"], WD={};
+      ((CONTENT.easyread&&CONTENT.easyread.wordlist)||[]).forEach(function(w){ if(WORDS.indexOf(w.w)>-1) WD[w.w.toLowerCase()]=w; });
+      var WRX=new RegExp("\\b("+WORDS.filter(function(w){ return WD[w.toLowerCase()]; }).map(function(w){ return w.replace(/-/g,"[- ]?"); }).join("|")+")(?![\\w-])","gi");
+      var NOPE="a,button,h1,h2,h3,h4,figure,.refs,.x-pager,.onthis,.side,.side-res,.quick,.x-crumb,.backlink,sup,code,.x-term,.x-termp,.upd-b,.stamp,.statusline,[data-noal]";
+      var SKIPV=/^v-(home|changes|easy|easy-guide|supply|medicines|feedback|privacy|disclaimer|accessibility|explore|search|alerts|sightings|pharmacy-reports)$/;
+      function medOf(t){ for(var i=0;i<MRX.length;i++) if(MRX[i][0].test(t)) return MRX[i][1]; return null; }
+      function texts(sec){ var out=[], w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ var e=n.parentElement; if(!e||!n.nodeValue.trim()) return 2; if(e.closest(NOPE)) return 2; if(!e.closest("p,li,dd,td,blockquote,.callout")) return 2; return 1; }}); var n; while((n=w.nextNode())) out.push(n); return out; }
+      function wrap(n,i,len,el){ var mid=n.splitText(i); mid.splitText(len); el.textContent=mid.nodeValue; mid.parentNode.replaceChild(el,mid); return el; }
+      var pop=null, popFor=null;
+      function closePop(back){ if(!pop||pop.hidden) return; pop.hidden=true; if(popFor){ popFor.setAttribute("aria-expanded","false"); if(back) popFor.focus({preventScroll:true}); } popFor=null; }
+      function openPop(t){ if(popFor===t){ closePop(); return; } closePop(); var w=WD[t.dataset.w]; if(!w) return;
+        if(!pop){ pop=document.createElement("span"); pop.className="x-termp"; pop.id="xTermP"; pop.setAttribute("role","note"); pop.hidden=true; document.body.appendChild(pop); }
+        pop.innerHTML='<b>'+esc(w.w)+'</b>'+esc(w.d); pop.hidden=false; popFor=t; t.setAttribute("aria-expanded","true");
+        var r=t.getBoundingClientRect(), pw=pop.offsetWidth, x=Math.max(16,Math.min(r.left+scrollX, scrollX+innerWidth-pw-16));
+        pop.style.left=x+"px"; pop.style.top=(r.bottom+scrollY+8)+"px"; }
+      document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest(".x-term"); if(t){ e.preventDefault(); openPop(t); return; } if(pop&&!pop.hidden&&!e.target.closest(".x-termp")) closePop(); });
+      document.addEventListener("keydown",function(e){ var t=e.target.closest&&e.target.closest(".x-term");
+        if(t&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); openPop(t); } else if(e.key==="Escape"&&pop&&!pop.hidden){ e.stopImmediatePropagation(); closePop(true); } },true);
+      addEventListener("resize",function(){ closePop(); });
+      function link(){ var v=document.querySelector("#main .view.on"); if(!v||SKIPV.test(v.id)) return;
+        var own=null; if(v.id==="v-med"){ var m=/\/med(?:icines)?\/([a-z0-9-]+)/.exec(location.pathname+location.hash); own=m&&m[1]; }
+        var seenW={}; v.querySelectorAll(".x-term").forEach(function(x){ seenW[x.dataset.w]=1; });   /* a word's meaning is offered once a page; a medicine links once a section */
+        v.querySelectorAll(":scope > section.block").forEach(function(sec){ if(sec.dataset.xl) return; sec.dataset.xl="1";
+          var have={}; sec.querySelectorAll("a[href]").forEach(function(a){ var m=/\/med(?:icines)?\/([a-z0-9-]+)/.exec(a.getAttribute("href")); if(m) have[m[1]]=1; });
+          texts(sec).forEach(function(n){ var t=n, m, safety=0;
+            while(t && safety++<20){ var s=t.nodeValue, best=null;
+              ALLRX.lastIndex=0; while((m=ALLRX.exec(s))){ var id=medOf(m[1]); if(!id||id===own||have[id]) continue; if(/(oral|estradiol and|and) $/i.test(s.slice(Math.max(0,m.index-14),m.index))) continue; best={i:m.index,len:m[1].length,id:id,k:"m"}; break; }
+              WRX.lastIndex=0; while((m=WRX.exec(s))){ var k=m[1].toLowerCase().replace(/[- ]/g,"-"), key=Object.keys(WD).filter(function(x){ return x.replace(/[- ]/g,"-")===k; })[0]; if(!key||seenW[key]) continue; if(/^[A-Z]+$/.test(WD[key].w)&&m[1]!==WD[key].w) continue; if(!best||m.index<best.i) best={i:m.index,len:m[1].length,w:key,k:"w"}; break; }
+              if(!best) break;
+              var el; if(best.k==="m"){ have[best.id]=1; el=document.createElement("a"); el.href="#/med/"+best.id; el.className="x-al"; }
+              else { seenW[best.w]=1; el=document.createElement("span"); el.className="x-term"; el.tabIndex=0; el.setAttribute("role","button"); el.setAttribute("aria-expanded","false"); el.setAttribute("aria-controls","xTermP"); el.dataset.w=best.w; }
+              wrap(t,best.i,best.len,el); t=el.nextSibling&&el.nextSibling.nodeType===3?el.nextSibling:null; } });
+          fixLinks(sec); });
+      }
+      onNav(function(){ closePop(); link(); setTimeout(link,90); }); link(); setTimeout(link,90);
     })();
   })();
   /* Ted, 10 Nov 2026: the Guides "Start here" links line up across each row (any width or text size) */
