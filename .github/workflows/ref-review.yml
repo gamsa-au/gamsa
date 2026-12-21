@@ -27,7 +27,7 @@ concurrency: {group: ref-review, cancel-in-progress: false}
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 270
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

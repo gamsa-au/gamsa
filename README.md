@@ -68,8 +68,6 @@ The Aboriginal and Torres Strait Islander page is built but held off the site un
   branch (behind the GAMSA sign-in) so it can be checked before merging. Merging to `main` publishes it within minutes.
 - **Small fix on the GitHub website:** edit the file and commit to `main`; it goes live the same way.
 - **Branches named `preview-...`** get a "Preview link" issue with the test copy's address (`preview.yml`).
-- **Branches named `autofix-...`** go through the auto-fix lane (`autofix.yml`): non-clinical fixes (links, dates,
-  typos, robot files) merge themselves; anything touching medicines, doses or the look is held for a person.
 - After every push that changes the site, `live.yml` checks the live site and `browsers.yml` checks Safari and Firefox.
 
 Clinical wording is always reviewed by a person before it goes live.
@@ -132,12 +130,10 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `browsers.yml` | each push that changes the site; 3rd of the month | Safari (WebKit) and Firefox check; `browsers` issue |
 | `weekly-digest.yml` | Monday about 09:00 Adelaide | One summary issue of the week's failed runs and open problems (none in a quiet week) |
 | `analytics.yml` | Monday | Weekly visitor totals into `data/analytics.json` |
-| `monthly-check.yml` | 2nd of the month, 09:00 Adelaide | Scripted monthly checks; `monthly` issue |
 | `d1-backup.yml` | 2nd of the month | Encrypted copy of the database plus a zip of the repo, kept 90 days as run downloads |
 | `expiry.yml` | weekly | Renewal reminders (`renewal` issue) |
 | `on-time-gate.yml` | called by the others | Stops a late GitHub-timer run when gamsa-helper already started that job |
 | `preview.yml` | push to a `preview-` branch | Posts the test copy's link |
-| `autofix.yml` | pull request from an `autofix-` branch | The auto-fix lane for non-clinical fixes |
 | `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, about 25 minutes) on a GitHub machine |
 
 GitHub emails the people watching the repo about every new issue.

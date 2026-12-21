@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install requests beautifulsoup4 rjsmin rcssmin
+      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin
 
       # continue-on-error (v19.4, 2 Nov 2026): a TGA outage (503 from 31 Oct) used to skip the inbox
       # alert, build and commit too. refresh.py writes nothing when it fails, so later steps are safe;
@@ -198,7 +198,7 @@ jobs:
             let why = "";
             try { why = require("fs").readFileSync("/tmp/refresh-why.txt", "utf8").trim(); } catch (e) { /* no note */ }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "Data refresh failed - site figures are going stale", labels: ["scraper"],
+              title: "Needs a look: Data refresh failed - site figures are going stale", labels: ["scraper"],
               body: "A scheduled refresh failed, so the site is serving its last good data. " +
                 (why ? "Medicine supply: " + why : "Usual causes: the TGA or PBS site is down, or changed its page layout.") +
                 " The site degrades rather than breaking - nothing is overwritten with bad data. This issue closes itself after the next good refresh."});
@@ -224,7 +224,7 @@ jobs:
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
             if (open.length) { core.info("pbs issue already open — not opening another"); return; }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
+              title: "Needs a look: PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
               body: "The monthly PBS check found changes. The figures on the site have updated automatically; read the costs page prose and the affected medicine pages in case the wording needs a human touch.\n\n```\n" + log + "\n```"});
 
       # Dec 2026: the co-payment and Safety Net amounts change each January. The web pages update themselves
@@ -243,7 +243,7 @@ jobs:
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "New PBS co-payment amounts: update the pharmacy visit checklist", labels: ["pbs"], body});
+              title: "Needs a look: New PBS co-payment amounts: update the pharmacy visit checklist", labels: ["pbs"], body});
 
       - name: Report broken outside links
         if: steps.links.outputs.broken == 'true'
@@ -253,7 +253,7 @@ jobs:
             const body = require("fs").readFileSync("/tmp/links.md", "utf8");
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "links"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Some outside links on gamsa.au are broken", labels: ["links"], body});
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Some outside links on gamsa.au are broken", labels: ["links"], body});
 
       - name: Close the links issue once links are fixed
         if: (steps.links.outcome == 'success' && steps.links.outputs.broken != 'true') || steps.relinks.outputs.clear == 'true'
@@ -274,7 +274,7 @@ jobs:
             const body = require("fs").readFileSync("/tmp/pi.md", "utf8");
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pi"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Product information revised - re-check medicine pages", labels: ["pi"], body});
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Product information revised - re-check medicine pages", labels: ["pi"], body});
 
       # 19 Dec 2026 (Ted: "I can't tell when there are relevant clinical updates, make this more obvious"): each run that
       # finds something clinical opens ONE NEW issue whose title starts "CLINICAL UPDATE:" and names the source and the
@@ -288,7 +288,7 @@ jobs:
           script: |
             const fs = require("fs");
             const body = fs.readFileSync("/tmp/watch.md", "utf8");
-            const title = fs.readFileSync("/tmp/watch-title.txt", "utf8").trim() || "CLINICAL UPDATE: new items to read";
+            const title = "Needs a look: " + (fs.readFileSync("/tmp/watch-title.txt", "utf8").trim() || "CLINICAL UPDATE: new items to read");
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, labels: ["watch"], body});
 
       - name: Mark the alert emails as reported
@@ -306,7 +306,7 @@ jobs:
             const body = require("fs").readFileSync("/tmp/watch-unread.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchfail"});
             if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-            else await github.rest.issues.create({owner: o, repo: r, labels: ["watchfail"], title: "Weekly update check could not read some sites", body});
+            else await github.rest.issues.create({owner: o, repo: r, labels: ["watchfail"], title: "Needs a look: Weekly update check could not read some sites", body});
 
       - name: Close the could-not-read issue once every site is read again
         if: steps.watch.outputs.ran == 'true' && steps.watch.outcome == 'success' && steps.watch.outputs.unread != 'true'
@@ -331,7 +331,7 @@ jobs:
           script: |
             const body = require("fs").readFileSync("/tmp/watch-hand.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchhand"});
-            if (!open.length) { await github.rest.issues.create({owner: o, repo: r, labels: ["watchhand"], title: "Check these clinical-update sources by hand", body}); return; }
+            if (!open.length) { await github.rest.issues.create({owner: o, repo: r, labels: ["watchhand"], title: "Needs a look: Check these clinical-update sources by hand", body}); return; }
             const quietDays = (Date.now() - new Date(open[0].updated_at).getTime()) / 864e5;
             if (quietDays >= 28) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body: "Monthly reminder.\n\n" + body});
 
@@ -358,7 +358,7 @@ jobs:
             if (open.length) {
               await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body: "**" + title + "**\n\n" + body});
             } else {
-              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ["inbox"]});
+              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: " + title, body, labels: ["inbox"]});
             }
 
       # Dec 2026: the inbox issue closes itself once nothing in /admin is waiting for Ted (no pharmacist to check,
