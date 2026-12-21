@@ -2,9 +2,10 @@
 // "admin_signins" by the admin pages (functions/_lib/signins.js). Every 15 minutes this Worker emails Ted about any
 // new rows: who signed in, when, and roughly where from.
 //
-// The emails stop by themselves after SIGNIN_ALERTS_UNTIL (wrangler.toml): Ted asked for 30 days from the
-// account move. After that date new rows are only kept in the table, not emailed. To start the emails again,
-// put a later date there and push.
+// SIGNIN_ALERTS_UNTIL (wrangler.toml) says how long the emails go on. Ted first asked for 30 days from the account
+// move; on 21 Dec 2026 he chose to keep them, so it is set to "always". A date instead stops them after that time:
+// new rows are then only kept in the table, not emailed. The rows are deleted after 12 months by the monthly
+// clean-up (functions/api/admin.js, "signins").
 //
 // Sending uses the SEND_EMAIL binding (wrangler.toml). It can only send to a verified Email Routing destination,
 // so it goes to FORWARD_TO (the GAMSA Gmail, a secret), which forwards to Ted.
@@ -23,6 +24,8 @@ export function adelaide(iso) {
 }
 
 // The whole email as text (RFC 5322), ready for EmailMessage.
+export const always = (until) => /^(always|forever)$/i.test(String(until || "").trim());
+
 export function signinEmail(row, to, untilIso, id = "") {
   const who = oneLine(row.email) || "someone";
   const place = [oneLine(row.city, 80), oneLine(row.country, 10)].filter(Boolean).join(", ") || "unknown";
@@ -38,7 +41,9 @@ export function signinEmail(row, to, untilIso, id = "") {
     "If you don't recognise it: sign in to Cloudflare, open Zero Trust > Access > Applications > GAMSA admin,",
     "take that address off the policy, and change the password of that email account.",
     "",
-    "These emails stop by themselves on " + adelaide(untilIso).replace(/,? \d{1,2}:\d{2}.*$/, "") + ".",
+    always(untilIso)
+      ? "To stop these emails, change SIGNIN_ALERTS_UNTIL in workers/helper/wrangler.toml to a past date."
+      : "These emails stop by themselves on " + adelaide(untilIso).replace(/,? \d{1,2}:\d{2}.*$/, "") + ".",
     "Every sign-in is also listed under Zero Trust > Logs > Access in Cloudflare.",
   ];
   return [
@@ -70,7 +75,7 @@ export async function signinAlerts(env, now, EmailMessage) {
   if (!rows.length) return;
   const until = env.SIGNIN_ALERTS_UNTIL || "";
   const mark = (id, sent) => env.DB.prepare("UPDATE admin_signins SET sent = ?1 WHERE rowid = ?2").bind(sent, id).run();
-  if (!(Date.parse(until) > now.getTime())) {          // the 30 days are over (or no date set): keep, don't email
+  if (!always(until) && !(Date.parse(until) > now.getTime())) {   // past the date (or none set): keep, don't email
     for (const r of rows) await mark(r.id, 2);
     return;
   }

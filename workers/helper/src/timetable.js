@@ -12,7 +12,6 @@ export const JOBS = [
   ["refresh.yml",           "UTC",     (t) => t.hh === 19 && t.mm === 0,                         { kind: "daily" }],
   ["refresh.yml",           "UTC",     (t) => t.d === 1 && t.hh === 19 && t.mm === 30,           { kind: "monthly" }],
   ["d1-backup.yml",         ADELAIDE,  (t) => t.d === 2 && t.hh === 3 && t.mm === 15],
-  ["monthly-check.yml",     ADELAIDE,  (t) => t.d === 2 && t.hh === 9 && t.mm === 0],
   ["browsers.yml",          "UTC",     (t) => t.d === 3 && t.hh === 19 && t.mm === 45],
   ["weekly-digest.yml",     ADELAIDE,  (t) => t.wd === "Mon" && t.hh === 9 && t.mm === 0],
   ["expiry.yml",            ADELAIDE,  (t) => t.wd === "Mon" && t.hh === 9 && t.mm === 15,     { token_expires: "?" }],

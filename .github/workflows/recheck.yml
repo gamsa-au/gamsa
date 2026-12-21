@@ -7,7 +7,7 @@ name: Re-check open problems
 # comment, so no extra email); the issue closes as soon as the check passes. When nothing is open it does nothing.
 #
 #   live              start "Live check after release" again, at most every 2 hours
-#   browsers, monthly start that check again, at most every 6 hours
+#   browsers          start that check again, at most every 6 hours
 #   backup, renewal   start it again, at most once a day
 #   scraper           start the data refresh as soon as the TGA database answers again (when the TGA was down),
 #                     or once the scraper has been changed (when the TGA's layout changed); at most every 6 hours
@@ -40,7 +40,7 @@ jobs:
             const issues = (await github.paginate(github.rest.issues.listForRepo, {owner: o, repo: r, state: "open", per_page: 100}))
               .filter(i => !i.pull_request);
             const labels = new Set(issues.flatMap(i => i.labels.map(l => typeof l === "string" ? l : l.name)));
-            const want = ["live", "browsers", "monthly", "backup", "renewal", "scraper", "inbox", "preview", "digest"].filter(l => labels.has(l));
+            const want = ["live", "browsers", "backup", "renewal", "scraper", "inbox", "preview", "digest"].filter(l => labels.has(l));
             core.info(want.length ? "Open: " + want.join(", ") : "Nothing open that a re-check can close.");
             core.setOutput("any", want.length ? "true" : "false");
             core.setOutput("inbox", labels.has("inbox") ? "true" : "false");
@@ -59,7 +59,7 @@ jobs:
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: |
-          pip install --quiet requests
+          pip install --quiet -c requirements.txt requests
           python scraper/inbox.py --clear-only | tee /tmp/inbox.log
           grep -q INBOX_CLEAR /tmp/inbox.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
 
@@ -93,7 +93,6 @@ jobs:
 
             if (open("live").length) await step("live", () => again("live.yml", 2, {started_by: "recheck"}));
             if (open("browsers").length) await step("browsers", () => again("browsers.yml", 6, {started_by: "recheck"}));
-            if (open("monthly").length) await step("monthly", () => again("monthly-check.yml", 6, {started_by: "recheck"}));
             if (open("backup").length) await step("backup", () => again("d1-backup.yml", 20, {started_by: "recheck"}));
             if (open("renewal").length) await step("renewal", () => again("expiry.yml", 20, {started_by: "recheck"}));
 

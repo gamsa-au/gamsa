@@ -56,7 +56,7 @@ jobs:
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "down"});
             const now = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
             if (fail) {
-              if (!open.length) await github.rest.issues.create({owner: o, repo: r, labels: ["down"], title: "gamsa.au is not responding",
+              if (!open.length) await github.rest.issues.create({owner: o, repo: r, labels: ["down"], title: "Needs a look: gamsa.au is not responding",
                 body: `Checked ${now}: these pages did not load (twice, a minute apart): ${fail}\n\nCheck https://www.cloudflarestatus.com and the Cloudflare Pages deployments. This issue closes itself when the site is back.`});
             } else {
               for (const i of open) {

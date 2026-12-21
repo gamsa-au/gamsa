@@ -117,7 +117,7 @@ jobs:
               else if ("${{ inputs.started_by }}" === "undo") body = "**The undo did not fix it.** Needs a person.\n\n" + body;
               if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, title: "Live site problem after release", labels: ["live"], body});
+              else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Live site problem after release", labels: ["live"], body});
             } else for (const i of open) {
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Live check passes again. Closing."});
               await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});

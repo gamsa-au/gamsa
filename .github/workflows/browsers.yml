@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4 rjsmin rcssmin playwright
+      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin playwright
       - run: python -m playwright install --with-deps webkit firefox
       - name: Build the site
         run: python build.py
@@ -65,7 +65,7 @@ jobs:
               const body = "Safari (WebKit) or Firefox problem found:\n\n```\n" + log + "\n```";
               if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, title: "Page problem in Safari or Firefox", labels: ["browsers"], body});
+              else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Page problem in Safari or Firefox", labels: ["browsers"], body});
             } else for (const i of open) {
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Safari and Firefox checks pass again. Closing."});
               await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});

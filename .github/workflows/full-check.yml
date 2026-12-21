@@ -50,7 +50,7 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v7
         with: {node-version: "22"}
-      - run: pip install -q requests beautifulsoup4 rjsmin rcssmin pyyaml
+      - run: pip install -q -c requirements.txt requests beautifulsoup4 rjsmin rcssmin pyyaml
       - name: Robot tests (scraper)
         run: python -m unittest discover -s scraper/tests
       - name: Form tests (functions/api, with a stand-in database)
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install requests beautifulsoup4 rjsmin rcssmin playwright pymupdf pillow
+      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin playwright pymupdf pillow
       - run: python -m playwright install --with-deps chromium webkit firefox
       - name: Run the full check
         run: |
