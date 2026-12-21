@@ -88,7 +88,7 @@ Robots on GitHub check for news that could make a page out of date. They never c
 | 1st of each month | PBS prices and Safety Net figures (the site updates these by itself), brand premiums and listings, revised product information and consumer leaflets, and broken outside links | "pbs", "pi" and "links" issues, when something changed |
 | 2nd of each month | The whole live site, and whether the daily robots are running | A "monthly" issue with a report |
 | Every Monday | Nothing new: it rolls up the week | The Monday digest email, listing every open issue and failed check |
-| About the 5th of January, April, July and October | Every source cited on gamsa.au (about 275): whether its text, or the gamsa.au sentences that cite it, changed since a person last checked it, and whether its link still works | A **"Reference review"** issue (label "refreview") with a tick box for each source to check, and a review sheet. Job 21 |
+| About the 5th of January, April, July and October | Every source cited on gamsa.au (about 275): whether its text, or the gamsa.au sentences that cite it, changed since a person last checked it, and whether its link still works | A **"Needs a look: Reference review"** issue (label "refreview") with a tick box for each source to check, and a review sheet. Job 21 |
 
 **Sites that block robots.** NHMRC, the TGA and the Health Department block GitHub's servers (and Cloudflare's): their firewall sends back an "Access Denied" page whatever the robot calls itself. The block is deliberate, so the robot does not try to get round it. It keeps to the two ways these sites leave open:
 
@@ -284,7 +284,7 @@ Job 21 (every 3 months) checks the sources themselves. This yearly review is the
 
 Each page's facts are backed by numbered references. This job checks that each source still says what the page says it does. The daily link check only tells you a link is broken, and the weekly watch only spots news, so this is the one that catches a source quietly changing.
 
-**What the robot does (about the 5th of January, April, July and October).** "Quarterly reference review" on GitHub reads every source cited on gamsa.au (about 275), directly or through an Internet Archive copy for the sites that block GitHub. It compares each one with the copy that a person last ticked off, and opens one "Reference review" issue (label `refreview`), which GitHub emails. The issue sorts the sources into groups:
+**What the robot does (about the 5th of January, April, July and October).** "Quarterly reference review" on GitHub reads every source cited on gamsa.au (about 275), directly or through an Internet Archive copy for the sites that block GitHub. It compares each one with the copy that a person last ticked off, and opens one "Needs a look: Reference review" issue (label `refreview`), which GitHub emails. The issue sorts the sources into groups:
 
 - **The link no longer works:** find the source's new address, or another source, and update the page.
 - **Changed since a person last checked it:** the source's text changed, or gamsa.au's sentences that cite it changed. The review sheet shows the new text.
@@ -302,7 +302,7 @@ Each page's facts are backed by numbered references. This job checks that each s
 4. Tick the source's box in the issue. You can tick a few at a time over the quarter.
 5. Close the issue when you are done. Anything not ticked is listed again next quarter.
 
-The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "The quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer (section 7).
+The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "Needs a look: the quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer (section 7).
 
 ## What depends on Claude today
 

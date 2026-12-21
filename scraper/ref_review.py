@@ -637,7 +637,8 @@ def write_issue(src, run, repo, at):
         cur += tail
     parts.append(cur)
     marker = f"\n\n<!-- refreview run={run} -->"
-    title = f"Reference review, {quarter_name(dt.date.fromisoformat(run))}: {len(todo)} source{'s' if len(todo) != 1 else ''} to check"
+    # "Needs a look: " keeps the email in the inbox (the Gmail filter files other GitHub mail as read; Dec 2026)
+    title = f"Needs a look: Reference review, {quarter_name(dt.date.fromisoformat(run))}: {len(todo)} source{'s' if len(todo) != 1 else ''} to check"
     if not todo:
         title = f"Reference review, {quarter_name(dt.date.fromisoformat(run))}: nothing changed"
     return title, parts[0] + marker, parts[1:]
@@ -766,7 +767,8 @@ def main(argv=None):
     state["checkedAt"] = run
     files, at = write_sheet(src, run)
     title, body, more = write_issue(src, run, repo, at)
-    (OUT / "issue.json").write_text(json.dumps({"title": title, "body": body, "more": more}))
+    (OUT / "issue.json").write_text(json.dumps({"title": title, "body": body, "more": more,
+                                                "todo": sum(1 for s in src.values() if s["status"] not in ("held", "same"))}))
     summary = "| Group | Sources |\n| --- | --- |\n" + "\n".join(f"| {h} | {counts[g]} |" for g, h, _ in GROUPS)
     byhost = {}
     for s in src.values():
@@ -797,6 +799,8 @@ def post(repo, state):
     for m in j["more"]:
         gh("POST", f"/repos/{repo}/issues/{issue['number']}/comments", json={"body": m})
     print(f"Opened #{issue['number']}: {j['title']}")
+    if not j.get("todo", 1):   # nothing for a person: keep it as the quarter's record, closed (closing sends no email)
+        gh("PATCH", f"/repos/{repo}/issues/{issue['number']}", json={"state": "closed", "state_reason": "completed"})
     old = (state.get("pending") or {}).get("after")
     if old and gh("GET", f"/repos/{repo}/issues/{old}").get("state") == "open":
         gh("POST", f"/repos/{repo}/issues/{old}/comments", json={"body":

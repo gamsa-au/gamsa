@@ -70,7 +70,7 @@ jobs:
             const o = context.repo.owner, r = context.repo.repo;
             const url = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
             await github.rest.issues.create({owner: o, repo: r, labels: ["refreview"],
-              title: "The quarterly reference review stopped with an error",
+              title: "Needs a look: the quarterly reference review stopped with an error",
               body: `The robot that lists cited sources to check stopped before it finished: [see the run](${url}).\n\n` +
                     "Try it again: Actions, Quarterly reference review, Run workflow. If it fails again, it needs a developer " +
                     "(handover guide, section 7). Close this issue once a run has worked."});
