@@ -126,6 +126,22 @@ class Review(unittest.TestCase):
         self.assertEqual(self.run_once(state, {"status": "gone", "why": "the link answers HTTP 404"})["status"], "gone")
         self.assertEqual(self.run_once(state, {"status": "unread", "why": "blocked"})["status"], "unread")
 
+    def test_unreadable_source_waits_for_its_yearly_read(self):
+        state = {}
+        self.run_once(state, self.read(PAGE_HTML))
+        rr.record(state, {"src-aaaaaa"})
+        blocked = {"status": "unread", "why": "the site turned GitHub away (HTTP 403)"}
+        s = self.run_once(state, blocked, today=dt.date(2027, 4, 5))
+        self.assertEqual(s["status"], "held")
+        self.assertIn("5 Jan 2028", s["why"])
+        s = self.run_once(state, blocked, src=self.source(["Patches are changed once a week [1]."]), today=dt.date(2027, 7, 5))
+        self.assertEqual(s["status"], "unread")   # gamsa.au's wording changed: a person must look
+        s = self.run_once(state, blocked, today=dt.date(2028, 1, 6))
+        self.assertEqual(s["status"], "unread")   # a year on: a person must look again
+        files, at = rr.write_sheet({"src-aaaaaa": s}, "2028-01-06")
+        title, body, more = rr.write_issue({"src-aaaaaa": dict(s, status="held")}, "2028-01-06", "gamsa-au/gamsa", at)
+        self.assertNotIn("- [ ]", body)
+
     def test_checked_by_hand_then_read_later_sets_the_baseline(self):
         state = {}
         self.run_once(state, {"status": "unread", "why": "blocked"})

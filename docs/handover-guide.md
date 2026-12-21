@@ -284,6 +284,7 @@ Each page's facts are backed by numbered references. This job checks that each s
 - **Due for its yearly read:** nothing changed, but no one has read it for a year.
 - **Not checked by a person yet:** every source, the first time (January 2027), then only sources new to the site.
 - **The robot could not read it:** open the link yourself.
+- **The robot could not read it, but a person checked it this year:** listed at the bottom with no tick box. Many government sites (the TGA, PBS, Health Department and the medicine finder) turn robots away, so a person's tick stands for a year unless gamsa.au's sentences that cite the source change.
 - **No change:** listed at the bottom with no tick box. A person checked it and nothing changed on either side, so there is nothing to do.
 
 **Steps.**

@@ -58,6 +58,7 @@ GROUPS = [  # status, heading in the issue and sheet, what to do
     ("due", "Due for its yearly read", "Nothing changed, but no one has read it for a year. Check the sentences still match."),
     ("new", "Not checked by a person yet", "Check that the source says what each sentence on gamsa.au says it does."),
     ("unread", "The robot could not read it: check by hand", "Open the link yourself and check the sentences still match."),
+    ("held", "The robot could not read it, but a person checked it this year", "Nothing to do now: gamsa.au's wording that cites it has not changed since a person checked it. It comes back for its yearly read."),
     ("same", "No change", "A person checked it and nothing has changed on either side since. Nothing to do."),
 ]
 TODAY = dt.date.today()
@@ -289,12 +290,30 @@ def direct(url):
     return r.content, r.headers.get("Content-Type", "")
 
 
+_IA_LAST = [0.0]
+IA_GAP = 6   # seconds between requests to the Internet Archive: it shuts out callers that ask more than about 15 a minute
+
+
+def ia_get(u, **kw):
+    """A request to the Internet Archive, at most one every IA_GAP seconds. If it refuses the connection (its sign
+    that we asked too fast), wait a minute and try once more."""
+    for attempt in range(2):
+        time.sleep(max(0.0, _IA_LAST[0] + IA_GAP - time.time()))
+        _IA_LAST[0] = time.time()
+        try:
+            return requests.get(u, headers=ARCHIVE_UA, **kw)
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt:
+                raise
+            time.sleep(60)
+
+
 def archive(url):
     """(bytes, type, date) of an Internet Archive copy under ARCHIVE_DAYS old: the newest one it already has (a quick
     look-up), or else a fresh one made now with its "Save Page Now" service (up to a minute or two)."""
     def saved():
         try:
-            r = requests.get("https://web.archive.org/save/" + url, headers=ARCHIVE_UA, timeout=120, allow_redirects=False)
+            r = ia_get("https://web.archive.org/save/" + url, timeout=120, allow_redirects=False)
             m = re.search(r"/web/(\d{14})", r.headers.get("Location", "") + " " + r.headers.get("Content-Location", ""))
             return [m.group(1)] if m else []
         except Exception:
@@ -302,7 +321,7 @@ def archive(url):
 
     def newest():
         try:
-            rows = requests.get("https://web.archive.org/cdx/search/cdx", headers=ARCHIVE_UA, timeout=60, params={
+            rows = ia_get("https://web.archive.org/cdx/search/cdx", timeout=60, params={
                 "url": url, "filter": "statuscode:200", "limit": "-1", "output": "json", "fastLatest": "true"}).json()
             return [rows[-1][1]] if len(rows) > 1 else []
         except Exception:
@@ -319,7 +338,7 @@ def archive(url):
                 reason = f"the newest Internet Archive copy is from {when:%-d %b %Y}"
                 continue
             try:
-                r = requests.get(f"https://web.archive.org/web/{ts}id_/{url}", headers=ARCHIVE_UA, timeout=90)
+                r = ia_get(f"https://web.archive.org/web/{ts}id_/{url}", timeout=90)
                 r.raise_for_status()
                 return r.content, r.headers.get("Content-Type", ""), when.isoformat()
             except Exception as e:
@@ -375,22 +394,20 @@ def read_all(src, deadline):
     with cf.ThreadPoolExecutor(8) as ex:
         for part in ex.map(by_host, hosts.values()):
             res.update(part)
-    def via_archive(k):   # then the archive, three pages at a time with pauses: it is one shared, free service
+    def via_archive(k):   # then the archive, one page at a time (ia_get paces it): it is one shared, free service
         r = res[k]
         if time.time() > deadline:
             out = {"status": "unread", "why": r["why"] + ", and the robot ran out of time"}
         else:
             out = read_archive(src[k]["url"], r["why"])
-            time.sleep(4)
         say(k, src, out)
         return k, out
 
     todo = sorted((k for k, r in res.items() if r.get("blocked")), key=lambda k: -len(src[k]["cites"]))
     print(f"{int(time.time() - START):>5}s read directly: {sum(1 for r in res.values() if r['status'] == 'read')}; "
           f"through the Internet Archive next: {len(todo)}", flush=True)
-    with cf.ThreadPoolExecutor(3) as ex:
-        for k, out in ex.map(via_archive, todo):
-            res[k] = out
+    for k in todo:
+        res[k] = via_archive(k)[1]
     return res
 
 
@@ -426,6 +443,14 @@ def classify(src, got, state):
         s["claims_hash"], s["fp"] = claims_hash(s), g.get("fp")
         s["how"], s["copy"] = g.get("how", ""), g.get("copy", "")
         s["new_paras"], s["gone_count"], s["base_date"] = [], 0, (base or {}).get("date", "")
+        if g["status"] == "unread" and base and base.get("claims") == s["claims_hash"] \
+                and (TODAY - dt.date.fromisoformat(base["date"])).days < FULL_EVERY_DAYS:
+            # Many government sites turn GitHub away. Rather than ask a person to re-read the same unreadable source every
+            # quarter, a person's check stands for a year unless gamsa.au's own wording that cites it changes.
+            due = dt.date.fromisoformat(base["date"]) + dt.timedelta(days=FULL_EVERY_DAYS)
+            s["status"], s["why"] = "held", (f"Checked by a person on {nice(base['date'])}; due again by {nice(due.isoformat())}. "
+                                             f"The robot could not read it this time: {g.get('why', '')}.")
+            continue
         if g["status"] in ("gone", "unread"):
             s["status"], s["why"] = g["status"], g.get("why", "")
             continue
@@ -488,7 +513,7 @@ def source_block(k, s):
     L.append(f"Link: {s['url']}" if s["url"] else "Link: none (the reference has no web address)")
     how = (" Read through the Internet Archive copy of " + nice(s["copy"]) + ".") if s.get("how") == "archive" else ""
     L += ["", s["why"] + how, "", f"Cited on {len(routes)} page{'s' if len(routes) != 1 else ''}."]
-    if g == "same":
+    if g in ("same", "held"):
         L.append("Pages: " + ", ".join(f"[{r}]({site_url(r)})" for r in routes))
         return L
     if s["new_paras"]:
@@ -581,8 +606,8 @@ def item_line(repo, k, s, at):
 def write_issue(src, run, repo, at):
     """(title, body, [more comment bodies]). The body ends with a marker so the next run can find this issue."""
     keys = order(src)
-    todo = [k for k in keys if src[k]["status"] != "same"]
-    same = [k for k in keys if src[k]["status"] == "same"]
+    quiet = ("held", "same")   # listed without a tick box: nothing to do this quarter
+    todo = [k for k in keys if src[k]["status"] not in quiet]
     head = [f"The quarterly reference review for {quarter_name(dt.date.fromisoformat(run))}: {len(todo)} of {len(keys)} sources "
             "cited on gamsa.au need a person to check that they still say what the page says they do.", "",
             f"**How:** open the [review sheet]({sheet_link(repo)}). Each source has its link, "
@@ -591,7 +616,7 @@ def write_issue(src, run, repo, at):
             "comes round again next quarter. Steps: handover guide, job 21.", "",
             "Ticks are saved at the next quarterly run, so the next review only lists what changed since you checked."]
     parts, cur = [], "\n".join(head)
-    for g, h, todo_text in GROUPS[:-1]:
+    for g, h, todo_text in [x for x in GROUPS if x[0] not in quiet]:
         ks = [k for k in todo if src[k]["status"] == g]
         if not ks:
             continue
@@ -601,9 +626,12 @@ def write_issue(src, run, repo, at):
                 parts.append(cur + block.rstrip()); cur, block = "(continued)", f"\n\n### {h}, continued\n\n"
             block += line + "\n"
         cur += block.rstrip()
-    if same:
-        tail = (f"\n\n<details><summary>No change since a person checked them ({len(same)})</summary>\n\n"
-                + "\n".join(f"- [{k}]({sheet_link(repo, k, at)}) {src[k]['title'][:80]}" for k in same) + "\n\n</details>")
+    for g, h, _ in [x for x in GROUPS if x[0] in quiet]:
+        ks = [k for k in keys if src[k]["status"] == g]
+        if not ks:
+            continue
+        tail = (f"\n\n<details><summary>{h}: nothing to do ({len(ks)})</summary>\n\n"
+                + "\n".join(f"- [{k}]({sheet_link(repo, k, at)}) {src[k]['title'][:80]}" for k in ks) + "\n\n</details>")
         if len(cur) + len(tail) > ISSUE_MAX:
             parts.append(cur); cur = "(continued)"
         cur += tail
