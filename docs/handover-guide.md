@@ -281,7 +281,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 | --- | --- | --- |
 | Releases | Edits files in the `repo` folder on Ted's Mac, runs a 25-minute full check, builds a zip and uploads it to GitHub with a script | Edit on the GitHub website (job 13). The robot checks after each change still run |
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
-| Monday drafts | Since 21 Dec 2026 one Claude run each Monday, in the cloud (no Mac needed): drafts replies to unanswered GAMSA email in Gmail (never sends) and suggests wording for any open clinical issue ("watch", "pbs", "pi"), then tells Ted what is waiting. It replaced the daily watch and the monthly check that ran on Ted's Mac, whose checks the GitHub robots already do | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
+| Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |
 | After-release steps | Live check, sitemap resubmit, Drive copy | The "Live check after release" robot. Google re-reads the sitemap by itself |
 | Outreach emails | Drafts emails in Gmail; Ted sends | Ted writes and sends; keep a simple list |
