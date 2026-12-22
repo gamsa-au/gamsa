@@ -23,13 +23,13 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 **Other papers.** The *GAMSA handover pack* (23 Oct 2026, in the GAMSA folder in the GAMSA Google Drive) covers emergencies: freezing the site, taking it offline, and moving it to an organisation. This guide covers the day-to-day work.
 
-**Passwords.** Every GAMSA password, key and recovery code is in the **GAMSA vault**, a separate free Bitwarden account at vault.bitwarden.com that holds only GAMSA logins. Its master password and recovery code are handwritten on the printed **GAMSA card**, which goes to whoever takes over GAMSA. Log in with the GAMSA Gmail address and the password on the card. If it asks for a code, use the recovery code. That turns two-step login off, so turn it back on and write the new recovery code on the card. Save every new or changed GAMSA login in the vault, and never put a password in a file, doc or chat.
+**Passwords.** They are never in this file. Where they are kept, and how a new keeper gets in, is under "Accounts and access to hand over" in the copy of this guide at gamsa.au/admin/guide, behind the admin sign-in. Never put a password in a file, doc or chat.
 
 ## Every recurring job
 
 There are 21 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
-![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person redoes one printable with the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
+![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person glances at the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Claude for help when he wants it, for example to draft wording, replies or a release.
 
 | # | Job | What starts it | How often | Done now by |
@@ -49,7 +49,7 @@ Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Cla
 | 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Ted |
 | 14 | Accept robot updates | One grouped pull request from Dependabot | At most monthly | Ted merges |
 | 15 | Keep a backup | "Monthly backup" run on the 2nd | Monthly | Robot (site files and the encrypted database) |
-| 16 | New PBS figures | "pbs" issue, about 2 January | Yearly | Robot updates the website; a person redoes one printable |
+| 16 | New PBS figures | Your calendar, about 2 January | Yearly | Robot updates the website; a person glances at the Costs page |
 | 17 | Two-factor check | July | Yearly | Ted (hub item D-04) |
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
 | 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted |
@@ -127,7 +127,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 1. The daily check opens an "inbox" issue when there is new feedback, a pharmacist waiting, a held report or a new sighting. It shows counts only, never names.
 2. Open [gamsa.au/admin](https://gamsa.au/admin), sign in with an emailed one-time code (it stays signed in for 24 hours), and press the list you need.
 3. **New pharmacist:** press Open, then Open the AHPRA register. Check the registration number and name match. Press Approve (or Block). Then press Email the key, check the address and press Send.
-4. **Report held:** publish it if it looks genuine; otherwise delete it.
+4. **Report or sighting held:** publish it if it looks genuine; otherwise delete it. A public sighting is held when it has a note, a medicine name the site does not know, or an odd pharmacy or suburb name.
 5. **Spam sighting or message:** press Open, then Delete.
 6. **Real feedback:** reply from the GAMSA mailbox if they left an email. If it points to a wrong fact, fix the page (job 13).
 7. The "inbox" issue closes itself the next day once nothing is waiting. Emails are listed in it too, but they never keep it open: answer them in Gmail (job 4).
@@ -235,18 +235,18 @@ Four settings in `site-config.json` change what every page shows. Change them on
 5. Each run also proves the database copy can be restored: it opens the encrypted file again, loads it into a fresh, empty database and counts the rows in the four form tables. The run's log ends with "Restore test passed". If it fails, a "backup" issue opens.
 6. To put the form database back after a loss (a technical job: ask someone who knows Cloudflare if you can): download "gamsa-d1-encrypted", open it with the backup passphrase (`gpg --decrypt gamsa-d1-DATE.sql.gpg > gamsa.sql`), then load it into an empty D1 database called gamsa with `npx wrangler d1 execute gamsa --remote --file gamsa.sql`.
 
-### Job 16: new PBS figures each January (15 minutes)
+### Job 16: new PBS figures each January (5 minutes)
 
-1. Nothing to do on the website: the monthly robot reads the new co-payment and Safety Net amounts from the PBS (about 2 January) and every page that shows them updates itself.
-2. When the amounts change, GitHub opens an issue labelled `pbs` called "New PBS co-payment amounts". It asks for one thing by hand: the printable pharmacy visit checklist (`static/allies/pharmacy-visit-checklist.pdf`) has the amounts typed in. Edit its Word master in the GAMSA folder (the amounts and the year), save as PDF with the same file name, upload it over the old file in `static/allies`, then close the issue.
-3. Glance at gamsa.au/costs to check the new amounts look right.
+1. The website updates itself. The monthly robot reads the new co-payment and Safety Net amounts from the PBS (about 2 January), and every page that shows them changes, including the year and the number of scripts to reach the Safety Net. If the PBS page still shows last year's amounts, the robot changes nothing, opens a "scraper" issue and tries again each day.
+2. Glance at gamsa.au/costs to check the new amounts and the year look right.
+3. The printable pharmacy visit checklist no longer shows the Safety Net amounts (since December 2026), so it needs no yearly change. It does say "A PBS script costs up to $25.00, or $7.70 with a concession". Those two amounts are frozen until the end of the decade. If one ever changes, GitHub opens a `pbs` issue: change the amount in the Word master (check its words match the PDF, version 1.9), save as PDF with the same file name, and upload it over `static/allies/pharmacy-visit-checklist.pdf`.
 
 ### Job 17: July two-factor check (10 minutes)
 
 A "renewal" issue reminds you about 1 July each year and closes itself about a month later (tools/renewals.json, Dec 2026).
 
 
-Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and Bitwarden. Any new recovery codes go in the GAMSA vault.
+Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and Bitwarden. Save any new recovery codes with the other GAMSA sign-ins.
 
 **Changing the admin key: only at a handover, or if it may have leaked** (no longer yearly, Dec 2026)
 
@@ -356,7 +356,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 | --- | --- | --- |
 | Big releases and the full check | The 25-minute full check used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
-| January PBS figures | One printable (the pharmacy visit checklist) still has them typed in | Done: the web pages update themselves, and GitHub opens a `pbs` issue asking for that one PDF to be redone |
+| January PBS figures | They used to be typed into pages and one printable | Done: the web pages update themselves, year included, and the printable no longer shows the Safety Net amounts (Dec 2026) |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |
 | 29 printables (PDFs) | Built and branded with tools on Ted's Mac | Edit the Word masters and save as PDF. Consider fewer printables |
 | Diagrams on pages | Drawn by code from definitions in the content files | Numbers can be edited in the file. New diagrams need a developer, or leave them out |
@@ -382,11 +382,11 @@ Each **\[check\]** above is listed here. Tick one off once it is confirmed, and 
 - [x] gamsa.site is not kept. Ted decided to let it lapse: auto-renew is already off, nothing uses it, and it stops on about 25 September 2027. Nothing to do. (If a keeper wants it, turn auto-renew on in VentraIP before then.)
 - [ ] The clinical review of every page is yearly.
 - [ ] Who can sign in to the GAMSA Gmail (how mail reaches it was checked on 12 Dec 2026: see job 4).
-- [x] Where the GAMSA sign-ins and recovery codes are kept. In the GAMSA vault, opened with the printed GAMSA card (set up 13 Dec 2026).
+- [x] Where the GAMSA sign-ins are kept: written down in the private accounts section at gamsa.au/admin/guide (13 Dec 2026).
 - [x] Whether Healthchecks.io is set up. No, and it isn't needed: the uptime robot, the Cloudflare watchdog (job 5, since 21 Dec 2026) and the Monday digest cover what it would. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
 - [ ] Whether Bing Webmaster Tools is set up.
 - [x] How to sign in to Resend (job 4). With Google, as the GAMSA Gmail (checked 21 Dec 2026).
-- [x] The GAMSA Gmail's backup codes are in the GAMSA Bitwarden. 2-step sign-in is on, with a passkey and a phone; Ted made 10 backup codes and saved them there on 21 Dec 2026. It has no app passwords (an unused one from 7 Dec 2026 was removed on 21 Dec 2026); don't make one, since it gets round 2-step sign-in.
+- [x] The GAMSA Gmail's two-step sign-in and spare codes are set up (21 Dec 2026). Don't make an app password for it, since that gets round two-step sign-in.
 - [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
 - [x] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in. Yes: it is on in the GAMSA Cloudflare account (checked 14 Dec 2026).
 - [x] Whether TGA, PBS and NHMRC still offer email alerts. Yes, checked 12 Dec 2026.

@@ -34,7 +34,7 @@ cached for a year), each page's own text (`dist/js/t/`), `sitemap.xml`, `feed.xm
 can lag behind and does not matter.
 
 PBS amounts are never typed into pages: write `{{PBS:general_copay}}`, `{{PBS:conc_copay}}`, `{{PBS:sn_general}}`
-or `{{PBS:sn_conc}}` and the build fills them from `pbsFigures` in `content/costs.json`, which the monthly robot updates.
+or `{{PBS:sn_conc}}`, and the year they are for as `{{PBS:year}}`, and the build fills them from `pbsFigures` in `content/costs.json`, which the monthly robot updates.
 The build stops if any `{{...}}` placeholder is left in the output.
 
 ## Which file holds which page

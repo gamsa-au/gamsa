@@ -136,7 +136,7 @@
           "body": [
             "Estradiol patches are PBS-listed (Pharmaceutical Benefits Scheme) on the General Schedule, with no restriction attached. So any prescriber can write them, and no authority (special approval) is needed. You pay the standard co-payment [4].",
             "Estradot is listed at 25, 37.5, 50, 75 and 100 micrograms per 24 hours. Its PBS items are 8761D, 8762E, 8763F, 8764G and 8765H. Estraderm MX is listed at 25, 50 and 100 micrograms per 24 hours (items 8311K, 8140K and 8312L) [4].",
-            "In 2026 the PBS general patient co-payment (what you pay) is ${{PBS:general_copay}} per script. The concessional co-payment is ${{PBS:conc_copay}}. The safety net threshold for the calendar year is ${{PBS:sn_general}} for general patients [7]. It is ${{PBS:sn_conc}} for concession card holders [7]. Once a family's PBS spending reaches it, remaining scripts cost less or nothing for the rest of that year [7].",
+            "In {{PBS:year}} the PBS general patient co-payment (what you pay) is ${{PBS:general_copay}} per script. The concessional co-payment is ${{PBS:conc_copay}}. The safety net threshold for the calendar year is ${{PBS:sn_general}} for general patients [7]. It is ${{PBS:sn_conc}} for concession card holders [7]. Once a family's PBS spending reaches it, remaining scripts cost less or nothing for the rest of that year [7].",
             "You may be given a substitute or imported product during a shortage [5]. Ask your pharmacist whether that specific product is subsidised, because not all of them are [5].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
@@ -370,7 +370,7 @@
           "body": [
             "Both brands are PBS-listed on the General Schedule with no restriction, so no authority is needed. Their full price is below ${{PBS:general_copay}}, so general patients pay a little less than the standard co-payment; the PBS box below shows the current charge [5].",
             "Progynova is listed as estradiol valerate 1 mg (item 1663M) and 2 mg (item 1664N) in packs of 56. Zumenon is listed as estradiol 2 mg, 56 tablets (item 8274L) [5].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}. Once a family's PBS spending reaches the safety net threshold for the year (${{PBS:sn_general}} for general patients, ${{PBS:sn_conc}} for concession card holders), remaining scripts cost less or nothing for the rest of the calendar year [7].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}. Once a family's PBS spending reaches the safety net threshold for the year (${{PBS:sn_general}} for general patients, ${{PBS:sn_conc}} for concession card holders), remaining scripts cost less or nothing for the rest of the calendar year [7].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },
@@ -594,7 +594,7 @@
             "Sandrena is PBS-listed on the General Schedule with no restriction: estradiol 0.1% gel, 28 x 1 g sachets, item 8286D [4].",
             "The PBS also lists estradiol 0.1% gel in 28 x 500 mg sachets, and estradiol 0.06% gel at 750 micrograms per actuation in a 64-actuation pack, which is the Estrogel presentation [4].",
             "Gel listings have changed over time and not every gel product has been subsidised in every year, so confirm the current price for the specific product you are being given rather than assuming [4].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}. Once a family's PBS spending reaches the safety net threshold for the year (${{PBS:sn_general}} general, ${{PBS:sn_conc}} concessional), remaining scripts cost less or nothing for the rest of the calendar year [6].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}. Once a family's PBS spending reaches the safety net threshold for the year (${{PBS:sn_general}} general, ${{PBS:sn_conc}} concessional), remaining scripts cost less or nothing for the rest of the calendar year [6].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },
@@ -799,7 +799,7 @@
             "Micronised progesterone 100 mg capsules are PBS-listed on the General Schedule with no restrictions: progesterone 100 mg capsule, 30, item 14730G. The brands listed against that item include Prometrium, Progesterone ADVZ 100 and PROGESTERONE-APX [4].",
             "Because several brands share the item, ask your pharmacist for one with no brand premium if cost matters.",
             "Vaginal progesterone products, including pessaries and gel, are listed separately [4]. The Australian PBS listings for progesterone are not written for gender-affirming care specifically. The General Schedule listing means no authority is required.",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][6].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][6].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },
@@ -1016,7 +1016,7 @@
             "Cyproterone acetate 50 mg tablets (packs of 50) are PBS-listed with no authority needed. Item 1270W (up to 100 tablets a script) has no restriction. Item 14023C (up to 200 tablets, a two-month supply) is a Restricted Benefit. The 100 mg tablets (packs of 50) are listed the same way: item 8019C (up to 50 tablets) has no restriction and item 14022B (up to 100 tablets, a two-month supply) is a Restricted Benefit [4].",
             "That restriction is about quantity, not about who may have the medicine. The wording is: \"The condition must be stable for the prescriber to consider the listed maximum quantity of this medicine suitable for this patient.\" [4].",
             "Several brands share these items. Anterone and Cyproterone Sandoz are benchmark-priced; Androcur and Androcur-100 carry a small brand premium (Androcur 50 mg $1.90 on a two-pack script and $4.00 on a four-pack script; Androcur-100 $1.17 on a one-pack script and $2.34 on a two-pack script), which you pay on top of your co-payment and which does not count towards the Safety Net [4]. Ask your pharmacist for a brand with no premium if cost matters.",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][7].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][7].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 5 November 2026 (brand premiums) and 6 November 2026 (restriction wording)."
           ]
         },
@@ -1228,7 +1228,7 @@
             "Spironolactone is PBS-listed on the General Schedule with no restrictions, so no authority is needed and the standard co-payment applies. The 25 mg tablet, 100 pack, is item 2339D, and the 100 mg tablet, 100 pack, is item 2340E [5].",
             "Three brands share each item, and two of them carry a brand premium you pay on top of your co-payment. Spironolactone Viatris has no premium; on a one-pack script Spiractin carries $4.42 (25 mg) or $4.37 (100 mg) and Aldactone $7.33 (25 mg) or $7.28 (100 mg) [5].",
             "Brand premiums do not count towards the Safety Net and you still pay them after you have passed it. Ask your pharmacist for the benchmark brand if cost matters. Swapping brands of the same medicine is routine.",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}; the yearly Safety Net thresholds are ${{PBS:sn_general}} general and ${{PBS:sn_conc}} concessional [7].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}; the yearly Safety Net thresholds are ${{PBS:sn_general}} general and ${{PBS:sn_conc}} concessional [7].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 5 November 2026."
           ]
         },
@@ -1447,7 +1447,7 @@
             "The item lists these uses: androgen deficiency (low testosterone), micropenis, pubertal induction, and constitutional delay of growth or puberty [3]. Prescribers apply under androgen deficiency [3][1]. Here the PBS clinical criterion reads: \"Patient must have an established pituitary or testicular disorder.\" [3] Since 1 December 2026 the PBS prescribing instructions say the script must be written by a paediatrician, a urologist, an endocrinologist or a Fellow of the Australasian Chapter of Sexual Health Medicine, or by a doctor or nurse practitioner who has \"consulted one of these specialists, or referred the patient for assessment by one of these specialists\" [3]. The prescribing instructions add: \"The name of the specialist must be included in the authority application.\" [3] Australian standards note the specialist consultation only needs to happen once [6]. The same specialist's name can be used on later applications [6].",
             "The PBS also lists testosterone for a second kind of androgen deficiency. This is for people aged 40 or over, confirmed by two morning blood tests. It is not caused by a pituitary or testicular disorder. That is not the pathway used in gender-affirming care [10][6]. So if you see it on the item page, it is not the one your prescriber applies under [10][6].",
             "If the authority is missing or expired, the pharmacy cannot charge you the PBS price. The fix is a phone call to your prescriber, not a private price. Ask before you pay.",
-            "In 2026 the PBS general patient co-payment (what you pay) is ${{PBS:general_copay}} per script [3][5]. The concessional co-payment is ${{PBS:conc_copay}} [3][5].",
+            "In {{PBS:year}} the PBS general patient co-payment (what you pay) is ${{PBS:general_copay}} per script [3][5]. The concessional co-payment is ${{PBS:conc_copay}} [3][5].",
             "The [testosterone section of the doses guide](#/doses/testosterone#sec-doses-testosterone-0) explains the PBS Authority for testosterone and e-scripts. It also covers the four PBS brands of the long-acting injection, and why there are no testosterone patches.",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 6 November 2026 (listing and prices), 7 November 2026 (restriction wording) and 6 December 2026 (prescribing instructions)."
           ],
@@ -1950,7 +1950,7 @@
             "Testogel is listed as 1% (50 mg/5 g) gel, 30 x 5 g sachets (items 8830R and 13983Y) [4]. It is also listed as 1% (12.5 mg/actuation) gel, 2 x 60 actuations (items 10380H and 13924W) [4]. Testavan is listed as 2% (23 mg/actuation) gel, 56 actuations (items 11740X and 14025E) [4].",
             "The listed indications on these items are androgen deficiency, micropenis, pubertal induction, and constitutional delay of growth or puberty [4].",
             "If the authority is missing or has expired, the pharmacy cannot charge you the PBS price. The fix is a phone call to your prescriber, not paying a private price. Ask before you pay.",
-            "In 2026 the PBS general patient co-payment (what you pay) is ${{PBS:general_copay}} per script [4][6]. The concessional co-payment is ${{PBS:conc_copay}} [4][6].",
+            "In {{PBS:year}} the PBS general patient co-payment (what you pay) is ${{PBS:general_copay}} per script [4][6]. The concessional co-payment is ${{PBS:conc_copay}} [4][6].",
             "The [testosterone section of the doses guide](#/doses/testosterone#sec-doses-testosterone-0) explains the PBS Authority for testosterone and e-scripts. It also covers the four PBS brands of the long-acting injection, and why there are no testosterone patches.",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ],
@@ -2194,7 +2194,7 @@
             "AndroForte 5 is PBS-listed, but Authority Required: testosterone 5% (50 mg/mL) cream, 50 mL, items 10378F and 14563L. Your prescriber arranges the authority before you get to the pharmacy [4].",
             "The listed indications are androgen deficiency, micropenis, pubertal induction, and constitutional delay of growth or puberty [4].",
             "AndroFeme 1 is registered in Australia but is not PBS-subsidised, so it is a private prescription and you pay the pharmacy's full price. The PBAC considered a submission for it in November 2025 and did not recommend listing [5].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}: this applies to AndroForte 5, not to the private AndroFeme 1 [4][7].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}}: this applies to AndroForte 5, not to the private AndroFeme 1 [4][7].",
             "The PBS Authority for testosterone, the four PBS brands of the long-acting injection, why there are no testosterone patches, and e-scripts are explained in the [testosterone section of the doses guide](#/doses/testosterone#sec-doses-testosterone-0).",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ],
@@ -2704,7 +2704,7 @@
           "body": [
             "Doxycycline is PBS-listed as a Restricted Benefit rather than unrestricted: it can be prescribed on the PBS only for the listed conditions, which are bronchiectasis, chronic bronchitis and severe acne. No phone approval is needed [5][8].",
             "For severe acne the PBS subsidises both strengths: 50 mg plain tablets (item 2711Q, several generic brands, and item 9106G, Doxycycline Sandoz), 50 mg modified-release capsules (item 2707L: Doryx and Mayne Pharma Doxycycline, which both carry a brand premium, $4.74 and $2.41 on a one-pack script) and 100 mg tablets (item 10779H). The PBS treats the 50 mg tablets and capsules as interchangeable, so ask for a brand without a premium if cost matters. Other 100 mg listings are for other infections [5].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [5][7].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [5][7].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },
@@ -2890,7 +2890,7 @@
           "body": [
             "Epiduo (adapalene 0.1% / benzoyl peroxide 2.5% gel, 30 g) is PBS-listed as a Restricted Benefit for severe acne vulgaris: item 8954G for a course of acute treatment used together with an oral antibiotic, and item 8955H for maintenance treatment [4].",
             "Epiduo Forte (adapalene 0.3%) is not PBS-listed, so it is a private prescription and you pay the pharmacy's price [4].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][5].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][5].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },
@@ -3091,7 +3091,7 @@
           "body": [
             "Isotretinoin is PBS-listed, Authority Required (Streamlined), for \"Severe cystic acne\": for example, the 30 mg capsule, 60 pack, item 11921K [5].",
             "The streamlined authority means your prescriber writes an authority code on the script instead of phoning for approval. The acne must not have responded to other treatment, and up to three repeats can be written [5].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [5][7].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [5][7].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 6 November 2026."
           ]
         },
@@ -3277,7 +3277,7 @@
           "h": "Cost and PBS",
           "body": [
             "Norethisterone is PBS-listed on the General Schedule with no restrictions: norethisterone 5 mg tablet, 30 pack, item 2993M, brand Primolut N [5].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [5][6].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [5][6].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },
@@ -3465,7 +3465,7 @@
           "body": [
             "Depo-Provera is PBS-listed on the General Schedule with no restrictions: medroxyprogesterone acetate 150 mg/mL injection, 1 mL pre-filled syringe, item 14160G [4].",
             "The tablets are also listed with no restrictions: 5 mg tablet, 56 (item 2323G) and 10 mg tablet, 30 (item 2321E), one pack with two repeats. Two brands share these items: Ralovera is benchmark-priced and Provera carries a brand premium on the 10 mg tablet ($6.50 on a one-pack script; none on the 5 mg tablet), which you pay on top of your co-payment and which does not count towards the Safety Net. Ask your pharmacist for a brand with no premium if cost matters [4].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][6].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][6].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 5 November 2026."
           ]
         },
@@ -3655,7 +3655,7 @@
           "body": [
             "Mirena is PBS-listed as a Restricted Benefit: item 14705Y for contraception and item 8633J for heavy menstrual bleeding with no known cause (idiopathic menorrhagia). No phone approval is needed. Doctors and nurse practitioners can prescribe it, and since 1 December 2026 so can authorised nurse prescribers. Midwives can also prescribe the contraception item [4]. Ask the clinic whether to fill the script at a pharmacy and bring the device to your fitting appointment.",
             "The device itself is subsidised on the PBS, but the insertion procedure is usually billed separately by the clinic or through Medicare, so ask about the total cost of the appointment, not just the device [4].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][5].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][5].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026 (prescriber types checked 6 December 2026)."
           ]
         },
@@ -3826,7 +3826,7 @@
           "h": "Cost and PBS",
           "body": [
             "Vagifem Low is PBS-listed on the General Schedule with no restrictions: estradiol 10 microgram modified-release pessary, 18 pack, item 10203B, shared with the brand Estro-Pess [4].",
-            "In 2026 the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][5].",
+            "In {{PBS:year}} the PBS general patient co-payment is ${{PBS:general_copay}} per script, and the concessional co-payment is ${{PBS:conc_copay}} [4][5].",
             "PBS information (not GAMSA's own): the PBS item numbers, listings, restriction wording, brands and prices in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 17 October 2026."
           ]
         },

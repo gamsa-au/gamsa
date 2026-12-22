@@ -85,11 +85,20 @@ def premium_rows(words, get=None):
     return rows
 
 
+# PBS item numbers the site mentions only to say they are gone. Checking them each month would report them missing for ever.
+# 2114G: testosterone enantate (Primoteston Depot), deleted from the PBS on 1 February 2018; cited in three reference lists.
+DELISTED = {"2114G"}
+
+
 def listing_codes():
+    """Every PBS item number on the site: four or five digits and a capital letter, wherever it stands in the text.
+    Until Dec 2026 a number was read only within 40 characters of the word "item" or "PBS", so the later numbers in a list
+    ("items 8761D, 8762E, 8763F ...") were never checked: 11 live items were missed (full review M2). The site's PBS boxes
+    (template.html pbsBlock) find numbers with the same pattern. The change log is left out: it is history."""
     codes = set()
     for f in (R / "content").glob("*.json"):
-        codes |= set(re.findall(r"(?:[Ii]tem|PBS)[^.\n]{0,40}?\b(\d{4,5}[A-Z])\b", f.read_text()))
-    return sorted(codes)
+        if f.name != "changes.json": codes |= set(re.findall(r"\b\d{4,5}[A-Z]\b", f.read_text()))
+    return sorted(codes - DELISTED)
 
 def parse_item(html, code):
     """One PBS item page: schedule, authority level, price, and brands with the

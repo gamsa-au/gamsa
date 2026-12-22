@@ -56,6 +56,34 @@ test("sightings: a good report is stored, published and marked unverified", asyn
   assert.equal(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM sightings WHERE published = 1").get().n, 1);
 });
 
+// Dec 2026 (full review S1): free text waits for a person
+test("sightings: a note, an unknown medicine or an odd place name is held for review", async () => {
+  for (const [change, held] of [[{ note: "Ordering more in for Thursday" }, "note"], [{ medicine: "my boss is a crook" }, "medicine"],
+      [{ medicine: "patches" }, "medicine"], [{ medicine: "Estradot from Sam" }, "medicine"],
+      [{ region: "ask for the tall one at the back" }, "place"], [{ pharmacy: "the staff here were very rude to me today" }, "place"],
+      [{ pharmacy: "Corner <b>" }, "place"]]) {
+    const e = env();
+    const r = await reports.onRequestPost({ request: post("/api/reports", { ...sighting, ...change }), env: e });
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { ok: true, published: false, verified: false, held });
+    assert.equal(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM sightings WHERE published = 0").get().n, 1);
+    assert.deepEqual((await (await reports.onRequestGet({ env: e })).json()).reports, []);
+  }
+});
+test("sightings: usual ways of writing a medicine and a suburb show straight away", async () => {
+  for (const change of [{ medicine: "Estradot 50" }, { medicine: "estradiol patches 100 mcg" }, { medicine: "Primolut N" }, { medicine: "Reandron 1000mg/4mL injection" },
+      { medicine: "Men's Regaine Extra Strength" }, { medicine: "Femoston 2/10" }, { medicine: "Estalis Sequi" }, { medicine: "Diphereline" },
+      { region: "Norwood 5067" }, { region: "Port Noarlunga South 5167" }, { region: "5000" }, { pharmacy: "" }, { pharmacy: "Chemist on Prospect Rd" },
+      { pharmacy: "O\u2019Brien & Sons Pharmacy (Mt Barker)" }]) {
+    const r = await reports.onRequestPost({ request: post("/api/reports", { ...sighting, ...change }), env: env() });
+    assert.deepEqual(await r.json(), { ok: true, published: true, verified: false }, JSON.stringify(change));
+  }
+});
+test("sightings: every medicine and brand on the site is known to the check", async () => {
+  const { knownMedicine } = await import("../functions/_lib/sighting_check.js");
+  const { medicines } = JSON.parse((await import("node:fs")).readFileSync(new URL("../content/medicines.json", import.meta.url), "utf8"));
+  for (const m of medicines) for (const n of [m.name, ...(m.brands || [])]) assert.ok(knownMedicine(n), n);
+});
 test("sightings: only JSON is accepted", async () => {
   const r = await reports.onRequestPost({ request: post("/api/reports", "medicine=x", { type: "application/x-www-form-urlencoded" }), env: env() });
   assert.equal(r.status, 415);
