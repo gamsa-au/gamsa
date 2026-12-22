@@ -94,7 +94,7 @@ a{color:var(--focus)}
   var REG = "https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx";
   var PR = { in_stock: "In stock", low: "Low stock", order: "Can order", none: "None" };
   var SI = { in_stock: "In stock", limited_qty: "Low stock", out_of_stock: "None available" };
-  var TOPIC = { wrong: "Something is wrong", missing: "Something is missing", access: "Hard to use", other: "Other" };
+  var TOPIC = { safety: "Safety concern", wrong: "Something is wrong", missing: "Something is missing", access: "Hard to use", other: "Other" };
 
   function getTok() { try { return sessionStorage.getItem(SK) || mem; } catch (e) { return mem; } }
   function setTok(t) { mem = t || ""; try { if (t) sessionStorage.setItem(SK, t); else sessionStorage.removeItem(SK); } catch (e) {} }

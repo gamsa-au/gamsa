@@ -1,14 +1,18 @@
 // Patient sightings (v12; v19 security release). POST — record what a patient saw on a pharmacy shelf
-// (Turnstile-checked, honeypot, nothing identifying). GET — public list, newest first, last 14 days.
+// (Turnstile-checked, honeypot, nothing identifying). GET — public list, newest first: "none available" for 14 days,
+// "in stock" and "low stock" for 7 days (Dec 2026 audit: what is on a shelf changes fastest).
 // Same D1 binding (DB) and TURNSTILE_SECRET as the other forms. Admin list and delete moved to /api/admin.
 import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, ensureSchema } from "../_lib/util.js";
+import { knownMedicine, plainPlace } from "../_lib/sighting_check.js";
 //
 // Every sighting is marked unverified ("verified": false, "label": "Unverified") in the public list.
-// One-line switch: set HOLD_FOR_REVIEW to true to keep new sightings off the site until Ted presses
-// Publish on /admin (they are stored with published = 0). false = they show straight away, labelled unverified.
+// Dec 2026 (full review, item S1): free text never goes live unread. A sighting shows straight away only if it has no
+// note, names a medicine or brand the site knows, and the pharmacy and suburb look like plain names. Anything else is
+// stored with published = 0 and waits for Publish on /admin; the daily inbox issue says how many are waiting.
+// One-line switch: set HOLD_FOR_REVIEW to true to hold every new sighting in the same way.
 const HOLD_FOR_REVIEW = false;
 
-const DAYS = 14, MAX = 60;
+const DAYS = 14, SEEN_DAYS = 7, MAX = 60;   // SEEN_DAYS: in_stock and limited_qty drop off sooner
 const STATUS = new Set(["in_stock", "limited_qty", "out_of_stock"]);
 
 export async function onRequestPost({ request, env }) {
@@ -27,10 +31,12 @@ export async function onRequestPost({ request, env }) {
   if (!(await turnstileOk(request, env, b.token, { sendIp: false }))) return json({ ok: false, error: "verify" }, 403);
   await ensureSchema(env);
   if (await tableBusy(env, "sightings", 40)) return json({ ok: false, error: "rate" }, 429);
+  const held = HOLD_FOR_REVIEW ? "review" : note ? "note" : !knownMedicine(medicine) ? "medicine"
+             : !(plainPlace(region, 4) && (!pharmacy || plainPlace(pharmacy, 7))) ? "place" : "";
   await env.DB.prepare("INSERT INTO sightings (created, medicine, pharmacy, region, status, note, published) VALUES (?, ?, ?, ?, ?, ?, ?)")
-    .bind(new Date().toISOString(), medicine, pharmacy, region, status, note, HOLD_FOR_REVIEW ? 0 : 1).run();
-  const out = { ok: true, published: !HOLD_FOR_REVIEW, verified: false };
-  if (HOLD_FOR_REVIEW) out.held = "review";
+    .bind(new Date().toISOString(), medicine, pharmacy, region, status, note, held ? 0 : 1).run();
+  const out = { ok: true, published: !held, verified: false };
+  if (held) out.held = held;
   if (rawNote && !note) out.noteRemoved = true;
   return json(out);
 }
@@ -38,10 +44,11 @@ export async function onRequestPost({ request, env }) {
 export async function onRequestGet({ env }) {
   if (!env.DB) return json({ reports: [] });
   await ensureSchema(env);
-  const since = new Date(Date.now() - DAYS * 864e5).toISOString();
+  const since = new Date(Date.now() - DAYS * 864e5).toISOString(), seenSince = new Date(Date.now() - SEEN_DAYS * 864e5).toISOString();
   const { results } = await env.DB.prepare(
-    "SELECT created, medicine, pharmacy, region, status, note FROM sightings WHERE published = 1 AND created >= ? ORDER BY created DESC LIMIT ?")
-    .bind(since, MAX).all();
+    "SELECT created, medicine, pharmacy, region, status, note FROM sightings WHERE published = 1 AND created >= ? " +
+    "AND (status = 'out_of_stock' OR created >= ?) ORDER BY created DESC LIMIT ?")
+    .bind(since, seenSince, MAX).all();
   return json({ reports: results.map((r) => ({ channel: "patient", medicine: r.medicine, pharmacy: r.pharmacy, region: r.region,
     status: r.status, note: factsOnly(r.note), createdAt: r.created, verified: false, label: "Unverified" })) });
 }

@@ -97,6 +97,7 @@ def build(g):
     pages = []
     for u in g["urls"]:
         t, d = _page(D, u); r, s = place(u)
+        if u == "/": t = "Home page"   # its own heading is the long site name, which reads oddly in the room list and search
         pages.append({"u": u, "t": t, "d": d, "r": r, "s": s})
     rows = meds["medicines"]; GEN = str(meds.get("generatedAt", ""))
     # each medicine's supply word, as its own page shows it (build.py _hd_med)
@@ -162,13 +163,22 @@ def build(g):
     (D/"explore").mkdir(exist_ok=True)
     (D/"explore/site.js").write_text("/* Written by build.py (explore_page.py) from this build's pages and data. Do not edit by hand. */\n"
                                     "window.SITE=" + json.dumps({"pages": pages, "live": live}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n")
+    # the 3D map loads a trimmed three.js (static/explore/three/three-lib.min.js, made by explore/make_three.mjs) holding only the
+    # parts clinic3d.js uses: stop here if clinic3d.js now asks for a part the trimmed file does not have, or the map would not start
+    lib = (R/"static/explore/three/three-lib.min.js").read_text()
+    have = {x.split(" as ")[-1].strip() for x in re.findall(r"export\{([^}]*)\};?\s*$", lib)[0].split(",")}
+    c3 = (R/"static/explore/clinic3d.js").read_text()
+    need = set(re.findall(r"THREE\.([A-Za-z_]\w*)", c3)) | {"OrbitControls", "RoundedBoxGeometry", "RoomEnvironment", "mergeGeometries"}
+    if need - have:
+        raise SystemExit("FAIL: the 3D map (static/explore/clinic3d.js) uses three.js parts missing from static/explore/three/three-lib.min.js: "
+                         + ", ".join(sorted(need - have)) + ". Remake it: see the note at the top of explore/make_three.mjs")
     # the page itself
-    title = g["full_title"]("Explore the site in 3D")
+    title = g["full_title"]("Explore this site in 3D")
     desc = g["where_desc"]("A 3D map of this website, with every page in a room: medicines, supply, costs and guides.")
     path = "/explore"
-    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore the site in 3D",
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore this site in 3D",
               "url": g["SITE"] + path, "description": desc, "inLanguage": "en-AU", "publisher": g["ORG"]}
-    v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
+    v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "prefs.js", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
     top = g["head"](title, desc, path, g["ld"](schema)).replace("__ROUTING__", "")
     out = (R/"explore/page.html").read_text().replace("__HEAD__", top).replace("__TITLE__", H.escape(title)).replace("__V__", v)
     (D/"explore.html").write_text(out)

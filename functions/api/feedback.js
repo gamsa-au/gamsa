@@ -11,7 +11,8 @@
 // as Cloudflare recommends, and used in memory (hashed) to slow down floods.
 import { json, clean, readJson, turnstileOk, tooMany, tableBusy, EMAIL_RE } from "../_lib/util.js";
 
-const TOPICS = new Set(["wrong", "missing", "access", "other"]);
+// "safety" (Dec 2026 audit): a safety concern about medicine information; the daily inbox issue puts it first.
+const TOPICS = new Set(["safety", "wrong", "missing", "access", "other"]);
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB || !env.TURNSTILE_SECRET) return json({ ok: false, error: "not-configured" }, 503);

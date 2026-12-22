@@ -14,7 +14,7 @@
       "h": "The Accessibility button",
       "nav": "Accessibility button",
       "body": [
-        "The Accessibility button (a figure in a circle) at the top of every page opens options that work straight away and are remembered on this device:"
+        "The Accessibility button (a figure in a circle) at the top of every page opens options that work straight away and are remembered on this device. The 3D map has an Accessibility link instead, and follows the colour theme, contrast and text size you choose here:"
       ],
       "list": [
         "**Read this page aloud** using your device's own voices: it highlights each sentence as it reads, moves a section at a time, describes diagrams, reads tables row by row and can read the site menu.",
@@ -45,7 +45,7 @@
         "Every figure has a text description and an Enlarge button.",
         "Easy Read versions of the main guides, and short Easy Read guides for family, friends and carers.",
         "Fast and light: no video, no autoplay and no advertising.",
-        "PDFs on this site are short (most are one or two pages; the clinicians' injection procedure and training guide is seven), high contrast, and carry a QR code back to the current web version."
+        "PDFs on this site are short (most are one or two pages; the clinicians' injection procedure and training guide is longer), high contrast, and carry a QR code back to the current web version."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "nav": "Known gaps",
       "list": [
         "No independent audit yet.",
-        "The PDFs are not fully tagged for screen readers; the same content is on the web pages, which are.",
+        "The PDFs have tags for screen readers, but they have not been tested with one. The web pages have the same content and usually work better.",
         "The Turnstile bot check on forms is Cloudflare's widget and is outside this site's control. If it blocks you, email enquiries@gamsa.au instead.",
         "Read aloud reads the main part of the page you are on, one sentence at a time, and highlights each sentence as it goes. The bar at the bottom of the screen shows which section you are in. Back and Next move a section at a time (Next also skips the rest of a table or diagram), Menu reads the site menu and then goes back to where you were, Speed changes how fast it reads, and Stop closes it. Reference numbers are left out of sentences; the references are offered at the end of the page. It depends on the voices installed on your device; quality varies, and some browsers pause it when the screen locks. If you use a screen reader such as VoiceOver or TalkBack, that will usually work better.",
         "Documents linked from other organisations (TGA, PBS, guidelines) may not be accessible; tell us and we will look for an alternative."

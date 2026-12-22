@@ -15,7 +15,7 @@ Figures are swapped by exact previous value, recorded in "pbsFigures" at the
 foot of content/costs.json — never by a loose pattern, which used to catch
 unrelated prices in the prose.
 """
-import json, pathlib, re, sys
+import json, pathlib, re, sys, time
 import requests
 
 URL = "https://www.pbs.gov.au/healthpro/explanatory-notes/front/fee"
@@ -88,6 +88,16 @@ def main():
         print("FAIL: content/costs.json has no pbsFigures block to compare against.", file=sys.stderr)
         return 1
 
+    # Dec 2026 (full review M1): the year the amounts are for, shown on the pages as {{PBS:year}}. The general Safety Net
+    # threshold is indexed every 1 January, so if it is unchanged in a new year the PBS page still shows last year's
+    # amounts. Then nothing is written: the pages keep saying "In <last year>", which stays true, and the run fails so
+    # that it is tried again and a person hears about it.
+    year = time.strftime("%Y")
+    if year != prev.get("year") and found["sn_general"] == prev.get("sn_general"):
+        print(f"FAIL: it is {year}, but the PBS page still shows the {prev.get('year')} general Safety Net amount "
+              f"(${found['sn_general']}). The PBS may not have updated its page yet; run this again in a day or two.", file=sys.stderr)
+        return 1
+
     changed = []
     for key, new in found.items():
         if key == "checkedAt": continue
@@ -108,12 +118,17 @@ def main():
         changed.append(f"{key}: ${old} -> ${new}")
 
     data = json.loads(raw)          # must still be valid JSON
-    found["checkedAt"] = __import__("time").strftime("%-d %b %Y")
+    found["year"] = year
+    found["checkedAt"] = time.strftime("%-d %b %Y")
     data["pbsFigures"] = found
     COSTS.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
     print("Updated:" if changed else "No change — figures already current:",
           "; ".join(changed) if changed else ", ".join(f"{k}=${v}" for k, v in found.items()))
+    if changed:
+        # Dec 2026: the web pages fill these amounts in by themselves; the workflow opens a "pbs" issue on this
+        # marker so a person also updates the one printable that has them typed in (see the issue text).
+        print("COSTS_CHANGED")
     return 0
 
 

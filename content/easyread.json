@@ -246,7 +246,7 @@
             {
               "icon": "people",
               "lines": [
-                "Aboriginal and Torres Strait Islander people can also go to an Aboriginal community controlled health service.",
+                "Aboriginal and Torres Strait Islander people can also go to an Aboriginal Community Controlled Health Service.",
                 "In Adelaide, **Nunkuwarrin Yunti** has a GP clinic."
               ]
             },
@@ -518,15 +518,15 @@
         }
       ],
       "synced": {
-        "date": "2026-12-11",
+        "date": "2026-12-22",
         "fp": {
-          "content/wheretostart.json#The steps at a glance": "9ad14785130b",
+          "content/wheretostart.json#The steps at a glance": "02955dea56a2",
           "content/wheretostart.json#Do I need a letter from a psychiatrist?": "526a496fbf14",
           "content/wheretostart.json#Two main paths, and lower doses": "74b4723140a1",
           "content/wheretostart.json#Where does the path differ by medicine?": "96b82ba504ed",
-          "content/wheretostart.json#1. Find a GP or another prescriber": "cceb300a25c4",
+          "content/wheretostart.json#1. Find a GP or another prescriber": "01e891c9fddf",
           "content/wheretostart.json#If a GP says no, or is not sure": "53657dbf98cb",
-          "content/wheretostart.json#Telehealth and living outside Adelaide": "49b6200fb2b1",
+          "content/wheretostart.json#Telehealth and living outside Adelaide": "fc03b58e049a",
           "content/wheretostart.json#2. Book a long appointment": "249c3d115f91",
           "content/wheretostart.json#What to bring to your first appointment": "66f714234e57",
           "content/wheretostart.json#Questions you can ask your GP": "696d76eb4f5c",
@@ -543,7 +543,7 @@
           "content/wheretostart.json#If you already take hormones": "e8c04a2636c8",
           "content/wheretostart.json#What changes to expect, and when": "58bfece00a93",
           "content/wheretostart.json#If you are under 18": "4a9089134d54",
-          "content/wheretostart.json#What else is useful to know?": "ae0b5d22a8b5",
+          "content/wheretostart.json#What else is useful to know?": "926875381b92",
           "content/wheretostart.json#Support while you start": "ac060a0d604e"
         }
       }
@@ -652,11 +652,11 @@
         "content/pharmacy.json#What to tell the pharmacist, and what to avoid"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-22",
         "fp": {
           "content/pharmacy.json#If you live outside Adelaide": "ff84e9000fe4",
           "content/pharmacy.json#Getting your name right on the label": "fbdefa6ae63f",
-          "content/pharmacy.json#What to tell the pharmacist, and what to avoid": "2238a0b41d7b"
+          "content/pharmacy.json#What to tell the pharmacist, and what to avoid": "2d5e924afbfb"
         }
       }
     },
@@ -773,7 +773,7 @@
             {
               "icon": "card",
               "lines": [
-                "In 2026, most people pay up to **${{PBS:general_copay}}** for a PBS medicine.",
+                "In {{PBS:year}}, most people pay up to **${{PBS:general_copay}}** for a PBS medicine.",
                 "If you have a concession card, you pay up to **${{PBS:conc_copay}}**.",
                 "These amounts are from the PBS website, not from GAMSA: www.pbs.gov.au.",
                 "We checked them on {{PBS:checkedAtLong}}.",
@@ -849,12 +849,12 @@
         "content/costs.json#If cost is a barrier"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-22",
         "fp": {
           "content/costs.json#What the PBS is": "7653c096838b",
-          "content/costs.json#What you pay at the counter": "369e69633241",
-          "content/costs.json#The PBS Safety Net": "0093a943e456",
-          "content/costs.json#Closing the Gap: lower costs for Aboriginal and Torres Strait Islander people": "9bd754cf7eef",
+          "content/costs.json#What you pay at the counter": "9d2ee0b31f18",
+          "content/costs.json#The PBS Safety Net": "5ecd6b9df1ad",
+          "content/costs.json#Closing the Gap: lower costs for Aboriginal and Torres Strait Islander people": "82ca3a183342",
           "content/costs.json#Brand premiums: being aware of them": "6b5555020feb",
           "content/costs.json#If cost is a barrier": "151a65669142"
         }
@@ -939,9 +939,9 @@
         "content/administration.json#Applying gel, and keeping it off other people"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-21",
         "fp": {
-          "content/administration.json#Putting on and changing a patch": "4d8fe043ddf3",
+          "content/administration.json#Putting on and changing a patch": "4156303bcbce",
           "content/administration.json#Applying gel, and keeping it off other people": "3ae1604ea2cc"
         }
       }
@@ -1068,6 +1068,16 @@
               ]
             },
             {
+              "icon": "doc",
+              "lines": [
+                "Your nurse or doctor tells you which needles and syringe to use.",
+                "Ask them to write the sizes down.",
+                "Use a new needle and syringe every time.",
+                "Primoteston comes ready in its own syringe.",
+                "Sustanon comes in a small glass bottle that you snap open."
+              ]
+            },
+            {
               "icon": "warn",
               "lines": [
                 "Just after an injection, a few people have a rare reaction.",
@@ -1076,7 +1086,9 @@
                 "Put used needles in a sharps bin, not in the rubbish.",
                 "Your pharmacy can tell you where to get a sharps bin.",
                 "If your used needle pricks someone else, they should let it bleed and wash it with soap and water.",
-                "Then they should see a doctor straight away."
+                "Then they should see a doctor straight away.",
+                "Medicine to stop HIV must start within 3 days. Sooner is better.",
+                "In South Australia, ring the PEP Hotline on **1800 022 226**, day or night."
               ]
             }
           ],
@@ -1094,14 +1106,14 @@
         "content/medicines.json#testosterone-undecanoate"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-22",
         "fp": {
           "content/administration.json#Your long-acting injection: finding the right spot": "3b1be5fa5b2b",
           "content/administration.json#What happens at the injection appointment": "ba8842db84e6",
-          "content/administration.json#Learning to inject testosterone yourself": "d8c546ea526b",
-          "content/administration.json#Disposing of needles and leftover medicine": "fae7666b4ae1",
-          "content/medicines.json#gnrh-analogues": "cbd122084d9b",
-          "content/medicines.json#testosterone-undecanoate": "38482508d6c2"
+          "content/administration.json#Learning to inject testosterone yourself": "3d657b7e1f6e",
+          "content/administration.json#Disposing of needles and leftover medicine": "d03e796bda80",
+          "content/medicines.json#gnrh-analogues": "8199c2df83f3",
+          "content/medicines.json#testosterone-undecanoate": "0d38d9514d8e"
         }
       }
     },
@@ -1282,11 +1294,11 @@
         "content/administration.json#Dose and symptom logs to print"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-22",
         "fp": {
           "content/dosing.json#Start here: the dose is yours, and only your prescriber sets it": "716b953dbe57",
-          "content/monitoring.json#Blood tests and reviews": "3380b09c9063",
-          "content/monitoring.json#Getting the timing of the blood test right": "0c9699c1eb9d",
+          "content/monitoring.json#Blood tests and reviews": "606b0dd74844",
+          "content/monitoring.json#Getting the timing of the blood test right": "933042fc1367",
           "content/monitoring.json#Reading your results": "cf35f7bb3a18",
           "content/administration.json#Dose and symptom logs to print": "342f20ce3253"
         }
@@ -1388,7 +1400,7 @@
               "icon": "people",
               "lines": [
                 "Aboriginal and Torres Strait Islander people can see a doctor at **Nunkuwarrin Yunti** in Adelaide.",
-                "It is an Aboriginal community controlled health service.",
+                "It is an Aboriginal Community Controlled Health Service.",
                 "The Aboriginal Health Council of South Australia has a list of other services."
               ]
             },
@@ -1533,7 +1545,9 @@
               "icon": "warn",
               "lines": [
                 "Use a new needle and syringe every time.",
-                "Never share needles or syringes."
+                "Never share needles or syringes.",
+                "If you shared a needle, get help fast. Medicine to stop HIV must start within 3 days.",
+                "In South Australia, ring the PEP Hotline on **1800 022 226**, day or night."
               ]
             },
             {
@@ -1629,9 +1643,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-22",
         "fp": {
-          "content/diyhormones.json": "05ee469608a3"
+          "content/diyhormones.json": "295d3cca282d"
         }
       }
     },
@@ -1751,13 +1765,13 @@
         }
       ],
       "synced": {
-        "date": "2026-12-11",
+        "date": "2026-12-21",
         "fp": {
           "content/terminology.json#Where should I start?": "243aa0cbea44",
           "content/terminology.json#Are sex, gender and sexual orientation the same thing?": "02aad74cf9bc",
           "content/terminology.json#Words about gender": "1213cd6bf8d8",
           "content/terminology.json#Pronouns, names and titles": "016b6314d465",
-          "content/terminology.json#Do all cultures use the same words?": "06ce374e6e29",
+          "content/terminology.json#Do all cultures use the same words?": "fa2edb85e8aa",
           "content/terminology.json#How have the words changed?": "719b22d67f32"
         }
       }
@@ -2106,10 +2120,10 @@
         "content/monitoring.json#Blood tests and reviews"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-22",
         "fp": {
           "content/allies.json#What actually goes wrong": "778ff06ec6b2",
-          "content/monitoring.json#Blood tests and reviews": "3380b09c9063"
+          "content/monitoring.json#Blood tests and reviews": "606b0dd74844"
         }
       }
     },
@@ -2293,7 +2307,7 @@
             {
               "icon": "people",
               "lines": [
-                "Aboriginal and Torres Strait Islander families can go to an Aboriginal community controlled health service.",
+                "Aboriginal and Torres Strait Islander families can go to an Aboriginal Community Controlled Health Service.",
                 "In Adelaide, one is **Nunkuwarrin Yunti**."
               ]
             },
@@ -2311,9 +2325,9 @@
         "content/parents.json"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-22",
         "fp": {
-          "content/parents.json": "22472cabc129"
+          "content/parents.json": "0f36918c6708"
         }
       }
     }

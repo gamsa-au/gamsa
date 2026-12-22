@@ -4,6 +4,14 @@ name: Live check after release
 # then checks the live gamsa.au: all pages, 404s, security headers, script hashes, no cookies,
 # no outside services, downloads, redirects and the reports API.
 # Opens a "live" issue (GitHub emails Ted) if anything fails; closes it when a later run passes.
+# Dec 2026: refresh.yml also starts it after each data update (started_by: refresh), since a robot's push can't.
+# Dec 2026 (automatic undo, Ted's choice 21 Dec 2026): every run marks the commit it checked with a "Live check"
+# status (passed or failed). When a release leaves visitors with broken pages
+# (a BROKEN line from tools/live_check.py: pages that don't answer or don't draw, while the site itself answers),
+# it looks again 2 minutes later. Still broken: it puts every file except .github/ back as it was at the last
+# commit marked as passed (one new "Undo release" commit on main; nothing is deleted from the history),
+# Cloudflare publishes that in about 5 minutes, and a new run (started_by: undo) checks the result. The live
+# issue says what happened. It never undoes twice in a row, on a re-check, or on a run started by hand.
 on:
   push:
     branches: [main]
@@ -11,14 +19,22 @@ on:
   workflow_dispatch:
     inputs:
       started_by:
-        description: "Leave as it is (recheck.yml sets this to recheck while a live issue is open)"
+        description: "Leave as it is (recheck.yml sets this to recheck while a live issue is open; refresh.yml to refresh; an undo to undo)"
         type: string
         default: hand
+
+run-name: "${{ inputs.started_by == 'refresh' && 'Live check after data update' || inputs.started_by == 'undo' && 'Live check after an undo' || '' }}"
 
 permissions:
   issues: write
   checks: read
-  contents: read
+  contents: write   # the undo commit
+  statuses: write   # the "Live check" mark on each commit checked
+  actions: write    # start the check of the undo
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
 
 jobs:
   live:
@@ -36,7 +52,50 @@ jobs:
         run: |
           python tools/live_check.py | tee /tmp/live.log
           grep -q "^FAIL" /tmp/live.log && echo "failed=true" >> "$GITHUB_OUTPUT" || true
-      - name: Open or close the live issue
+          grep -q "^BROKEN" /tmp/live.log && echo "broken=true" >> "$GITHUB_OUTPUT" || true
+      - name: Broken pages? Look again in 2 minutes
+        id: again
+        # only after a release (a push, or a data update); never on a re-check, a hand run or the check of an undo
+        if: steps.c.outputs.broken == 'true' && (github.event_name == 'push' || inputs.started_by == 'refresh')
+        run: |
+          sleep 120
+          LIVE_NOWAIT=1 python tools/live_check.py | tee /tmp/live2.log || true
+          if grep -q "^BROKEN" /tmp/live2.log; then echo "broken=true" >> "$GITHUB_OUTPUT"; cp /tmp/live2.log /tmp/live.log; fi
+      - name: Still broken - put the site back as it was at the last good release
+        id: undo
+        if: steps.again.outputs.broken == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          note() { echo "$1" | tee -a /tmp/undo.txt; }
+          trap 'note "No undo: a step of the undo failed (see the run log). Needs a person."' ERR
+          git fetch -q origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            note "No undo: main has moved on since this release, so the newer release's own check decides."; exit 0; fi
+          good=""
+          for sha in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&per_page=40" --jq '.[1:][].sha'); do
+            st=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/statuses?per_page=100" --jq '[.[] | select(.context == "Live check")][0].state // ""')
+            [ "$st" = success ] && { good="$sha"; break; }
+          done
+          if [ -z "$good" ]; then note "No undo: none of the last 40 commits is marked as passing this check. Needs a person."; exit 0; fi
+          git fetch -q --depth=1 origin "$good"
+          if git log -1 --format=%s "$GITHUB_SHA" | grep -q "^Undo release"; then
+            note "No undo: the broken release is itself an undo. Needs a person."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git restore --source="$good" --staged --worktree -- . ':(exclude).github'
+          if git diff --cached --quiet; then note "No undo: the files are already as they were at ${good:0:7}, so the change is not the cause. Needs a person."; exit 0; fi
+          git commit -q -m "Undo release: put gamsa.au back as it was at ${good:0:7}" \
+            -m "The live check found broken pages after ${GITHUB_SHA:0:7} and again 2 minutes later, so live.yml put every file except .github/ back as it was at ${good:0:7}, the last release that passed. Nothing is lost: the undone change is still in the history."
+          git push -q origin HEAD:main || { note "No undo: the push to main was refused (main moved on?). Needs a person."; exit 0; }
+          echo "done=true" >> "$GITHUB_OUTPUT"
+          note "Undone: gamsa.au is being put back as it was at ${good:0:7} (new commit $(git rev-parse --short HEAD) on main). Cloudflare publishes it in about 5 minutes; a new live check then confirms it."
+          sleep 5
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/live.yml/dispatches" -f ref=main -f "inputs[started_by]=undo" >/dev/null \
+            || note "(Could not start the check of the undo; the next re-check runs it.)"
+      - name: Mark the commit, open or close the live issue
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v9
         env:
           FAILED: ${{ steps.c.outputs.failed }}
@@ -46,12 +105,19 @@ jobs:
             // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
             // so no extra comment or email; it only closes the issue once the check passes.
             const recheck = "${{ inputs.started_by }}" === "recheck";
+            await github.rest.repos.createCommitStatus({owner: o, repo: r, sha: context.sha, context: "Live check",
+              state: process.env.FAILED === "true" ? "failure" : "success",
+              description: process.env.FAILED === "true" ? "gamsa.au had a problem after this release" : "gamsa.au passed the live check"}).catch(e => core.warning(e.message));
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "live"});
+            const fs = require("fs"), undo = fs.existsSync("/tmp/undo.txt") ? fs.readFileSync("/tmp/undo.txt", "utf8").trim() : "";
             if (process.env.FAILED === "true") {
-              const body = "The after-release live check found a problem on gamsa.au:\n\n```\n" + log + "\n```";
+              let body = "The after-release live check found a problem on gamsa.au:\n\n```\n" + log + "\n```";
+              if (undo) body = "**Automatic undo:** " + undo + "\n\n" + body +
+                "\n\nThe change that broke the pages is still in the history: ask Claude to fix it and release it again.";
+              else if ("${{ inputs.started_by }}" === "undo") body = "**The undo did not fix it.** Needs a person.\n\n" + body;
               if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, title: "Live site problem after release", labels: ["live"], body});
+              else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Live site problem after release", labels: ["live"], body});
             } else for (const i of open) {
               await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Live check passes again. Closing."});
               await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});

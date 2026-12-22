@@ -1,7 +1,7 @@
 name: Renewal reminders
 
 # Dec 2026. Once a week it checks when things GAMSA depends on run out: the gamsa.au domain, the website
-# certificates, the Cloudflare tokens saved in GitHub, and the GitHub token inside Cloudflare's on-time starter
+# certificates, the Cloudflare and GitHub tokens saved in GitHub, and the GitHub token inside Cloudflare's on-time starter
 # (tools/expiry.py has the list and where each date comes from). If anything runs out within a month (14 days for
 # the certificates, which Cloudflare renews by itself), it opens a "renewal" issue saying what to renew and how.
 # The issue closes itself at the first weekly check after everything is renewed.
@@ -48,13 +48,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install requests
+      - run: pip install -c requirements.txt requests
       - name: Check the dates
         id: c
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
           HELPER_TOKEN_EXPIRES: ${{ inputs.token_expires }}
         run: |
           python tools/expiry.py | tee /tmp/expiry.log
@@ -74,7 +75,7 @@ jobs:
               const body = require("fs").readFileSync("/tmp/expiry.md", "utf8");
               if (open.length && recheck) core.info("Still due; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["renewal"], title: "Something needs renewing soon", body});
+              else await github.rest.issues.create({owner: o, repo: r, labels: ["renewal"], title: "Needs a look: Something runs out or is due soon", body});
             } else for (const i of open) {
               // A re-check or a push has no date for the Worker's own token (only Cloudflare's weekly start passes it in),
               // so it leaves the issue open if that is what the issue is about; Monday's on-time check closes it.

@@ -22,7 +22,8 @@ on:
 
 run-name: "${{ inputs.started_by == 'cloudflare' && format('On time: {0} refresh', inputs.kind) || '' }}"
 
-permissions: {contents: write, issues: write}
+# actions: write (Dec 2026) lets this start the live check after a data update (see "Live check after a data update")
+permissions: {contents: write, issues: write, actions: write}
 
 jobs:
   gate:
@@ -43,7 +44,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install requests beautifulsoup4 rjsmin rcssmin
+      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin
 
       # continue-on-error (v19.4, 2 Nov 2026): a TGA outage (503 from 31 Oct) used to skip the inbox
       # alert, build and commit too. refresh.py writes nothing when it fails, so later steps are safe;
@@ -54,11 +55,21 @@ jobs:
         timeout-minutes: 15
         run: python scraper/refresh.py
 
+      # Dec 2026 (full review M1): in January the PBS page can be late with the new year's amounts. Until the site has them,
+      # the daily run tries again too (otherwise the next try would be on 1 February).
+      - name: Are the PBS amounts still last year's?
+        id: pbsyear
+        run: |
+          python3 -c "import json, time; print('stale=' + str(json.load(open('content/costs.json'))['pbsFigures'].get('year') != time.strftime('%Y')).lower())" | tee -a "$GITHUB_OUTPUT"
+
       - name: Costs and PBS figures (monthly)
         continue-on-error: true
         id: costs
-        if: env.KIND != 'daily'
-        run: python scraper/costs.py
+        if: env.KIND != 'daily' || steps.pbsyear.outputs.stale == 'true'
+        run: |
+          set -o pipefail
+          python scraper/costs.py | tee /tmp/costs.log
+          grep -q COSTS_CHANGED /tmp/costs.log && echo "changed=true" >> "$GITHUB_OUTPUT" || true
 
       - name: Brand premiums, listings and substitution (monthly)
         if: env.KIND != 'daily'
@@ -141,7 +152,8 @@ jobs:
             echo "ran=true" >> "$GITHUB_OUTPUT"
             python scraper/watch.py | tee /tmp/watch.log
           fi
-          grep -q WATCH_NEW /tmp/watch.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
+          grep -qx WATCH_NEW /tmp/watch.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
+          grep -qx WATCH_ACK /tmp/watch.log && echo "ack=true" >> "$GITHUB_OUTPUT" || true
           grep -q WATCH_UNREAD /tmp/watch.log && echo "unread=true" >> "$GITHUB_OUTPUT" || true
           grep -q WATCH_ALLREAD /tmp/watch.log && echo "ran=true" >> "$GITHUB_OUTPUT" || true
           # 14 Dec 2026: a source unreadable for 21 days asks a person to check it by hand (a "watchhand" issue, reminded monthly)
@@ -160,6 +172,19 @@ jobs:
             for try in 1 2 3; do if git pull --rebase --autostash -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # Dec 2026 (outside review): a data-only commit never started the live check, because a push made with
+      # this workflow's own token does not start other workflows. Starting it by hand (workflow_dispatch) does.
+      # live.yml waits for Cloudflare to publish this commit, checks every page, and opens a "live" issue if not.
+      - name: Live check after a data update
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({owner: context.repo.owner, repo: context.repo.repo,
+              workflow_id: "live.yml", ref: "main", inputs: {started_by: "refresh"}});
+            core.info("Started the live check for this data update.");
 
       - name: Tell search engines what changed (IndexNow)
         if: steps.commit.outputs.changed == 'true' || env.KIND == 'all'
@@ -180,7 +205,7 @@ jobs:
             let why = "";
             try { why = require("fs").readFileSync("/tmp/refresh-why.txt", "utf8").trim(); } catch (e) { /* no note */ }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "Data refresh failed - site figures are going stale", labels: ["scraper"],
+              title: "Needs a look: Data refresh failed - site figures are going stale", labels: ["scraper"],
               body: "A scheduled refresh failed, so the site is serving its last good data. " +
                 (why ? "Medicine supply: " + why : "Usual causes: the TGA or PBS site is down, or changed its page layout.") +
                 " The site degrades rather than breaking - nothing is overwritten with bad data. This issue closes itself after the next good refresh."});
@@ -206,8 +231,27 @@ jobs:
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
             if (open.length) { core.info("pbs issue already open — not opening another"); return; }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
+              title: "Needs a look: PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
               body: "The monthly PBS check found changes. The figures on the site have updated automatically; read the costs page prose and the affected medicine pages in case the wording needs a human touch.\n\n```\n" + log + "\n```"});
+
+      # Dec 2026: the web pages take these amounts from content/costs.json ({{PBS:...}}), and since the full review (M1) no
+      # printable shows the Safety Net amounts, so the January change needs nobody. Only the co-payment itself is typed in
+      # one printable. It is frozen until the end of the decade; if it ever changes, a person is asked to redo that file.
+      - name: Note when the PBS co-payment changed
+        if: steps.costs.outputs.changed == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const log = require("fs").readFileSync("/tmp/costs.log", "utf8").split("\n").filter(l => l.startsWith("Updated:")).join("\n");
+            if (!/_copay:/.test(log)) { core.info("Only the Safety Net amounts changed: nothing to do by hand. " + log); return; }
+            const body = "The PBS co-payment changed this month. **The website has already updated itself** " +
+              "(gamsa.au/costs and every page that shows it).\n\n" + "```\n" + log + "\n```\n\n" +
+              "**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the co-payment typed in " +
+              "(\"A PBS script costs up to ...\"). See job 16 in the handover guide. Then close this issue.";
+            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
+            if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
+              title: "Needs a look: New PBS co-payment: update the pharmacy visit checklist", labels: ["pbs"], body});
 
       - name: Report broken outside links
         if: steps.links.outputs.broken == 'true'
@@ -217,7 +261,7 @@ jobs:
             const body = require("fs").readFileSync("/tmp/links.md", "utf8");
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "links"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Some outside links on gamsa.au are broken", labels: ["links"], body});
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Some outside links on gamsa.au are broken", labels: ["links"], body});
 
       - name: Close the links issue once links are fixed
         if: (steps.links.outcome == 'success' && steps.links.outputs.broken != 'true') || steps.relinks.outputs.clear == 'true'
@@ -238,17 +282,29 @@ jobs:
             const body = require("fs").readFileSync("/tmp/pi.md", "utf8");
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pi"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Product information revised - re-check medicine pages", labels: ["pi"], body});
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Product information revised - re-check medicine pages", labels: ["pi"], body});
 
-      - name: Report clinical and policy updates
+      # 19 Dec 2026 (Ted: "I can't tell when there are relevant clinical updates, make this more obvious"): each run that
+      # finds something clinical opens ONE NEW issue whose title starts "CLINICAL UPDATE:" and names the source and the
+      # GAMSA pages it may affect (watch.py writes the title and text). Routine finds do not open an issue. The alert
+      # emails it read are marked as reported only after the issue exists, so a failure here loses nothing.
+      - name: Report clinical updates
+        id: report
         if: steps.watch.outputs.new == 'true'
         uses: actions/github-script@v9
         with:
           script: |
-            const body = require("fs").readFileSync("/tmp/watch.md", "utf8");
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "watch"});
-            if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Clinical and policy updates to read", labels: ["watch"], body});
+            const fs = require("fs");
+            const body = fs.readFileSync("/tmp/watch.md", "utf8");
+            const title = "Needs a look: " + (fs.readFileSync("/tmp/watch-title.txt", "utf8").trim() || "CLINICAL UPDATE: new items to read");
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, labels: ["watch"], body});
+
+      - name: Mark the alert emails as reported
+        if: steps.watch.outputs.ack == 'true' && (steps.watch.outputs.new != 'true' || steps.report.outcome == 'success')
+        continue-on-error: true
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: python scraper/watch.py --ack
 
       - name: Report sites the update check could not read
         if: steps.watch.outputs.unread == 'true'
@@ -258,7 +314,7 @@ jobs:
             const body = require("fs").readFileSync("/tmp/watch-unread.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchfail"});
             if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-            else await github.rest.issues.create({owner: o, repo: r, labels: ["watchfail"], title: "Weekly update check could not read some sites", body});
+            else await github.rest.issues.create({owner: o, repo: r, labels: ["watchfail"], title: "Needs a look: Weekly update check could not read some sites", body});
 
       - name: Close the could-not-read issue once every site is read again
         if: steps.watch.outputs.ran == 'true' && steps.watch.outcome == 'success' && steps.watch.outputs.unread != 'true'
@@ -283,7 +339,7 @@ jobs:
           script: |
             const body = require("fs").readFileSync("/tmp/watch-hand.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchhand"});
-            if (!open.length) { await github.rest.issues.create({owner: o, repo: r, labels: ["watchhand"], title: "Check these clinical-update sources by hand", body}); return; }
+            if (!open.length) { await github.rest.issues.create({owner: o, repo: r, labels: ["watchhand"], title: "Needs a look: Check these clinical-update sources by hand", body}); return; }
             const quietDays = (Date.now() - new Date(open[0].updated_at).getTime()) / 864e5;
             if (quietDays >= 28) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body: "Monthly reminder.\n\n" + body});
 
@@ -310,7 +366,7 @@ jobs:
             if (open.length) {
               await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body: "**" + title + "**\n\n" + body});
             } else {
-              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ["inbox"]});
+              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: " + title, body, labels: ["inbox"]});
             }
 
       # Dec 2026: the inbox issue closes itself once nothing in /admin is waiting for Ted (no pharmacist to check,

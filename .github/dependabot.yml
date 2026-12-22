@@ -1,12 +1,42 @@
-# A-05 (24 Oct 2026): Dependabot checks the GitHub Actions used in .github/workflows once a week
+# A-05 (24 Oct 2026): Dependabot checks the GitHub Actions used in .github/workflows
 # (actions/checkout, actions/setup-python, actions/github-script and so on) and opens a pull request
-# when a newer version is out. Nothing changes on the site until Ted merges a pull request.
+# when a newer version is out. Nothing changes on the site until someone merges a pull request.
+# 21 Dec 2026 (fewer clicks): checked once a month, and every update found comes in ONE pull request,
+# so there is at most one robot-update merge a month (handover guide job 14).
+# 21 Dec 2026: the robots' Python helpers (requirements.txt) and the helper Worker's packages
+# (workers/helper/package-lock.json, which also gives the backup its wrangler) are held at known-good versions;
+# Dependabot suggests updates for them monthly too, one grouped pull request each. Security fixes come sooner.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      robot-updates:
+        patterns: ["*"]
     commit-message:
       prefix: "Actions"
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      python-helpers:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Python helpers"
+
+  - package-ecosystem: "npm"
+    directory: "/workers/helper"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      helper-packages:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Helper packages"

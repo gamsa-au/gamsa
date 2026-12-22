@@ -17,8 +17,10 @@ B-08 (v19.4): with TIDY=run (the monthly run on the 1st) it also calls the 12-mo
 "tidy"): a dry-run count first, then the clean-up; TIDY=dry (manual runs) only counts. Counts only in the log.
 
 Dec 2026: also reports new emails to enquiries@gamsa.au (filed in the admin inbox by the gamsa-helper Worker), and
-prints INBOX_CLEAR when nothing is waiting any more (no pharmacist to approve, nothing held, no feedback or email
-still open), so the workflow closes the inbox issue by itself.
+prints INBOX_CLEAR when nothing is waiting any more (no pharmacist to approve, nothing held, no feedback still
+open), so the workflow closes the inbox issue by itself. Emails are reported once but never hold the issue open
+(21 Dec 2026): they already reach the GAMSA Gmail and are answered there, so marking them done here as well was a
+second job for nothing.
 """
 import hashlib, hmac, json, os, pathlib, re, sys
 import requests
@@ -74,6 +76,10 @@ def body(new_fb, new_pd, new_si=(), new_hd=()):
     Never a message, email, name, AHPRA number, pharmacy, suburb or note (see the module docstring)."""
     out = ["Counts only: the details stay in the site's database. Each link opens the admin page; sign in with your "
            "email address (or paste the admin key if the page asks for it), then follow the steps on screen.\n"]
+    safe = [f for f in new_fb if f.get("topic") == "safety"]   # Dec 2026 audit: the form's "safety concern" choice
+    if safe:
+        out.append(f"- **Safety concern about medicine information: {len(safe)}** (ids {ids(safe)}). Read these first: "
+                   f"{link(feedback=ids(safe).replace(', ', ','))}")
     if new_fb:
         out.append(f"- **New feedback: {len(new_fb)}** (ids {ids(new_fb)}). Read or delete: {link(feedback=ids(new_fb).replace(', ', ','))}")
     if new_pd:
@@ -170,10 +176,12 @@ def inbox(token, auth):
     text = body(new_fb, new_pd, new_si, new_hd)
     if new_ml:
         text += (f"- **New emails to enquiries@gamsa.au: {len(new_ml)}** (ids {ids(new_ml)}). They are in your email inbox too. "
-                 f"Read, then mark done or delete: {link(show='mail')}\n")
+                 f"Answer them in Gmail; nothing to mark here (they are also listed at {link(show='mail')}).\n")
     pathlib.Path("/tmp/inbox.md").write_text(text)
     spam = len(new_si) >= 10 or len(new_pd) >= 5 or len(new_fb) >= 15   # far above normal daily volume: possible spam or a bot
-    pathlib.Path("/tmp/inbox-title.txt").write_text(("UNUSUAL VOLUME — check for spam: " if spam else "") +
+    safety = any(f.get("topic") == "safety" for f in new_fb)
+    pathlib.Path("/tmp/inbox-title.txt").write_text(("SAFETY CONCERN — read first: " if safety else "") +
+        ("UNUSUAL VOLUME — check for spam: " if spam else "") +
         " / ".join(x for x in [f"New feedback ({len(new_fb)})" if new_fb else "", f"pending pharmacist ({len(new_pd)})" if new_pd else "",
                             f"held pharmacist reports ({len(new_hd)})" if new_hd else "",
                             f"New sightings ({len(new_si)})" if new_si else "", f"New emails ({len(new_ml)})" if new_ml else ""] if x))
@@ -198,13 +206,13 @@ def new_mail(auth):
 
 
 WAITING = (("pending", "pharmacist registrations to check"), ("held", "pharmacist reports held"),
-           ("sightingsHeld", "sightings waiting to be published"), ("feedbackOpen", "feedback messages not marked done"),
-           ("mailNew", "emails not marked done"))
+           ("sightingsHeld", "sightings waiting to be published"), ("feedbackOpen", "feedback messages not marked done"))
+# Emails (mailNew) are left out on purpose: they are handled in Gmail, so they never keep the inbox issue open.
 
 
 def clear(auth):
     """Print INBOX_CLEAR when nothing in the admin inbox is waiting for Ted, so the open inbox issue can close itself.
-    Numbers only. A site without the Dec 2026 counts (feedbackOpen, mailNew) never reports clear."""
+    Numbers only. A site without the Dec 2026 count feedbackOpen never reports clear."""
     try:
         r = requests.get(f"{SITE}/api/admin", params={"list": "summary"}, headers=auth, timeout=30)
         r.raise_for_status()

@@ -3,41 +3,10 @@
   "intro": "What GAMSA offers prescribers, nurses and pharmacists who care for trans and gender diverse people: the injection training package, the pharmacist stock register, and the Australian prescribing and PBS references the patient pages are built on.",
   "sections": [
     {
-      "h": "Testosterone undecanoate injection: training package",
-      "body": [
-        "A free package for clinics giving the long-acting testosterone injection by the ventrogluteal route: a standard operating procedure and training guide, a one-page treatment-room card, a competency checklist, an adverse event form, a clinic audit tool and a one-page after-injection handout for patients. It was checked against the Australian Product Information for Reandron 1000 and Testosterone ADVZ 1000, a UK manufacturer's administration guidance for the same formulation, SA Health's ventrogluteal brochure, the SESLHD intramuscular injection guideline and the ASCIA anaphylaxis guideline. On 20 November 2026 its needle size, hand hygiene and Z-track steps were also checked against Canberra Health Services' intramuscular medication procedure [13]. All six documents are version 2.12 (11 December 2026). The anaphylaxis steps were re-checked against ASCIA's 2026 guideline in version 2.10. The standard operating procedure and the competency checklist include three patient identifiers, hand hygiene at the 5 Moments, what to do after a needlestick or blood splash, a respectful appointment (name and pronouns, chaperone, least exposure, interpreter), yearly reassessment and a short quiz with answers. Each has a document ID and a next review date (24 October 2027). The package asks for observation for at least 30 minutes after each injection, and recommends, but does not require, a pregnancy test before each injection for anyone who could become pregnant, because testosterone must not be used in pregnancy [1]. Offer it, explain why, and accept a no. Download it from the [testosterone undecanoate page](#/med/testosterone-undecanoate#sec-med-9). To report an error in the training documents, the [feedback page](#/feedback) is preferred; you can also email enquiries@gamsa.au.",
-        "Clinics that would like editable versions of these documents, to adapt to their own procedures, can email enquiries@gamsa.au."
-      ],
-      "nav": "Training package"
-    },
-    {
-      "h": "Pharmacist stock register",
-      "body": [
-        "Registered pharmacists can post what is on their shelves. Each registration number is checked once against the AHPRA register; after that, reports publish immediately and show on the supply page and on each medicine page for 14 days. [Post a report](#/pharmacy-reports)."
-      ],
-      "nav": "Stock register"
-    },
-    {
-      "h": "At the pharmacy counter",
-      "body": [
-        "Points that come up most with gender-affirming scripts, with the page on this site that patients are reading:"
-      ],
-      "list": [
-        "Brand substitution and Serious Scarcity Substitution Instruments (SSSIs): check the [supply page](#/supply) for the current TGA position on each affected product before telling a patient nothing is available.",
-        "PBS Authority wording for testosterone does not describe gender-affirming use; the prescriber's indication wording is explained in the [costs guide](#/costs/authority#sec-costs-authority-1).",
-        "60-day prescriptions apply to several of these medicines and halve the counter cost; see the [costs guide](#/costs/paying-less#sec-costs-paying-less-2).",
-        "Closing the Gap: eligible Aboriginal and Torres Strait Islander patients are registered once, by any PBS prescriber or Aboriginal Health Practitioner [17]. Annotating 'CTG' on the script is not a legal requirement, but it helps the pharmacist [18]. It applies at community pharmacies, and at private or public hospitals [17]; see the [costs guide](#/costs/paying-less#sec-costs-paying-less-1).",
-        "Name and gender on the label: dispense under the name the patient uses where your software allows, and say so; the [pharmacy guide](#/pharmacy) tells patients what to ask for.",
-        "Name or gender on the Medicare record different from the name the person uses: the PBS claim is matched to the Medicare record, and a claim is warned or rejected when the Medicare number cannot be matched with the patient's first name and surname (reason codes 103, 104 and 105) [14]. AusPATH asks services to record a name that differs from the legal or Medicare name accurately in their software, and to explain clearly why the legal name is used for billing and Medicare, including any software limits [1]. The person can update their Medicare name, or their gender without supporting documents, through Services Australia; updating gender does not affect eligibility for PBS medicines [15].",
-        "Easy Read guides on [this site](#/easy) can be printed for patients with low literacy or English as a second language; TIS National on 131 450 for interpreters."
-      ],
-      "nav": "At the counter"
-    },
-    {
       "h": "Monitoring schedule at a glance",
       "nav": "Monitoring schedule",
       "body": [
-        "A one-table summary of the monitoring in the AusPATH standards of care (2026) and the Australian position statement (2019) [1, 2]. It is a prompt, not a protocol: the current standards and the Product Information set the detail, and individual risk changes the intervals.",
+        "A one-table summary of the monitoring in the AusPATH standards of care (2025) and the Australian position statement (2019) [1, 2]. It is a prompt, not a protocol: the current standards and the Product Information set the detail, and individual risk changes the intervals.",
         "For the tests for each medicine and form in detail (sample timing, aims with units, when to act, and a “For clinicians” line with the source page numbers under each table, plus a one-page blood test guide to give patients), see [Blood tests and monitoring](#/monitoring). Australian labs report oestradiol in pmol/L and testosterone in nmol/L; overseas guidelines use pg/mL (× 3.671 = pmol/L) and ng/dL (× 0.0347 = nmol/L)."
       ],
       "table": {
@@ -68,7 +37,103 @@
           ]
         ]
       },
-      "note": "Blood test timing in patient terms is in the [Blood tests and monitoring](#/monitoring/timing#sec-monitoring-timing-0) page. Sources: AusPATH 2026 baseline and review sections and Tables 5 and 7 [1]; position statement sections on baseline investigations, monitoring and polycythaemia [2]."
+      "note": "Blood test timing in patient terms is in the [Blood tests and monitoring](#/monitoring/timing#sec-monitoring-timing-0) page. Sources: AusPATH 2025 baseline and review sections and Tables 5 and 7 [1]; position statement sections on baseline investigations, monitoring and polycythaemia [2]."
+    },
+    {
+      "h": "Interactions at a glance",
+      "nav": "Interactions",
+      "body": [
+        "The common interactions for the medicines on this site, from the Australian product information unless another source is cited. It is not a full list: check the current product information before you prescribe. Lamotrigine, ciclosporin, bicalutamide and other warnings are in the next section."
+      ],
+      "table": {
+        "head": [
+          "Medicine",
+          "Interacts with",
+          "What happens, and what to do"
+        ],
+        "rows": [
+          [
+            "Testosterone",
+            "Warfarin and similar anticoagulants",
+            "Stronger anticoagulant effect: monitor closely, and the dose may need to change [19]."
+          ],
+          [
+            "Testosterone",
+            "Insulin and other diabetes medicines",
+            "Less may be needed: monitor glucose [19]."
+          ],
+          [
+            "Testosterone",
+            "SGLT-2 inhibitors",
+            "More erythrocytosis: monitor haematocrit and haemoglobin [3]."
+          ],
+          [
+            "Testosterone",
+            "Corticosteroids, ACTH",
+            "More fluid retention: take care with heart or liver disease [19]."
+          ],
+          [
+            "Estradiol",
+            "Phenytoin, carbamazepine, phenobarbital, rifampicin, rifabutin, nevirapine, efavirenz, St John's wort",
+            "Can lower estradiol. Patches may be affected less than tablets [20]."
+          ],
+          [
+            "Spironolactone",
+            "ACE inhibitors, ARBs, NSAIDs, potassium supplements",
+            "Hyperkalaemia: check potassium and kidney function [21]."
+          ],
+          [
+            "Spironolactone",
+            "Trimethoprim, co-trimoxazole",
+            "Hyperkalaemia. Choose another antibiotic where possible; if not, monitor potassium. In people over 66 taking spironolactone, trimethoprim was linked to more sudden deaths than amoxicillin (adjusted odds ratio 2.46) [22]."
+          ],
+          [
+            "Spironolactone",
+            "Eplerenone",
+            "Contraindicated [21]."
+          ],
+          [
+            "Spironolactone",
+            "Digoxin, lithium",
+            "Digoxin lasts longer and less lithium is cleared: monitor levels [21]."
+          ],
+          [
+            "Cyproterone",
+            "Ketoconazole, itraconazole, clotrimazole, ritonavir",
+            "Can raise cyproterone [23]."
+          ],
+          [
+            "Cyproterone",
+            "Rifampicin, phenytoin, St John's wort",
+            "Can lower cyproterone [23]."
+          ],
+          [
+            "Norethisterone",
+            "Phenytoin, carbamazepine, primidone, barbiturates, rifampicin, St John's wort",
+            "Can make it less effective, for about 4 weeks after the other medicine stops [24]."
+          ],
+          [
+            "Norethisterone",
+            "Ombitasvir, paritaprevir, dasabuvir",
+            "Contraindicated: rises in ALT [24]."
+          ],
+          [
+            "Sildenafil, tadalafil",
+            "Nitrates, amyl nitrite (\"poppers\")",
+            "Never together: severe fall in blood pressure [25, 26]."
+          ],
+          [
+            "Isotretinoin",
+            "Tetracyclines, such as doxycycline",
+            "Contraindicated: benign intracranial hypertension [27]."
+          ],
+          [
+            "Isotretinoin",
+            "Vitamin A supplements; low-dose progestogen-only pills",
+            "Avoid vitamin A (toxicity adds up). Do not rely on the minipill for contraception [27]."
+          ]
+        ]
+      }
     },
     {
       "h": "Interactions and safety warnings",
@@ -84,17 +149,40 @@
         "**Micronised progesterone:** Prometrium may raise ciclosporin levels [8].",
         "**Estradiol:** lowers lamotrigine levels and may reduce seizure control, so review the lamotrigine dose when estradiol is started, changed or stopped [9].",
         "**Bicalutamide:** Bicalutamide is not first-line for gender-affirming care: check liver function regularly, stop it for jaundice or ALT above 2 × the upper limit of normal, and note the new interstitial lung disease precaution [11, 12]. Bicalutamide potentiates warfarin (monitor PT/INR closely and consider anticoagulant dose adjustment) and inhibits CYP3A4 (midazolam levels up to 80% higher): terfenadine, astemizole and cisapride are contraindicated, and use caution with other CYP3A4 substrates such as ciclosporin, calcium channel blockers, HIV antivirals and statins. Photosensitivity reactions are a rare adverse effect. Androgen deprivation may prolong the QT interval: weigh this with congenital long QT, heart failure, frequent electrolyte abnormalities or QT-prolonging medicines [11].",
-        "**Finasteride and dutasteride, mood:** depression, anxiety and suicidal ideation are reported, sometimes persisting after stopping. Consider any history of depression, anxiety or suicidal ideation before starting, monitor for mood changes and advise prompt review [16].",
+        "**Finasteride and dutasteride, mood:** depression, anxiety and suicidal ideation are reported, sometimes persisting after stopping. Before starting, consider any history of depression, anxiety or suicidal ideation, and discuss the risk with the patient. Monitor for new or worsening mood changes; the finasteride Product Information says to keep monitoring after treatment stops. Advise the patient to seek prompt medical advice if mood changes, depression, anxiety or suicidal thoughts appear, and advise their family or carers that they may need to do this for them. In an emergency they can call Triple Zero (000) or go to the nearest emergency department; Lifeline is 13 11 14. If psychiatric effects occur, reassess whether treatment should continue. With finasteride 1 mg, sexual dysfunction may contribute to mood changes: ask patients to report it, and consider stopping treatment [16]. In gender-affirming care, check who the patient is comfortable involving before speaking with family or carers.",
         "**PrEP:** On hormones and PrEP? They do not interact. Australian guidelines suggest that anyone on hormones (including people who have a vagina) should take PrEP daily rather than on-demand; keep up kidney function tests, especially with spironolactone [12]."
       ],
       "note": "Patient wording is in the doses guide for [bicalutamide](#/doses/androgen-blockers#sec-doses-androgen-blockers-0) and on the Related care page for [PrEP and hormones](#/related-care#sec-related-care-2)."
+    },
+    {
+      "h": "At the pharmacy counter",
+      "body": [
+        "Points that come up most with gender-affirming scripts, with the page on this site that patients are reading:"
+      ],
+      "list": [
+        "Brand substitution and Serious Scarcity Substitution Instruments (SSSIs): check the [supply page](#/supply) for the current TGA position on each affected product before telling a patient nothing is available.",
+        "PBS Authority wording for testosterone does not describe gender-affirming use; the prescriber's indication wording is explained in the [costs guide](#/costs/authority#sec-costs-authority-1).",
+        "60-day prescriptions apply to several of these medicines and halve the counter cost; see the [costs guide](#/costs/paying-less#sec-costs-paying-less-2).",
+        "Closing the Gap: eligible Aboriginal and Torres Strait Islander patients are registered once, by any PBS prescriber or Aboriginal and Torres Strait Islander Health Practitioner [17]. Annotating 'CTG' on the script is not a legal requirement, but it helps the pharmacist [18]. It applies at community pharmacies, and at private or public hospitals [17]; see the [costs guide](#/costs/paying-less#sec-costs-paying-less-1).",
+        "Name and gender on the label: dispense under the name the patient uses where your software allows, and say so; the [pharmacy guide](#/pharmacy) tells patients what to ask for.",
+        "Name or gender on the Medicare record different from the name the person uses: the PBS claim is matched to the Medicare record, and a claim is warned or rejected when the Medicare number cannot be matched with the patient's first name and surname (reason codes 103, 104 and 105) [14]. AusPATH asks services to record a name that differs from the legal or Medicare name accurately in their software, and to explain clearly why the legal name is used for billing and Medicare, including any software limits [1]. The person can update their Medicare name, or their gender without supporting documents, through Services Australia; updating gender does not affect eligibility for PBS medicines [15].",
+        "Easy Read guides on [this site](#/easy) can be printed for patients with low literacy or English as a second language; TIS National on 131 450 for interpreters."
+      ],
+      "nav": "At the counter"
+    },
+    {
+      "h": "Pharmacist stock register",
+      "body": [
+        "Registered pharmacists can post what is on their shelves. Each registration number is checked once against the AHPRA register; after that, reports publish immediately and show on the supply page and on each medicine page for 14 days. [Post a report](#/pharmacy-reports)."
+      ],
+      "nav": "Stock register"
     },
     {
       "h": "Authority wording card",
       "nav": "Authority wording card",
       "body": [
         "A printable one-page card on how PBS testosterone prescriptions are worded for gender-affirming care: the indication the Australian position statement tells prescribers to use, who has to be named on the application, and a line to say to the patient at the counter.",
-        "[Authority wording card, version 1.10 (12 December 2026): one page to print (PDF)](/clinicians/pbs-authority-wording-card.pdf)",
+        "[Authority wording card, version 1.11 (22 December 2026): one page to print (PDF)](/clinicians/pbs-authority-wording-card.pdf)",
         "Patients: the plain-language explanation is in the [costs guide](#/costs/authority#sec-costs-authority-1)."
       ]
     },
@@ -106,13 +194,21 @@
       ]
     },
     {
+      "h": "Testosterone undecanoate injection: training package",
+      "body": [
+        "A free package for clinics giving the long-acting testosterone injection by the ventrogluteal route: a standard operating procedure and training guide, a one-page treatment-room card, a competency checklist, an adverse event form, a clinic audit tool and a one-page after-injection handout for patients. It was checked against the Australian Product Information for Reandron 1000 and Testosterone ADVZ 1000, a UK manufacturer's administration guidance for the same formulation, SA Health's ventrogluteal brochure, the SESLHD intramuscular injection guideline and the ASCIA anaphylaxis guideline. On 20 November 2026 its needle size, hand hygiene and Z-track steps were also checked against Canberra Health Services' intramuscular medication procedure [13]. All six documents are version 2.12 (11 December 2026). The anaphylaxis steps were re-checked against ASCIA's 2026 guideline in version 2.10. The standard operating procedure and the competency checklist include three patient identifiers, hand hygiene at the 5 Moments, what to do after a needlestick or blood splash, a respectful appointment (name and pronouns, chaperone, least exposure, interpreter), yearly reassessment and a short quiz with answers. Each has a document ID and a next review date (24 October 2027). The package asks for observation for at least 30 minutes after each injection, and recommends, but does not require, a pregnancy test before each injection for anyone who could become pregnant, because testosterone must not be used in pregnancy [1]. Offer it, explain why, and accept a no. Download it from the [testosterone undecanoate page](#/med/testosterone-undecanoate#sec-med-9). To report an error in the training documents, the [feedback page](#/feedback) is preferred; you can also email enquiries@gamsa.au.",
+        "Clinics that would like editable versions of these documents, to adapt to their own procedures, can email enquiries@gamsa.au."
+      ],
+      "nav": "Training package"
+    },
+    {
       "h": "Prescribing references",
       "body": [
         "The patient pages cite their sources on every page. These are the ones clinicians ask for most, grouped by role. Most apply to every role."
       ],
       "list": [
-        "[AusPATH Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy (2026)](https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf)",
-        "[AusPATH and ACON: Providing GAHT in General Practice](https://auspath.org.au/wp-content/uploads/2026/08/ACON_GAHT_GP_Infographic_v4.pdf), a one-page guide to Australian resources for GPs prescribing hormones to adults under the informed consent model (version 4, current as of September 2026). It notes that testosterone a GP starts is only PBS-eligible when the 'Principles of testosterone-based GAHT' in the AusPATH 2026 standards are met.",
+        "[AusPATH Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy (2025)](https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf)",
+        "[AusPATH and ACON: Providing GAHT in General Practice](https://auspath.org.au/wp-content/uploads/2026/08/ACON_GAHT_GP_Infographic_v4.pdf), a one-page guide to Australian resources for GPs prescribing hormones to adults under the informed consent model (version 4, current as of September 2026). It notes that testosterone a GP starts is only PBS-eligible when the 'Principles of testosterone-based GAHT' in the AusPATH 2025 standards are met.",
         "[Position statement on the hormonal management of adult transgender and gender diverse individuals, MJA 2019](https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse)",
         "[RACGP: Hormone therapy for trans and gender diverse patients in the general practice setting](https://www1.racgp.org.au/getattachment/d0c29d2a-ee67-4ef0-a125-65c2694f3cb2/Hormone-therapy-for-trans-and-gender-diverse-patie.aspx)",
         "[SA Health State-wide Gender Diversity Model of Care](https://www.sahealth.sa.gov.au/wps/wcm/connect/d70c3a24-a054-4f6a-b56c-17152faa9d5c/Model+of+care_Gender+Diversity_Jul2023_FINAL_FOR+PUBLICATION.pdf?MOD=AJPERES)",
@@ -146,7 +242,7 @@
   "references": [
     {
       "n": 1,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -201,7 +297,7 @@
     },
     {
       "n": 12,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"), page 28 (Bicalutamide), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 28 (Bicalutamide), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -221,8 +317,8 @@
     },
     {
       "n": 16,
-      "text": "Therapeutic Goods Administration. Safety warning for people taking finasteride or dutasteride. Safety alert, 1 December 2026, with Medicines Safety Update. Accessed 6 December 2026.",
-      "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/safety-warning-people-taking-finasteride-or-dutasteride"
+      "text": "Therapeutic Goods Administration. Updated safety warnings for finasteride and dutasteride. Medicine Safety Update, 1 December 2026, published with the Safety alert of the same date (Safety warning for people taking finasteride or dutasteride). The advice to health professionals was repeated in the TGA Health Professional Update of 18 December 2026. Accessed 6 December 2026; checked again 19 December 2026.",
+      "url": "https://www.tga.gov.au/news/safety-updates/updated-safety-warnings-finasteride-and-dutasteride"
     },
     {
       "n": 17,
@@ -233,6 +329,51 @@
       "n": 18,
       "text": "Services Australia. Closing the Gap PBS Co-payment for prescribers (annotating the prescription). Canberra: Australian Government; page last updated 19 December 2024. Accessed 11 December 2026.",
       "url": "https://www.servicesaustralia.gov.au/closing-gap-pbs-co-payment-for-prescribers"
+    },
+    {
+      "n": 19,
+      "text": "Reandron 1000 (testosterone undecanoate) injection, Australian Product Information, section 4.5 Interactions (oral anticoagulants; insulin and other diabetes medicines; corticosteroids and ACTH) (date of revision 11 December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000"
+    },
+    {
+      "n": 20,
+      "text": "Estradot (estradiol) transdermal patch, Australian Product Information, section 4.5 Interactions (enzyme inducers) (date of revision 8 July 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot"
+    },
+    {
+      "n": 21,
+      "text": "Spiractin (spironolactone) tablets, Australian Product Information, sections 4.3 Contraindications (eplerenone), 4.4 and 4.5 (date of revision 28 July 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/spiractin"
+    },
+    {
+      "n": 22,
+      "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+      "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
+    },
+    {
+      "n": 23,
+      "text": "Androcur (cyproterone acetate) tablets, Australian Product Information, section 4.5 Interactions (date of revision 25 November 2024). NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.nps.org.au/medicine-finder/androcur-tablets"
+    },
+    {
+      "n": 24,
+      "text": "Primolut N (norethisterone) 5 mg tablets, Australian Product Information, sections 4.3 Contraindications and 4.5 Interactions (date of revision 7 January 2019). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n"
+    },
+    {
+      "n": 25,
+      "text": "Viagra (sildenafil) tablets, Australian Product Information, section 4.3 Contraindications (nitrates, including amyl nitrite), and Consumer Medicine Information (date of revision 11 October 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/viagra"
+    },
+    {
+      "n": 26,
+      "text": "Cialis (tadalafil) tablets, Australian Consumer Medicine Information (nitrates, and \"poppers\" such as amyl nitrite), prepared June 2023. NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.nps.org.au/medicine-finder/cialis-tablets"
+    },
+    {
+      "n": 27,
+      "text": "Oratane (isotretinoin) capsules, Australian Product Information, sections 4.3 Contraindications, 4.4 and 4.5 Interactions (date of revision 26 March 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane"
     }
   ],
   "kicker": "For health professionals"

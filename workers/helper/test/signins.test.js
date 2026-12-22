@@ -57,3 +57,12 @@ test("dates read in Adelaide time", () => {
   assert.match(adelaide("2027-01-12T13:30:00Z"), /13 Jan 2027/);
   assert.match(signinEmail(row, "g@example.com", "2027-01-12T13:30:00Z"), /stop by themselves on Wed,? 13 Jan 2027\./);
 });
+
+test("SIGNIN_ALERTS_UNTIL = always keeps emailing and says how to stop", async () => {
+  const sent = [];
+  const env = { DB: fakeDb([row]),
+    FORWARD_TO: "g@example.com", SIGNIN_ALERTS_UNTIL: "always", SEND_EMAIL: { send: async (m) => sent.push(m) } };
+  await signinAlerts(env, new Date("2030-01-01T00:05:00Z"), FakeEmail);  // years after any date
+  assert.equal(sent.length, 1);
+  assert.match(signinEmail({ email: "a@example.com", at: "2030-01-01T00:00:00Z" }, "g@example.com", "always"), /To stop these emails/);
+});

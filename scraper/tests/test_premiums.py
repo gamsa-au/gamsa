@@ -60,5 +60,28 @@ class PremiumRows(unittest.TestCase):
             premiums.premium_rows(WORDS, get=bad)
 
 
+
+class ListingCodes(unittest.TestCase):
+    """Dec 2026 (full review M2): the monthly check must look up every PBS item number a page shows."""
+
+    def test_every_item_number_on_a_page_is_checked(self):
+        import re
+        rx = re.compile(r"\b\d{4,5}[A-Z]\b")
+        shown = set()
+        for f in (HERE.parent.parent / "content").glob("*.json"):
+            if f.name != "changes.json": shown |= set(rx.findall(f.read_text()))
+        self.assertEqual(shown - premiums.DELISTED, set(premiums.listing_codes()))
+
+    def test_the_eleven_items_once_missed(self):
+        missed = {"8763F", "8764G", "8765H", "8140K", "8312L", "13924W", "13983Y", "14025E", "14563L", "1454M", "8093Y"}
+        self.assertLessEqual(missed, set(premiums.listing_codes()))
+
+    def test_delisted_items_are_not_looked_up(self):
+        self.assertNotIn("2114G", premiums.listing_codes())
+
+    def test_the_page_boxes_use_the_same_pattern(self):
+        self.assertIn(r"/\b\d{4,5}[A-Z]\b/g", (HERE.parent.parent / "template.html").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

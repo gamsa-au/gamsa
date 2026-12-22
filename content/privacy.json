@@ -30,7 +30,7 @@
         "**Feedback**: your message, the page and topic, and an email address only if you want a reply.",
         "**Community sightings**: the medicine, suburb or postcode, the pharmacy name (optional), what happened and an optional note. No name is asked for.",
         "**Pharmacist stock register**: your name, AHPRA registration number, pharmacy, suburb or postcode, the report, and a work email only if you give one. The registration number is checked once against the public AHPRA register and never shown. Once approved you receive a private report key, of which the site keeps only a scrambled copy.",
-        "All three forms use Cloudflare Turnstile to detect bots. It checks your browser, not your entries; for feedback and pharmacist reports it also passes your IP address to Cloudflare, which does not store it. Submissions are kept in a Cloudflare database that only the author can view through this site, although Cloudflare stores and processes them as the provider. Sightings and stock reports appear without names, emails or registration numbers and are removed from view after 14 days. The author's daily alert gives only the number of new messages, sightings and registrations, never their content or personal details. Deletion requests through the feedback page are honoured without question."
+        "All three forms use Cloudflare Turnstile to detect bots. It checks your browser, not your entries; for feedback and pharmacist reports it also passes your IP address to Cloudflare, which does not store it. Submissions are kept in a Cloudflare database that only the author can view through this site, although Cloudflare stores and processes them as the provider. Sightings and stock reports appear without names, emails or registration numbers and are removed from view after 14 days, or after 7 days if they say a medicine was in stock. The author's daily alert gives only the number of new messages, sightings and registrations, never their content or personal details. Deletion requests through the feedback page are honoured without question."
       ]
     },
     {
@@ -40,7 +40,7 @@
         "**Where**: Cloudflare, a US company, runs the database in its Oceania region; it offers no setting that keeps data inside Australia only ([Cloudflare: D1 data location](https://developers.cloudflare.com/d1/configuration/data-location/)).",
         "**How long**: feedback, community sightings, pharmacists' stock reports and pharmacist registrations are kept for up to 12 months. A registration counts as inactive when the pharmacist has posted no report for 12 months. A clean-up on the first of each month deletes anything older than that. If a number is blocked, only the registration number is kept, so the block keeps working. You can ask for anything you sent to be deleted sooner through the [feedback page](#/feedback).",
         "**Access and correction**: ask through the [feedback page](#/feedback) to see, correct or delete what you sent.",
-        "**Backup**: a backup of the database is made every month (started December 2026). It is encrypted, kept for 90 days on GitHub (a US company) so the database can be restored, and only GAMSA's administrator can unlock it.",
+        "**Backup**: a backup of the database is made every month (started December 2026). It is encrypted and kept for about three months in a private project on GitHub (a US company), so the database can be restored. Only GAMSA's administrator can unlock it. Something that has been deleted, by request or by the monthly clean-up, can stay inside these locked copies until they are deleted, up to about three months later.",
         "**Email**: if you email a GAMSA address such as enquiries@gamsa.au, the message goes to GAMSA's mailbox. The text of it (not attachments) is also copied into the same database so it can be answered, and is deleted with everything else after 12 months. Ask to have it deleted sooner through the [feedback page](#/feedback)."
       ]
     },
@@ -49,6 +49,7 @@
       "nav": "On your device",
       "body": [
         "The Accessibility panel and the light and dark buttons save your choices in this browser's local storage (names starting `gamsa.`); Discreet browsing uses only this tab's session storage and ends when the tab closes. None of it identifies you or leaves your device. Reset all clears saved choices but not Discreet browsing; Quick exit or clearing your browser data removes everything.",
+        "If gamsa.au can't be reached, pages you opened before can still be shown from copies this browser keeps for the site (the last 30 pages, with the date each was saved). They stay on your device, are not kept with Discreet browsing on, and Quick exit or clearing your browser data removes them.",
         "Pharmacists: the stock report form remembers your registration number, name, pharmacy, suburb and report key in this browser. They leave your device only when you post a report; Forget them, under the form, removes them, and they are not kept with Discreet browsing on.",
         "Search runs in your browser and is not sent to a server. Read aloud uses your device's voices; some browsers' online voices (such as Chrome's Google voices) send the text to the browser maker."
       ]
@@ -66,13 +67,13 @@
         "Sell, rent or trade information about you.",
         "Advertise or share data with advertising networks.",
         "Require an account.",
-        "Keep a record when you use Quick exit (or press Esc twice). It clears this site's saved settings and replaces the page with the Bureau of Meteorology weather site, so Back does not return to it; earlier gamsa.au pages in the same tab can still be reached unless Discreet browsing (Accessibility panel) was on. It cannot erase your browser history: use a private window (Safari: File → New Private Window; Chrome: New Incognito Window), or delete gamsa.au from your history afterwards (Safari: History → Show All History; Chrome: History; search gamsa and delete)."
+        "Keep a record when you use Quick exit (or press Esc twice). It clears this site's saved settings and saved pages, and replaces the page with the Bureau of Meteorology weather site, so Back does not return to it; earlier gamsa.au pages in the same tab can still be reached unless Discreet browsing (Accessibility panel) was on. It cannot erase your browser history: use a private window (Safari: File → New Private Window; Chrome: New Incognito Window), or delete gamsa.au from your history afterwards (Safari: History → Show All History; Chrome: History; search gamsa and delete)."
       ]
     },
     {
       "h": "Changes and contact",
       "body": [
-        "This page changes whenever data collection is added or removed. Questions or removal requests: [send feedback](#/feedback). Last reviewed 14 December 2026.",
+        "This page changes whenever data collection is added or removed. Questions or removal requests: [send feedback](#/feedback). Last reviewed 22 December 2026.",
         "If you are unhappy with how your information has been handled, tell the author first through the [feedback page](#/feedback). To ask about or correct your personal information, you can also email enquiries@gamsa.au. If that does not resolve it, contact the Office of the Australian Information Commissioner (OAIC) at [oaic.gov.au](https://www.oaic.gov.au). For a concern about a health service, including a pharmacist, contact South Australia's Health and Community Services Complaints Commissioner (HCSCC) at [hcscc.sa.gov.au](https://www.hcscc.sa.gov.au)."
       ]
     }

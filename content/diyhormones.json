@@ -77,7 +77,7 @@
     "Never share needles, syringes or vials, even with a partner. Shared equipment can spread HIV and hepatitis C [9][12]",
     "Ask a doctor or nurse to show you how. Testosterone injections are given by a doctor, or by you or a friend who has been shown how [22]",
     "Use a new needle and syringe each time, and rotate your sites: see [Injecting testosterone at home](#/using/injecting-at-home)",
-    "Ask for the needle and syringe sizes that suit you, and write them down"
+    "Ask for the needle and syringe sizes that suit you, and write them down. [Needles and supplies](#/using/injecting-at-home#sec-using-injecting-at-home-1) lists the usual sizes"
    ],
    "after": [
     "[Injecting testosterone at home](#/using/injecting-at-home) has the full steps, with pictures, and the signs that need a check the same day."
@@ -91,14 +91,14 @@
     "SA Health counts people who use steroids and other people who inject for health reasons among the many people who use needles [13]."
    ],
    "list": [
-    "**Program sites:** there are sites across Adelaide and country South Australia, including several Aboriginal community controlled health services. Find your nearest on the [SA Health site list](https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/dassa+nsp+list+by+region) [10].",
+    "**Program sites:** there are sites across Adelaide and country South Australia, including several Aboriginal Community Controlled Health Services. Find your nearest on the [SA Health site list](https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/dassa+nsp+list+by+region) [10].",
     "**At any time:** some sites have a 24-hour syringe vending machine, including some country hospitals [10].",
     "**Hepatitis SA:** peer-run sites at Hackney, Noarlunga, Port Adelaide and Elizabeth give free needles and syringes in office hours. Hepatitis SA also lists free 24-hour machines at Hackney, Elizabeth, Hendon, Noarlunga and Stepney [11].",
     "**Pharmacies:** participating pharmacies across Adelaide and country South Australia sell sterile needle packs, and take back used sharps [12].",
     "**Not sure where to go?** Call the Alcohol and Drug Information Service (ADIS) on 1300 131 340 [9]."
    ],
    "after": [
-    "Ask staff for the needle and syringe sizes you were taught to use. Sites do not all stock the same range of equipment [10], so call first to check they have your sizes.",
+    "Ask staff for the needle and syringe sizes you were taught to use ([the usual sizes](#/using/injecting-at-home#sec-using-injecting-at-home-1)). Sites do not all stock the same range of equipment [10], so call first to check they have your sizes.",
     "Outside South Australia, the [AIVL national NSP directory](https://aivl.org.au/nsp-directory/) finds sites near you by postcode or suburb [21]."
    ]
   },
@@ -108,7 +108,8 @@
    "body": [
     "Put used needles and syringes straight into a sharps container or another rigid-walled container. Take it to a Needle and Syringe Program site, or to a pharmacy with a sharps bin [13]. Program sites give out sharps containers with their equipment [13].",
     "Call the Alcohol and Drug Information Service on 1300 131 340 to find your nearest sharps disposal point [13].",
-    "If someone else is pricked by a used needle, they should let it bleed, wash it with soap and water, and cover it. Then they should get medical advice straight away [23]."
+    "If someone else is pricked by a used needle, they should let it bleed, wash it with soap and water, and cover it. Then they should get medical advice straight away [23].",
+    "If you have shared a needle, or HIV is possible for any other reason, treatment to prevent it (called PEP) has to start within 72 hours, and the sooner the better. In South Australia, ring the PEP Hotline on 1800 022 226, 24 hours a day, or go to a hospital emergency department [25][26]."
    ],
    "after": [
     "[Disposing of needles and leftover medicine](#/using#sec-using-11) has the full steps."
@@ -166,7 +167,7 @@
  "references": [
   {
    "n": 1,
-   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"). PDF dated 30 April 2026. Page numbers are the printed page numbers. Accessed 24 November 2026.",
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). PDF dated 30 April 2026. Page numbers are the printed page numbers. Accessed 24 November 2026.",
    "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
   },
   {
@@ -283,6 +284,16 @@
    "n": 24,
    "text": "Hepatitis SA. Home page (\"Call 1800 437 222\"). Adelaide: Hepatitis SA. Accessed 29 November 2026.",
    "url": "https://hepatitissa.asn.au/"
+  },
+  {
+   "n": 25,
+   "text": "Healthdirect Australia. PEP (post-exposure prophylaxis) (last reviewed September 2024). Accessed 22 December 2026.",
+   "url": "https://www.healthdirect.gov.au/pep-post-exposure-prophylaxis"
+  },
+  {
+   "n": 26,
+   "text": "SA Health. HIV post-exposure prophylaxis (72 hours; the South Australian PEP Hotline) (last updated 21 May 2026). Adelaide: Government of South Australia. Accessed 22 December 2026.",
+   "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/conditions/infectious+diseases/human+immunodeficiency+virus+infection+hiv+and+aids/hiv+post+exposure+prophylaxis"
   }
  ]
 }

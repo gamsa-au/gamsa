@@ -97,7 +97,9 @@ jobs:
             const line = i => `- #${i.number} ${i.title}` + (labelsOf(i).length ? ` (${labelsOf(i).join(", ")})` : "") +
               `, opened ${day(i.created_at)}` + (new Date(i.created_at) >= since ? " **new this week**" : "");
 
-            const needsLook = open.filter(i => !labelsOf(i).includes("preview"));   // "Preview ready" notes need nothing
+            // "Preview ready" notes need nothing. The quarterly reference review (refreview) stays open for weeks by design,
+            // so on its own it does not send a digest every Monday (Dec 2026); it is still listed when a digest is sent.
+            const needsLook = open.filter(i => !labelsOf(i).some(l => l === "preview" || l === "refreview"));
             const quiet = !failed.length && !needsLook.length;
             const {data: prev} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "digest", per_page: 100});
             if (quiet) {

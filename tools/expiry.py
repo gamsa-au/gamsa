@@ -9,8 +9,14 @@ It reads each date from the source itself where it can, so a renewal is noticed 
     30 days ahead, so this only warns when one gets close to running out (14 days).
   - Cloudflare API tokens saved in GitHub (CLOUDFLARE_API_TOKEN for the monthly backup, CLOUDFLARE_ANALYTICS_TOKEN):
     Cloudflare's "verify token" answer.
+  - the GitHub token the monthly backup uses to save in the private gamsa-backups project (BACKUP_REPO_TOKEN): GitHub
+    gives its end date with every answer.
   - the GitHub token inside the gamsa-helper Worker: passed in by the Worker itself (HELPER_TOKEN_EXPIRES).
-  - anything else: tools/renewals.json (name, date, what to do), used when the source cannot be read.
+  - anything else: tools/renewals.json (name, date, what to do), used when the source cannot be read. An entry
+    with "every": "yearly" is a yearly reminder (Dec 2026: the July two-factor check, which used to come from a
+    Claude task on Ted's Mac): it is due from warn_days before its date until 30 days after, then moves on a year.
+    An entry with "once": true is a one-off date on the site that a person must act on (Dec 2026: a consultation that
+    closes, a TGA approval that ends): it is due from warn_days before its date until someone deletes or moves it.
 Writes /tmp/expiry.md (the issue text) and a table for the run summary, and prints RENEW_DUE when something is due
 within its warning time. The workflow keeps one "renewal" issue open while anything is due and closes it by itself
 once every date has moved on. Never prints a token. Always exits 0.
@@ -76,6 +82,18 @@ def cloudflare_token(secret):
     raise RuntimeError("Cloudflare did not recognise the token")
 
 
+def github_token(secret, repo):
+    """Expiry of a fine-grained GitHub token, from the header GitHub sends with each answer. None = no expiry set."""
+    token = os.environ.get(secret, "").strip()
+    if not token:
+        raise LookupError("not saved in GitHub")
+    r = requests.get(f"https://api.github.com/repos/{repo}", timeout=30,
+                     headers={**UA, "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"})
+    if r.status_code != 200:
+        raise RuntimeError(f"GitHub answered {r.status_code}")
+    return parse(r.headers.get("github-authentication-token-expiration"))
+
+
 def checks():
     """(name, warn days, how to renew, reader function)."""
     return [
@@ -90,6 +108,10 @@ def checks():
         ("Cloudflare token for the weekly analytics (GitHub secret CLOUDFLARE_ANALYTICS_TOKEN)", 31,
          "Make a new read-only Account Analytics token in Cloudflare and paste it over the GitHub secret CLOUDFLARE_ANALYTICS_TOKEN.",
          lambda: cloudflare_token("CLOUDFLARE_ANALYTICS_TOKEN")),
+        ("GitHub token for the monthly backup's private project (GitHub secret BACKUP_REPO_TOKEN)", 31,
+         "Make a new token with this link: https://github.com/settings/personal-access-tokens/new?name=gamsa-backup-upload&description=Lets+the+GAMSA+monthly+backup+save+its+locked+file+in+the+private+gamsa-backups+project&target_name=gamsa-au&expires_in=365&contents=write . Under Repository access pick Only select repositories, then gamsa-backups. "
+         "Paste it over the GitHub secret BACKUP_REPO_TOKEN (gamsa repo Settings > Secrets and variables > Actions).",
+         lambda: github_token("BACKUP_REPO_TOKEN", "gamsa-au/gamsa-backups")),
         ("GitHub token inside Cloudflare's on-time starter (gamsa-helper Worker, secret GITHUB_TOKEN)", 31,
          "Make a new token with the link in workers/helper/README.md and save it as the Worker's GITHUB_TOKEN secret "
          "(Cloudflare > Workers & Pages > gamsa-helper > Settings > Variables and Secrets).", helper_token),
@@ -138,21 +160,31 @@ def main():
         when = parse(m.get("expires"))
         if not when:
             continue
+        if m.get("every") == "yearly":   # a yearly check, not an expiry: due from warn_days before until 30 days
+            while (when - NOW).days < -30:   # after, then it moves itself on a year (nobody edits the file)
+                when = when.replace(year=when.year + 1)
         days = (when - NOW).days
         rows.append((m["name"], when.strftime("%d %b %Y"), f"{days} days left (from tools/renewals.json)"))
         if days <= int(m.get("warn_days", 31)):
-            due.append((m["name"], when, days, m.get("how", "")))
+            how = m.get("how", "")
+            if m.get("once"):
+                how += (" When it is done, delete this entry from tools/renewals.json (on GitHub: open the file, press the pencil, "
+                        "edit, Commit changes) and this reminder stops.")
+            due.append((m["name"], when, days, how))
 
-    table = ["| What | Runs out | Note |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    table = ["| What | Date | Note |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in rows]
     print("\n".join(table))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write("### Renewal dates\n\n" + "\n".join(table) + "\n")
     if due:
-        lines = ["Something GAMSA depends on runs out soon. Renew it, and this issue closes itself at the next weekly check.", ""]
+        lines = ["Something GAMSA depends on runs out soon, or a date on the site needs a person. Do what each line says, and this issue closes itself at the next weekly check.", ""]
         for name, when, days, how in sorted(due, key=lambda x: x[1]):
-            lines.append(f"- **{name}**: runs out {when.strftime('%d %b %Y')} ({'already ran out' if days < 0 else f'{days} days'}). {how}")
+            if any(m.get("name") == name and (m.get("every") == "yearly" or m.get("once")) for m in manual):
+                lines.append(f"- **{name}**: due {when.strftime('%d %b %Y')}. {how}")
+            else:
+                lines.append(f"- **{name}**: runs out {when.strftime('%d %b %Y')} ({'already ran out' if days < 0 else f'{days} days'}). {how}")
         lines += ["", "All dates:", "", *table]
         pathlib.Path("/tmp/expiry.md").write_text("\n".join(lines) + "\n")
         print("RENEW_DUE")

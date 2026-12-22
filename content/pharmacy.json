@@ -66,7 +66,7 @@
       "h": "What to tell the pharmacist, and what to avoid",
       "body": [
         "Tell any pharmacist what hormones you take, including ones bought privately, before you buy anything over the counter.",
-        "Spironolactone raises potassium. Do not use potassium supplements or salt substitutes that contain potassium while taking it [24]. Anti-inflammatory medicines and aspirin can also interact with it [24]. Ask before you buy any of these.",
+        "Spironolactone raises potassium. Do not use potassium supplements or salt substitutes that contain potassium while taking it [24]. Anti-inflammatory medicines and aspirin can also interact with it [24]. Ask before you buy any of these. The antibiotic trimethoprim (also in co-trimoxazole) can raise potassium too, so tell anyone who prescribes or supplies an antibiotic that you take spironolactone [32].",
         "Cyproterone can affect the liver, so liver tests are checked regularly during treatment [25]. At higher doses it can raise prolactin (a hormone) slightly [25].",
         "Testosterone is not a contraceptive. Pregnancy is still possible while taking it [26]. Testosterone must not be taken in pregnancy.",
         "You can get needles and syringes from participating South Australian pharmacies. They also take back full sharps containers [16].",
@@ -89,9 +89,9 @@
     {
       "h": "For Aboriginal and Torres Strait Islander people",
       "body": [
-        "Aboriginal and Torres Strait Islander peoples are many nations, each with its own language and culture [28]. Gender diversity has been part of those cultures since long before colonisation [22]. Some Aboriginal and Torres Strait Islander trans and gender diverse people use the words Sistergirl and Brotherboy [22]. The right word is always the one a person uses for themselves. It is fine to ask respectfully [28].",
+        "Aboriginal and Torres Strait Islander peoples are many Nations, each with its own language and culture [28]. Gender diversity has been part of those cultures since long before colonisation [22]. Some Aboriginal and Torres Strait Islander trans and gender diverse people use the words Sistergirl and Brotherboy [22]. The right word is always the one a person uses for themselves. It is fine to ask respectfully [28].",
         "Aboriginal Community Controlled Health Organisations (ACCHOs) are health services led by local communities [29]. In Adelaide, [Nunkuwarrin Yunti](https://nunku.org.au/our-services/physical/general-clinic/) runs a general clinic [20]. The [Aboriginal Health Council of South Australia](https://ahcsa.org.au/our-members/) lists member services across the state [21].",
-        "If cost is a barrier, ask about the Closing the Gap PBS Co-payment Program. Your GP or another PBS prescriber, or an Aboriginal Health Practitioner, can register you. It lowers or removes the co-payment (the amount you pay) on PBS medicines. The costs guide explains [how Closing the Gap works](#/costs/paying-less#sec-costs-paying-less-1).",
+        "If cost is a barrier, ask about the Closing the Gap PBS Co-payment Program. Your GP or another PBS prescriber, or an Aboriginal and Torres Strait Islander Health Practitioner, can register you. It lowers or removes the co-payment (the amount you pay) on PBS medicines. The costs guide explains [how Closing the Gap works](#/costs/paying-less#sec-costs-paying-less-1).",
         "There is still little information about gender-affirming medicines written by and for Aboriginal and Torres Strait Islander people. [TransHub's Trans Mob page](https://www.transhub.org.au/social/trans-mob/) connects to Sistergirl and Brotherboy community networks [22], and [Indigenous HealthInfoNet](https://healthinfonet.ecu.edu.au/learn/population-groups/lgbtqisb/) gathers research and resources for LGBTQIA+SB Aboriginal and Torres Strait Islander people [23].",
         "This section is short because reliable information written by community is still scarce. It is not because it matters less. If you know of a resource that should be here, please send it through the [feedback page](#/feedback), which is preferred. Or email enquiries@gamsa.au."
       ],
@@ -237,7 +237,7 @@
     },
     {
       "n": 26,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 29 November 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 29 November 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -264,6 +264,11 @@
       "n": 31,
       "text": "Australian Commission on Safety and Quality in Health Care. National standard for labelling dispensed medicines. Sydney: ACSQHC; 2021, pp. 9, 19. Accessed 12 December 2026.",
       "url": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/labelling2-publish-web-072aug21.pdf"
+    },
+    {
+      "n": 32,
+      "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+      "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
     }
   ]
 }

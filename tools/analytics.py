@@ -13,6 +13,12 @@ pages, outside referrer hosts and countries. No IP addresses, user agents or per
 Any entry with fewer than MIN_VIEWS page views, and any odd-looking path or host, is folded into "(other)",
 so a single visit never shows. Cloudflare samples Web Analytics, so these are the same estimates the
 dashboard shows. data/analytics.json is a data file: never in a release zip, never read by build.py.
+The hub (gamsa.au/admin/hub) reads it for its "Web traffic" line, so nobody types visitor numbers in by hand.
+
+Page speed (Dec 2026): each week also gets "speed", real visitors' Web Vitals (main content time and tap
+response for the slowest quarter of visits, share of jumpy loads). The newest week prints SPEED_SLOW (and
+writes /tmp/speed.md) when it misses Google's "good" limits, and the workflow opens a "speed" issue; otherwise
+SPEED_OK, and an open "speed" issue closes. This replaced the weekly page-speed check from Ted's Mac.
 
 Options: --weeks N   recent complete weeks to re-fetch each run (default 2; missing weeks are back-filled
                      up to BACKFILL weeks)
@@ -60,7 +66,18 @@ QUERY = """query ($account: string!) { viewer { accounts(filter: {accountTag: $a
   pages: rumPageloadEventsAdaptiveGroups(filter: %(f)s, limit: 50, orderBy: [count_DESC]) { count sum { visits } dimensions { requestPath } }
   referrers: rumPageloadEventsAdaptiveGroups(filter: %(f)s, limit: 50, orderBy: [count_DESC]) { count sum { visits } dimensions { refererHost } }
   countries: rumPageloadEventsAdaptiveGroups(filter: %(f)s, limit: 50, orderBy: [count_DESC]) { count sum { visits } dimensions { countryName } }
+  vitals: rumWebVitalsEventsAdaptiveGroups(filter: %(f)s, limit: 1) { count quantiles { largestContentfulPaintP75 interactionToNextPaintP75 }
+    sum { lcpGood lcpPoor lcpTotal inpGood inpPoor inpTotal clsGood clsPoor clsTotal } }
 } } }"""
+# Page speed (Dec 2026, replaces the weekly Chrome check on Ted's Mac): Cloudflare's real-visitor Web Vitals for
+# the week. Google's "good" limits: the slowest quarter of loads (P75) shows the main content within 2.5 s (LCP)
+# and answers a tap within 200 ms (INP), and few loads jump about (CLS). A week counts as slow only with enough
+# loads to judge (SPEED_MIN), so one robot or one bad phone line can't raise an alarm.
+LCP_LIMIT_S = 2.5
+INP_LIMIT_MS = 200
+POOR_SHARE = 0.25  # more than a quarter of loads rated "poor" on layout shift
+SPEED_MIN = 20     # loads with a main-content time needed before a week is judged
+SPEED_MD = pathlib.Path("/tmp/speed.md")
 
 
 def iso(t):
@@ -160,6 +177,58 @@ def referrer_name(h):
     return h
 
 
+def speed_of(node):
+    """The week's page speed from Cloudflare's Web Vitals, in plain units, with slow=True and the reasons when a
+    Google "good" limit is missed. None if Cloudflare sent no Web Vitals."""
+    rows = node.get("vitals") or []
+    if not rows:
+        return None
+    row = rows[0] or {}
+    q, s = row.get("quantiles") or {}, row.get("sum") or {}
+    n = lambda k: int(s.get(k) or 0)
+    share = lambda part, total: round(n(part) / n(total), 3) if n(total) else None
+    lcp = q.get("largestContentfulPaintP75")
+    inp = q.get("interactionToNextPaintP75")
+    out = {
+        "loads": n("lcpTotal"),
+        "lcpP75Seconds": round(lcp / 1e6, 2) if lcp is not None else None,   # Cloudflare gives microseconds
+        "inpP75Ms": round(inp / 1e3) if inp is not None else None,
+        "lcpGoodShare": share("lcpGood", "lcpTotal"), "lcpPoorShare": share("lcpPoor", "lcpTotal"),
+        "inpPoorShare": share("inpPoor", "inpTotal"), "clsPoorShare": share("clsPoor", "clsTotal"),
+    }
+    why = []
+    if out["loads"] >= SPEED_MIN:
+        if out["lcpP75Seconds"] is not None and out["lcpP75Seconds"] > LCP_LIMIT_S:
+            why.append("main content took %.1f s for the slowest quarter of visits (good is %.1f s or less)"
+                       % (out["lcpP75Seconds"], LCP_LIMIT_S))
+        if out["inpP75Ms"] is not None and out["inpP75Ms"] > INP_LIMIT_MS and n("inpTotal") >= SPEED_MIN:
+            why.append("taps took %d ms to answer for the slowest quarter (good is %d ms or less)" % (out["inpP75Ms"], INP_LIMIT_MS))
+        if (out["clsPoorShare"] or 0) > POOR_SHARE and n("clsTotal") >= SPEED_MIN:
+            why.append("%d%% of loads jumped about while loading (good is 25%% or less)" % round(out["clsPoorShare"] * 100))
+    out["slow"] = bool(why)
+    if why:
+        out["why"] = why
+    return out
+
+
+def speed_report(week):
+    """Print SPEED_SLOW and write /tmp/speed.md (the issue text) when the newest week is slow, else SPEED_OK.
+    Weeks without enough loads to judge print SPEED_OK too, so an open "speed" issue can close."""
+    sp = (week or {}).get("speed") or {}
+    if not sp.get("slow"):
+        print("SPEED_OK week of %s: %s" % ((week or {}).get("week"),
+              "%s loads, main content P75 %s s, taps P75 %s ms" % (sp.get("loads"), sp.get("lcpP75Seconds"), sp.get("inpP75Ms"))
+              if sp else "no Web Vitals"))
+        return
+    SPEED_MD.write_text(
+        "Real visitors found gamsa.au slow in the week starting %s (%d page loads measured by Cloudflare):\n\n%s\n\n"
+        "What to do: open Cloudflare (GAMSA account) > Analytics & Logs > Web Analytics > gamsa.au > Core Web Vitals to "
+        "see which pages and devices. A single slow week is often robots or a slow network; if it lasts two weeks, ask a "
+        "web developer to look (page size, pictures, the 3D map). This issue closes itself after a week that is fine "
+        "again.\n" % (week["week"], sp["loads"], "\n".join("- " + w for w in sp["why"])))
+    print("SPEED_SLOW week of %s: %s" % (week["week"], "; ".join(sp["why"])))
+
+
 def summarise(node, monday, start, end, bots_excluded=True):
     total = (node.get("total") or [{}])
     views, visits = num(total[0] if total else {}), num(total[0] if total else {}, True)
@@ -174,6 +243,7 @@ def summarise(node, monday, start, end, bots_excluded=True):
         "topPages": top_list(node.get("pages"), "requestPath", "path", lambda p: bool(SAFE_PATH.match(p)), views, visits),
         "topReferrers": top_list(node.get("referrers"), "refererHost", "host", ok_ref, views, visits, referrer_name),
         "topCountries": top_list(node.get("countries"), "countryName", "country", lambda c: bool(SAFE_COUNTRY.match(c)), views, visits),
+        "speed": speed_of(node),
     }
 
 
@@ -233,6 +303,8 @@ def main(argv=None):
         "updated": iso(dt.datetime.now(dt.timezone.utc)),
         "weeks": sorted(weeks.values(), key=lambda w: w["week"], reverse=True)[:KEEP],
     }
+    if todo and todo[0].isoformat() in weeks:
+        speed_report(weeks[todo[0].isoformat()])
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if args.dry_run:
         print(text)

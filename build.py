@@ -33,8 +33,8 @@ USPLIT = [("patches", "Estradiol patches", [1], "Estradot, Estraderm MX and othe
            "How to apply hormone gel or cream in Australia: when to use it, letting it dry, and keeping it off partners, children and pets."),
           ("clinic-injection", "Long-acting testosterone injection (at the clinic)", [3, 4], "Testosterone undecanoate (Reandron): finding the right spot, and what happens at the appointment.", "Long-acting testosterone injection",
            "What to expect with a long-acting testosterone injection in Australia: the hip injection site, the appointment, the wait afterwards and your next doses."),
-          ("injecting-at-home", "Injecting testosterone at home", [5, 6], "Testosterone you inject yourself: learning to inject, doing the injection, and what to watch for.", "Injecting testosterone at home",
-           "How to inject testosterone at home in Australia: step by step, choosing sites, rotating them, and what soreness or lumps to expect."),
+          ("injecting-at-home", "Injecting testosterone at home", [5, 13, 6], "Testosterone you inject yourself: learning to inject, needle sizes and supplies, doing the injection, and what to watch for.", "Injecting testosterone at home",
+           "How to inject testosterone at home in Australia: needle and syringe sizes, what you need, step by step, choosing and rotating sites, and what to watch for."),
           ("tablets-and-implants", "Tablets, capsules and implants", [7, 8], "Estradiol, progesterone and spironolactone tablets and capsules, and estradiol or testosterone implants.", "Tablets, capsules and implants",
            "How to take hormone tablets and capsules, and what to expect when an implant is put in, for gender-affirming care in Australia.")]
 _KORD = {"h": 0, "body": 1, "downloads": 2, "listh": 3, "list": 4, "after": 5, "table": 6, "read": 7, "clin": 8, "figure": 9, "note": 10}
@@ -128,11 +128,15 @@ content["changes"] = [e for e in _changes() if NEW_PAGES or not set(e["pages"]) 
 try: content["about"] = json.loads((R/"content/about.json").read_text())
 except (FileNotFoundError, ValueError): pass
 # B-20 (24 Oct 2026): "Sources and copyright" on the Disclaimer page, added here unless the page already has that section.
-# No licence is named yet (Ted to choose). The footer line "© 2026 GAMSA" links to this section ({{COPYRIGHT_SEC}}).
+# Licence (Ted, 19 Dec 2026): GAMSA's own words, pictures and printables are CC BY-NC-SA 4.0. The footer line
+# "© 2026 GAMSA. Text and printables CC BY-NC-SA 4.0" links to this section ({{COPYRIGHT_SEC}}). The PDFs still print
+# "All rights reserved" until each is next redone; the first paragraph below says the licence covers them too.
 _disc = content["disclaimer"]["sections"]
 if not any(s.get("h") == "Sources and copyright" for s in _disc):
     _disc.append({"h": "Sources and copyright", "body": [
-        "The words, pictures and figures on this site are © 2026 GAMSA, unless a page says otherwise. All rights reserved.",
+        "The words, pictures and printables on this site are © 2026 GAMSA, unless a page says otherwise. They are shared under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). This means you may copy, share and adapt them for non-commercial use, as long as you credit GAMSA (gamsa.au), say what you changed, and share your version under the same licence. This also covers printables that still say \"All rights reserved\".",
+        "Clinics, pharmacies and community services may also print, hand out and adapt GAMSA's printables for the people they care for, even if they charge for that care, as long as they do not sell the printables themselves.",
+        "The licence covers only GAMSA's own material. It does not cover the medicine companies' documents, TGA or PBS information, anything quoted from other organisations, the Aboriginal and Torres Strait Islander flags or the fonts. These belong to their owners, as set out below.",
         "The Product Information (PI) and Consumer Medicine Information (CMI) for each medicine belong to the company that supplies that medicine in Australia (the sponsor). This site does not copy them: it puts what they say into plain words, and each medicine page links to the full documents.",
         "Supply status comes from the Therapeutic Goods Administration (TGA). Prices and PBS listings come from the Pharmaceutical Benefits Scheme (PBS) Schedule, www.pbs.gov.au; that material is © Commonwealth of Australia, reproduced with permission of the Department of Health, Disability and Ageing, and is not GAMSA's own: it is shown unaltered, marked \"PBS information\", with the date it was extracted. The PBS Schedule in force on the day governs. Each page names its sources, with the date they were checked, and links to them.",
         "To ask about using something from this site, [send feedback](#/feedback)."]})
@@ -206,6 +210,15 @@ def _why_attr():
 SITE_NOTICE = (('<div class="site-notice" role="status"><strong>Notice:</strong> ' + _html.escape(CFG["notice"].strip()) + '</div>')
                if str(CFG.get("notice") or "").strip() else
                ('<div class="site-notice" id="autoNotice" role="status"' + _why_attr() + ' hidden></div>' if CFG.get("autoNotice", True) is not False else ""))
+# Dec 2026: saved copies for returning visitors when gamsa.au can't be reached (static/sw.js). "savedCopy": false in
+# site-config.json switches them off: sw.js is then replaced by one that deletes the saved copies and removes itself.
+SAVED_COPY = CFG.get("savedCopy", True) is not False
+SW_OFF = """/* site-config.json "savedCopy" is false: delete the saved copies and remove this worker. */
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
+  .then((ks) => Promise.all(ks.filter((k) => k.startsWith("gamsa-")).map((k) => caches.delete(k))))
+  .then(() => self.registration.unregister())));
+"""
 def _np(s):
     """With NEW_PAGES off, drop every trace of the two new routes from template text."""
     if NEW_PAGES: return s
@@ -251,13 +264,18 @@ def _stamp_refs(obj):
 # D-03 (v19.4, 6 Nov 2026): PBS amounts in content/*.json are written as {{PBS:field}} and filled from
 # content/costs.json "pbsFigures", which the monthly scraper/costs.py updates, so a new PBS year needs no text edits.
 # Fields: general_copay, conc_copay, sn_general, sn_conc (numbers without "$", e.g. "25.00"; write "$" before the
-# placeholder), checkedAt ("9 Oct 2026") and checkedAtLong ("9 October 2026"). An unknown field stops the build, and the
+# placeholder), year (the calendar year the amounts are for: write "In {{PBS:year}}", never a typed year), scripts_general
+# and scripts_conc (scripts to reach the Safety Net), checkedAt ("9 Oct 2026") and checkedAtLong ("9 October 2026"). An unknown field stops the build, and the
 # build fails if any {{NAME}} placeholder is left anywhere in dist/ (check at the end of this file).
 _PBS = content["costs"].get("pbsFigures", {})
 _PBS_RX = re.compile(r"\{\{PBS:([A-Za-z_]+)\}\}")
 def _pbs_val(m):
     k = m.group(1)
     if k == "checkedAtLong" and _PBS.get("checkedAt"): return _longdate(_PBS["checkedAt"])
+    # Dec 2026 (full review M1): how many scripts reach the Safety Net, worked out from the amounts
+    if k in ("scripts_general", "scripts_conc"):
+        net, copay = ("sn_general", "general_copay") if k == "scripts_general" else ("sn_conc", "conc_copay")
+        return str(round(float(_PBS[net].replace(",", "")) / float(_PBS[copay])))
     if isinstance(_PBS.get(k), str) and _PBS[k]: return _PBS[k]
     raise SystemExit(f"FAIL: {{{{PBS:{k}}}}} has no value in content/costs.json pbsFigures (fields: {', '.join(sorted(_PBS))}, checkedAtLong)")
 def _tok(obj):
@@ -544,7 +562,8 @@ def _fill(c, mi, txh):
         .replace("__TXH__", json.dumps(txh, separators=(",", ":"))) \
         .replace("__CONTENT__", _jp(c)) \
         .replace("__MEDINFO__", _jp(mi)) \
-        .replace("__PREMIUMS__", _jp(json.loads((R/"data/premiums.json").read_text())))
+        .replace("__PREMIUMS__", _jp(json.loads((R/"data/premiums.json").read_text()))) \
+        .replace("__SW__", "1" if SAVED_COPY else "0")
 html = _fill(content, medinfo, {})   # preview.html, index.html: every page's text inline
 html_d = _fill(_CONTENT_D, _MEDINFO_D, TXH)   # dist: shared text only
 def _dl_sizes(x):
@@ -942,6 +961,8 @@ def _upd_static(body, view, path, hd=None):
     L = sorted([c for c in content["changes"] if path in (c.get("pages") or [])
                 and (today - datetime.date.fromisoformat(c["date"])).days <= 92], key=lambda c: c["date"], reverse=True)
     if not L: return body
+    eg = next((x for x in content["easyread"]["guides"] if path == "/easy/" + x["id"]), {})
+    if eg and (eg.get("checked") or eg.get("updated") or "") >= L[0]["date"]: return body   # Easy Read shows one date (as chgNote)
     c = L[0]; y, mo, d = c["date"].split("-")
     short = f'{int(d)} {["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][int(mo)-1]} {y}'
     _us = " upd-s" if hd and body.startswith('<div class="page-head"', ph) else ""
@@ -1110,6 +1131,21 @@ _S2M = {sid: m["id"] for m in medinfo["medicines"] for sid in (m.get("supplyIds"
 _fns = "// Written by build.py from content/medicines.json (v19.7). Do not edit by hand.\nexport const FEED_NAMES = " + json.dumps({m["id"]: m["name"] for m in medinfo["medicines"]}, indent=1, sort_keys=True, ensure_ascii=False) + ";\n"
 _fnf = R/"functions/_lib/feed_names.js"
 if not _fnf.exists() or _fnf.read_text() != _fns: _fnf.write_text(_fns)
+# Dec 2026 (full review S1): the medicine and brand words a community sighting may use and still show straight away
+# (functions/_lib/sighting_check.js). Forms, strengths and small words are left out: they are not a medicine's name.
+_FORMS = set("""and with for the of or in to from day days week weeks month months hour hours year years per used
+ patch patches gel tablet tablets capsule capsules cream injection injections implant implants pump sachet sachets pessary
+ pessaries device intrauterine topical vaginal sequential oral depot blockers puberty analogues esters low sequi conti forte
+ continuous men women extra strength mixed""".split())
+def _med_words():
+    out = set("oestradiol estradiol oestrogen estrogen testosterone progesterone hrt triptorelin diphereline estramon bicalutamide cosudex".split())
+    for m in medinfo["medicines"]:
+        for s in [m["name"], m.get("generic") or ""] + list(m.get("brands") or []):
+            out |= {w for w in re.findall(r"[a-z]{2,}", s.lower()) if w not in _FORMS}
+    return sorted(out)
+_mws = "// Written by build.py from content/medicines.json (Dec 2026). Do not edit by hand.\nexport const MEDICINE_WORDS = " + json.dumps(_med_words(), indent=1, ensure_ascii=False) + ";\n"
+_mwf = R/"functions/_lib/medicine_words.js"
+if not _mwf.exists() or _mwf.read_text() != _mws: _mwf.write_text(_mws)
 def _rss():
     import email.utils, datetime
     items = []
@@ -1128,6 +1164,7 @@ _rss()
 (D/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 if (R/"static").exists():
     shutil.copytree(R/"static", D, dirs_exist_ok=True)
+    if not SAVED_COPY: (D/"sw.js").write_text(SW_OFF)
 if "/about" in TITLES and (D/"_redirects").exists():   # B-09: the About page takes over /about (static/_redirects sends it to /disclaimer otherwise)
     (D/"_redirects").write_text("".join(l for l in (D/"_redirects").read_text().splitlines(True) if l.split()[:1] != ["/about"]))
 # v19.5: the download counter (functions/_lib/download.js) answers /guides|clinicians|allies/<file>, where _redirects may not
@@ -1209,9 +1246,8 @@ if not _gmf.exists() or _gmf.read_text(encoding="utf-8") != _gms: _gmf.write_tex
 
 # v19 security (24 Oct 2026). Browsers report anything this policy blocks to /api/csp-report (functions/api/csp-report.js);
 # Ted reads the totals on /admin -> "Blocked-content reports". 'unsafe-inline' stays in style-src because the pages and
-# their script use many style="" attributes. The Report-Only trial checks whether the <style> blocks could be locked to
-# this build's own hashes (style="" attributes still allowed): if /admin shows no "style-src-elem" lines for a few weeks,
-# that rule can be moved into the enforced policy.
+# their script use many style="" attributes. A Report-Only trial (2 Nov to 21 Dec 2026) tested locking the <style> blocks
+# to this build's own hashes; it was ended because browser add-ons that inject styles kept it from giving a clear answer.
 CSP_BASE = [
     "default-src 'self'",
     "script-src 'self' " + SCRIPT_HASH + " https://static.cloudflareinsights.com https://challenges.cloudflare.com",
@@ -1224,15 +1260,10 @@ CSP_BASE = [
     "upgrade-insecure-requests",
 ]
 CSP_REPORT = ["report-uri /api/csp-report"]   # report-uri: sent at once by Chrome, Safari and Firefox (report-to was not delivered in tests)
-_STYLE_HASHES = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(_s.encode()).digest()).decode() + "'"
-                        for _f in D.rglob("*.html") for _s in re.findall(r"<style[^>]*>(.*?)</style>", _f.read_text(), re.S)})
 csp = "; ".join(CSP_BASE + CSP_REPORT)
-csp_trial = "; ".join([d for d in CSP_BASE if d != "upgrade-insecure-requests"] +   # not allowed in a Report-Only policy
-                      ["style-src-elem 'self' " + " ".join(_STYLE_HASHES), "style-src-attr 'unsafe-inline'"] + CSP_REPORT)
 (D/"_headers").write_text("\n".join([
     "/*",
     "  Content-Security-Policy: " + csp,
-    "  Content-Security-Policy-Report-Only: " + csp_trial,
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
     "  X-Content-Type-Options: nosniff",
     "  X-Frame-Options: DENY",

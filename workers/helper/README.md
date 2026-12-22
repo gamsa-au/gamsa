@@ -1,6 +1,6 @@
 # gamsa-helper (Cloudflare Worker)
 
-A small program that runs on Cloudflare, next to the website. It does two jobs, and needs no computer of yours.
+A small program that runs on Cloudflare, next to the website. It does four jobs, and needs no computer of yours.
 
 1. **Starts the checks on time.** GitHub's own timer runs scheduled jobs hours late (in Dec 2026 the "every
    15 minutes" uptime check ran 2 or 3 times a day, and the daily refresh started 9 to 14 hours late). Every
@@ -10,6 +10,12 @@ A small program that runs on Cloudflare, next to the website. It does two jobs, 
 2. **Files emails in the admin inbox.** Email to enquiries@gamsa.au (and updates@gamsa.au, the address used for
    government email alerts) comes here first. It is forwarded to the usual inbox exactly as before, and a copy
    goes into the site's database, so it shows in gamsa.au/admin and the daily inbox check can say it is waiting.
+3. **Emails about admin sign-ins.** Each new sign-in to gamsa.au/admin gets one email (`src/signins.js`;
+   switch: `SIGNIN_ALERTS_UNTIL` in `wrangler.toml`).
+4. **Watches GitHub from outside (since 21 Dec 2026).** Every 15 minutes it checks that gamsa.au loads, that
+   GitHub's uptime check ran in the last 2 hours, and that the daily data refresh finished in the last 36 hours.
+   It emails "Needs a look: ..." once when one goes wrong (the site only after two failed checks in a row) and
+   "Fixed: ..." once when it comes right (`src/watchdog.js`; its memory is the D1 table `helper_watch`).
 
 The timetable is in `src/timetable.js` (Adelaide times follow daylight saving). The email part is in `src/mail.js`.
 Cloudflare redeploys the Worker by itself whenever this folder changes on main.
@@ -48,7 +54,7 @@ The next quarter-hour shows an "On time: uptime check" run in GitHub's Actions t
 
 - Emails: change the Email Routing rules back to **Send to an email** (your inbox). Nothing else changes.
 - On-time starts: in gamsa-helper > Settings > Trigger events, delete the cron trigger. GitHub's own late timer
-  carries on as before.
+  carries on as before. This also stops the watchdog and sign-in emails.
 
 ## Checking it is working
 

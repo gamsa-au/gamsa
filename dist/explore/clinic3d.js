@@ -1,13 +1,10 @@
-/* Explore GAMSA (/explore): the clinic as a small 3D model (three.js r160, MIT licence, copy in ./three/).
+/* Explore GAMSA (/explore): the clinic as a small 3D model (three.js r160, MIT licence: ./three/three-lib.min.js holds just the parts used here, made by explore/make_three.mjs).
    Cap the capsule guide, a spot for every group of pages, wall boards and things to tap, all from this build's own
    data (/explore/site.js, written by explore.py). The page (explore.js) owns the words, the panel and the buttons;
    this file only draws the model, moves the camera and the guide, and keeps the buttons over their rooms.
    Nothing here is sent anywhere. */
-import * as THREE from './three/three.module.min.js';
-import {OrbitControls} from './three/OrbitControls.js';
-import {RoundedBoxGeometry} from './three/RoundedBoxGeometry.js';
-import {RoomEnvironment} from './three/RoomEnvironment.js';
-import {mergeGeometries} from './three/BufferGeometryUtils.js';
+import * as THREE from './three/three-lib.min.js';
+import {OrbitControls,RoundedBoxGeometry,RoomEnvironment,mergeGeometries} from './three/three-lib.min.js';
 
 /* floor plan, same as the drawing: x 0..12, y 0..10, corridor y 4.3..5.7, entrance on the right (x 12) */
 const RM=[{x0:8,x1:12,y0:5.7,y1:10,cx:10,f:1},{x0:3,x1:6.5,y0:0,y1:4.3,cx:4.75,f:0},{x0:6.5,x1:9.5,y0:0,y1:4.3,cx:8,f:0},{x0:9.5,x1:12,y0:0,y1:4.3,cx:10.75,f:0},{x0:4,x1:8,y0:5.7,y1:10,cx:6,f:1},{x0:0,x1:4,y0:5.7,y1:10,cx:2,f:1},{x0:0,x1:3,y0:0,y1:4.3,cx:1.5,f:0}];
@@ -26,7 +23,10 @@ const mix=(a,b,t)=>'#'+tc.set(a).lerp(tc2.set(b),t).getHexString();
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const rnd=rng(11);
 
-function rbox(w,h,d,r,seg){r=Math.min(r,w/2-.002,h/2-.002,d/2-.002);return r>.004?new RoundedBoxGeometry(w,h,d,seg,r):new THREE.BoxGeometry(w,h,d)}
+/* the same rounded box size comes up again and again: build each size once and copy it after that (quicker start, above all on phones) */
+const RB=new Map();
+function rbox(w,h,d,r,seg){r=Math.min(r,w/2-.002,h/2-.002,d/2-.002);if(r<=.004)return new THREE.BoxGeometry(w,h,d);
+  const k=w+','+h+','+d+','+r+','+seg;let g=RB.get(k);if(!g)RB.set(k,g=new RoundedBoxGeometry(w,h,d,seg,r));return new THREE.BufferGeometry().copy(g)}
 
 /* a "kit" gathers many small parts and merges them into one mesh per material (vertex colours) */
 class Kit{
@@ -450,7 +450,7 @@ export function init(GX,world,cv,gl){
     const g=new THREE.Group(),f=plane3(w,h,t);g.add(f);g.position.copy(V(8.78,3.12,F+.52+h*.42));g.rotation.x=-.55;f.castShadow=true;rooms[2].grp.add(g);
     addObj(g,2,'Clipboard: stock reports from the last 14 days',()=>GX.seen&&GX.seen.length&&GX.openX?GX.openX(2,'seen',`${GX.seen.length} stock reports in the last 14 days.`):GX.openUrl('/sightings'));
     Promise.all(['/api/reports','/api/pharmacy'].map(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,b])=>{
-      GX.seen=[...(a.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.region?r.region+', ':'')+'community report',t:r.createdAt})),
+      GX.seen=[...(a.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.region?r.region+', ':'')+'community report, unverified',t:r.createdAt})),
                ...(b.reports||[]).map(r=>({m:r.medicine,s:SL[r.status]||'',w:(r.suburb?r.suburb+', ':'')+'pharmacist report',t:r.created}))].filter(r=>r.m&&r.s).sort((p,q)=>String(q.t).localeCompare(String(p.t)));
       t.redraw()})}
   /* payments desk: the Safety Net jar */
@@ -550,7 +550,10 @@ export function init(GX,world,cv,gl){
   for(const x of[-1.9,13.9])for(const y of[-1.9,11.9]){OVR.push(V(x,y,0));OVR.push(V(x,y,-.9))}
   for(const x of[1,11])for(const y of[1,9])OVR.push(V(x,y,-1.6));
   for(const x of[-.2,12.2])OVR.push(V(x,-.2,WH+.1));OVR.push(V(-.2,10.2,WH+.1));
-  const OVRP=OVR.concat([V(2,-.2,WH+4.5),V(10,-.2,WH+4.5)]);/* phones: room above the back wall for the name pills */
+  /* phones: the building and a strip of grass round it (not the whole island), so the rooms are bigger and the name pills less crowded,
+     plus room above the back wall for those pills */
+  const OVRP=[V(2,-.2,WH+4.5),V(10,-.2,WH+4.5)];for(const x of[-.7,12.7])for(const y of[-.7,10.7])OVRP.push(V(x,y,0));
+  for(const x of[-.2,12.2])OVRP.push(V(x,-.2,WH+.1));OVRP.push(V(-.2,10.2,WH+.1));
   const roomPts=i=>{const r=RM[i],m=W<640?1.2:.8,o=[];for(const x of[r.x0-m,r.x1+m])for(const y of[r.y0-m,r.y1+(r.f?m*.35:m)])for(const z of[0,r.f?1.8:WH])o.push(V(x,y,z));return o};
   const tmp=new THREE.PerspectiveCamera(),pv=new THREE.Vector3(),rt=new THREE.Vector3(),up=new THREE.Vector3(),dir=new THREE.Vector3();
   function fit(pts,az,pol,margin){
@@ -572,7 +575,7 @@ export function init(GX,world,cv,gl){
     const az=controls.getAzimuthalAngle(),pol=controls.getPolarAngle();
     if(instant||GX.still){tw=null;controls.enabled=true;controls.target.copy(v.t);camera.position.copy(v.t).addScaledVector(dir.setFromSphericalCoords(1,pol,az),v.d);controls.update();invalidate();return}
     tw={t0:performance.now(),dur:1150,ft:controls.target.clone(),tt:v.t,fd:camera.position.distanceTo(controls.target),td:v.d};controls.enabled=false;invalidate()}
-  const overView=()=>{const ph=W<640||H<420;/* phones, and phones turned sideways (short map): keep room above the back wall for the name pills */return fit(ph?OVRP:OVR,controls.getAzimuthalAngle(),controls.getPolarAngle(),ph?[.98,.96]:[.93,.88])};
+  const overView=()=>{const ph=W<640||H<420;/* phones, and phones turned sideways (short map): keep room above the back wall for the name pills */return fit(ph?OVRP:OVR,controls.getAzimuthalAngle(),controls.getPolarAngle(),ph?[.95,.96]:[.93,.88])};
   const roomView=i=>fit(roomPts(i),controls.getAzimuthalAngle(),controls.getPolarAngle(),[.95,.9]);
 
   /* ---------- the guide's walk (same route rules as the drawing) ---------- */
@@ -668,8 +671,8 @@ export function init(GX,world,cv,gl){
   cv.addEventListener('pointerleave',()=>{setHover(-1);setObjHover(null)});
 
   /* ---------- render on demand ---------- */
-  let raf=0,lastT=0,onscreen=true,shown=!document.hidden,needShadow=true,ready=false;
-  function invalidate(){if(!raf&&!GX.dead)raf=requestAnimationFrame(frame)}
+  let raf=0,lastT=0,onscreen=true,shown=!document.hidden,needShadow=true,ready=false,warm=true;
+  function invalidate(){if(!raf&&!GX.dead&&!warm)raf=requestAnimationFrame(frame)}
   function lifts(dt){let busy=false;const k=GX.still?1:1-Math.exp(-dt*12);
     rooms.forEach((r,i)=>{const tl=(i===sel?.04:0)+(i===hov?.05:0),tg=i===sel?.55:i===hov?.2:0;
       r.lift+=(tl-r.lift)*k;r.glow+=(tg-r.glow)*k;if(Math.abs(tl-r.lift)<1e-4)r.lift=tl;else busy=true;if(Math.abs(tg-r.glow)<1e-3)r.glow=tg;else busy=true;
@@ -699,7 +702,7 @@ export function init(GX,world,cv,gl){
     if(!GX.still&&onscreen&&shown){ambient(now/1000,dt);busy=true}
     if(needShadow){renderer.shadowMap.needsUpdate=true;needShadow=false}
     renderer.render(scene,camera);placeLabels();placeSpots();
-    if(!ready){ready=true;world.classList.add('ready')}
+    if(!ready){ready=true;world.classList.add('ready');if(intro)intro.t0=performance.now()+150}/* the swoop starts once the map is on screen, so it never jumps */
     if(busy){if(!raf)raf=requestAnimationFrame(frame)}else lastT=0}/* the controls' change event may already have asked for the next frame: never ask twice, or frames double each tick */
 
   /* clouds */
@@ -802,9 +805,12 @@ export function init(GX,world,cv,gl){
   resize();
   faceCam(true);placeGuide();
   if(sel>=0){mode='room';walkTo(sel,true);fly(roomView(sel),true);GX.mode('room');showSpots()}
-  else if(!GX.still){const o=overView();intro={t0:performance.now()+250,dur:2600,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
-  bub.classList.toggle('warn',GX.lastKind==='warn');bub.textContent=GX.lastSay||'Hi, I am Cap! Pick a room and I will walk you there.';
-  invalidate();
+  else if(!GX.still){const o=overView();intro={t0:performance.now()+150,dur:1000,to:o,a0:AZ+.62,a1:controls.getAzimuthalAngle(),p0:.64,p1:controls.getPolarAngle(),k0:1.75};controls.enabled=false}
+  bub.classList.toggle('warn',GX.lastKind==='warn');bub.textContent=GX.lastSay||'';/* no opening line: the welcome box beside the map already says it */
+  /* get every shader ready before the first picture. Browsers that can (such as Chrome and Edge) build them side by side in the background,
+     which is quicker and keeps the page responsive; other browsers draw at once, as before. After 4 seconds the map draws anyway, in case a browser never says it is done. */
+  {const go=()=>{if(!warm)return;warm=false;RB.clear();invalidate()};setTimeout(go,4000);
+    if(renderer.extensions.has('KHR_parallel_shader_compile'))try{renderer.compileAsync(scene,camera).then(go,go)}catch(e){go()}else go()}
 
   const api={
     select(i,instant){if(intro){intro=null;controls.enabled=true}sel=i;mode='room';GX.mode('room');fly(roomView(i),instant);walkTo(i,instant);showSpots();invalidate()},
