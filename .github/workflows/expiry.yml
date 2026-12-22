@@ -75,7 +75,7 @@ jobs:
               const body = require("fs").readFileSync("/tmp/expiry.md", "utf8");
               if (open.length && recheck) core.info("Still due; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["renewal"], title: "Needs a look: Something needs renewing soon", body});
+              else await github.rest.issues.create({owner: o, repo: r, labels: ["renewal"], title: "Needs a look: Something runs out or is due soon", body});
             } else for (const i of open) {
               // A re-check or a push has no date for the Worker's own token (only Cloudflare's weekly start passes it in),
               // so it leaves the issue open if that is what the issue is about; Monday's on-time check closes it.

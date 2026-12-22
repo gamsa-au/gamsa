@@ -15,6 +15,8 @@ It reads each date from the source itself where it can, so a renewal is noticed 
   - anything else: tools/renewals.json (name, date, what to do), used when the source cannot be read. An entry
     with "every": "yearly" is a yearly reminder (Dec 2026: the July two-factor check, which used to come from a
     Claude task on Ted's Mac): it is due from warn_days before its date until 30 days after, then moves on a year.
+    An entry with "once": true is a one-off date on the site that a person must act on (Dec 2026: a consultation that
+    closes, a TGA approval that ends): it is due from warn_days before its date until someone deletes or moves it.
 Writes /tmp/expiry.md (the issue text) and a table for the run summary, and prints RENEW_DUE when something is due
 within its warning time. The workflow keeps one "renewal" issue open while anything is due and closes it by itself
 once every date has moved on. Never prints a token. Always exits 0.
@@ -164,18 +166,22 @@ def main():
         days = (when - NOW).days
         rows.append((m["name"], when.strftime("%d %b %Y"), f"{days} days left (from tools/renewals.json)"))
         if days <= int(m.get("warn_days", 31)):
-            due.append((m["name"], when, days, m.get("how", "")))
+            how = m.get("how", "")
+            if m.get("once"):
+                how += (" When it is done, delete this entry from tools/renewals.json (on GitHub: open the file, press the pencil, "
+                        "edit, Commit changes) and this reminder stops.")
+            due.append((m["name"], when, days, how))
 
-    table = ["| What | Runs out | Note |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    table = ["| What | Date | Note |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in rows]
     print("\n".join(table))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write("### Renewal dates\n\n" + "\n".join(table) + "\n")
     if due:
-        lines = ["Something GAMSA depends on runs out soon. Renew it, and this issue closes itself at the next weekly check.", ""]
+        lines = ["Something GAMSA depends on runs out soon, or a date on the site needs a person. Do what each line says, and this issue closes itself at the next weekly check.", ""]
         for name, when, days, how in sorted(due, key=lambda x: x[1]):
-            if any(m.get("name") == name and m.get("every") == "yearly" for m in manual):
+            if any(m.get("name") == name and (m.get("every") == "yearly" or m.get("once")) for m in manual):
                 lines.append(f"- **{name}**: due {when.strftime('%d %b %Y')}. {how}")
             else:
                 lines.append(f"- **{name}**: runs out {when.strftime('%d %b %Y')} ({'already ran out' if days < 0 else f'{days} days'}). {how}")

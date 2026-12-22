@@ -21,5 +21,21 @@
     "warn_days": 7,
     "how": "Check two-factor sign-in still works on GitHub (gamsa-admin), Cloudflare, VentraIP, the GAMSA Gmail and Bitwarden, and put any new recovery codes in the GAMSA vault. Nothing to edit afterwards: this reminder closes itself about 30 days after its date and comes back next July.",
     "note": "Not an expiry: a yearly reminder. The date moves on by itself."
+  },
+  {
+    "name": "NHMRC puberty-blocker comments close",
+    "expires": "2027-01-19",
+    "once": true,
+    "warn_days": 0,
+    "how": "Public comment closed on 18 January 2027. Take the \"comment closes\" words out of the Parents page (content/parents.json) and the Easy Read parents guide (content/easyread.json): guide job 13. If NHMRC has published its final advice, tell the person who checks clinical content.",
+    "note": "A one-off reminder, not an expiry. Delete this entry once the pages are changed."
+  },
+  {
+    "name": "Patch swap approval (TGA substitution instrument) ends",
+    "expires": "2027-02-28",
+    "once": true,
+    "warn_days": 31,
+    "how": "Pharmacists may swap estradiol patches without a new script until 28 February 2027. Check the TGA's Serious Scarcity Substitution Instruments page: was it extended again, or did it end? Then change the date, or take it out, in content/medicines.json (patches), content/dosing.json, content/wheretostart.json, data/manual.json and the pharmacy visit checklist PDF. This is clinical content, so the person who checks clinical content agrees the words first.",
+    "note": "A one-off reminder, not an expiry. If the TGA extends it, move this date; if it ends, delete this entry once the pages are changed."
   }
 ]
