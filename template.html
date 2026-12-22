@@ -2295,7 +2295,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
         <div class="hp" aria-hidden="true"><label for="rSite">Leave this empty</label><input id="rSite" tabindex="-1" autocomplete="off"></div>
         <div class="ts-slot"><div id="rpTurnstile" class="ts-box"></div><p class="ts-msg" role="status" aria-live="polite"></p><p class="ts-size" aria-hidden="true">The spam check could not load, so this form cannot send. A content blocker or privacy setting may be stopping it. Allow challenges.cloudflare.com for gamsa.au, or try another browser.</p></div>
         <button class="btn" id="repBtn" type="submit">Share this</button>
-        <p class="hint" id="repHint" role="status" aria-live="polite">Anonymous. No account, no personal details, and please don't put a person's name in the note.</p>
+        <p class="hint" id="repHint" role="status" aria-live="polite">Anonymous. No account, no personal details, and please don't put a person's name in the note. A report with a note is checked before it shows.</p>
       </form>
       <div class="feed" id="feed"></div>
     </div>
@@ -3504,8 +3504,9 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
         pharmacy:document.getElementById("rPharm").value.trim(),
         region:document.getElementById("rLoc").value.trim(),status:document.getElementById("rStat").value,
         note:document.getElementById("rNote").value.trim(),website:document.getElementById("rSite").value,token:rpToken})})
-      .then(function(r){if(!r.ok)throw 0;hint.textContent="Thanks — that's now visible to others.";
-        hint.className="hint ok";form.reset();loadFeed();})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){hint.textContent=j.published===false?"Thanks. A person checks this one first, so it will show here in a day or two.":"Thanks — that's now visible to others.";
+        hint.className="hint ok";form.reset();if(j.published!==false)loadFeed();})
       .catch(function(){hint.textContent="Couldn't send that just now. Please try again shortly.";hint.className="hint err";})
       .then(function(){btn.disabled=false;btn.textContent="Share this";if(window.turnstile&&rpWidget!==null)window.turnstile.reset(rpWidget);});
   });

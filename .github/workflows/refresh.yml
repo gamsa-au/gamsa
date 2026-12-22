@@ -55,10 +55,17 @@ jobs:
         timeout-minutes: 15
         run: python scraper/refresh.py
 
+      # Dec 2026 (full review M1): in January the PBS page can be late with the new year's amounts. Until the site has them,
+      # the daily run tries again too (otherwise the next try would be on 1 February).
+      - name: Are the PBS amounts still last year's?
+        id: pbsyear
+        run: |
+          python3 -c "import json, time; print('stale=' + str(json.load(open('content/costs.json'))['pbsFigures'].get('year') != time.strftime('%Y')).lower())" | tee -a "$GITHUB_OUTPUT"
+
       - name: Costs and PBS figures (monthly)
         continue-on-error: true
         id: costs
-        if: env.KIND != 'daily'
+        if: env.KIND != 'daily' || steps.pbsyear.outputs.stale == 'true'
         run: |
           set -o pipefail
           python scraper/costs.py | tee /tmp/costs.log
@@ -227,23 +234,24 @@ jobs:
               title: "Needs a look: PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
               body: "The monthly PBS check found changes. The figures on the site have updated automatically; read the costs page prose and the affected medicine pages in case the wording needs a human touch.\n\n```\n" + log + "\n```"});
 
-      # Dec 2026: the co-payment and Safety Net amounts change each January. The web pages update themselves
-      # ({{PBS:...}} in content/*.json); one printable still has them typed in, so a person is asked to redo it.
-      - name: Note when the PBS co-payment or Safety Net amounts changed
+      # Dec 2026: the web pages take these amounts from content/costs.json ({{PBS:...}}), and since the full review (M1) no
+      # printable shows the Safety Net amounts, so the January change needs nobody. Only the co-payment itself is typed in
+      # one printable. It is frozen until the end of the decade; if it ever changes, a person is asked to redo that file.
+      - name: Note when the PBS co-payment changed
         if: steps.costs.outputs.changed == 'true'
         uses: actions/github-script@v9
         with:
           script: |
             const log = require("fs").readFileSync("/tmp/costs.log", "utf8").split("\n").filter(l => l.startsWith("Updated:")).join("\n");
-            const body = "The PBS co-payment or Safety Net amounts changed this month. **The website has already updated itself** " +
-              "(gamsa.au/costs and every page that shows them).\n\n" + "```\n" + log + "\n```\n\n" +
-              "**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the amounts typed in " +
-              "(with the words \"2026 figures\"). Open its Word master (GAMSA Drive, GAMSA folder), change the amounts and the year, " +
-              "save as PDF with the same file name, and upload it over the old one in `static/allies/`. Then close this issue.";
+            if (!/_copay:/.test(log)) { core.info("Only the Safety Net amounts changed: nothing to do by hand. " + log); return; }
+            const body = "The PBS co-payment changed this month. **The website has already updated itself** " +
+              "(gamsa.au/costs and every page that shows it).\n\n" + "```\n" + log + "\n```\n\n" +
+              "**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the co-payment typed in " +
+              "(\"A PBS script costs up to ...\"). See job 16 in the handover guide. Then close this issue.";
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "Needs a look: New PBS co-payment amounts: update the pharmacy visit checklist", labels: ["pbs"], body});
+              title: "Needs a look: New PBS co-payment: update the pharmacy visit checklist", labels: ["pbs"], body});
 
       - name: Report broken outside links
         if: steps.links.outputs.broken == 'true'

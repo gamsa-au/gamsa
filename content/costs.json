@@ -14,18 +14,18 @@
     {
       "h": "What you pay at the counter",
       "body": [
-        "From 1 January 2026, the maximum PBS co-payment is ${{PBS:general_copay}} per prescription for general patients and ${{PBS:conc_copay}} for people with a concession card [1][2][3].",
-        "The general co-payment came down from $31.60 to ${{PBS:general_copay}}, and will be adjusted in line with the consumer price index each year after that. The concession co-payment is frozen at ${{PBS:conc_copay}} until 1 January 2030 [2].",
-        "The optional $1 discount for general patients has been phased out and is nil in 2026, although a pharmacy may still choose to discount some general scripts whose full price is between ${{PBS:general_copay}} and $51.10. For concession patients an allowable discount of up to $0.60 applies [3].",
+        "In {{PBS:year}}, the maximum PBS co-payment is ${{PBS:general_copay}} per prescription for general patients and ${{PBS:conc_copay}} for people with a concession card [1][2][3].",
+        "The general co-payment came down from $31.60 to $25 on 1 January 2026 [2]. The Australian Government has frozen it, and the concession co-payment, until the end of the decade [38].",
+        "The optional $1 discount for general patients has ended, although a pharmacy may still choose to discount some general scripts [2][3]. With a concession card, a pharmacy may take a small amount off the co-payment. The most it can take off gets smaller each year, and reaches zero in 2030 [2].",
         "Concession cards that count include the Pensioner Concession Card, the Health Care Card, the Low Income Health Care Card, the Commonwealth Seniors Health Card and DVA cards [18]. If you are on a low income and do not have one, check with Services Australia whether you are eligible. A card makes the biggest single difference to what you pay.",
         "PBS information (not GAMSA's own): the co-payment amounts. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on {{PBS:checkedAtLong}}."
       ],
       "list": [
         "General patient: up to ${{PBS:general_copay}} per PBS prescription",
-        "Concession card holder: ${{PBS:conc_copay}} per PBS prescription, less an allowable discount of up to $0.60",
+        "Concession card holder: ${{PBS:conc_copay}} per PBS prescription, or a little less if the pharmacy gives a discount",
         "Non-PBS (private) prescription: the full price, whatever the pharmacy charges"
       ],
-      "note": "These amounts change. They were last checked on {{PBS_CHECKED}} and apply from 1 January 2026. Your pharmacy can always tell you the current figure.",
+      "note": "These amounts change. They were last checked on {{PBS_CHECKED}} and are the {{PBS:year}} amounts. The general Safety Net amount goes up every 1 January. Your pharmacy can always tell you the current figure.",
       "nav": "Counter prices",
       "figure": {
         "id": "counter-price",
@@ -52,7 +52,7 @@
             "opts": [
               {
                 "a": "Yes:",
-                "text": "**${{PBS:conc_copay}}** a script. A pharmacy may take up to $0.60 off that."
+                "text": "**${{PBS:conc_copay}}** a script. A pharmacy may take a little off that."
               },
               {
                 "a": "No:",
@@ -106,14 +106,14 @@
             "text": "If you buy a lot of medicine in one year, the cost goes down."
           }
         ],
-        "caption": "The four things that decide what you hand over at the counter. Figures are from the PBS patient fees and charges page and the Department of Health's cheaper medicines pages. They are current from 1 January 2026 [1][2][3]."
+        "caption": "The four things that decide what you hand over at the counter. Figures are from the PBS patient fees and charges page and the Department of Health's cheaper medicines pages. They are the {{PBS:year}} amounts [1][2][3]."
       }
     },
     {
       "h": "The PBS Safety Net",
       "body": [
         "The Safety Net protects people who need a lot of medicines in one year. Every PBS prescription you fill counts towards a running total. The total starts again on 1 January [16].",
-        "For 2026, the general Safety Net threshold is ${{PBS:sn_general}} and the concession threshold is ${{PBS:sn_conc}} [1][3]. In scripts, that is about 36 prescriptions at the concession rate, or about 70 at the general rate.",
+        "For {{PBS:year}}, the general Safety Net threshold is ${{PBS:sn_general}} and the concession threshold is ${{PBS:sn_conc}} [1][3]. In scripts, that is about {{PBS:scripts_conc}} prescriptions at the concession rate, or about {{PBS:scripts_general}} at the general rate.",
         "Once you pass it, general patients can apply for a Safety Net concession card and pay ${{PBS:conc_copay}} a script for the rest of the calendar year. Concession card holders can apply for a Safety Net entitlement card. They then get PBS medicines free for the rest of the year [16].",
         "Your pharmacy keeps a record, but only of what you buy there. If you use more than one pharmacy, ask each one for a Prescription Record Form so the totals can be added together. Ask for your Safety Net card as soon as you qualify, because it is not automatic [16].",
         "Three things do not count towards the Safety Net: brand premiums, therapeutic group premiums and special patient contributions. Private prescriptions do not count either, because they are not PBS supplies [16].",
@@ -215,7 +215,7 @@
     {
       "h": "Closing the Gap: lower costs for Aboriginal and Torres Strait Islander people",
       "body": [
-          "If you are Aboriginal or Torres Strait Islander, the Closing the Gap PBS Co-payment Program can help. It lowers what you pay for PBS medicines, or removes the cost entirely [15].",
+        "If you are Aboriginal or Torres Strait Islander, the Closing the Gap PBS Co-payment Program can help. It lowers what you pay for PBS medicines, or removes the cost entirely [15].",
         "People who would normally pay the general co-payment pay the concession amount instead (${{PBS:conc_copay}} rather than ${{PBS:general_copay}}). People with a concession card pay nothing [15].",
         "It covers every medicine listed on the PBS, including the PBS-listed hormone medicines on this site. It does not cover private prescriptions, and brand premiums still apply [15].",
         "Registration is a one-off, and you cannot do it yourself. Your GP or another PBS prescriber, or an Aboriginal and Torres Strait Islander Health Practitioner, registers you with Services Australia. You need to be enrolled in Medicare. Your prescriber also needs to judge that cost could get in the way of you taking your medicine [15].",
@@ -667,6 +667,11 @@
       "n": 37,
       "text": "Pharmaceutical Benefits Scheme. Summary of Changes, 1 December 2026: goserelin 10.8 mg implant (8093Y) changed from restricted to unrestricted, with its restriction deleted and a note added; no change to goserelin 3.6 mg implant (1454M) or triptorelin 3.75 mg (9378N); advance notices of deletions for 1 January and 1 February 2027 do not include goserelin. Canberra: Department of Health, Disability and Ageing. Accessed 4 December 2026.",
       "url": "https://www.pbs.gov.au/publication/schedule/2026/12/2026-12-01-general-soc.pdf?variant=3"
+    },
+    {
+      "n": 38,
+      "text": "Prime Minister of Australia. Cheaper medicines stay cheaper with PBS co-payment freeze. Media release, 23 November 2026. Accessed 22 December 2026.",
+      "url": "https://www.pm.gov.au/media/cheaper-medicines-stay-cheaper-pbs-co-payment-freeze"
     }
   ],
   "pbsFigures": {
@@ -674,6 +679,7 @@
     "conc_copay": "7.70",
     "sn_general": "1,748.20",
     "sn_conc": "277.20",
+    "year": "2026",
     "checkedAt": "2 Dec 2026"
   }
 }

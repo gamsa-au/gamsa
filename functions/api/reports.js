@@ -3,10 +3,13 @@
 // "in stock" and "low stock" for 7 days (Dec 2026 audit: what is on a shelf changes fastest).
 // Same D1 binding (DB) and TURNSTILE_SECRET as the other forms. Admin list and delete moved to /api/admin.
 import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, ensureSchema } from "../_lib/util.js";
+import { knownMedicine, plainPlace } from "../_lib/sighting_check.js";
 //
 // Every sighting is marked unverified ("verified": false, "label": "Unverified") in the public list.
-// One-line switch: set HOLD_FOR_REVIEW to true to keep new sightings off the site until Ted presses
-// Publish on /admin (they are stored with published = 0). false = they show straight away, labelled unverified.
+// Dec 2026 (full review, item S1): free text never goes live unread. A sighting shows straight away only if it has no
+// note, names a medicine or brand the site knows, and the pharmacy and suburb look like plain names. Anything else is
+// stored with published = 0 and waits for Publish on /admin; the daily inbox issue says how many are waiting.
+// One-line switch: set HOLD_FOR_REVIEW to true to hold every new sighting in the same way.
 const HOLD_FOR_REVIEW = false;
 
 const DAYS = 14, SEEN_DAYS = 7, MAX = 60;   // SEEN_DAYS: in_stock and limited_qty drop off sooner
@@ -28,10 +31,12 @@ export async function onRequestPost({ request, env }) {
   if (!(await turnstileOk(request, env, b.token, { sendIp: false }))) return json({ ok: false, error: "verify" }, 403);
   await ensureSchema(env);
   if (await tableBusy(env, "sightings", 40)) return json({ ok: false, error: "rate" }, 429);
+  const held = HOLD_FOR_REVIEW ? "review" : note ? "note" : !knownMedicine(medicine) ? "medicine"
+             : !(plainPlace(region, 4) && (!pharmacy || plainPlace(pharmacy, 7))) ? "place" : "";
   await env.DB.prepare("INSERT INTO sightings (created, medicine, pharmacy, region, status, note, published) VALUES (?, ?, ?, ?, ?, ?, ?)")
-    .bind(new Date().toISOString(), medicine, pharmacy, region, status, note, HOLD_FOR_REVIEW ? 0 : 1).run();
-  const out = { ok: true, published: !HOLD_FOR_REVIEW, verified: false };
-  if (HOLD_FOR_REVIEW) out.held = "review";
+    .bind(new Date().toISOString(), medicine, pharmacy, region, status, note, held ? 0 : 1).run();
+  const out = { ok: true, published: !held, verified: false };
+  if (held) out.held = held;
   if (rawNote && !note) out.noteRemoved = true;
   return json(out);
 }

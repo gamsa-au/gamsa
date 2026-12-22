@@ -264,13 +264,18 @@ def _stamp_refs(obj):
 # D-03 (v19.4, 6 Nov 2026): PBS amounts in content/*.json are written as {{PBS:field}} and filled from
 # content/costs.json "pbsFigures", which the monthly scraper/costs.py updates, so a new PBS year needs no text edits.
 # Fields: general_copay, conc_copay, sn_general, sn_conc (numbers without "$", e.g. "25.00"; write "$" before the
-# placeholder), checkedAt ("9 Oct 2026") and checkedAtLong ("9 October 2026"). An unknown field stops the build, and the
+# placeholder), year (the calendar year the amounts are for: write "In {{PBS:year}}", never a typed year), scripts_general
+# and scripts_conc (scripts to reach the Safety Net), checkedAt ("9 Oct 2026") and checkedAtLong ("9 October 2026"). An unknown field stops the build, and the
 # build fails if any {{NAME}} placeholder is left anywhere in dist/ (check at the end of this file).
 _PBS = content["costs"].get("pbsFigures", {})
 _PBS_RX = re.compile(r"\{\{PBS:([A-Za-z_]+)\}\}")
 def _pbs_val(m):
     k = m.group(1)
     if k == "checkedAtLong" and _PBS.get("checkedAt"): return _longdate(_PBS["checkedAt"])
+    # Dec 2026 (full review M1): how many scripts reach the Safety Net, worked out from the amounts
+    if k in ("scripts_general", "scripts_conc"):
+        net, copay = ("sn_general", "general_copay") if k == "scripts_general" else ("sn_conc", "conc_copay")
+        return str(round(float(_PBS[net].replace(",", "")) / float(_PBS[copay])))
     if isinstance(_PBS.get(k), str) and _PBS[k]: return _PBS[k]
     raise SystemExit(f"FAIL: {{{{PBS:{k}}}}} has no value in content/costs.json pbsFigures (fields: {', '.join(sorted(_PBS))}, checkedAtLong)")
 def _tok(obj):
@@ -1124,6 +1129,21 @@ _S2M = {sid: m["id"] for m in medinfo["medicines"] for sid in (m.get("supplyIds"
 _fns = "// Written by build.py from content/medicines.json (v19.7). Do not edit by hand.\nexport const FEED_NAMES = " + json.dumps({m["id"]: m["name"] for m in medinfo["medicines"]}, indent=1, sort_keys=True, ensure_ascii=False) + ";\n"
 _fnf = R/"functions/_lib/feed_names.js"
 if not _fnf.exists() or _fnf.read_text() != _fns: _fnf.write_text(_fns)
+# Dec 2026 (full review S1): the medicine and brand words a community sighting may use and still show straight away
+# (functions/_lib/sighting_check.js). Forms, strengths and small words are left out: they are not a medicine's name.
+_FORMS = set("""and with for the of or in to from day days week weeks month months hour hours year years per used
+ patch patches gel tablet tablets capsule capsules cream injection injections implant implants pump sachet sachets pessary
+ pessaries device intrauterine topical vaginal sequential oral depot blockers puberty analogues esters low sequi conti forte
+ continuous men women extra strength mixed""".split())
+def _med_words():
+    out = set("oestradiol estradiol oestrogen estrogen testosterone progesterone hrt triptorelin diphereline estramon bicalutamide cosudex".split())
+    for m in medinfo["medicines"]:
+        for s in [m["name"], m.get("generic") or ""] + list(m.get("brands") or []):
+            out |= {w for w in re.findall(r"[a-z]{2,}", s.lower()) if w not in _FORMS}
+    return sorted(out)
+_mws = "// Written by build.py from content/medicines.json (Dec 2026). Do not edit by hand.\nexport const MEDICINE_WORDS = " + json.dumps(_med_words(), indent=1, ensure_ascii=False) + ";\n"
+_mwf = R/"functions/_lib/medicine_words.js"
+if not _mwf.exists() or _mwf.read_text() != _mws: _mwf.write_text(_mws)
 def _rss():
     import email.utils, datetime
     items = []

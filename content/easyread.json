@@ -773,7 +773,7 @@
             {
               "icon": "card",
               "lines": [
-                "In 2026, most people pay up to **${{PBS:general_copay}}** for a PBS medicine.",
+                "In {{PBS:year}}, most people pay up to **${{PBS:general_copay}}** for a PBS medicine.",
                 "If you have a concession card, you pay up to **${{PBS:conc_copay}}**.",
                 "These amounts are from the PBS website, not from GAMSA: www.pbs.gov.au.",
                 "We checked them on {{PBS:checkedAtLong}}.",
@@ -849,11 +849,11 @@
         "content/costs.json#If cost is a barrier"
       ],
       "synced": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "fp": {
           "content/costs.json#What the PBS is": "7653c096838b",
-          "content/costs.json#What you pay at the counter": "369e69633241",
-          "content/costs.json#The PBS Safety Net": "0093a943e456",
+          "content/costs.json#What you pay at the counter": "9d2ee0b31f18",
+          "content/costs.json#The PBS Safety Net": "5ecd6b9df1ad",
           "content/costs.json#Closing the Gap: lower costs for Aboriginal and Torres Strait Islander people": "82ca3a183342",
           "content/costs.json#Brand premiums: being aware of them": "6b5555020feb",
           "content/costs.json#If cost is a barrier": "151a65669142"
@@ -1104,14 +1104,14 @@
         "content/medicines.json#testosterone-undecanoate"
       ],
       "synced": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "fp": {
           "content/administration.json#Your long-acting injection: finding the right spot": "3b1be5fa5b2b",
           "content/administration.json#What happens at the injection appointment": "ba8842db84e6",
           "content/administration.json#Learning to inject testosterone yourself": "3d657b7e1f6e",
           "content/administration.json#Disposing of needles and leftover medicine": "fae7666b4ae1",
           "content/medicines.json#gnrh-analogues": "cbd122084d9b",
-          "content/medicines.json#testosterone-undecanoate": "38482508d6c2"
+          "content/medicines.json#testosterone-undecanoate": "6a024d86e71e"
         }
       }
     },
