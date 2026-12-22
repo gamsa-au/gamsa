@@ -1,6 +1,6 @@
 {
     "title": "Starting hormones: a GP guide",
-    "intro": "A short guide for GPs starting gender-affirming hormone therapy (GAHT) for adults (18 and over), covering estradiol-based and testosterone-based care. It follows the AusPATH Australian Standards of Care for Informed Consent GAHT, version 2 (2026) [1], with page numbers. It is a prompt, not a protocol: check the current standards and each product's Product Information, and adjust for the individual. A plain-language version of the same first steps, suitable to share with patients, is [Where to start with hormones](#/where-to-start). An Easy Read version is also available: [Starting hormones](#/easy/where-to-start).",
+    "intro": "A short guide for GPs starting gender-affirming hormone therapy (GAHT) for adults (18 and over), covering estradiol-based and testosterone-based care. It follows the AusPATH Australian Standards of Care for Informed Consent GAHT, version 2 (2025) [1], with page numbers. It is a prompt, not a protocol: check the current standards and each product's Product Information, and adjust for the individual. A plain-language version of the same first steps, suitable to share with patients, is [Where to start with hormones](#/where-to-start). An Easy Read version is also available: [Starting hormones](#/easy/where-to-start).",
     "sections": [
         {
             "h": "What does the informed consent model mean?",
@@ -150,7 +150,7 @@
     "references": [
         {
             "n": 1,
-            "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"). PDF dated 30 April 2026. Page numbers are the printed page numbers. Accessed 8 November 2026.",
+            "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). PDF dated 30 April 2026. Page numbers are the printed page numbers. Accessed 8 November 2026.",
             "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
         },
         {

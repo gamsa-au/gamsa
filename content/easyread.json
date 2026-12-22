@@ -518,7 +518,7 @@
         }
       ],
       "synced": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "fp": {
           "content/wheretostart.json#The steps at a glance": "9ad14785130b",
           "content/wheretostart.json#Do I need a letter from a psychiatrist?": "526a496fbf14",
@@ -526,7 +526,7 @@
           "content/wheretostart.json#Where does the path differ by medicine?": "96b82ba504ed",
           "content/wheretostart.json#1. Find a GP or another prescriber": "01e891c9fddf",
           "content/wheretostart.json#If a GP says no, or is not sure": "53657dbf98cb",
-          "content/wheretostart.json#Telehealth and living outside Adelaide": "49b6200fb2b1",
+          "content/wheretostart.json#Telehealth and living outside Adelaide": "fc03b58e049a",
           "content/wheretostart.json#2. Book a long appointment": "249c3d115f91",
           "content/wheretostart.json#What to bring to your first appointment": "66f714234e57",
           "content/wheretostart.json#Questions you can ask your GP": "696d76eb4f5c",
@@ -1111,7 +1111,7 @@
           "content/administration.json#Learning to inject testosterone yourself": "3d657b7e1f6e",
           "content/administration.json#Disposing of needles and leftover medicine": "fae7666b4ae1",
           "content/medicines.json#gnrh-analogues": "cbd122084d9b",
-          "content/medicines.json#testosterone-undecanoate": "6a024d86e71e"
+          "content/medicines.json#testosterone-undecanoate": "0d38d9514d8e"
         }
       }
     },
@@ -1292,11 +1292,11 @@
         "content/administration.json#Dose and symptom logs to print"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-22",
         "fp": {
           "content/dosing.json#Start here: the dose is yours, and only your prescriber sets it": "716b953dbe57",
-          "content/monitoring.json#Blood tests and reviews": "3380b09c9063",
-          "content/monitoring.json#Getting the timing of the blood test right": "0c9699c1eb9d",
+          "content/monitoring.json#Blood tests and reviews": "606b0dd74844",
+          "content/monitoring.json#Getting the timing of the blood test right": "933042fc1367",
           "content/monitoring.json#Reading your results": "cf35f7bb3a18",
           "content/administration.json#Dose and symptom logs to print": "342f20ce3253"
         }
@@ -1639,9 +1639,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "fp": {
-          "content/diyhormones.json": "42c510fb15a2"
+          "content/diyhormones.json": "fe076aea9154"
         }
       }
     },
@@ -2116,10 +2116,10 @@
         "content/monitoring.json#Blood tests and reviews"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-22",
         "fp": {
           "content/allies.json#What actually goes wrong": "778ff06ec6b2",
-          "content/monitoring.json#Blood tests and reviews": "3380b09c9063"
+          "content/monitoring.json#Blood tests and reviews": "606b0dd74844"
         }
       }
     },
@@ -2321,9 +2321,9 @@
         "content/parents.json"
       ],
       "synced": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "fp": {
-          "content/parents.json": "47b4953a70a0"
+          "content/parents.json": "0f36918c6708"
         }
       }
     }

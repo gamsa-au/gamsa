@@ -37,7 +37,7 @@
       "h": "Monitoring schedule at a glance",
       "nav": "Monitoring schedule",
       "body": [
-        "A one-table summary of the monitoring in the AusPATH standards of care (2026) and the Australian position statement (2019) [1, 2]. It is a prompt, not a protocol: the current standards and the Product Information set the detail, and individual risk changes the intervals.",
+        "A one-table summary of the monitoring in the AusPATH standards of care (2025) and the Australian position statement (2019) [1, 2]. It is a prompt, not a protocol: the current standards and the Product Information set the detail, and individual risk changes the intervals.",
         "For the tests for each medicine and form in detail (sample timing, aims with units, when to act, and a “For clinicians” line with the source page numbers under each table, plus a one-page blood test guide to give patients), see [Blood tests and monitoring](#/monitoring). Australian labs report oestradiol in pmol/L and testosterone in nmol/L; overseas guidelines use pg/mL (× 3.671 = pmol/L) and ng/dL (× 0.0347 = nmol/L)."
       ],
       "table": {
@@ -68,7 +68,7 @@
           ]
         ]
       },
-      "note": "Blood test timing in patient terms is in the [Blood tests and monitoring](#/monitoring/timing#sec-monitoring-timing-0) page. Sources: AusPATH 2026 baseline and review sections and Tables 5 and 7 [1]; position statement sections on baseline investigations, monitoring and polycythaemia [2]."
+      "note": "Blood test timing in patient terms is in the [Blood tests and monitoring](#/monitoring/timing#sec-monitoring-timing-0) page. Sources: AusPATH 2025 baseline and review sections and Tables 5 and 7 [1]; position statement sections on baseline investigations, monitoring and polycythaemia [2]."
     },
     {
       "h": "Interactions and safety warnings",
@@ -111,8 +111,8 @@
         "The patient pages cite their sources on every page. These are the ones clinicians ask for most, grouped by role. Most apply to every role."
       ],
       "list": [
-        "[AusPATH Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy (2026)](https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf)",
-        "[AusPATH and ACON: Providing GAHT in General Practice](https://auspath.org.au/wp-content/uploads/2026/08/ACON_GAHT_GP_Infographic_v4.pdf), a one-page guide to Australian resources for GPs prescribing hormones to adults under the informed consent model (version 4, current as of September 2026). It notes that testosterone a GP starts is only PBS-eligible when the 'Principles of testosterone-based GAHT' in the AusPATH 2026 standards are met.",
+        "[AusPATH Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy (2025)](https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf)",
+        "[AusPATH and ACON: Providing GAHT in General Practice](https://auspath.org.au/wp-content/uploads/2026/08/ACON_GAHT_GP_Infographic_v4.pdf), a one-page guide to Australian resources for GPs prescribing hormones to adults under the informed consent model (version 4, current as of September 2026). It notes that testosterone a GP starts is only PBS-eligible when the 'Principles of testosterone-based GAHT' in the AusPATH 2025 standards are met.",
         "[Position statement on the hormonal management of adult transgender and gender diverse individuals, MJA 2019](https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse)",
         "[RACGP: Hormone therapy for trans and gender diverse patients in the general practice setting](https://www1.racgp.org.au/getattachment/d0c29d2a-ee67-4ef0-a125-65c2694f3cb2/Hormone-therapy-for-trans-and-gender-diverse-patie.aspx)",
         "[SA Health State-wide Gender Diversity Model of Care](https://www.sahealth.sa.gov.au/wps/wcm/connect/d70c3a24-a054-4f6a-b56c-17152faa9d5c/Model+of+care_Gender+Diversity_Jul2023_FINAL_FOR+PUBLICATION.pdf?MOD=AJPERES)",
@@ -146,7 +146,7 @@
   "references": [
     {
       "n": 1,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -201,7 +201,7 @@
     },
     {
       "n": 12,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"), page 28 (Bicalutamide), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 28 (Bicalutamide), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
