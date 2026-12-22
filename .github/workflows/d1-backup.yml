@@ -1,19 +1,21 @@
 name: Monthly backup
 
 # Hub item A-09 (shipped in v19, 24 Oct 2026; drafted 23 Oct). Secrets, by name only:
-# CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and BACKUP_PASSPHRASE (see tools-local/workflow-drafts/README.md).
-# Until all three exist the database part says "secret ... not set, skipping" and the run stays green;
-# the repo zip is made either way.
+# CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, BACKUP_PASSPHRASE and BACKUP_REPO_TOKEN (a GitHub token that can write to
+# gamsa-au/gamsa-backups and nothing else). If any is missing the database part says "secret ... not set, skipping" and the
+# run stays green; the repo zip is made either way.
 #
 # Once a month, at a quiet hour, it:
 #   1. exports the D1 database "gamsa" with wrangler (feedback, pharmacists, reports, sightings),
 #   2. encrypts it with gpg (AES-256, BACKUP_PASSPHRASE), checks it decrypts again, proves it restores into a fresh
 #      database (Dec 2026), and destroys the plain copies,
-#   3. uploads the encrypted file as a workflow artifact kept for 90 days,
-#   4. uploads a zip of the repo (public anyway) as a second artifact, also kept for 90 days.
-# PRIVACY: the database holds feedback emails and pharmacists' names, AHPRA numbers and emails. The repo is
-# public and anyone signed in to GitHub can download its artifacts, so only the ENCRYPTED file is ever
-# uploaded, and nothing is ever committed (this workflow has read-only access to the repo).
+#   3. saves the encrypted file as a release in the PRIVATE project gamsa-au/gamsa-backups, downloads it again to check it,
+#      and deletes the copies there that are about three months old,
+#   4. uploads a zip of this repo (public anyway) as a workflow artifact, kept for 90 days.
+# PRIVACY: the database holds feedback emails and pharmacists' names, AHPRA numbers and emails. This repo is
+# public and anyone signed in to GitHub can download its artifacts, so the database copy never becomes one (until
+# 22 Dec 2026 the encrypted file did). It goes only to the private project, only encrypted, and the run stops if that
+# project is ever not private. This workflow has read-only access to this repo.
 # The export briefly blocks other database requests, so it runs at about 03:15 Adelaide time (02:15 in winter).
 # Dec 2026: Cloudflare's gamsa-helper Worker starts this on time ("On time: ..." runs); the late GitHub back-up stops at the gate.
 on:
@@ -55,11 +57,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
         run: |
           missing=""
           [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
           [ -n "$BACKUP_PASSPHRASE" ] || missing="$missing BACKUP_PASSPHRASE"
+          [ -n "$BACKUP_REPO_TOKEN" ] || missing="$missing BACKUP_REPO_TOKEN"
           if [ -n "$missing" ]; then
             echo "Secret(s)$missing not set, skipping the database backup (the repo zip still runs)."
             echo "Database backup skipped: secret(s)$missing not set. The repo zip was still made." >> "$GITHUB_STEP_SUMMARY"
@@ -137,15 +141,44 @@ jobs:
           print("Restore test passed: " + ", ".join(counts) + " rows")
           PY
 
-      - name: Upload the encrypted database backup
+      # Dec 2026 (full review): the private project replaces the public workflow artifact.
+      - name: Save the encrypted copy in the private project
         if: steps.secrets.outputs.ready == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: gamsa-d1-encrypted
-          path: ${{ runner.temp }}/backup-d1/*.sql.gpg
-          retention-days: 90
-          if-no-files-found: error
-          compression-level: 0
+        env:
+          GH_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+          STORE: gamsa-au/gamsa-backups
+        run: |
+          set -euo pipefail
+          file=$(ls "$RUNNER_TEMP"/backup-d1/*.sql.gpg)
+          if ! seen=$(gh api "repos/$STORE" --jq .visibility 2>/dev/null); then
+            echo "::error::Could not open $STORE. The GitHub token (secret BACKUP_REPO_TOKEN) may have run out: handover guide, job 15"; exit 1
+          fi
+          [ "$seen" = "private" ] || { echo "::error::$STORE is $seen, not private, so nothing was saved there"; exit 1; }
+          # a release needs at least one commit, so the first run adds a short README
+          if ! gh api "repos/$STORE/contents/README.md" --silent 2>/dev/null; then
+            text='# GAMSA backups (private on purpose)
+
+          Locked monthly copies of the GAMSA form database, saved by the "Monthly backup" job in gamsa-au/gamsa.
+          Open Releases to download one. It opens only with the backup passphrase in the GAMSA vault.
+          Copies are deleted after about three months. How to restore one: handover guide, job 15.
+          Keep this project private.'
+            gh api -X PUT "repos/$STORE/contents/README.md" -f message="What this project is" \
+              -f content="$(printf '%s\n' "$text" | base64 -w0)" --silent
+          fi
+          tag="backup-$(date -u +%Y-%m-%d-%H%M%S)"
+          gh release create "$tag" "$file" --repo "$STORE" --title "Locked backup $(date -u '+%-d %B %Y')" \
+            --notes "Encrypted copy of the GAMSA form database. How to open it: handover guide, job 15."
+          # prove that what was saved is the same file
+          mkdir -p "$RUNNER_TEMP/check"
+          gh release download "$tag" --repo "$STORE" --dir "$RUNNER_TEMP/check"
+          cmp "$file" "$RUNNER_TEMP/check/$(basename "$file")" || { echo "::error::The saved copy is not the same as the backup"; exit 1; }
+          echo "Saved in the private project as $tag, and checked"
+          # Privacy page: copies are kept for about three months. The job runs monthly, so anything over 85 days goes now.
+          # (published_at, not created_at: GitHub's created_at is the date of the README's commit.)
+          old=$(date -u -d '85 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/$STORE/releases?per_page=100" \
+            --jq ".[] | select((.tag_name | startswith(\"backup-\")) and .tag_name != \"$tag\" and .published_at < \"$old\") | .tag_name" |
+          while read -r t; do gh release delete "$t" --repo "$STORE" --yes --cleanup-tag < /dev/null; echo "Deleted the old copy $t"; done
 
       - name: Zip the repo
         run: |

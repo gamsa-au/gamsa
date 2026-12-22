@@ -37,7 +37,7 @@ Change the D1 database id in `workers/helper/wrangler.toml` to the new database'
 ## 5. GitHub
 
 Repository secrets: `ADMIN_TOKEN` (same value as on Cloudflare), `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`
-(account token with D1 Edit), `CLOUDFLARE_ANALYTICS_TOKEN` (Account Analytics Read), `BACKUP_PASSPHRASE`.
+(account token with D1 Edit), `CLOUDFLARE_ANALYTICS_TOKEN` (Account Analytics Read), `BACKUP_PASSPHRASE`, `BACKUP_REPO_TOKEN` (writes to the private project gamsa-au/gamsa-backups only).
 Repository variable: `CLOUDFLARE_ANALYTICS_SITE_TAG` (from Web Analytics). Then run "Refresh site data" by hand:
 it goes red if the two `ADMIN_TOKEN` copies differ.
 
