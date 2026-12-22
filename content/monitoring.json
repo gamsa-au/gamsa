@@ -6,9 +6,9 @@
       "h": "Blood tests and reviews",
       "body": [
         "Blood tests are not something you pass or fail. They tell your prescriber whether the dose is doing what you both want, and whether anything needs watching.",
-        "For estradiol-based therapy, Australia's 2026 standards of care recommend a trough oestradiol above about 250 pmol/L [1]. The trough is the lowest level, just before the next dose. There is no fixed upper limit [1]. For people who want full suppression, they recommend total testosterone below 2 nmol/L [1]. The 2019 position statement suggested 250–600 pmol/L [2].",
+        "For estradiol-based therapy, Australia's 2025 standards of care recommend a trough oestradiol above about 250 pmol/L [1]. The trough is the lowest level, just before the next dose. There is no fixed upper limit [1]. For people who want full suppression, they recommend total testosterone below 2 nmol/L [1]. The 2019 position statement suggested 250–600 pmol/L [2].",
         "For testosterone-based therapy, the usual target is a trough total testosterone of about 10–20 nmol/L [1]. This is for the long-acting injection, Testogel and cream [1]. Testavan and the short-acting injections are tested at a different time and read against different numbers. See the testosterone sections below [1].",
-        "Other guidance differs. The 2019 position statement and a 2020 Australian GP guide suggest 10–15 nmol/L [2][3]. Australia's 2026 standards of care, which this site follows, give about 10–20 [1].",
+        "Other guidance differs. The 2019 position statement and a 2020 Australian GP guide suggest 10–15 nmol/L [2][3]. Australia's 2025 standards of care, which this site follows, give about 10–20 [1].",
         "Testosterone also thickens the blood, so haematocrit (the share of the blood that is red cells) is checked [1][2]. If it is 0.50 L/L (50%) or above, the dose or the time between doses is usually reviewed [1][2].",
         "The product information for several testosterone injections now also warns about SGLT-2 inhibitors [4]. These are medicines for diabetes, heart failure or kidney disease, such as empagliflozin or dapagliflozin. Taken with testosterone, they have been linked to too many red blood cells. So the blood count is checked more closely [4]. This warning is not yet in every product information [5]. So tell your prescriber if you take one, whatever form of testosterone you use [5].",
         "Reviews cover more than levels. They also cover blood pressure, weight and smoking [2][6]. And they cover how you are going in yourself: your mood, energy and sleep, and whether the changes match what you hoped for [2][6].",
@@ -21,7 +21,7 @@
         "Puberty blockers: bone health is checked. This is because blockers pause the bone strengthening that puberty normally brings [2][6]",
         "Before starting: baseline blood tests, with a pregnancy test if a pregnancy is possible. A routine blood-clotting test is not needed [17]. You also talk about fertility, and about contraception if pregnancy is possible. Neither testosterone nor oestrogen is reliable contraception [2][6]",
         "Sexual health: STI and blood-borne virus testing as relevant to you, the same as for anyone [6]",
-        "Timing: Australia's 2026 standards of care suggest a review every three to four months in the first year. After that, they suggest a yearly review once things are stable [1]. Other guidance: the 2019 position statement suggests every three months in the first year, then every six to twelve months [2]. On the long-acting testosterone injection, the level is not tested and the dose is not changed until after the first three injections [1]"
+        "Timing: Australia's 2025 standards of care suggest a review every three to four months in the first year. After that, they suggest a yearly review once things are stable [1]. Other guidance: the 2019 position statement suggests every three months in the first year, then every six to twelve months [2]. On the long-acting testosterone injection, the level is not tested and the dose is not changed until after the first three injections [1]"
       ],
       "note": "Screening and monitoring are easy to lose track of when you move between services. Ask your GP to keep a written list of what is due and when. Ask for a copy for yourself.",
       "nav": "Blood tests and reviews",
@@ -105,7 +105,7 @@
             "text": "After that, you go about once a year (some guides say every 6 to 12 months)."
           }
         ],
-        "caption": "The usual schedule of reviews and blood tests, from Australia's 2026 standards of care. The Australian position statement and WPATH Standards of Care version 8 are shown for comparison [1][2][6].",
+        "caption": "The usual schedule of reviews and blood tests, from Australia's 2025 standards of care. The Australian position statement and WPATH Standards of Care version 8 are shown for comparison [1][2][6].",
         "note": "Other guidance: the 2019 position statement suggests a review every 6 to 12 months once things are stable."
       }
     },
@@ -115,7 +115,7 @@
       "group": "Blood tests for each medicine",
       "body": [
         "Each medicine below has its own table. It shows the tests usually done before starting, in the first year, and after that. The tables are a guide to what to expect, not a schedule to follow on your own. Your prescriber sets the actual timing. It can change with your health, other medicines and how you are going [1][2].",
-        "In the first year, reviews are usually every three to four months [1]. The 2019 position statement says every three months [2]. Once things are stable, Australia's 2026 standards of care suggest a yearly review [1]. The position statement suggests every six to twelve months [2]. Each table shows the test, when it is done, what it usually aims for, and when to talk to your prescriber. Under each table, \"For clinicians\" gives more detail and the page numbers of the sources.",
+        "In the first year, reviews are usually every three to four months [1]. The 2019 position statement says every three months [2]. Once things are stable, Australia's 2025 standards of care suggest a yearly review [1]. The position statement suggests every six to twelve months [2]. Each table shows the test, when it is done, what it usually aims for, and when to talk to your prescriber. Under each table, \"For clinicians\" gives more detail and the page numbers of the sources.",
         "Every review, whatever the medicine, also covers blood pressure, weight, mood and how the changes are going for you [2][6]."
       ],
       "note": "Each medicine has a blood test guide to print, under its heading. Bring it to your appointment. Ask your prescriber to mark which tests apply to you. To keep track of your own results, use the blood test record: [Blood test record](/guides/log-blood-tests.pdf)"
@@ -407,7 +407,7 @@
             "text": "Ask for the time to be written on your form."
           }
         ],
-        "caption": "Where a trough level sits in a dosing cycle, and why the timing of the sample changes the result. Based on the trough-level targets in the Australian position statement and Australia's 2026 standards of care [2][1]."
+        "caption": "Where a trough level sits in a dosing cycle, and why the timing of the sample changes the result. Based on the trough-level targets in the Australian position statement and Australia's 2025 standards of care [2][1]."
       }
     },
     {
@@ -433,7 +433,7 @@
   "references": [
     {
       "n": 1,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -468,12 +468,12 @@
     },
     {
       "n": 8,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2026; the document's footer reads \"AusPATH SOC 2025\"), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis, citing the ASHM Australian PrEP Guidelines). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis, citing the ASHM Australian PrEP Guidelines). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
       "n": 9,
-      "text": "AusPATH 2026, pages 26 (Choice of oestrogen formulation: estradiol implants) and 32 (Table 5, Estradiol monitoring: implants). Accessed 24 October 2026.",
+      "text": "AusPATH 2025, pages 26 (Choice of oestrogen formulation: estradiol implants) and 32 (Table 5, Estradiol monitoring: implants). Accessed 24 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -488,7 +488,7 @@
     },
     {
       "n": 12,
-      "text": "AusPATH 2026, page 28 (bicalutamide). Accessed 23 October 2026.",
+      "text": "AusPATH 2025, page 28 (bicalutamide). Accessed 23 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
@@ -513,7 +513,7 @@
     },
     {
       "n": 17,
-      "text": "AusPATH 2026, pages 21 (Initial investigations), 30 (cyproterone dose), 36 (Ongoing monitoring of GAHT), 42–43 (Bone health; osteoporosis risk factors), 54–55 (Prolactinoma) and 55–56 (Progesterone). Accessed 6 November 2026.",
+      "text": "AusPATH 2025, pages 21 (Initial investigations), 30 (cyproterone dose), 36 (Ongoing monitoring of GAHT), 42–43 (Bone health; osteoporosis risk factors), 54–55 (Prolactinoma) and 55–56 (Progesterone). Accessed 6 November 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
