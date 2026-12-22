@@ -21,7 +21,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
 
-**Other papers.** The *GAMSA handover pack* (23 Oct 2026, in the GAMSA folder in the GAMSA Google Drive) covers emergencies: freezing the site, taking it offline, and moving it to an organisation. This guide covers the day-to-day work.
+**Other papers.** *GAMSA start here* (22 Dec 2026, a one-page PDF in the GAMSA folder in the GAMSA Google Drive) is a short map of the vault, this guide, the hub and the accounts. It replaced the older handover pack of 23 Oct 2026. This guide covers everything else, emergencies included.
 
 **Passwords.** Every GAMSA password, key and recovery code is in the **GAMSA vault**, a separate free Bitwarden account at vault.bitwarden.com that holds only GAMSA logins. Its master password and recovery code are handwritten on the printed **GAMSA card**, which goes to whoever takes over GAMSA. Log in with the GAMSA Gmail address and the password on the card. If it asks for a code, use the recovery code. That turns two-step login off, so turn it back on and write the new recovery code on the card. Save every new or changed GAMSA login in the vault, and never put a password in a file, doc or chat.
 
@@ -219,7 +219,7 @@ Three settings at the top of `site-config.json` change what every page shows. Ch
 
 - `"notice"`: type a sentence between the quote marks to show it in an amber strip on every page (for example a holiday message). Empty quotes remove it.
 - `"autoNotice"`: `true` (the default) shows a strip by itself when the TGA supply data is over 2 days old, naming the TGA database when it can't be reached. It clears at the next good refresh. `false` turns this off.
-- `"offline"`: `true` replaces every page with a GAMSA maintenance page, while forms, the admin pages and the robots keep working. Set it back to `false` to bring the site back. This is the switch for the emergency pack's "take the site offline" step.
+- `"offline"`: `true` replaces every page with a GAMSA maintenance page, while forms, the admin pages and the robots keep working. Set it back to `false` to bring the site back. This is the switch to use when the site must be taken offline in an emergency.
 
 ### Job 14: robot updates (2 minutes)
 
