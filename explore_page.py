@@ -178,7 +178,7 @@ def build(g):
     path = "/explore"
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore this site in 3D",
               "url": g["SITE"] + path, "description": desc, "inLanguage": "en-AU", "publisher": g["ORG"]}
-    v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
+    v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "prefs.js", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
     top = g["head"](title, desc, path, g["ld"](schema)).replace("__ROUTING__", "")
     out = (R/"explore/page.html").read_text().replace("__HEAD__", top).replace("__TITLE__", H.escape(title)).replace("__V__", v)
     (D/"explore.html").write_text(out)

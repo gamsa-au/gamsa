@@ -961,6 +961,8 @@ def _upd_static(body, view, path, hd=None):
     L = sorted([c for c in content["changes"] if path in (c.get("pages") or [])
                 and (today - datetime.date.fromisoformat(c["date"])).days <= 92], key=lambda c: c["date"], reverse=True)
     if not L: return body
+    eg = next((x for x in content["easyread"]["guides"] if path == "/easy/" + x["id"]), {})
+    if eg and (eg.get("checked") or eg.get("updated") or "") >= L[0]["date"]: return body   # Easy Read shows one date (as chgNote)
     c = L[0]; y, mo, d = c["date"].split("-")
     short = f'{int(d)} {["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][int(mo)-1]} {y}'
     _us = " upd-s" if hd and body.startswith('<div class="page-head"', ph) else ""

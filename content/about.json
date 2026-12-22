@@ -163,7 +163,7 @@
         "**Tools on every page:** the Accessibility button at the top of each page can read the page aloud, make text larger, add spacing and change colours.",
         "**Relies on:** HTML, CSS, JavaScript and WAI-ARIA.",
         "**How it is checked:** every release is tested with automated tools (axe), in light and dark mode, with keyboard-only and zoom checks.",
-        "**Known gaps:** the PDFs are not fully tagged for screen readers; the same content is on the web pages.",
+        "**Known gaps:** the PDFs have tags for screen readers, but they have not been tested with one. The web pages have the same content and usually work better.",
         "**Spam check on forms:** the feedback and report forms use Cloudflare Turnstile to stop spam. It is outside our control. It may not work with some screen readers, voice control, switch access, older browsers or strict privacy settings. If it blocks you, email enquiries@gamsa.au instead."
       ]
     }
