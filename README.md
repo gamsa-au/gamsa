@@ -109,7 +109,7 @@ pull request that changes the site, or by hand from Actions > Full site check (`
 | Cloudflare Pages `gamsa` | `TURNSTILE_SECRET`, `ADMIN_TOKEN` | Form spam check; the robots' key (must match GitHub's copy) |
 | Cloudflare Pages `gamsa` | `ACCESS_TEAM`, `ACCESS_AUD` (optional) | Override the Access team and app id written in `functions/_lib/access.js` |
 | Cloudflare Worker `gamsa-helper` | `GITHUB_TOKEN`, `FORWARD_TO` | Starts the robots; where enquiries are forwarded |
-| GitHub Actions secrets | `ADMIN_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (D1 Edit), `CLOUDFLARE_ANALYTICS_TOKEN`, `BACKUP_PASSPHRASE`, `HEALTHCHECKS_URL` (optional, unused) | Inbox check, backups, visitor totals |
+| GitHub Actions secrets | `ADMIN_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (D1 Edit), `CLOUDFLARE_ANALYTICS_TOKEN`, `BACKUP_PASSPHRASE`, `BACKUP_REPO_TOKEN` (saves the locked backup in the private gamsa-backups project), `HEALTHCHECKS_URL` (optional, unused) | Inbox check, backups, visitor totals |
 | GitHub Actions variable | `CLOUDFLARE_ANALYTICS_SITE_TAG` | Which Web Analytics site to read |
 | `site-config.json` (public) | `turnstileSiteKey` | The Turnstile site key |
 
@@ -130,7 +130,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `browsers.yml` | each push that changes the site; 3rd of the month | Safari (WebKit) and Firefox check; `browsers` issue |
 | `weekly-digest.yml` | Monday about 09:00 Adelaide | One summary issue of the week's failed runs and open problems (none in a quiet week) |
 | `analytics.yml` | Monday | Weekly visitor totals into `data/analytics.json` |
-| `d1-backup.yml` | 2nd of the month | Encrypted copy of the database plus a zip of the repo, kept 90 days as run downloads |
+| `d1-backup.yml` | 2nd of the month | Encrypted copy of the database, saved in the private project gamsa-au/gamsa-backups for about three months, plus a zip of this repo kept 90 days as a run download |
 | `expiry.yml` | weekly | Renewal reminders (`renewal` issue) |
 | `on-time-gate.yml` | called by the others | Stops a late GitHub-timer run when gamsa-helper already started that job |
 | `preview.yml` | push to a `preview-` branch | Posts the test copy's link |

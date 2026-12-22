@@ -229,9 +229,12 @@
   .block p,.block li{max-width:none;}
   /* citations: quieter, but still links, and big enough to tap */
   sup{font-size:.68em;line-height:0;}
-  sup{margin-right:-2px;}
+  sup{margin-right:-2px;white-space:nowrap;}
+  /* Dec 2026: a reference number stays on the line with the word before it and the full stop after it, at every width. An
+     inline-block link let the line break on both sides; the word joiner (U+2060, invisible) also covers a number after ")" or "." */
+  sup::before,sup::after{content:"\2060";}
   sup a{font-weight:500;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;
-    display:inline-block;padding:4px 2px;}
+    padding:4px 2px;}
   sup a:hover{color:var(--brand);}
   ul.sitemap li a{display:inline-block;padding:5px 0;}
   /* controls: visible borders, bigger targets */
@@ -1757,6 +1760,10 @@
   .view>.onthis+.block,.view>.side+.block{padding-top:14px!important;}
   /* /clinicians and other download links: file type and size, worked out by build.py from the files themselves */
   .dl-meta{white-space:nowrap;}
+  /* Dec 2026: at the larger text sizes on a phone, download links, the previous/next links and the Safety Net chart's labels wrap or move in, so the page never slides sideways */
+  .fb-grid label{overflow-wrap:anywhere;}
+  html:is(.ts150,.ts175) .dl-meta{white-space:normal;} .view a.dl{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;}
+  @media (max-width:640px){.x-pager>*{min-width:0;overflow-wrap:anywhere;} html:is(.ts125,.ts150,.ts175) .gfB .b-flag:not(.b-r){left:auto!important;right:0;margin:0;}}
   /* Easy Read prints at 14 pt body text (Scope Easy Read guideline; 24 Oct 2026) */
   @media print{
     #v-easy,#v-easy-guide{font-size:14pt;}
@@ -1964,7 +1971,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
 /* Resources: one card per link, as many per row as the column holds */
 @media screen and (min-width:900px){
   :is(#v-about,#v-accessibility,#v-add-on-therapies,#v-ally-guide,#v-clinician-guide,#v-costs,#v-disclaimer,#v-doses,#v-downloads,#v-med,#v-monitoring,#v-parents,#v-pharmacy,#v-privacy,#v-related-care,#v-resources,#v-starting-hormones,#v-terminology,#v-where-to-start,#v-diy-hormones,#v-health-checks,#v-travel,#v-low-dose,#v-stopping,#v-using) .side-res ul{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(11.5em,100%),1fr));gap:8px;} :is(#v-about,#v-accessibility,#v-add-on-therapies,#v-ally-guide,#v-clinician-guide,#v-costs,#v-disclaimer,#v-doses,#v-downloads,#v-med,#v-monitoring,#v-parents,#v-pharmacy,#v-privacy,#v-related-care,#v-resources,#v-starting-hormones,#v-terminology,#v-where-to-start,#v-diy-hormones,#v-health-checks,#v-travel,#v-low-dose,#v-stopping,#v-using) .side-res li{margin:0!important;}
-  html:not(.hc) :is(#v-about,#v-accessibility,#v-add-on-therapies,#v-ally-guide,#v-clinician-guide,#v-costs,#v-disclaimer,#v-doses,#v-downloads,#v-med,#v-monitoring,#v-parents,#v-pharmacy,#v-privacy,#v-related-care,#v-resources,#v-starting-hormones,#v-terminology,#v-where-to-start,#v-diy-hormones,#v-health-checks,#v-travel,#v-low-dose,#v-stopping,#v-using) .side-res{background:none!important;border:0!important;padding:0 3px 3px 6px!important;}
+  html:not(.hc) :is(#v-about,#v-accessibility,#v-add-on-therapies,#v-ally-guide,#v-clinician-guide,#v-costs,#v-disclaimer,#v-doses,#v-downloads,#v-med,#v-monitoring,#v-parents,#v-pharmacy,#v-privacy,#v-related-care,#v-resources,#v-starting-hormones,#v-terminology,#v-where-to-start,#v-diy-hormones,#v-health-checks,#v-travel,#v-low-dose,#v-stopping,#v-using) .side-res{background:none!important;border:0!important;border-radius:0!important;padding:0 3px 3px 6px!important;}
   html:not(.hc) :is(#v-about,#v-accessibility,#v-add-on-therapies,#v-ally-guide,#v-clinician-guide,#v-costs,#v-disclaimer,#v-doses,#v-downloads,#v-med,#v-monitoring,#v-parents,#v-pharmacy,#v-privacy,#v-related-care,#v-resources,#v-starting-hormones,#v-terminology,#v-where-to-start,#v-diy-hormones,#v-health-checks,#v-travel,#v-low-dose,#v-stopping,#v-using) .side-res li>a{background:var(--x-surface);border:1px solid var(--x-line);border-radius:12px;padding:.6em .8em .6em 2.1em!important;height:100%;box-sizing:border-box;}
 }
 /* single-column pages (What's changed, alerts, feedback, pharmacy reports, sightings): title on the left, content on the right */
@@ -2172,7 +2179,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     </div>
     <div class="controls">
       <label class="sr-only" for="mq">Search medicines</label>
-      <input id="mq" type="search" placeholder="Search a medicine or brand &mdash; try Reandron" autocomplete="off">
+      <input id="mq" type="search" placeholder="Search a medicine or brand" autocomplete="off">
       <div class="chips" id="mchips" role="group" aria-label="Filter by type">
         <button class="chip" data-mf="all" aria-pressed="true">All</button>
         <button class="chip" data-mf="oestrogen" aria-pressed="false">Oestrogen</button>
@@ -2247,7 +2254,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     </div>
     <nav class="onthis" id="onthis-supply" tabindex="-1" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#sup-now">Shortages now</a></li><li><a href="#clearBox">No supply problems reported</a></li><li><a href="#sup-pharm">Pharmacy stock reports</a></li><li><a href="#sup-seen">Seen it in stock, or missed out?</a></li><li><a href="#sup-affected">If your medicine is affected</a></li></ol></nav>
     <div class="controls" id="sup-now" tabindex="-1">
-      <input id="q" type="search" placeholder="Search a medicine or brand — try Estradot" autocomplete="off" aria-label="Search by medicine or brand">
+      <input id="q" type="search" placeholder="Search a medicine or brand" autocomplete="off" aria-label="Search by medicine or brand">
       <div class="chips" role="group" aria-label="Filter by type">
         <button class="chip" data-f="all" aria-pressed="true" type="button">All</button>
         <button class="chip" data-f="estrogen" aria-pressed="false" type="button">Oestrogen</button>
@@ -2344,7 +2351,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
   <div class="view" id="v-stopping"></div>
   <div class="view" id="v-search">
     <div class="page-head"><p class="kicker">Search</p><h1 tabindex="-1">Search this site</h1><p class="lede" id="srLede">Every page, guide and medicine, searched in your browser. Nothing is sent anywhere.</p></div>
-    <form class="srch" id="srForm" role="search" action="#/search"><label class="sr-only" for="srq">Search this site</label><input id="srq" name="q" type="search" autocomplete="off" placeholder="e.g. Safety Net, patches, Reandron"><button type="submit">Search</button></form>
+    <form class="srch" id="srForm" role="search" action="#/search"><label class="sr-only" for="srq">Search this site</label><input id="srq" name="q" type="search" autocomplete="off" placeholder="e.g. patches"><button type="submit">Search</button></form>
     <div id="srOut" aria-live="polite"></div>
   </div>
   <div class="view" id="v-easy-guide"></div>
@@ -4190,7 +4197,7 @@ html.dark:not(.hc) .x-task[href="#/supply"]{--pc:var(--sup-a);}
     if(PATHMODE){ gHist(null,"","/search"+qs); lastRoute=null; window.dispatchEvent(new Event("gamsa:route")); }
     else location.hash="/search"+qs;
   }
-  if(window.matchMedia && matchMedia("(max-width:420px)").matches){ var sq0=document.getElementById("siteq"); if(sq0) sq0.placeholder="Try \u201cpatches\u201d or \u201cSafety Net\u201d"; }
+  if(window.matchMedia && matchMedia("(max-width:420px)").matches){ var sq0=document.getElementById("siteq"); if(sq0) sq0.placeholder="Try \u201cpatches\u201d"; }
   document.getElementById("heroSearch").addEventListener("submit", function(e){ e.preventDefault(); doSearch(document.getElementById("siteq").value); });
   (function(){ var sb=document.getElementById("srchBtn"), f=document.querySelector(".bar-r>.hsb");
     function show(on){ f.classList.toggle("open",on); sb.setAttribute("aria-expanded",on?"true":"false"); if(on){ nav.classList.remove("open"); navbtn.setAttribute("aria-expanded","false"); setTimeout(function(){ f.querySelector("input").focus(); },30); } }

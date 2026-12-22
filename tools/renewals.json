@@ -10,6 +10,11 @@
     "note": "Hand-kept back-up date, used only if Cloudflare cannot be asked (the token was made on 14 Dec 2026 for one year). Update it when the token is replaced."
   },
   {
+    "name": "GitHub token for the monthly backup's private project (GitHub secret BACKUP_REPO_TOKEN)",
+    "expires": "2027-12-22",
+    "note": "Hand-kept back-up date, used only if GitHub cannot be asked (the token was made on 22 Dec 2026 for one year). Update it when the token is replaced."
+  },
+  {
     "name": "Yearly two-factor check (handover guide job 17)",
     "expires": "2027-07-01",
     "every": "yearly",
