@@ -1,7 +1,5 @@
 {
- "_firstFailed": {
-  "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml": "2026-12-20"
- },
+ "_firstFailed": {},
  "_lastWeekly": "2026-12-20",
  "https://auspath.org.au/standards-of-care/": {
   "checked": "2026-12-20",
@@ -237,7 +235,9 @@
   ]
  },
  "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-22",
+  "copy": "2026-12-22",
+  "how": "archive",
   "name": "TGA medicine shortage alerts",
   "seen": []
  },
