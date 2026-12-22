@@ -66,7 +66,7 @@
       "h": "What to tell the pharmacist, and what to avoid",
       "body": [
         "Tell any pharmacist what hormones you take, including ones bought privately, before you buy anything over the counter.",
-        "Spironolactone raises potassium. Do not use potassium supplements or salt substitutes that contain potassium while taking it [24]. Anti-inflammatory medicines and aspirin can also interact with it [24]. Ask before you buy any of these.",
+        "Spironolactone raises potassium. Do not use potassium supplements or salt substitutes that contain potassium while taking it [24]. Anti-inflammatory medicines and aspirin can also interact with it [24]. Ask before you buy any of these. The antibiotic trimethoprim (also in co-trimoxazole) can raise potassium too, so tell anyone who prescribes or supplies an antibiotic that you take spironolactone [32].",
         "Cyproterone can affect the liver, so liver tests are checked regularly during treatment [25]. At higher doses it can raise prolactin (a hormone) slightly [25].",
         "Testosterone is not a contraceptive. Pregnancy is still possible while taking it [26]. Testosterone must not be taken in pregnancy.",
         "You can get needles and syringes from participating South Australian pharmacies. They also take back full sharps containers [16].",
@@ -264,6 +264,11 @@
       "n": 31,
       "text": "Australian Commission on Safety and Quality in Health Care. National standard for labelling dispensed medicines. Sydney: ACSQHC; 2021, pp. 9, 19. Accessed 12 December 2026.",
       "url": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/labelling2-publish-web-072aug21.pdf"
+    },
+    {
+      "n": 32,
+      "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+      "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
     }
   ]
 }

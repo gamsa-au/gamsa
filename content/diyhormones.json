@@ -108,7 +108,8 @@
    "body": [
     "Put used needles and syringes straight into a sharps container or another rigid-walled container. Take it to a Needle and Syringe Program site, or to a pharmacy with a sharps bin [13]. Program sites give out sharps containers with their equipment [13].",
     "Call the Alcohol and Drug Information Service on 1300 131 340 to find your nearest sharps disposal point [13].",
-    "If someone else is pricked by a used needle, they should let it bleed, wash it with soap and water, and cover it. Then they should get medical advice straight away [23]."
+    "If someone else is pricked by a used needle, they should let it bleed, wash it with soap and water, and cover it. Then they should get medical advice straight away [23].",
+    "If you have shared a needle, or HIV is possible for any other reason, treatment to prevent it (called PEP) has to start within 72 hours, and the sooner the better. In South Australia, ring the PEP Hotline on 1800 022 226, 24 hours a day, or go to a hospital emergency department [25][26]."
    ],
    "after": [
     "[Disposing of needles and leftover medicine](#/using#sec-using-11) has the full steps."
@@ -283,6 +284,16 @@
    "n": 24,
    "text": "Hepatitis SA. Home page (\"Call 1800 437 222\"). Adelaide: Hepatitis SA. Accessed 29 November 2026.",
    "url": "https://hepatitissa.asn.au/"
+  },
+  {
+   "n": 25,
+   "text": "Healthdirect Australia. PEP (post-exposure prophylaxis) (last reviewed September 2024). Accessed 22 December 2026.",
+   "url": "https://www.healthdirect.gov.au/pep-post-exposure-prophylaxis"
+  },
+  {
+   "n": 26,
+   "text": "SA Health. HIV post-exposure prophylaxis (72 hours; the South Australian PEP Hotline) (last updated 21 May 2026). Adelaide: Government of South Australia. Accessed 22 December 2026.",
+   "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/conditions/infectious+diseases/human+immunodeficiency+virus+infection+hiv+and+aids/hiv+post+exposure+prophylaxis"
   }
  ]
 }
