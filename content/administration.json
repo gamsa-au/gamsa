@@ -529,7 +529,7 @@
         "9. Drop the whole syringe and needle straight into the sharps container [15][16]. Then write down the date, the dose and the side you used. There is a row for each injection in the [short-acting testosterone log](/guides/log-testosterone-short-acting.pdf)",
         "Rotate your sites so no patch of skin is used twice in a row [15]. Subcutaneous injections generally go into the stomach, keeping clear of the belly button, or the thigh [15]. For intramuscular injections at home, overseas guidance gives the outer thigh as the usual site [15], and Canberra Health Services' intramuscular injection procedure lists the outer thigh as an intramuscular site [32]. New Zealand guidance says people who inject themselves usually use the thigh [45]. Australian injection guidance no longer treats the buttock as a preferred site, because of how close it sits to the sciatic nerve and large blood vessels [16]. Use the sites the person who trains you shows you.",
         "Some pain at the injection site is a listed side effect [44].",
-        "Signs of a problem: redness spreading or streaking away from the site, pain getting worse rather than better, pus, new blisters, or a fever. Any of those, get it looked at the same day [17]. A sudden cough, breathlessness, chest pain or swelling of the face just after injecting: call 000 [39][44].",
+        "Signs of a problem: redness spreading or streaking away from the site, pain getting worse rather than better, pus, new blisters, or a fever. Any of those, get it looked at the same day [17]. A sudden cough, breathlessness, chest pain or swelling of the face just after injecting: call 000 [39][44][48][49].",
         "If you get hormones without a prescription, [Harm reduction for DIY hormones](#/diy-hormones#sec-diy-hormones-6) explains where to get clean needles and syringes."
       ],
       "list": [
@@ -693,7 +693,7 @@
       "h": "Disposing of needles and leftover medicine",
       "body": [
         "Used needles and syringes are sharps, and they never go in a household bin. Put them straight into a sharps container that meets the Australian standard, or at least a rigid, puncture-proof container with a secure screw top. Soft drink bottles, glass jars and cans are not safe. Pharmacies sell them [20][21].",
-        "If someone else is pricked by a needle you have used, they should let the wound bleed [33]. Then they should wash it with soap and water, rinse well, and cover it with a waterproof dressing [33]. If your blood splashes into someone's eyes, they should take out any contact lenses and rinse the eyes with water [33][34]. Then they should get medical advice straight away: a doctor decides whether treatment is needed to prevent hepatitis B or HIV, and it works best when given early [33][35].",
+        "If someone else is pricked by a needle you have used, they should let the wound bleed [33]. Then they should wash it with soap and water, rinse well, and cover it with a waterproof dressing [33]. If your blood splashes into someone's eyes, they should take out any contact lenses and rinse the eyes with water [33][34]. Then they should get medical advice straight away: a doctor decides whether treatment is needed to prevent hepatitis B or HIV, and it works best when given early [33][35]. Treatment to prevent HIV (called PEP) has to start within 72 hours, and the sooner the better. In South Australia, ring the PEP Hotline on 1800 022 226, 24 hours a day, or go to a hospital emergency department [46][47].",
         "When the container is full, take it to a disposal point: a public sharps bin, or a pharmacy, medical centre or hospital that accepts them. Councils provide many of the public bins, and requirements differ between states [20][21]. In South Australia, the Alcohol and Drug Information Service on 1300 131 340 will tell you your nearest sharps disposal outlet [22].",
         "Unused or expired medicines, such as tablets, patches, gels and leftover ampoules, go back to any community pharmacy under the national Return of Unwanted Medicines program. Every PBS-approved pharmacy has a RUM bin, it is free, and you do not need to explain anything [23].",
         "Hand them in rather than putting them in the rubbish or flushing them [24]. The TGA advises pharmacy return because household bins and sinks are dangerous to other people and harmful to the environment [24]. Flying with needles? [Travelling with hormones](#/travel) explains what airport security needs to see."
@@ -1020,6 +1020,26 @@
       "n": 45,
       "text": "Professional Association for Transgender Health Aotearoa (PATHA). Testosterone administration: practical tips for health professionals. Information sheet with the Primary Care Gender Affirming Hormone Therapy Initiation Guidelines (released March 2023, endorsed by the Royal New Zealand College of General Practitioners), pp. 57–58. Accessed 21 December 2026.",
       "url": "https://patha.nz/assets/Guidelines/Primary-Care-GAHT-Guidelines_Testosterone-Administration-v2.pdf"
+    },
+    {
+      "n": 46,
+      "text": "Healthdirect Australia. PEP (post-exposure prophylaxis) (last reviewed September 2024). Accessed 22 December 2026.",
+      "url": "https://www.healthdirect.gov.au/pep-post-exposure-prophylaxis"
+    },
+    {
+      "n": 47,
+      "text": "SA Health. HIV post-exposure prophylaxis (72 hours; the South Australian PEP Hotline) (last updated 21 May 2026). Adelaide: Government of South Australia. Accessed 22 December 2026.",
+      "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/conditions/infectious+diseases/human+immunodeficiency+virus+infection+hiv+and+aids/hiv+post+exposure+prophylaxis"
+    },
+    {
+      "n": 48,
+      "text": "Healthdirect Australia. Anaphylaxis (trouble breathing: call triple zero) (last reviewed November 2024). Accessed 22 December 2026.",
+      "url": "https://www.healthdirect.gov.au/anaphylaxis"
+    },
+    {
+      "n": 49,
+      "text": "Healthdirect Australia. Chest pain (when to call triple zero) (last reviewed September 2025). Accessed 22 December 2026.",
+      "url": "https://www.healthdirect.gov.au/chest-pain"
     }
   ]
 }

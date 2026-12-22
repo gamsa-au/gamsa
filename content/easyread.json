@@ -652,11 +652,11 @@
         "content/pharmacy.json#What to tell the pharmacist, and what to avoid"
       ],
       "synced": {
-        "date": "2026-12-12",
+        "date": "2026-12-22",
         "fp": {
           "content/pharmacy.json#If you live outside Adelaide": "ff84e9000fe4",
           "content/pharmacy.json#Getting your name right on the label": "fbdefa6ae63f",
-          "content/pharmacy.json#What to tell the pharmacist, and what to avoid": "2238a0b41d7b"
+          "content/pharmacy.json#What to tell the pharmacist, and what to avoid": "2d5e924afbfb"
         }
       }
     },
@@ -1086,7 +1086,9 @@
                 "Put used needles in a sharps bin, not in the rubbish.",
                 "Your pharmacy can tell you where to get a sharps bin.",
                 "If your used needle pricks someone else, they should let it bleed and wash it with soap and water.",
-                "Then they should see a doctor straight away."
+                "Then they should see a doctor straight away.",
+                "Medicine to stop HIV must start within 3 days. Sooner is better.",
+                "In South Australia, ring the PEP Hotline on **1800 022 226**, day or night."
               ]
             }
           ],
@@ -1109,7 +1111,7 @@
           "content/administration.json#Your long-acting injection: finding the right spot": "3b1be5fa5b2b",
           "content/administration.json#What happens at the injection appointment": "ba8842db84e6",
           "content/administration.json#Learning to inject testosterone yourself": "3d657b7e1f6e",
-          "content/administration.json#Disposing of needles and leftover medicine": "fae7666b4ae1",
+          "content/administration.json#Disposing of needles and leftover medicine": "d03e796bda80",
           "content/medicines.json#gnrh-analogues": "cbd122084d9b",
           "content/medicines.json#testosterone-undecanoate": "0d38d9514d8e"
         }
@@ -1543,7 +1545,9 @@
               "icon": "warn",
               "lines": [
                 "Use a new needle and syringe every time.",
-                "Never share needles or syringes."
+                "Never share needles or syringes.",
+                "If you shared a needle, get help fast. Medicine to stop HIV must start within 3 days.",
+                "In South Australia, ring the PEP Hotline on **1800 022 226**, day or night."
               ]
             },
             {
@@ -1641,7 +1645,7 @@
       "synced": {
         "date": "2026-12-22",
         "fp": {
-          "content/diyhormones.json": "fe076aea9154"
+          "content/diyhormones.json": "295d3cca282d"
         }
       }
     },

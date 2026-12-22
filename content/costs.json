@@ -284,6 +284,7 @@
         "The PBS restriction used is for androgen deficiency. Its clinical criterion reads: \"Patient must have an established pituitary or testicular disorder.\" Its prescribing instructions are quoted in the section above [29][11].",
         "Read plainly, that wording does not describe a trans patient at all. It describes a pituitary or testicular disorder that stops the body making enough testosterone.",
         "It does not mean your prescription is wrong, or that your prescriber has made something up. Your entitlement and your price do not change.",
+        "Checking that the PBS criteria are met is your prescriber's job, not yours. If they are not met, the script has to be a private (non-PBS) one [39].",
         "It can still be jarring to see on a screen at the counter. If a pharmacist reacts, it is usually because the wording is unfamiliar, not because they doubt you. They are allowed to dispense it.",
         "If an Authority is missed or has expired, the pharmacy cannot charge you the PBS price. The fix is a quick call to your prescriber, not a private price. Ask before you pay.",
         "The PBS also lists testosterone for a second kind of androgen deficiency. It is for people aged 40 or over, confirmed by two morning blood tests, and not caused by a pituitary or testicular disorder. That is not the pathway used in gender-affirming care. So if you see it on the item page, it is not the one your prescriber uses [29][30].",
@@ -672,6 +673,11 @@
       "n": 38,
       "text": "Prime Minister of Australia. Cheaper medicines stay cheaper with PBS co-payment freeze. Media release, 23 November 2026. Accessed 22 December 2026.",
       "url": "https://www.pm.gov.au/media/cheaper-medicines-stay-cheaper-pbs-co-payment-freeze"
+    },
+    {
+      "n": 39,
+      "text": "Services Australia. Prescribing PBS medicines (check your patient meets the PBS indications; if not, write a non-PBS prescription) (page last updated 15 June 2024). Canberra: Australian Government. Accessed 22 December 2026.",
+      "url": "https://www.servicesaustralia.gov.au/prescribing-pbs-medicines"
     }
   ],
   "pbsFigures": {

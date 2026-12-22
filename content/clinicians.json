@@ -71,6 +71,102 @@
       "note": "Blood test timing in patient terms is in the [Blood tests and monitoring](#/monitoring/timing#sec-monitoring-timing-0) page. Sources: AusPATH 2025 baseline and review sections and Tables 5 and 7 [1]; position statement sections on baseline investigations, monitoring and polycythaemia [2]."
     },
     {
+      "h": "Interactions at a glance",
+      "nav": "Interactions",
+      "body": [
+        "The common interactions for the medicines on this site, from the Australian product information unless another source is cited. It is not a full list: check the current product information before you prescribe. Lamotrigine, ciclosporin, bicalutamide and other warnings are in the next section."
+      ],
+      "table": {
+        "head": [
+          "Medicine",
+          "Interacts with",
+          "What happens, and what to do"
+        ],
+        "rows": [
+          [
+            "Testosterone",
+            "Warfarin and similar anticoagulants",
+            "Stronger anticoagulant effect: monitor closely, and the dose may need to change [19]."
+          ],
+          [
+            "Testosterone",
+            "Insulin and other diabetes medicines",
+            "Less may be needed: monitor glucose [19]."
+          ],
+          [
+            "Testosterone",
+            "SGLT-2 inhibitors",
+            "More erythrocytosis: monitor haematocrit and haemoglobin [3]."
+          ],
+          [
+            "Testosterone",
+            "Corticosteroids, ACTH",
+            "More fluid retention: take care with heart or liver disease [19]."
+          ],
+          [
+            "Estradiol",
+            "Phenytoin, carbamazepine, phenobarbital, rifampicin, rifabutin, nevirapine, efavirenz, St John's wort",
+            "Can lower estradiol. Patches may be affected less than tablets [20]."
+          ],
+          [
+            "Spironolactone",
+            "ACE inhibitors, ARBs, NSAIDs, potassium supplements",
+            "Hyperkalaemia: check potassium and kidney function [21]."
+          ],
+          [
+            "Spironolactone",
+            "Trimethoprim, co-trimoxazole",
+            "Hyperkalaemia. Choose another antibiotic where possible; if not, monitor potassium. In people over 66 taking spironolactone, trimethoprim was linked to more sudden deaths than amoxicillin (adjusted odds ratio 2.46) [22]."
+          ],
+          [
+            "Spironolactone",
+            "Eplerenone",
+            "Contraindicated [21]."
+          ],
+          [
+            "Spironolactone",
+            "Digoxin, lithium",
+            "Digoxin lasts longer and less lithium is cleared: monitor levels [21]."
+          ],
+          [
+            "Cyproterone",
+            "Ketoconazole, itraconazole, clotrimazole, ritonavir",
+            "Can raise cyproterone [23]."
+          ],
+          [
+            "Cyproterone",
+            "Rifampicin, phenytoin, St John's wort",
+            "Can lower cyproterone [23]."
+          ],
+          [
+            "Norethisterone",
+            "Phenytoin, carbamazepine, primidone, barbiturates, rifampicin, St John's wort",
+            "Can make it less effective, for about 4 weeks after the other medicine stops [24]."
+          ],
+          [
+            "Norethisterone",
+            "Ombitasvir, paritaprevir, dasabuvir",
+            "Contraindicated: rises in ALT [24]."
+          ],
+          [
+            "Sildenafil, tadalafil",
+            "Nitrates, amyl nitrite (\"poppers\")",
+            "Never together: severe fall in blood pressure [25, 26]."
+          ],
+          [
+            "Isotretinoin",
+            "Tetracyclines, such as doxycycline",
+            "Contraindicated: benign intracranial hypertension [27]."
+          ],
+          [
+            "Isotretinoin",
+            "Vitamin A supplements; low-dose progestogen-only pills",
+            "Avoid vitamin A (toxicity adds up). Do not rely on the minipill for contraception [27]."
+          ]
+        ]
+      }
+    },
+    {
       "h": "Interactions and safety warnings",
       "nav": "Safety warnings",
       "body": [
@@ -94,7 +190,7 @@
       "nav": "Authority wording card",
       "body": [
         "A printable one-page card on how PBS testosterone prescriptions are worded for gender-affirming care: the indication the Australian position statement tells prescribers to use, who has to be named on the application, and a line to say to the patient at the counter.",
-        "[Authority wording card, version 1.10 (12 December 2026): one page to print (PDF)](/clinicians/pbs-authority-wording-card.pdf)",
+        "[Authority wording card, version 1.11 (22 December 2026): one page to print (PDF)](/clinicians/pbs-authority-wording-card.pdf)",
         "Patients: the plain-language explanation is in the [costs guide](#/costs/authority#sec-costs-authority-1)."
       ]
     },
@@ -233,6 +329,51 @@
       "n": 18,
       "text": "Services Australia. Closing the Gap PBS Co-payment for prescribers (annotating the prescription). Canberra: Australian Government; page last updated 19 December 2024. Accessed 11 December 2026.",
       "url": "https://www.servicesaustralia.gov.au/closing-gap-pbs-co-payment-for-prescribers"
+    },
+    {
+      "n": 19,
+      "text": "Reandron 1000 (testosterone undecanoate) injection, Australian Product Information, section 4.5 Interactions (oral anticoagulants; insulin and other diabetes medicines; corticosteroids and ACTH) (date of revision 11 December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000"
+    },
+    {
+      "n": 20,
+      "text": "Estradot (estradiol) transdermal patch, Australian Product Information, section 4.5 Interactions (enzyme inducers) (date of revision 8 July 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot"
+    },
+    {
+      "n": 21,
+      "text": "Spiractin (spironolactone) tablets, Australian Product Information, sections 4.3 Contraindications (eplerenone), 4.4 and 4.5 (date of revision 28 July 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/spiractin"
+    },
+    {
+      "n": 22,
+      "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+      "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
+    },
+    {
+      "n": 23,
+      "text": "Androcur (cyproterone acetate) tablets, Australian Product Information, section 4.5 Interactions (date of revision 25 November 2024). NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.nps.org.au/medicine-finder/androcur-tablets"
+    },
+    {
+      "n": 24,
+      "text": "Primolut N (norethisterone) 5 mg tablets, Australian Product Information, sections 4.3 Contraindications and 4.5 Interactions (date of revision 7 January 2019). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n"
+    },
+    {
+      "n": 25,
+      "text": "Viagra (sildenafil) tablets, Australian Product Information, section 4.3 Contraindications (nitrates, including amyl nitrite), and Consumer Medicine Information (date of revision 11 October 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/viagra"
+    },
+    {
+      "n": 26,
+      "text": "Cialis (tadalafil) tablets, Australian Consumer Medicine Information (nitrates, and \"poppers\" such as amyl nitrite), prepared June 2023. NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.nps.org.au/medicine-finder/cialis-tablets"
+    },
+    {
+      "n": 27,
+      "text": "Oratane (isotretinoin) capsules, Australian Product Information, sections 4.3 Contraindications, 4.4 and 4.5 Interactions (date of revision 26 March 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane"
     }
   ],
   "kicker": "For health professionals"

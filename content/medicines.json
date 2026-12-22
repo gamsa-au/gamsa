@@ -975,7 +975,7 @@
             "The Androcur leaflet says: \"Call your doctor straight away, or go straight to the Emergency Department at your nearest hospital if you notice any of these serious side effects\" [2].",
             "Two specific risks shape how this medicine is prescribed and monitored in Australia. The first is meningioma: a tumour of the lining of the brain, usually not cancerous but still serious. The Australian product information reports it with long-term use at doses of 25 mg a day and above, with the risk rising as the total dose taken over the years adds up. If a meningioma is diagnosed, cyproterone must be stopped permanently [1][2].",
             "The second is the liver. Direct liver toxicity, including jaundice, hepatitis and liver failure, has been reported. The risk rises with the dose: deaths have been reported at doses of 100 mg a day and above, mostly in men treated for advanced prostate cancer [2][9]. Prolactinoma, a benign pituitary tumour, has also been reported [1].",
-            "Tell your prescriber before starting if you have ever had a blood clot, severe and lasting depression, or a liver tumour. The leaflet says not to use Androcur with these [2]. Blood clots have been reported in people taking it, and liver tumours that can bleed inside the abdomen have been seen [10].",
+            "The leaflet lists conditions where Androcur should not be used. Tell your prescriber before starting if you have, or have ever had, any of these: a meningioma, a blood clot, a liver tumour or other liver disease, severe and lasting depression, severe diabetes that has damaged your blood vessels, sickle-cell anaemia, or an illness that wastes your muscles. The list also has Dubin-Johnson and Rotor syndromes (rare liver conditions), and jaundice, lasting itching or herpes during a past pregnancy [2]. Blood clots have been reported in people taking it, and liver tumours that can bleed inside the abdomen have been seen [10].",
             "If you think you have taken too much, call the Poisons Information Centre (13 11 26) or go to the emergency department [2]. The leaflet says: \"if you think that you have used too much Androcur, you may need urgent medical attention\" [2]. There is no clinical experience of overdose with this medicine, so treatment is based on symptoms [2]."
           ],
           "listAt": 1,
@@ -1185,6 +1185,7 @@
           "body": [
             "The Spiractin leaflet says: \"Call your doctor straight away, or go straight to the Emergency Department at your nearest hospital\" for the serious effects below [2].",
             "The one that matters most is potassium. Both leaflets warn that \"too much potassium can cause serious problems, such as disturbances to the heart rhythm\" [2][3]. Several common medicines raise that risk further if taken alongside spironolactone: ACE inhibitors and other potassium-sparing diuretics, and NSAID painkillers such as ibuprofen or indomethacin. Spironolactone can also raise the level of digoxin, a heart medicine, and of lithium, so lithium blood levels need regular checks. It must not be taken with eplerenone, a similar heart medicine. Tell your prescriber about any of these before starting [2][3].",
+            "Tell anyone treating you for an infection that you take spironolactone. The antibiotic trimethoprim, often used for urine infections, can raise potassium too. It is also in co-trimoxazole (trimethoprim with sulfamethoxazole). You may need a different antibiotic, or a blood test to check your potassium [11].",
             "Severe skin reactions, including Stevens-Johnson syndrome, toxic epidermal necrolysis and DRESS (a drug reaction with rash, fever and inflammation of internal organs), have been reported with spironolactone. They are rare but can be life-threatening. Get medical help straight away [9].",
             "If you think you have taken too much, contact the Poisons Information Centre (13 11 26) or go to the emergency department [2]. Taking too much can cause \"nausea and vomiting\" and sometimes \"drowsiness, mental confusion, rash, diarrhoea or dehydration\" [2]."
           ],
@@ -1323,6 +1324,11 @@
           "n": 10,
           "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
           "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+        },
+        {
+          "n": 11,
+          "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+          "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
         }
       ]
     },
@@ -3012,7 +3018,7 @@
             "Dose is based on body weight: up to 0.5 mg/kg a day to start, and up to 1 mg/kg a day only if acne does not respond to lower doses [8]. It \"must always be taken with food\" [2].",
             "Capsules are swallowed whole with a glass of water or milk. A course usually runs four to eight months [2]. Other guidance: the Oratane product information describes a 16-week course at the full daily dose [8].",
             "During the course and for five to six months after it, avoid waxing, dermabrasion and laser skin treatments: the skin can tear, scar or change colour. Ask before booking laser hair removal [2][8].",
-            "Anyone who could become pregnant needs a negative pregnancy test before starting [2]. They also need effective contraception for a month before, during and a month after treatment [2]. Treatment usually starts \"on the second or third day of the next normal menstrual period\" [2]. Testosterone does not reliably prevent ovulation, so this requirement applies to people on testosterone who could become pregnant just as it would to anyone else. It is worth an explicit conversation with your prescriber [1][2].",
+            "Anyone who could become pregnant needs a negative pregnancy test before starting [2]. They also need effective contraception for a month before, during and a month after treatment [2]. The product information says not to use the minipill (a low-dose, progestogen-only pill) for this, because isotretinoin may make it less reliable [8]. Treatment usually starts \"on the second or third day of the next normal menstrual period\" [2]. Testosterone does not reliably prevent ovulation, so this requirement applies to people on testosterone who could become pregnant just as it would to anyone else. It is worth an explicit conversation with your prescriber [1][2].",
             "If you miss a dose and it is almost time for the next one, skip the missed dose and take the next one as usual: \"do not take a double dose to make up for the dose you missed\" [2].",
             "Do not donate blood while taking isotretinoin or for at least one month after stopping, because the blood could be given to someone who is pregnant [2][9]."
           ],
@@ -3054,7 +3060,8 @@
           "h": "Side effects that need attention",
           "body": [
             "Mood change is the effect taken most seriously. The leaflet says to call your doctor straight away, or go straight to the emergency department, if you feel depressed, with or without suicidal thoughts [2]. Tell your prescriber even if you're not sure it's related [2].",
-            "Isotretinoin can raise liver enzymes and blood fats (triglycerides and cholesterol), which is why these are checked through the course, and it has been linked to inflammatory bowel disease in rare cases [2]."
+            "Isotretinoin can raise liver enzymes and blood fats (triglycerides and cholesterol), which is why these are checked through the course, and it has been linked to inflammatory bowel disease in rare cases [2].",
+            "Do not take vitamin A supplements, or multivitamins that contain vitamin A, during the course. Isotretinoin is related to vitamin A, and the harmful effects can add up [8]."
           ],
           "list": [
             "Low mood, or thoughts of suicide or self-harm [2]",
@@ -3167,7 +3174,7 @@
         },
         {
           "n": 8,
-          "text": "Oratane (isotretinoin) capsules, Australian Product Information, sections 4.1, 4.2, 4.3 and 4.4 (date of revision 26 March 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+          "text": "Oratane (isotretinoin) capsules, Australian Product Information, sections 4.1, 4.2, 4.3, 4.4 and 4.5 (date of revision 26 March 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
           "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane?bid=3ba70e57-e214-4509-856a-a53300fd9674"
         },
         {
@@ -3245,6 +3252,7 @@
             "Blood clots are the serious risk the leaflet focuses on, including \"thrombophlebitis and pulmonary embolism\": tell your prescriber about any personal or family history of clots before starting [2].",
             "A severe allergic reaction is described as \"difficulty breathing, swollen tongue\" and needs emergency care [2].",
             "Do not take norethisterone with the hepatitis C medicines ombitasvir, paritaprevir or dasabuvir. The product information rules this out because the combination can harm the liver [8].",
+            "Some medicines can lower the amount of norethisterone in your body, so it may not work as well. They include some epilepsy medicines (such as phenytoin, carbamazepine and primidone), rifampicin and St John's wort. This can last for about 4 weeks after you stop them. Some antifungals, the antibiotics clarithromycin and erythromycin, and grapefruit juice can raise the amount instead. Norethisterone can also change the level of lamotrigine (an epilepsy medicine) and ciclosporin. Tell your prescriber about every medicine and supplement you take [8].",
             "The product information asks that anyone with a history of depression is watched carefully, and that norethisterone is stopped if serious depression comes back. Progestogens can also lower glucose tolerance, so people with diabetes are monitored more closely [9]."
           ],
           "list": [
