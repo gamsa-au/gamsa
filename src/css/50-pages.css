@@ -53,3 +53,8 @@ figure.gf{max-width:calc(var(--measure) + 2rem)}
 .tts-on{background:color-mix(in srgb,var(--sky) 38%,transparent);border-radius:.3rem;box-shadow:0 0 0 .3rem color-mix(in srgb,var(--sky) 38%,transparent)}
 .mine{margin-top:1.5rem;padding:1.1rem 1.35rem 1.2rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--card);box-shadow:var(--shadow)} .mine-t{display:flex;justify-content:space-between;align-items:baseline;gap:1rem} .mine h2{font-size:1.2rem;margin:0} .mine ul{list-style:none;margin:.5rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:0 2rem} .mine li{margin:0;border-top:1px solid var(--line)} .mine li a{display:flex;justify-content:space-between;align-items:center;gap:.9rem;padding:.6rem 0;color:var(--ink);text-decoration:none;font-weight:600} .mine li a:hover{color:var(--brand)} .mine p{margin:0}
 .linkish{background:none;border:0;padding:.3rem 0;color:var(--brand);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+
+/* make your own feed */
+.fbg{display:grid;gap:1rem 1.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))} .fbg fieldset{border:0;margin:0;padding:0;min-width:0} .fbg legend{font-weight:700;padding:0;margin-bottom:.25rem}
+.fbg label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;line-height:1.35;cursor:pointer} .fbg input{flex:none;width:1.15rem;height:1.15rem;margin:.05rem 0 0;accent-color:var(--brand)}
+.srout{min-height:100vh}

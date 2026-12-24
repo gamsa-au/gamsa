@@ -76,14 +76,14 @@ def nav(here):
 
 def header(here):
     return (f'<a class="skip" href="#main">Skip to the main content</a>'
-            f'<div class="strip"><div class="wrap"><p><span class="s1">Free, independent information from a registered pharmacist in South Australia</span><span class="s2">Written by a South Australian pharmacist</span></p>'
+            f'<header class="top-h"><div class="strip"><div class="wrap"><p><span class="s1">Free, independent information from a registered pharmacist in South Australia</span><span class="s2">Written by a South Australian pharmacist</span></p>'
             f'<ul><li><a href="/easy">Easy Read</a></li><li><a href="/changes">What’s changed</a></li><li><a href="/feedback">Contact</a></li></ul></div></div>'
-            f'<header class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="/" aria-label="GAMSA home">{LOGO}<span>GAMSA</span></a>{nav(here)}'
+            f'<div class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="/" aria-label="GAMSA home">{LOGO}<span>GAMSA</span></a>{nav(here)}'
             f'<div class="acts"><a class="act search" href="/search" data-open="search">{icon("search")}<span class="t">Search</span><span class="sr"> this site</span></a>'
             f'<button type="button" class="act disp" data-open="display">{icon("access")}<span class="sr">Display and accessibility options</span></button>'
             f'<a class="act help" href="#help-lines" data-open="help">{icon("life")}<span class="t">Need help now?</span><span class="sr"> Crisis and support lines</span></a>'
             f'<a class="act exit" id="exit" href="https://www.bom.gov.au/" rel="noreferrer" title="Leave this site quickly (or press Esc twice). The weather opens instead.">{icon("exit")}<span class="lbl">Quick exit</span><span class="lbl-s" aria-hidden="true">Exit</span><span class="sr"> Leave this site quickly</span></a>'
-            f'<a class="act menu" id="menu" href="#site-map" role="button" aria-expanded="false" aria-controls="nav">{icon("menu")}<span class="t">Menu</span><span class="sr"> Site menu</span></a></div></div></header>')
+            f'<a class="act menu" id="menu" href="#site-map" role="button" aria-expanded="false" aria-controls="nav">{icon("menu")}<span class="t">Menu</span><span class="sr"> Site menu</span></a></div></div></div></header>')
 
 
 def crumbs(trail):
@@ -183,11 +183,24 @@ def plain_head(full, desc, path, schemas=(), noindex=False):
             '<link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
 
 
+def _table_names(body):
+    """A table without its own caption is named after the heading above it ("Hormone levels: table", then "table 2"), for screen readers."""
+    seen, now = {}, ["Table"]
+
+    def f(m):
+        if m[2] is not None: now[0] = parts.plain(re.sub(r'<sup class="cite">.*?</sup>|<span class="sr">.*?</span>|<svg.*?</svg>', "", m[2], flags=re.S)).strip(" :"); return m[0]
+        n = seen[now[0]] = seen.get(now[0], 0) + 1
+        return esc(now[0]) + (f": table {n}" if n > 1 else ": table")
+    return re.sub(r"<(h[1-4]|summary)\b[^>]*>(.*?)</\1>|%TABLE%", f, body, flags=re.S)
+
+
 def page(path, title, desc, body, *, view, area="", schemas=(), noindex=False, full=None, extra="", scripts=(), data=None, year=None, cls=""):
     """A whole HTML page. `body` goes inside <div class="view on"> (the marker the saved-copies worker and the live check look for)."""
     head = (plain_head(full or full_title(title), desc, path, schemas, noindex) + extra
             + f'<script src="{JS["site.js"]}" defer></script>\n' + "".join(f'<script src="{JS[x]}" defer></script>\n' for x in scripts) + "</head>\n")
+    if path in D.content["splits"]: data = {**(data or {}), "fwd": {a: f"{b[0]}#{b[1]}" for a, b in D.content["splits"][path]["fwd"].items()}}   # sections that now have their own page: site.js sends old links there
     dd = "".join(f'<script type="application/json" id="{k}">{json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>' for k, v in (data or {}).items())
+    body = _table_names(body)
     return (head + f'<body class="a-{area or "meds"}{" " + cls if cls else ""}">\n{header(path)}\n{preview_bar()}{notices()}'
             f'<main id="main" tabindex="-1">\n<div class="view on" id="{view}">{body}</div>\n</main>\n{footer(year or datetime.date.today().year)}\n{windows()}\n{dd}</body>\n</html>\n')
 

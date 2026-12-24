@@ -1,5 +1,5 @@
 /* ---------- top strip ---------- */
-.strip{background:var(--band);color:var(--band-ink-2);font-size:.875rem;line-height:1.4}
+.top-h{display:contents} .strip{background:var(--band);color:var(--band-ink-2);font-size:.875rem;line-height:1.4}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;min-height:2.25rem;padding-block:.35rem}
 .strip p{margin:0} .strip a{color:var(--band-ink);text-decoration:none} .strip a:hover{text-decoration:underline}
 .strip ul{display:flex;gap:1.25rem;margin:0;padding:0;list-style:none} .strip li{margin:0;white-space:nowrap} .strip :focus-visible{outline-color:var(--sky)}
@@ -48,8 +48,10 @@
   .nav-x :is(a,button){display:flex;width:100%;align-items:center;gap:.55rem;min-height:3rem;padding:.5rem .85rem;border:1px solid var(--line-2);border-radius:.8rem;background:var(--card);color:var(--ink);font-weight:650;font-size:1rem;text-align:left;text-decoration:none} .nav-x svg.i{color:var(--brand)}
   .act.search .t,.act.disp,.act.help .t{display:none} .act.search{border-color:transparent;padding:.4rem;color:var(--ink)} .act.help{padding:.4rem}
 }
+@media (min-width:75em) and (max-width:83.99em){.act.search .t{display:none} .act.search{padding:.4rem} .nav .top{padding-inline:.6rem} .acts{gap:.2rem} .logo{margin-right:.25rem}}
 .mega-all{display:none}
 html.navlock{overflow:hidden}
+@media (max-width:20em){.logo span{display:none}}
 @media (max-width:30em){.hdr-in{gap:.25rem} .acts{gap:.125rem} .logo{margin-right:0;gap:.45rem;font-size:1.25rem} .logo svg{width:2.125rem;height:2.125rem} .act.exit{padding-inline:.8rem;margin-inline:.25rem} .act.exit svg{display:none} .act.exit .lbl{display:none} .lbl-s{display:inline} .act.menu .t{display:none}}
 
 /* ---------- notices under the header ---------- */

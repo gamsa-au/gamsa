@@ -45,8 +45,11 @@
   mb.addEventListener("keydown", function(e){ if (e.key === " ") { e.preventDefault(); mb.click(); } });
   Dc.addEventListener("click", function(e){ if (!e.target.closest("#nav,#menu")) closeMenu(); });
   nav.addEventListener("focusout", function(e){ if (!narrow() && e.relatedTarget && !nav.contains(e.relatedTarget)) closeMenu(); });
-  function fit(){ var ts = parseFloat(LS.get("ts")) || 1; H.classList.toggle("compact", ts > 1 && innerWidth / ts < 1152); if (!narrow() && nav.classList.contains("open")) closeMenu(); }
+  function fit(){ if (W.gamsaFit) gamsaFit(); if (!narrow() && nav.classList.contains("open")) closeMenu(); }
   addEventListener("resize", fit);
+  // a table is a stop for the Tab key only while it scrolls sideways
+  if (W.ResizeObserver) { var ro = new ResizeObserver(function(es){ es.forEach(function(e){ var t = e.target, on = t.scrollWidth > t.clientWidth + 1; t.dataset.n = t.dataset.n || t.getAttribute("aria-label");
+      if (on) { t.tabIndex = 0; t.setAttribute("role", "region"); t.setAttribute("aria-label", t.dataset.n); } else ["tabindex", "role", "aria-label"].forEach(function(a){ t.removeAttribute(a); }); }); }); $$(".tblw").forEach(function(t){ ro.observe(t); }); }
 
   /* ---------- Quick exit: leaves nothing this site can remove, and replaces this page so Back does not return to it ---------- */
   function forget(){
@@ -101,11 +104,11 @@
     if (g) { var k = g.dataset.seg, v = b.dataset.v;
       if (k === "theme") { if (v === "auto") LS.del("theme"); else LS.set("theme", v); theme(); }
       else { if (v === "0" || (k === "ts" && v === "1")) LS.del(k); else LS.set(k, v);
-        if (k === "ts") { ["125","150","175"].forEach(function(x){ H.classList.toggle("ts" + x, String(v * 100) === x); }); fit(); } else ["1","2"].forEach(function(x){ H.classList.toggle(k + x, v === x); }); }
+        if (k === "ts") { ["125","150","175"].forEach(function(x){ H.classList.toggle("ts" + x, String(v * 100) === x); }); } else ["1","2"].forEach(function(x){ H.classList.toggle(k + x, v === x); }); fit(); }
       segs(); return; }
     if (b.dataset.sw) { var s = b.dataset.sw;
       if (s === "dm") { DM = !DM; try { if (DM) sessionStorage.setItem("gamsa.dm", "1"); else sessionStorage.removeItem("gamsa.dm"); } catch(_){} if (DM) forget(); }
-      else { var on = LS.get(s) !== "1"; if (on) LS.set(s, "1"); else LS.del(s); H.classList.toggle(CLS[s] || s, on); }
+      else { var on = LS.get(s) !== "1"; if (on) LS.set(s, "1"); else LS.del(s); H.classList.toggle(CLS[s] || s, on); fit(); }
       sws(); return; }
     if (b.hasAttribute("data-reset")) { ["theme","hc","ul","rm","ts","dyslexic","easyread","lh","sp","cur","cb"].forEach(LS.del); H.className = "js" + (H.classList.contains("own") ? " own" : "") + " navlock"; theme(); segs(); sws(); G.say("Display options are back to the defaults."); }
   });
@@ -137,7 +140,7 @@
   });
 
   /* ---------- folds: open the one a link points into; open all to print ---------- */
-  function toHash(move){ var id = decodeURIComponent(location.hash.slice(1)); if (!id) return; var el = Dc.getElementById(id); if (!el) return;
+  function toHash(move){ var id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch(_){} if (!id) return; var el = Dc.getElementById(id); if (!el) { var to = id.match(/^\/[a-z0-9][a-z0-9\/-]*$/) ? id.replace(/^\/med(icine)?\//, "/medicines/") : (G.json("fwd") || {})[id]; if (to) location.replace(to); return; }   /* addresses from older versions of the site */
     var d = el.closest("details"), did = false; while (d) { if (!d.open) { d.open = true; did = true; } d = d.parentElement && d.parentElement.closest("details"); }
     if (el.tagName === "DETAILS" && !el.open) { el.open = true; did = true; } if (did || move) el.scrollIntoView(); }
   addEventListener("hashchange", function(){ toHash(); }); toHash();

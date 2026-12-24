@@ -6,11 +6,12 @@ from .text import FILE_RX, Page, day, esc, file_meta, first, href, plain, refere
 
 # ---------- supply ----------
 STATUS = {"shortage": ("red", "Short supply", "warn"), "limited": ("amber", "Limited supply", "warn"), "delisting": ("amber", "Funding change", "coins"),
-          "discontinued": ("stop", "Discontinued", "ban"), "in_supply": ("green", "Available", "check"), "unverified": ("grey", "Not confirmed", "help")}
+          "discontinued": ("stop", "Discontinued", "ban"), "in_supply": ("green", "Available", "check"), "unverified": ("grey", "Not checked yet", "help")}
 SAY = {"shortage": "In short supply across Australia. Your pharmacy may need to order it in, or supply an approved alternative.",
        "limited": "Supply of this one is limited. Speak with your pharmacist early so they can track down stock for you, rather than leaving it to the last day.",
        "delisting": "Still made, but how it is subsidised is changing. Ask your prescriber what that means for what you pay.",
-       "discontinued": "No longer supplied in Australia. You will need a different brand or medicine. Speak with your prescriber."}
+       "discontinued": "No longer supplied in Australia. You will need a different brand or medicine. Speak with your prescriber.",
+       "unverified": "Our daily check of the TGA’s records has not confirmed the supply of this one yet. Ask your pharmacist."}
 RANK = {"discontinued": 4, "shortage": 3, "limited": 2, "delisting": 2, "unverified": 1, "in_supply": 0}
 HIT = ("shortage", "limited", "delisting", "discontinued")
 ROWS = {r["id"]: r for r in D.meds["medicines"]}
@@ -126,12 +127,12 @@ def note(html, kind="", ic="info"):
 def table(t, P, cls="", caption="", num=()):
     head = t["head"]
     stack = t.get("stack", len(head) > 2)
-    h = "".join(f'<th scope="col"{" class=num" if i in num else ""}>{P(x, auto=False)}</th>' for i, x in enumerate(head))
+    h = "".join(f'<th scope="col"{" class=num" if i in num else ""}>{P(x, auto=False)}</th>' if x else "<td></td>" for i, x in enumerate(head))
     b = ""
     for r in t["rows"]:
         b += "<tr>" + "".join((f'<th scope="row">{P(c)}</th>' if not i else f'<td{" class=num" if i in num else ""} data-l="{esc(plain(head[i]))}">{P(c)}</td>') for i, c in enumerate(r)) + "</tr>"
     if len(head) == 4 and not num: cls = (cls + " n4").strip()
-    return (f'<div class="tblw" role="region" tabindex="0" aria-label="{esc(caption or plain(head[0]) + " table")}"><table class="tbl{" stk" if stack else ""}{" " + cls if cls else ""}">'
+    return (f'<div class="tblw" role="region" tabindex="0" aria-label="{esc(caption) if caption else "%TABLE%"}"><table class="tbl{" stk" if stack else ""}{" " + cls if cls else ""}">'
             + (f"<caption>{esc(caption)}</caption>" if caption and t.get("caption", True) else "") + f"<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>")
 
 
@@ -343,6 +344,16 @@ def section(s, P, uid, i, tag="h2", old=()):
     if s.get("pdf"):        # a guide to print that belongs to this section, as a button beside the heading
         head = f'<div class="sec-h">{head}<a class="btn ghost sm no-print" href="{esc(s["pdf"]["u"])}" download>{icon("print")}Print guide<span class="sr">: {esc(s["pdf"]["t"])}</span> <span class="meta">{esc(file_meta(s["pdf"]["u"]).split(",")[0])}</span></a></div>'
     return f'<section class="sec" id="{sid}" tabindex="-1">{anchors}{head}{section_body(s, P, uid + str(i))}</section>'
+
+
+_PBS_FIG = re.compile(r"\$\d[\d,]*\.\d\d\b|\b\d{4,5}[A-Z]\b|criteri(?:on|a) reads?|restriction reads")
+
+
+def pbs_credit(P, body):
+    """The PBS credit at the end of a page that quotes PBS amounts, item numbers or wording and does not have one yet."""
+    if "pbs-credit" in body: return ""
+    t = re.sub(r"<[^>]+>", " ", body)
+    return P.pbs_credit([] if P.pbs_dates or not ("PBS" in t and _PBS_FIG.search(t)) else [("", D._longdate(D._PBS.get("checkedAt", "")))])
 
 
 def pbs_credit_line(P, date):

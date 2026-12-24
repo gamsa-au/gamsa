@@ -10,7 +10,11 @@
     [["hc","hc"],["ul","ul"],["rm","rm"],["cb","cb"],["dyslexic","dys"],["easyread","easy"]].forEach(function(x){ if (get(x[0]) === "1") c.add(x[1]); });
     var ts = get("ts"); if (/^1\.(25|5|75)$/.test(ts)) c.add({"1.25":"ts125","1.5":"ts150","1.75":"ts175"}[ts]);
     ["lh","sp","cur"].forEach(function(k){ var x = get(k); if (x === "1" || x === "2") c.add(k + x); });
-    if (ts > 1 && innerWidth / ts < 1152) c.add("compact");
+    
+    // the narrow header (Menu button), for big or widely spaced text on a screen that would otherwise show the full menu
+    (window.gamsaFit = function(){ var t = c.contains("ts125") ? 1.25 : c.contains("ts150") ? 1.5 : c.contains("ts175") ? 1.75 : 1, wide = c.contains("dys") || c.contains("sp1");
+      big = Math.min(1.5, Math.max(1, 1 + (innerWidth - 1440) * .0095 / 16));   // 10-base.css makes everything larger on wide screens
+      c.toggle("compact", c.contains("sp2") || (t > 1 && wide) || ((t > 1 || wide) && innerWidth / t / big < 1360)); })();
     var q = location.search;
     if (/[?&]owner(=|&|$)/.test(q)) {
       if (/[?&]owner=off/.test(q)) localStorage.removeItem("gamsa.owner"); else localStorage.setItem("gamsa.owner", "1");

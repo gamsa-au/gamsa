@@ -37,6 +37,6 @@ class S(http.server.SimpleHTTPRequestHandler):
         for k,v in hdrs(self.path): self.send_header(k,v)
         super().end_headers()
     def log_message(self,*a): pass
-# optional first argument: the address to listen on (tools-local/start-preview.sh passes the Mac's Tailscale address for the phone preview)
+# PORT=... changes the port; optional first argument: the address to listen on (tools-local/start-preview.sh passes the Mac's Tailscale address for the phone preview)
 import sys
-http.server.ThreadingHTTPServer((sys.argv[1] if len(sys.argv)>1 else "127.0.0.1",8767),functools.partial(S,directory="dist")).serve_forever()
+http.server.ThreadingHTTPServer((sys.argv[1] if len(sys.argv)>1 else "127.0.0.1",int(os.environ.get("PORT",8767))),functools.partial(S,directory="dist")).serve_forever()

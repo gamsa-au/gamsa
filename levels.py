@@ -40,7 +40,7 @@ def _aim(page, L, row):
 
 
 def _clin(page, L, row):
-    locs = "; ".join(f"{L['sources'][s['id']]['name']} {s['loc']}" + _cites(page, L, [s["id"]]) for s in row.get("sources", []))
+    locs = "; ".join(f"{L['sources'][s['id']]['name']}{' ' + s['loc'] if s.get('loc') else ''}" + _cites(page, L, [s["id"]]) for s in row.get("sources", []))
     return {"t": row["test"], "x": row["clinician"].rstrip(".") + "." + (f" ({locs})" if locs else "")}
 
 

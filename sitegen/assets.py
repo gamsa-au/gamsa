@@ -56,7 +56,7 @@ def build_css():
     css = "\n".join(f.read_text() for f in sorted((R/"src/css").glob("*.css")))
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     # @compact{...}: the narrow header. For narrow windows, and for wide ones where the reader chose big text (site.js adds the class)
-    css = _macro(css, "@compact", lambda x: "@media (max-width:71.99em){" + x + "}" + _scope(x, "html.compact"))
+    css = _macro(css, "@compact", lambda x: "@media (max-width:74.99em){" + x + "}" + _scope(x, "html.compact"))
     # @wide{...}: contents column beside the words; not with very big text
     css = _macro(css, "@wide", lambda x: "@media (min-width:64em){" + _scope(x, "html:not(.ts150):not(.ts175)") + "}@media (min-width:96em){" + _scope(x, "html:is(.ts150,.ts175)") + "}")
     return cssmin(css) if cssmin else css

@@ -68,7 +68,7 @@ html.hc.cb.dark .gf{--g-acc:#FFC66B}
 .gf figcaption{margin-top:12px;font-size:0.8438rem;color:var(--g-ink2);line-height:1.5}
 .gf-term{color:var(--g-ink2);font-weight:400}
 .gf-h{margin:12px 0 4px!important;font-weight:700;font-size:0.8125rem;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;color:var(--g-ink2)}
-.gf-long{margin-top:10px!important;color:var(--g-ink2);font-size:0.9062rem}
+.gf-long{max-width:40em!important;margin-top:10px!important;color:var(--g-ink2);font-size:0.9062rem}
 .gf-v1 .gf-long{max-width:34em}
 .gf-note{margin-top:10px!important;color:var(--g-ink2);font-size:0.875rem}
 .gf-pin{position:absolute;transform:translate(-50%,-50%);width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;

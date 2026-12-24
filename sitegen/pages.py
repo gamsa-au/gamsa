@@ -145,6 +145,7 @@ def guide(path):
         idx = s.get("idx", i); need = need + [n for n in ("tools.js",) if s.get("tool")]; old = [f"sec-{vid[2:]}-{n}" for n in s.get("old", [idx])]
         body += section(s, P, vid, i, old=old)
         items.append((s.get("id") or slug(s.get("nav") or s["h"]), s.get("nav") or s["h"]))
+    body += X.pbs_credit(P, body)
     if c.get("references"): body += references(c["references"], body)
     rl = C["reviewlines"].get(vid[2:])
     if c.get("draft"): DRAFTS.append(path); body += draft_box()
@@ -212,7 +213,7 @@ def supply_card(m):
     if exp: line = f"<p>{esc(exp)}.</p>"
     elif some: line = f'<p>{esc("; ".join(n for n, _, _ in bad[:2]))}{f" and {len(bad) - 2} more" if len(bad) > 2 else ""}.</p>' + (f'<p><b>Not affected:</b> {esc(", ".join(fine))}.</p>' if fine else "")
     else: line = f'<p>{esc(X.SAY.get(real, "No supply problem reported to the TGA."))}</p>'
-    return f'<div class="sup">{st(s, words)}{line}<p class="ck">Checked {esc(CHECKED)}. <a href="#supply">See each brand</a></p></div>'
+    return f'<div class="sup">{st(s, words)}{line}<p class="ck">{"" if real == "unverified" else f"Checked {esc(CHECKED)}. "}<a href="#supply">See each brand</a></p></div>'
 
 
 def brand_list(m):
@@ -223,7 +224,7 @@ def brand_list(m):
         w = when(r); src = r.get("sourceUrl")
         w = esc(w) + (("." if w and not w.endswith(".") else "") + (" " if w else "") + f'<a href="{esc(src)}" class="ext" target="_blank" rel="noopener">Official record<span class="sr"> for {esc(name)} (opens in a new tab)</span></a>' if src and r.get("status") in HIT else "")
         li += f'<li><span class="n">{esc(name)}</span>{st(r.get("status"))}' + (f'<span class="w">{w}</span>' if w else "") + "</li>"
-    return f'<ul class="brand-l">{li}</ul><p class="small muted">Checked against TGA records on {esc(CHECKED)}, every morning. This is the national position. Your own pharmacy may have stock when a brand is short, or none when it is not.</p>'
+    return f'<ul class="brand-l">{li}</ul><p class="small muted">{"The daily check starts with the next morning’s run." if all(r.get("status") == "unverified" for r in rows) else f"Checked against TGA records on {esc(CHECKED)}, every morning."} This is the national position. Your own pharmacy may have stock when a brand is short, or none when it is not.</p>'
 
 
 def blood_tests(m, P):
@@ -275,6 +276,7 @@ def medicine(m):
     if m.get("links"):
         li = "".join(f'<li><a class="ext" href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["label"])}<span class="sr"> (opens in a new tab)</span></a></li>' for l in m["links"])
         body += f'<span class="anchor" id="sec-med-links"></span>' + fold("Official leaflets and records", "<p>The Consumer Medicine Information is the leaflet that comes with the medicine. The ARTG entry is its Australian registration. The PBS page shows how it is subsidised.</p><ul>" + li + "</ul>", "links", "h2")
+    body += X.pbs_credit(P, body)
     body += references(m.get("references"), body)
     if m.get("draft"): DRAFTS.append(path)
     body += (draft_box() if m.get("draft") else reviewed(f"Written and reviewed by Theodore South, BPharm (Hons), registered pharmacist. Last reviewed {m.get('reviewed') or L.REVIEWED}.")) + ASK
@@ -333,12 +335,17 @@ def affected(rows):
     return sorted(groups(rows), key=lambda g: (min(sev[r["status"]] for r in g[1]), order.get(g[0], 99)))
 
 
+def under(nm, title):
+    """A product's name under its medicine's name, without saying the name twice."""
+    x = re.sub(rf"^{re.escape(title)},\s*", "", nm, flags=re.I); return x[:1].upper() + x[1:] if x != nm else nm
+
+
 def hits(): return [r for r in D.meds["medicines"] if r.get("status") in HIT]
 
 
 def supply():
     P = Page(link=False); path = "/supply"; p = PAGES[path]
-    H, ok = hits(), [r for r in D.meds["medicines"] if r.get("status") not in HIT]
+    H, ok, unk = hits(), [r for r in D.meds["medicines"] if r.get("status") not in (*HIT, "unverified")], [r for r in D.meds["medicines"] if r.get("status") == "unverified"]
     G = affected(H)
     n = {s: len({X.MED_OF.get(r["id"], r["id"]) for r in H if r["status"] in ss}) for s, ss in (("short", ("shortage",)), ("lim", ("limited", "delisting")))}
     stats = (f'<ul class="stats"><li><b>{n["short"]}</b>medicine{"s" if n["short"] != 1 else ""} with a brand in short supply</li><li><b>{n["lim"]}</b>with limited supply or a funding change</li>'
@@ -359,14 +366,15 @@ def supply():
     byk = {}
     for r in ok: byk.setdefault(X.MED_OF.get(r["id"]) or (r.get("genericName") or r["brand"]), []).append(r)
     okl = "".join(f'<li data-s="{esc((k + " " + " ".join(product(r) + " " + str(r.get("genericName")) + " " + " ".join(r.get("brands") or []) for r in rs)).lower())}">' + (f'<a href="/medicines/{k}">{esc(short(MEDS[k]))}</a>' if k in MEDS else f"<b>{esc(k)}</b>")
-                  + f'<span class="d">{esc("; ".join(nm + (f" ({X.expected(r)})" if X.expected(r) else "") for nm, r, _ in X.merged(rs)))}</span></li>' for k, rs in sorted(byk.items(), key=lambda x: (short(MEDS[x[0]]) if x[0] in MEDS else x[0]).lower()) if k not in [g[0] for g in G])
+                  + f'<span class="d">{esc("; ".join(under(nm, short(MEDS[k]) if k in MEDS else k) + (f" ({X.expected(r)})" if X.expected(r) else "") for nm, r, _ in X.merged(rs)))}</span></li>' for k, rs in sorted(byk.items(), key=lambda x: (short(MEDS[x[0]]) if x[0] in MEDS else x[0]).lower()) if k not in [g[0] for g in G])
+    unk = ('<p class="muted">Not checked yet, so ask your pharmacist: ' + ", ".join(f'<a href="/medicines/{X.MED_OF[r["id"]]}">{esc(short(MEDS[X.MED_OF[r["id"]]]))}</a>' if r["id"] in X.MED_OF else esc(r["brand"]) for r in unk) + ".</p>") if unk else ""
     what = X.steps([{"t": "Ask your pharmacist first.", "d": "They can check other suppliers and order it in. For estradiol patches, a [TGA substitution rule](https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages/medicine-shortage-alerts/substitution-approval-extended-hrt-patch-shortages) lets them supply another brand or strength without a new prescription, if appropriate, while the rule is in force. Fill your script a few days early, rather than on the last day."},
                     {"t": "Ring other pharmacies before you travel.", "d": "Sightings of stock on this page are unverified, so call first."},
                     {"t": "Talk to your prescriber if there is no alternative.", "d": "Do not stop your medicine or change your dose without asking your pharmacist or prescriber first."},
                     {"t": "Get told when something changes.", "d": "The [shortage alerts feed](#/alerts) covers all medicines, or only yours."}], P)
     body = (f'<section class="sec" id="now" tabindex="-1"><span class="anchor" id="sup-now"></span><h2>Affected now</h2><ul class="sl" id="aff">{li}</ul><p id="mnone" hidden>No current notice matches that. It may be in the “no problem reported” list below, or not in the daily check: ask your pharmacist.</p></section>'
             f'<section class="sec" id="what-to-do" tabindex="-1"><span class="anchor" id="sup-affected"></span><h2>If your medicine is affected</h2>{what}</section>'
-            f'<section class="sec" id="no-problem" tabindex="-1"><span class="anchor" id="clearBox"></span><h2>No supply problem reported</h2><p class="muted">No current notice for any brand of these. Your pharmacy can still be out of stock for a day or two.</p><ul class="okl" id="okl">{okl}</ul></section>'
+            f'<section class="sec" id="no-problem" tabindex="-1"><span class="anchor" id="clearBox"></span><h2>No supply problem reported</h2><p class="muted">No current notice for any brand of these. Your pharmacy can still be out of stock for a day or two.</p><ul class="okl" id="okl">{okl}</ul>{unk}</section>'
             f'<section class="sec" id="pharmacists" tabindex="-1"><span class="anchor" id="sup-pharm"></span><h2>Reported by pharmacists</h2><p>What pharmacists say is on their shelves. Each registration number is checked on the Ahpra register before a first report shows. Stock moves quickly, so ring first.</p><div data-feed="pharmacy" data-max="6"><p class="muted">Loading reports…</p></div><p class="btns"><a class="btn ghost sm" href="/pharmacy-reports">All pharmacist reports</a><a class="btn ghost sm" href="/pharmacy-reports#post">Pharmacists: post a report</a></p></section>'
             f'<section class="sec" id="seen" tabindex="-1"><span class="anchor" id="sup-seen"></span><h2>Seen it in stock, or missed out?</h2><p>Reports from other people about what their pharmacy had. They are unverified, so ring first.</p><div data-feed="reports" data-max="6"><p class="muted">Loading sightings…</p></div><p><a class="more" href="/sightings">All sightings{icon("arrow")}</a></p>{sighting_form()}</section>'
             + keep([page_card(r) for r in ("/pharmacy", "/costs", "/easy/shortage")]))
@@ -435,7 +443,7 @@ def search():
     P = Page(link=False); path = "/search"; p = PAGES[path]
     h = head([(path, p["nav"])], "Search this site", "Every page, guide and medicine, searched on your device. What you type is not sent anywhere.", P, "about", "",
              f'<div class="fl" style="max-width:40rem;margin-top:1.25rem"><label class="sr" for="srq">Search GAMSA</label>{icon("search")}<input id="srq" type="search" placeholder="Medicine, brand or question" autocomplete="off" enterkeyhint="search"></div>')
-    write(path, p["title"], p["desc"], h + '<div class="wrap page"><div class="prose"><p class="sr" id="srn" role="status"></p><div id="srout"></div><noscript><p>The search needs JavaScript. Try the <a href="/medicines">Medicines A–Z</a> or <a href="/trans">all guides</a>.</p></noscript></div></div>', "v-search", "about", noindex=True, index=False, scripts=("search.js",))
+    write(path, p["title"], p["desc"], h + '<div class="wrap page"><div class="prose"><p class="sr" id="srn" role="status"></p><div id="srout" class="srout"></div><noscript><p>The search needs JavaScript. Try the <a href="/medicines">Medicines A–Z</a> or <a href="/trans">all guides</a>.</p></noscript></div></div>', "v-search", "about", noindex=True, index=False, scripts=("search.js",))
 
 
 def alerts():
