@@ -1,0 +1,594 @@
+{
+ "_note": "Menus, page titles and card lines. One entry per page: key = the file in content/ that holds its words, title = the page heading, nav = the words in menus, line = the one-line description on cards, desc = the search-engine description, icon = a name from src/icons.json.",
+ "pages": {
+  "/": {
+   "key": "",
+   "title": "Gender-Affirming Medicines South Australia",
+   "nav": "Home",
+   "line": "",
+   "area": "home",
+   "icon": "home",
+   "desc": "Independent, referenced information on gender-affirming medicines in South Australia: supply and shortages, PBS costs, doses and how to use each form."
+  },
+  "/medicines": {
+   "key": "",
+   "title": "Medicines A–Z",
+   "nav": "Medicines A–Z",
+   "line": "One page for each medicine: how it is used, side effects, blood tests, cost and supply.",
+   "area": "meds",
+   "icon": "pill",
+   "desc": "Every medicine used in gender-affirming hormone therapy in Australia, with a page for each: how it is used, cost, monitoring and current supply."
+  },
+  "/supply": {
+   "key": "",
+   "title": "Supply & shortages",
+   "nav": "Supply today",
+   "line": "Which medicines are hard to get right now, and what to do about it.",
+   "area": "supply",
+   "icon": "box",
+   "desc": "Which gender-affirming hormone medicines are in short supply in Australia right now, checked daily against TGA records, and what to do about it."
+  },
+  "/where-to-start": {
+   "key": "wheretostart",
+   "title": "Where to start with hormones",
+   "nav": "Where to start",
+   "line": "The usual first steps for adults: finding a GP, the first visit, fertility, your first script and check-ups.",
+   "area": "guides",
+   "icon": "sprout",
+   "desc": "First steps for adults starting gender-affirming hormones in Australia: finding a GP, the first visit, fertility, scripts and check-ups."
+  },
+  "/low-dose": {
+   "key": "lowdose",
+   "title": "Low-dose and non-binary hormone goals",
+   "nav": "Low-dose and non-binary goals",
+   "line": "Wanting some changes but not all of them: what a lower dose can and cannot do.",
+   "area": "guides",
+   "icon": "sliders",
+   "desc": "Lower-dose and non-binary hormone goals: what a low dose can and cannot do, permanent changes, bone health and check-ups, and where evidence is thin."
+  },
+  "/doses": {
+   "key": "dosing",
+   "title": "Doses and formulations",
+   "nav": "Doses and forms",
+   "line": "The forms each hormone comes in, and the dose ranges Australian prescribers work within.",
+   "area": "guides",
+   "icon": "scale",
+   "desc": "Gender-affirming hormone doses compared: estradiol patches, gel and tablets, testosterone gel and injections, and blockers, as used in South Australia.",
+   "full": "Hormone doses and formulations · GAMSA, South Australia"
+  },
+  "/costs": {
+   "key": "costs",
+   "title": "Costs and the PBS",
+   "nav": "Costs and the PBS",
+   "line": "What you pay at the counter, the Safety Net, Closing the Gap and 60-day scripts.",
+   "area": "guides",
+   "icon": "wallet",
+   "desc": "What gender-affirming hormones cost at the pharmacy in South Australia: PBS co-payments, private prices, the Safety Net and PBS Authority scripts.",
+   "full": "Hormone costs and the PBS · GAMSA, South Australia"
+  },
+  "/pharmacy": {
+   "key": "pharmacy",
+   "title": "Working with your pharmacy",
+   "nav": "At the pharmacy",
+   "line": "What to do if you run out, what to bring, and getting your name right on the label.",
+   "area": "guides",
+   "icon": "store",
+   "desc": ""
+  },
+  "/travel": {
+   "key": "travel",
+   "title": "Travelling with hormones",
+   "nav": "Travelling with hormones",
+   "line": "Flights, customs, letters, storage on the road, and running out away from home.",
+   "area": "guides",
+   "icon": "plane",
+   "desc": "How to travel with gender-affirming hormones: doctor's letters, needles and gels on planes, PBS medicine overseas, customs, time zones and storage."
+  },
+  "/using": {
+   "key": "administration",
+   "title": "How to use your medicine",
+   "nav": "How to use your medicine",
+   "line": "Patches, gels, injections, tablets and implants: how to use, store and dispose of them.",
+   "area": "guides",
+   "icon": "patch",
+   "desc": ""
+  },
+  "/monitoring": {
+   "key": "monitoring",
+   "title": "Blood tests and monitoring",
+   "nav": "Blood tests",
+   "line": "Which tests, when to have them, what they aim for, and how to read your results.",
+   "area": "guides",
+   "icon": "tube",
+   "desc": ""
+  },
+  "/health-checks": {
+   "key": "healthchecks",
+   "title": "Health checks and screening on hormones",
+   "nav": "Health checks and screening",
+   "line": "Cervical, breast, prostate and bowel screening, bones and heart: which checks apply to you.",
+   "area": "guides",
+   "icon": "clipcheck",
+   "desc": "Which cancer screening, bone and heart checks apply to you on hormones, based on the body parts you have, and how to get them in South Australia."
+  },
+  "/add-on-therapies": {
+   "key": "addons",
+   "title": "Add-on therapies",
+   "nav": "Add-on therapies",
+   "line": "Medicines sometimes used for acne, scalp hair loss, periods on testosterone, and vaginal dryness.",
+   "area": "guides",
+   "icon": "plus",
+   "desc": ""
+  },
+  "/related-care": {
+   "key": "related",
+   "title": "Fertility, PrEP and surgery",
+   "nav": "Fertility, PrEP and surgery",
+   "line": "Fertility before you start, sexual function, PrEP, and hormones around surgery.",
+   "area": "guides",
+   "icon": "heart",
+   "desc": ""
+  },
+  "/stopping": {
+   "key": "stopping",
+   "title": "Stopping or pausing hormones",
+   "nav": "Stopping or pausing",
+   "line": "What goes back, what stays, and how to stop or pause safely with your doctor.",
+   "area": "guides",
+   "icon": "pause",
+   "desc": "Thinking of stopping or pausing hormones? What goes back and what stays, surgery, fertility, bone health, and planning it with your prescriber."
+  },
+  "/diy-hormones": {
+   "key": "diyhormones",
+   "title": "Harm reduction for DIY hormones",
+   "nav": "DIY hormones: harm reduction",
+   "line": "No judgement: lowering the risks, clean needles, safe disposal, and moving to prescribed care.",
+   "area": "guides",
+   "icon": "shield",
+   "desc": "Harm reduction for trans people using hormones without a prescription in South Australia: risks, blood tests, clean needles, sharps disposal and support."
+  },
+  "/easy": {
+   "key": "",
+   "title": "Easy Read guides",
+   "nav": "Easy Read guides",
+   "line": "Short guides in easy words, with pictures. Each one prints or saves as a PDF.",
+   "area": "guides",
+   "icon": "smile",
+   "desc": "Easy Read guides to gender-affirming hormone medicines: getting your medicine, shortages, costs, doses and using it safely, in short sentences with pictures."
+  },
+  "/downloads": {
+   "key": "downloads",
+   "title": "Guides to print",
+   "nav": "Guides to print",
+   "line": "Every free GAMSA guide, checklist, log and form.",
+   "area": "guides",
+   "icon": "print",
+   "desc": "Every free GAMSA guide, checklist, log and form to download and print: blood test guides, pharmacy checklists and clinic injection documents."
+  },
+  "/trans": {
+   "key": "",
+   "title": "Your medicines: all guides",
+   "nav": "All guides",
+   "line": "Everything written for the person taking the medicine, in one list.",
+   "area": "guides",
+   "icon": "list",
+   "desc": "Gender-affirming medicines in plain language for trans and gender diverse South Australians: supply, costs, doses, how to use each one, and your pharmacy."
+  },
+  "/sightings": {
+   "key": "",
+   "title": "Stock seen by the community",
+   "nav": "Seen by the community",
+   "line": "What people have seen in stock at South Australian pharmacies. Unverified: ring first.",
+   "area": "supply",
+   "icon": "eye",
+   "desc": "Reports from the public of gender-affirming medicines seen in stock at South Australian pharmacies."
+  },
+  "/pharmacy-reports": {
+   "key": "",
+   "title": "Pharmacy stock reports",
+   "nav": "Reported by pharmacists",
+   "line": "What registered pharmacists say is on their shelves.",
+   "area": "supply",
+   "icon": "store",
+   "desc": "Stock reports for gender-affirming medicines posted by registered pharmacists."
+  },
+  "/alerts": {
+   "key": "",
+   "title": "Shortage alerts",
+   "nav": "Shortage alerts (feed)",
+   "line": "A feed of shortage notices, for all medicines or only the ones you choose.",
+   "area": "supply",
+   "icon": "rss",
+   "desc": "Gender-affirming medicines under a current TGA shortage notice, with an RSS feed for prescribers and pharmacists."
+  },
+  "/allies": {
+   "key": "",
+   "title": "Family, friends and carers",
+   "nav": "Start here",
+   "line": "What the medicines are, what tends to go wrong, and how to help without taking over.",
+   "area": "family",
+   "icon": "users",
+   "desc": "GAMSA for family, friends and allies of trans and gender diverse people: what the medicines are, what goes wrong, and how to help at the pharmacy."
+  },
+  "/ally-guide": {
+   "key": "allies",
+   "title": "Helping an adult with their medicines",
+   "nav": "Helping an adult",
+   "line": "The medicines, the serious problems and how they are prevented, and how to help.",
+   "area": "family",
+   "icon": "handheart",
+   "desc": ""
+  },
+  "/parents": {
+   "key": "parents",
+   "title": "Parents and carers of under-18s",
+   "nav": "Parents and carers of under-18s",
+   "line": "First steps, care in South Australia, consent and support.",
+   "area": "family",
+   "icon": "home2",
+   "desc": "Gender-affirming care for under-18s in South Australia: first steps for parents and carers, the WCH service, consent and where to get support."
+  },
+  "/terminology": {
+   "key": "terminology",
+   "title": "Words and terms",
+   "nav": "Words and terms",
+   "line": "What words like trans, non-binary and cisgender mean, and how to ask about pronouns.",
+   "area": "family",
+   "icon": "words",
+   "desc": "Plain-language Australian guide to words about gender and trans people, for family, friends and anyone new to them."
+  },
+  "/clinicians": {
+   "key": "",
+   "title": "For prescribers, nurses and pharmacists",
+   "nav": "Start here",
+   "line": "The clinical tools behind the patient pages.",
+   "area": "clin",
+   "icon": "steth",
+   "desc": "For prescribers, nurses and pharmacists: an injection training package, pharmacist stock register, monitoring schedule and PBS Authority wording card."
+  },
+  "/starting-hormones": {
+   "key": "startinghormones",
+   "title": "Starting hormones: a GP guide",
+   "nav": "Starting hormones: GP guide",
+   "line": "Assessment, baseline tests, starting doses, PBS Authority and first-year monitoring for adults.",
+   "area": "clin",
+   "icon": "clip",
+   "desc": "A GP guide to starting gender-affirming hormones for adults in Australia: assessment, baseline tests, doses, PBS Authority and monitoring."
+  },
+  "/clinician-guide": {
+   "key": "clinicians",
+   "title": "Clinician reference",
+   "nav": "Clinician reference",
+   "line": "Counter notes, monitoring schedule, safety warnings, Authority wording and references.",
+   "area": "clin",
+   "icon": "book",
+   "desc": ""
+  },
+  "/about": {
+   "key": "about",
+   "title": "About GAMSA",
+   "nav": "About GAMSA",
+   "line": "Who writes GAMSA, how it is checked, and how it is paid for.",
+   "area": "about",
+   "icon": "info",
+   "desc": ""
+  },
+  "/resources": {
+   "key": "resources",
+   "title": "Other services and links",
+   "nav": "Other services and links",
+   "line": "Support, clinics, guidelines and services, in South Australia and nationally.",
+   "area": "about",
+   "icon": "globe",
+   "desc": ""
+  },
+  "/changes": {
+   "key": "",
+   "title": "What’s changed",
+   "nav": "What’s changed",
+   "line": "Dated changes to the information on this site, newest first.",
+   "area": "about",
+   "icon": "clock",
+   "desc": "Dated changes to the information on GAMSA, newest first: doses, costs, supply, safety points and downloads for gender-affirming medicines in South Australia."
+  },
+  "/feedback": {
+   "key": "",
+   "title": "Contact and feedback",
+   "nav": "Contact and feedback",
+   "line": "Report a mistake, something missing or an accessibility problem.",
+   "area": "about",
+   "icon": "msg",
+   "desc": "Report a mistake, something missing or an accessibility problem on GAMSA."
+  },
+  "/accessibility": {
+   "key": "accessibility",
+   "title": "Accessibility",
+   "nav": "Accessibility",
+   "line": "How the site is built to be usable by everyone, and its display options.",
+   "area": "about",
+   "icon": "access",
+   "desc": ""
+  },
+  "/privacy": {
+   "key": "privacy",
+   "title": "Privacy",
+   "nav": "Privacy",
+   "line": "What this site does and does not keep.",
+   "area": "about",
+   "icon": "shield",
+   "desc": ""
+  },
+  "/disclaimer": {
+   "key": "disclaimer",
+   "title": "Disclaimer",
+   "nav": "Disclaimer",
+   "line": "What this site is and is not, copyright and sources.",
+   "area": "about",
+   "icon": "file",
+   "desc": ""
+  },
+  "/search": {
+   "key": "",
+   "title": "Search",
+   "nav": "Search",
+   "line": "Search every page, medicine and Easy Read guide.",
+   "area": "about",
+   "icon": "search",
+   "desc": "Search every page, medicine and Easy Read guide on GAMSA. The search runs in your browser."
+  }
+ },
+ "menu": [
+  {
+   "id": "guides",
+   "t": "Guides",
+   "all": [
+    "/trans",
+    "See all guides"
+   ],
+   "cols": [
+    {
+     "h": "Getting started",
+     "l": [
+      "/where-to-start",
+      "/doses",
+      "/low-dose"
+     ]
+    },
+    {
+     "h": "Getting it and paying",
+     "l": [
+      "/costs",
+      "/pharmacy",
+      "/travel"
+     ]
+    },
+    {
+     "h": "Using it well",
+     "l": [
+      "/using",
+      "/monitoring",
+      "/health-checks",
+      "/add-on-therapies"
+     ]
+    },
+    {
+     "h": "Changes and other care",
+     "l": [
+      "/related-care",
+      "/stopping",
+      "/diy-hormones"
+     ]
+    },
+    {
+     "h": "Other formats",
+     "l": [
+      "/easy",
+      "/downloads"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "t": "Family & carers",
+   "all": [
+    "/allies",
+    "Start here"
+   ],
+   "cols": [
+    {
+     "h": "For supporters",
+     "l": [
+      "/ally-guide",
+      "/parents",
+      "/terminology"
+     ]
+    },
+    {
+     "h": "To use and print",
+     "l": [
+      [
+       "Easy Read for helpers",
+       "/easy#for-helpers"
+      ],
+      [
+       "Pharmacy visit checklist",
+       "/allies/pharmacy-visit-checklist.pdf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clin",
+   "t": "Clinicians",
+   "all": [
+    "/clinicians",
+    "Start here"
+   ],
+   "cols": [
+    {
+     "h": "Prescribing",
+     "l": [
+      "/starting-hormones",
+      "/clinician-guide",
+      [
+       "Monitoring schedule",
+       "/clinician-guide#monitoring-schedule"
+      ],
+      [
+       "PBS Authority wording card",
+       "/clinicians/pbs-authority-wording-card.pdf"
+      ]
+     ]
+    },
+    {
+     "h": "Injections and stock",
+     "l": [
+      [
+       "Injection training package",
+       "/medicines/testosterone-undecanoate#injection-training"
+      ],
+      "/pharmacy-reports",
+      "/alerts"
+     ]
+    }
+   ]
+  }
+ ],
+ "footer": [
+  {
+   "h": "Your medicines",
+   "l": [
+    "/medicines",
+    "/supply",
+    "/trans",
+    "/costs",
+    "/monitoring",
+    "/easy",
+    "/downloads"
+   ]
+  },
+  {
+   "h": "For others",
+   "l": [
+    [
+     "Family, friends and carers",
+     "/allies"
+    ],
+    [
+     "Prescribers, nurses and pharmacists",
+     "/clinicians"
+    ],
+    "/pharmacy-reports",
+    "/alerts",
+    "/resources"
+   ]
+  },
+  {
+   "h": "This site",
+   "l": [
+    "/about",
+    "/changes",
+    "/feedback",
+    "/accessibility",
+    "/privacy",
+    "/disclaimer",
+    [
+     "Explore this site in 3D",
+     "/explore"
+    ]
+   ]
+  }
+ ],
+ "related": {
+  "/where-to-start": [
+   "/costs",
+   "/pharmacy",
+   "/monitoring"
+  ],
+  "/low-dose": [
+   "/where-to-start",
+   "/doses",
+   "/stopping"
+  ],
+  "/pharmacy": [
+   "/supply",
+   "/costs",
+   "/travel"
+  ],
+  "/travel": [
+   "/pharmacy",
+   "/using",
+   "/downloads"
+  ],
+  "/health-checks": [
+   "/monitoring",
+   "/add-on-therapies",
+   "/related-care"
+  ],
+  "/add-on-therapies": [
+   "/health-checks",
+   "/monitoring",
+   "/medicines"
+  ],
+  "/related-care": [
+   "/where-to-start",
+   "/stopping",
+   "/health-checks"
+  ],
+  "/stopping": [
+   "/low-dose",
+   "/related-care",
+   "/monitoring"
+  ],
+  "/diy-hormones": [
+   "/where-to-start",
+   "/monitoring",
+   "/using/injecting-at-home"
+  ],
+  "/downloads": [
+   "/easy",
+   "/monitoring",
+   "/clinicians"
+  ],
+  "/ally-guide": [
+   "/parents",
+   "/terminology",
+   "/pharmacy"
+  ],
+  "/parents": [
+   "/terminology",
+   "/ally-guide",
+   "/medicines/gnrh-analogues"
+  ],
+  "/terminology": [
+   "/ally-guide",
+   "/parents",
+   "/resources"
+  ],
+  "/starting-hormones": [
+   "/clinician-guide",
+   "/monitoring",
+   "/costs/authority"
+  ],
+  "/clinician-guide": [
+   "/starting-hormones",
+   "/alerts",
+   "/monitoring"
+  ],
+  "/resources": [
+   "/where-to-start",
+   "/allies",
+   "/feedback"
+  ],
+  "/about": [
+   "/changes",
+   "/feedback",
+   "/privacy"
+  ]
+ },
+ "ack": "GAMSA acknowledges the Kaurna People, the Traditional Custodians of the Adelaide Plains where this site is made, and the Traditional Custodians of Country across South Australia and all of Australia. We pay our respects to Elders past, present and emerging, and to all Aboriginal and Torres Strait Islander peoples, and recognise that sovereignty was never ceded. GAMSA welcomes everyone, and stands with trans and gender diverse people of every background.",
+ "flagCredit": "The Torres Strait Islander flag was designed by the late Mr Bernard Namok and is used with the permission of the Torres Strait Island Regional Council.",
+ "flags": "<svg viewBox=\"0 0 48 30\"><rect width=\"48\" height=\"15\" fill=\"#000\"/><rect y=\"15\" width=\"48\" height=\"15\" fill=\"#CC0000\"/><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#FFCC00\"/></svg><img src=\"/flags/torres-strait-islander-flag.webp\" width=\"57\" height=\"38\" alt=\"\" decoding=\"async\" loading=\"lazy\"><svg viewBox=\"0 0 48 30\"><rect width=\"48\" height=\"30\" fill=\"#5BCEFA\"/><rect y=\"6\" width=\"48\" height=\"18\" fill=\"#F5A9B8\"/><rect y=\"12\" width=\"48\" height=\"6\" fill=\"#fff\"/></svg><svg viewBox=\"0 0 48 30\"><rect width=\"48\" height=\"5\" fill=\"#E40303\"/><rect y=\"5\" width=\"48\" height=\"5\" fill=\"#FF8C00\"/><rect y=\"10\" width=\"48\" height=\"5\" fill=\"#FFED00\"/><rect y=\"15\" width=\"48\" height=\"5\" fill=\"#008026\"/><rect y=\"20\" width=\"48\" height=\"5\" fill=\"#24408E\"/><rect y=\"25\" width=\"48\" height=\"5\" fill=\"#732982\"/><path d=\"M0 0h8l15 15-15 15H0z\" fill=\"#000\"/><path d=\"M0 0h6l15 15-15 15H0z\" fill=\"#613915\"/><path d=\"M0 0h4l15 15-15 15H0z\" fill=\"#5BCEFA\"/><path d=\"M0 0h2l15 15-15 15H0z\" fill=\"#F5A9B8\"/><path d=\"M0 0l15 15L0 30z\" fill=\"#fff\"/><path d=\"M0 4l11 11L0 26z\" fill=\"#FFD800\"/><circle cx=\"3.2\" cy=\"15\" r=\"2.3\" fill=\"none\" stroke=\"#7902AA\" stroke-width=\"1.1\"/></svg>"
+}

@@ -1,0 +1,10 @@
+/* ---------- Easy Read: bigger words, one idea a row, a picture beside each ---------- */
+.er-cover{padding-block:1.5rem 2rem;border-bottom:4px solid var(--ac);background:var(--ac-s)} .er-cover h1{font-size:clamp(2.25rem,1.6rem + 3vw,3.75rem)} .er-sub{font-size:1.35rem;margin:.75rem 0 0} .er-upd{margin:1rem 0 0;font-weight:650;color:var(--ink-2)}
+.er{max-width:58rem;font-size:1.3125rem;line-height:1.65} .er-sec{margin-top:2.75rem} .er-sec>h2{font-size:clamp(1.7rem,1.4rem + 1.3vw,2.3rem);margin-bottom:1rem}
+.er-row{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.75rem;align-items:center;margin:0 0 .75rem;padding:1.1rem 1.25rem;border-radius:var(--r)} .er-row:nth-child(even){background:var(--bg-2)} html.hc .er-row{border-bottom:1px solid var(--line-2);border-radius:0}
+.er-tx p{margin:0 0 .7rem;max-width:30em} .er-tx ul{padding-left:1.4rem;margin:.2rem 0 .7rem} .er-tx b{text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:4px} .er-tx>:last-child{margin-bottom:0}
+.er-icon{width:6.25rem;height:6.25rem;display:block;--er-c:#0B5D7A;--er-ko:#fff;--er-pk:#F7B6C3;color:var(--er-c);fill:currentColor} .er-icon .k{fill:var(--er-ko)} .er-icon .ks{stroke:var(--er-ko)} .er-icon .p{fill:var(--er-pk)} html.dark .er-icon{--er-c:#83D4F4;--er-ko:#05212C} html.hc .er-icon{--er-c:#00334A;--er-ko:#fff} html.hc.dark .er-icon{--er-c:#A8E4FF;--er-ko:#000}
+.er-words{margin:0} .er-words dt{font-weight:750;color:var(--brand);margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line)} .er-words dd{margin:.2rem 0 0;max-width:32em}
+.er figure.gf{font-size:1.0625rem;max-width:none}
+.er-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr));gap:.9rem;list-style:none;padding:0;margin:1rem 0 2.25rem} .er-list li{margin:0;display:flex} .er-list .card{align-items:center;font-size:1.0625rem} .er-list .er-icon{width:4rem;height:4rem;flex:none} .er-list .t{font-size:1.25rem}
+@media (max-width:40em){.er{font-size:1.1875rem} .er-row{grid-template-columns:4.25rem minmax(0,1fr);gap:1rem;padding:1rem .75rem} .er-icon{width:4rem;height:4rem}}

@@ -1,12 +1,14 @@
 """Explore GAMSA: the walk-round 3D clinic page at /explore (Ted approved adding it, 14 Dec 2026).
 
-build.py calls build(globals()) once every other page is written. It writes:
+build.py calls build(dist folder, list of addresses) once every other page is written. It writes:
   dist/explore.html     from explore/page.html (the same head as every page: canonical, og tags, JSON-LD)
   dist/explore/site.js  the page list and today's facts for the rooms, built from this build's own data
 The 3D scene and page script are plain files in static/explore/ (copied into dist/ by build.py).
 Nothing here is hand-typed: titles, descriptions, supply, prices and figures all come from the build.
 """
 import datetime, hashlib, html as H, json, re
+from sitegen import data, layout, parts
+from sitegen.assets import EASY_ICONS
 
 # which room and spot each page lives at. Rooms: 0 start, 1 medicines, 2 supply, 3 costs, 4 family, 5 clinicians, 6 guides.
 def place(u):
@@ -43,10 +45,9 @@ def _first(t, n=200):   # the first sentence of a piece of site text, without li
     t = q.group(1) if q else t
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "\u2026"
 
-def _icons(R, names):   # Easy Read pictures (template.html ICONS, 120 x 120) as simple drawing steps for a canvas
+def _icons(names):   # Easy Read pictures (src/easy-icons.json, 120 x 120) as simple drawing steps for a canvas
     import xml.etree.ElementTree as ET, math
-    t = (R/"template.html").read_text(); i = t.index("var ICONS={"); blk = t[i + 11:t.index("};", i)]
-    src = dict(re.findall(r"\n\s*([a-zA-Z_][\w-]*):'((?:[^'\\]|\\.)*)'", blk))
+    src = EASY_ICONS
     def mul(a, b): return [a[0]*b[0] + a[2]*b[1], a[1]*b[0] + a[3]*b[1], a[0]*b[2] + a[2]*b[3], a[1]*b[2] + a[3]*b[3], a[0]*b[4] + a[2]*b[5] + a[4], a[1]*b[4] + a[3]*b[5] + a[5]]
     def tf(v):
         m = [1, 0, 0, 1, 0, 0]
@@ -79,7 +80,7 @@ def _icons(R, names):   # Easy Read pictures (template.html ICONS, 120 x 120) as
             elif tag == "rect": ops.append(dict(o, t="r", a=[num("x"), num("y"), num("width"), num("height"), num("rx")]))
             elif tag == "path": ops.append(dict(o, t="p", d=el.get("d")))
             for ch in el: walk(ch, m, st)
-        root = ET.fromstring('<svg xmlns="http://www.w3.org/2000/svg">' + src[n].replace("\\'", "'") + "</svg>")
+        root = ET.fromstring('<svg xmlns="http://www.w3.org/2000/svg">' + src[n] + "</svg>")
         walk(root, [1, 0, 0, 1, 0, 0], {})
         out[n] = ops
     return out
@@ -92,10 +93,10 @@ def _page(D, u):
     d = re.sub(r"^GAMSA \(Gender-Affirming Medicines South Australia\):\s*", "", H.unescape(d.group(1))) if d else ""
     return (_text(h1.group(1)) if h1 else u), d
 
-def build(g):
-    R, D, meds, medinfo, S2M, STL = g["R"], g["D"], g["meds"], g["medinfo"], g["_S2M"], g["_STL"]
+def build(D, urls):
+    R, meds, medinfo, S2M, STL = data.R, data.meds, data.medinfo, parts.MED_OF, parts.STATUS
     pages = []
-    for u in g["urls"]:
+    for u in urls:
         t, d = _page(D, u); r, s = place(u)
         if u == "/": t = "Home page"   # its own heading is the long site name, which reads oddly in the room list and search
         pages.append({"u": u, "t": t, "d": d, "r": r, "s": s})
@@ -126,17 +127,19 @@ def build(g):
         if any(r.get("status") not in HIT for r in rows if S2M.get(r.get("id")) == mid): x["some"] = 1
     # "What will I pay?": the four questions from /costs/at-the-counter, with today's PBS prices
     cp = next(s["figure"] for s in json.loads((R/"content/costs.json").read_text())["sections"] if (s.get("figure") or {}).get("id") == "counter-price")
-    tok = lambda s: g["_PBS_RX"].sub(g["_pbs_val"], s)
+    tok = lambda s: data._PBS_RX.sub(data._pbs_val, s)
     plain = lambda s: re.sub(r"\s*\[\d+\]", "", tok(s).replace("**", "")).strip()
     quiz = [{"q": plain(i["q"]), "a": [[plain(o["a"]).rstrip(":"), plain(o["text"])] for o in i["opts"]]} for i in cp["items"]]
     # the site's own diagrams, for the posters in each room
     route = {}
-    for r, k in g["_RKEY"].items(): route.setdefault(k, r)
+    for r, p in layout.PAGES.items(): route.setdefault(p["key"], r)
+    for r, x in data.SPL.items():
+        for k in x["kids"]: route[k[3]] = k[0]
     figs = []
-    for k, pg in g["content"].items():
+    for k, pg in data.content.items():
         for s in (pg.get("sections", []) if isinstance(pg, dict) else []):
             f = s.get("fig"); t = re.search(r'class="gf-t"[^>]*>(.*?)</p>', (f or {}).get("html", ""))
-            if f and t and route.get(k) in g["urls"]: figs.append({"id": f["id"], "t": _text(t.group(1)), "u": route[k]})
+            if f and t and route.get(k) in urls: figs.append({"id": f["id"], "t": _text(t.group(1)), "u": route[k]})
     # the guides to print (content/downloads.json, as the /downloads page lists them)
     pdfs = []
     for sec in json.loads((R/"content/downloads.json").read_text()).get("sections", []):
@@ -146,14 +149,14 @@ def build(g):
                 if it.get("u"): pdfs.append({"t": d["t"] + ": " + it["t"], "u": it["u"], "h": sec.get("h", "")})
     # Easy Read guides, each with its own picture for the book cover
     easy = []
-    for eg in g["content"]["easyread"]["guides"]:
+    for eg in data.content["easyread"]["guides"]:
         ic = [b.get("icon") for x in eg.get("sections", []) for b in x.get("blocks", []) if b.get("icon")]
         ic = next((k for k in ic if k not in ("person", "question", "bold")), ic[0] if ic else "")
-        if "/easy/" + eg["id"] in g["urls"]: easy.append({"u": "/easy/" + eg["id"], "t": eg["title"], "ic": ic})
-    icons = _icons(R, {e["ic"] for e in easy})
+        if "/easy/" + eg["id"] in urls: easy.append({"u": "/easy/" + eg["id"], "t": eg["title"], "ic": ic})
+    icons = _icons({e["ic"] for e in easy})
     ch = json.loads((R/"content/changes.json").read_text())
     news = [{"d": (lambda d: f"{d.day} {d:%b %Y}")(datetime.date.fromisoformat(c["date"])), "t": _first(c.get("text", ""), 110),
-             "u": next((x for x in c.get("pages", []) if x in g["urls"]), "/changes")} for c in ch[:4]]
+             "u": next((x for x in c.get("pages", []) if x in urls), "/changes")} for c in ch[:4]]
     try: changed = (lambda d: f"{d.day} {d:%B %Y}")(datetime.date.fromisoformat(ch[0]["date"]))
     except Exception: changed = ""
     live = {"short": len({S2M.get(r["id"], r["id"]) for r in hit}), "products": len(hit), "checked": GEN, "changed": changed,
@@ -173,13 +176,13 @@ def build(g):
         raise SystemExit("FAIL: the 3D map (static/explore/clinic3d.js) uses three.js parts missing from static/explore/three/three-lib.min.js: "
                          + ", ".join(sorted(need - have)) + ". Remake it: see the note at the top of explore/make_three.mjs")
     # the page itself
-    title = g["full_title"]("Explore this site in 3D")
-    desc = g["where_desc"]("A 3D map of this website, with every page in a room: medicines, supply, costs and guides.")
+    title = layout.full_title("Explore this site in 3D")
+    desc = layout.where_desc("A 3D map of this website, with every page in a room: medicines, supply, costs and guides.")
     path = "/explore"
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Explore this site in 3D",
-              "url": g["SITE"] + path, "description": desc, "inLanguage": "en-AU", "publisher": g["ORG"]}
+              "url": layout.SITE + path, "description": desc, "inLanguage": "en-AU", "publisher": layout.ORG}
     v = hashlib.sha256(b"".join((R/"static/explore"/n).read_bytes() for n in ("explore.css", "prefs.js", "explore.js", "clinic3d.js")) + (D/"explore/site.js").read_bytes()).hexdigest()[:10]
-    top = g["head"](title, desc, path, g["ld"](schema)).replace("__ROUTING__", "")
+    top = layout.plain_head(title, desc, path, [schema])
     out = (R/"explore/page.html").read_text().replace("__HEAD__", top).replace("__TITLE__", H.escape(title)).replace("__V__", v)
     (D/"explore.html").write_text(out)
     return path

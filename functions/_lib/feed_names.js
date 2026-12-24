@@ -1,4 +1,4 @@
-// Written by build.py from content/medicines.json (v19.7). Do not edit by hand.
+// Written by build.py from content/medicines.json. Do not edit by hand.
 export const FEED_NAMES = {
  "angeliq": "Estradiol and drospirenone tablets (Angeliq)",
  "cyproterone-acetate": "Cyproterone acetate",

@@ -1,4 +1,4 @@
-// Written by build.py from content/medicines.json (Dec 2026). Do not edit by hand.
+// Written by build.py from content/medicines.json. Do not edit by hand.
 export const MEDICINE_WORDS = [
  "acetate",
  "adapalene",
