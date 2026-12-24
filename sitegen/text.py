@@ -122,12 +122,13 @@ class Page:
     def _cites(s):
         def one(n): return f'<a href="#ref-{n}" aria-label="Reference {n}">{n}</a>'
         def rep(m):
-            parts = []
+            parts, nums = [], []
             for g in re.findall(r"\[([^\]]+)\]", m[0]):
                 for x in g.split(","):
                     x = x.strip()
-                    if x.isdigit(): parts.append(one(x))
+                    if x.isdigit(): parts.append(one(x)); nums.append(int(x))
                     elif parts: parts[-1] += f'<span class="loc">{x}</span>'
+            parts = [t for _, t in sorted(zip(nums, parts), key=lambda y: y[0])]   # smallest number first
             # the full stop or comma after a reference stays on the same line as the number and the word before it
             return '<sup class="cite">\u2060' + '<span aria-hidden="true">,</span>'.join(parts) + "</sup>"
         return re.sub(r"(?:\s*\[\d+(?:\s*,\s*[^\]\[<>]*)*\])+", rep, s)

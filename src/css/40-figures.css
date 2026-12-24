@@ -61,7 +61,7 @@ html.hc.cb.dark .gf{--g-acc:#FFC66B}
 .gf p{margin:0}
 .gf-hd{padding-right:92px;margin-bottom:12px}
 .gf-plain .gf-hd{padding-right:0}
-@media (max-width:640px){.gf-hd{padding-right:0}}
+@media (max-width:640px){figure.gf:not(:has(>.fz)) .gf-hd{padding-right:0} .gf-hd{padding-right:7rem}}
 .gf-t{font-weight:700;font-size:1.0938rem;line-height:1.25;color:var(--g-ink)}
 .gf-t{font-family:var(--head)}
 .gf-s{margin-top:3px!important;color:var(--g-ink2);font-size:0.9062rem}

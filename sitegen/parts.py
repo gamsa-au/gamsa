@@ -190,6 +190,9 @@ def urgent(lead, items, P, kind="", ic="phone"):
     return f'<div class="urgent{" " + kind if kind else ""}"><p class="urgent-h">{icon(ic)}<span>{P(lead, auto=False)}</span></p><div class="urgent-b">{ul(items, P)}</div></div>'
 
 
+AFTER_HOURS = '<p class="meta">Clinic closed? Call healthdirect on <a href="tel:1800022222">1800 022 222</a>, any time, day or night. A nurse can tell you where to go.</p>'
+
+
 def steps(items, P, pics=None):
     pics = pics or []
     li = ""
@@ -244,7 +247,7 @@ def section_body(s, P, uid, deep=False):
     o = ""
     if s.get("urgent"):
         u = s["urgent"]
-        o += (f'<p>{P(u["lead"])}</p>' if u.get("lead") else "") + urgent(u.get("nowh") or "Call 000 now for", u.get("now"), P) + urgent(u.get("soonh") or "Call your doctor the same day for", u.get("soon"), P, "soon", "steth")
+        o += (f'<p>{P(u["lead"])}</p>' if u.get("lead") else "") + urgent(u.get("nowh") or "Call 000 or go to an emergency department for", u.get("now"), P) + urgent(u.get("soonh") or "See a doctor the same day for", u.get("soon"), P, "soon", "steth") + (AFTER_HOURS if u.get("soon") else "")
     bd = s.get("body") or s.get("paras") or []
     li = s.get("list") or s.get("bullets") or []
     at = s.get("listAt")

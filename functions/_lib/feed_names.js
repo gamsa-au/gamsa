@@ -12,7 +12,7 @@ export const FEED_NAMES = {
  "gnrh-analogues": "GnRH analogues (puberty blockers)",
  "isotretinoin": "Isotretinoin",
  "kliogest-kliovance": "Estradiol and norethisterone tablets (Kliogest and Kliovance)",
- "levonorgestrel-iud": "Levonorgestrel intrauterine device",
+ "levonorgestrel-iud": "Hormonal IUD (levonorgestrel)",
  "medroxyprogesterone-acetate": "Medroxyprogesterone acetate",
  "micronised-progesterone": "Micronised progesterone",
  "minoxidil-topical": "Topical minoxidil",
@@ -22,7 +22,7 @@ export const FEED_NAMES = {
  "testosterone-esters": "Testosterone enantate and testosterone esters",
  "testosterone-gel": "Testosterone gel",
  "testosterone-undecanoate": "Testosterone undecanoate injection",
- "topical-retinoid-bpo": "Topical retinoid and benzoyl peroxide",
+ "topical-retinoid-bpo": "Adapalene and benzoyl peroxide gel",
  "trisequens": "Sequential estradiol and norethisterone tablets (Trisequens)",
  "vaginal-oestrogen": "Vaginal oestrogen"
 };

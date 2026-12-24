@@ -1,0 +1,141 @@
+{
+ "about": "Wording and references used on more than one medicine page. sitegen/shared.py explains how they are filled in.",
+ "refs": {
+  "pos": {
+   "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
+   "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
+  },
+  "auspath": {
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  "fees": {
+   "text": "Pharmaceutical Benefits Scheme. What are the current patient fees and charges? Canberra: Department of Health, Disability and Ageing. Accessed 17 October 2026.",
+   "url": "https://www.pbs.gov.au/about/what-is-the-pbs/what-are-the-current-patient-fees-and-charges"
+  },
+  "cundill": {
+   "text": "Cundill P. Hormone therapy for trans and gender diverse patients in the general practice setting. Aust J Gen Pract. 2020;49(7):385-90. Accessed 6 December 2026.",
+   "url": "https://www1.racgp.org.au/getattachment/d0c29d2a-ee67-4ef0-a125-65c2694f3cb2/Hormone-therapy-for-trans-and-gender-diverse-patie.aspx"
+  },
+  "lamo": {
+   "text": "Oestradiol product information, section 4.5 Interactions (lamotrigine): Estradot (date of revision 8 July 2024), Estraderm MX (20 November 2024), Zumenon (8 January 2026), Estrogel (18 December 2023), Sandrena (26 August 2026), Estalis Continuous and Estalis Sequi (14 April 2025), Kliogest, Kliovance and Trisequens (8 January 2024) and Femoston (2 April 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot?bid=f58a3ab8-d387-4773-941e-a53300fdc01f"
+  },
+  "surgery": {
+   "text": "Oestradiol product information, section 4.4 Special warnings and precautions (surgery and prolonged immobilisation): Estradot (date of revision 8 July 2024), Estraderm MX (20 November 2024), Progynova (3 February 2026), Zumenon (8 January 2026), Estrogel (18 December 2023) and Sandrena (26 August 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot?bid=f58a3ab8-d387-4773-941e-a53300fdc01f"
+  },
+  "ciclo": {
+   "text": "Testosterone product information, section 4.5 Interactions (ciclosporin): Reandron 1000 (date of revision 11 December 2025), Gonadron (25 February 2026), Rejunon 1000 (17 March 2026), Testosterone ADVZ 1000 (first approved 13 December 2023), Primoteston Depot (13 January 2026), Sustanon 250 (23 February 2026), Testogel (7 October 2025), Testavan (22 April 2026), AndroForte 5 (10 August 2023) and AndroFeme 1 (19 August 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
+  },
+  "sglt": {
+   "text": "Reandron 1000 (testosterone undecanoate) injection, Australian Product Information, section 4.5 Interactions (date of revision 11 December 2025); the same wording is in the Gonadron (25 February 2026), Rejunon 1000 (17 March 2026) and Sustanon 250 (23 February 2026) product information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
+  },
+  "nosglt": {
+   "text": "Testosterone product information without the SGLT-2 inhibitor warning in section 4.5 Interactions (checked 17 October 2026): Testosterone ADVZ 1000 (first approved 13 December 2023, not revised since), Primoteston Depot (date of revision 13 January 2026), Testogel (7 October 2025), Testavan (22 April 2026), AndroForte 5 (10 August 2023) and AndroFeme 1 (19 August 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/testosterone-advz-1000?bid=8fb1594b-bee0-4b11-aa77-b16500c6e951"
+  },
+  "cervical": {
+   "text": "Australian Centre for the Prevention of Cervical Cancer. Cervical screening for trans and gender diverse people. Canberra: Department of Health, Disability and Ageing; 2025. Accessed 17 October 2026.",
+   "url": "https://www.health.gov.au/sites/default/files/2025-06/cervical-screening-for-trans-and-gender-diverse-people.pdf"
+  },
+  "contraception": {
+   "text": "TransHub (ACON). Contraception. Sydney: ACON. Accessed 24 December 2026.",
+   "url": "https://www.transhub.org.au/our-health/contraception/"
+  },
+  "stroke": {
+   "text": "Stroke Foundation. Signs of stroke. Melbourne: Stroke Foundation. Accessed 24 December 2026.",
+   "url": "https://strokefoundation.org.au/About-Stroke/Learn/signs-of-stroke"
+  },
+  "lifeline": {
+   "text": "Lifeline Australia. Crisis support: phone, text and online chat. Accessed 24 December 2026.",
+   "url": "https://www.lifeline.org.au/crisis-support/"
+  },
+  "authonline": {
+   "text": "Services Australia. Accessing Online PBS Authorities system (page last updated 24 June 2024). Canberra: Australian Government. Accessed 29 November 2026.",
+   "url": "https://www.servicesaustralia.gov.au/accessing-online-pharmaceutical-benefits-scheme-pbs-authorities-system-hpos"
+  },
+  "authphone": {
+   "text": "Services Australia. Apply for PBS Authority (by phone or through the Online PBS Authorities system). Canberra: Australian Government. Accessed 29 November 2026.",
+   "url": "https://www.servicesaustralia.gov.au/apply-for-pbs-authority"
+  },
+  "pbs-t": {
+   "text": "Pharmaceutical Benefits Scheme. Testosterone undecanoate 1 g/4 mL injection, PBS item 10205D, Authority Required restrictions for androgen deficiency. From 1 December 2026 the prescribing instructions name who may write the script (for adults: a urologist, an endocrinologist or a Fellow of the Australasian Chapter of Sexual Health Medicine), or a doctor or nurse practitioner who has consulted one of them or referred the patient for assessment by one. Open \"Restrictions\" on the item page. Canberra: Department of Health, Disability and Ageing. Accessed 6 December 2026.",
+   "url": "https://www.pbs.gov.au/medicine/item/10205D"
+  }
+ },
+ "text": {
+  "copay": "A general patient pays up to ${{PBS:general_copay}} a script, and a concession card holder up to ${{PBS:conc_copay}}, in {{PBS:year}} [@fees]. Once your family reaches the year's Safety Net (${{PBS:sn_general}}, or ${{PBS:sn_conc}} with a concession card), scripts cost less or nothing for the rest of the year [@fees]. [Costs and the PBS](#/costs) has a cost calculator and ways to pay less.",
+  "sixty": "If your dose is stable, ask about a 60-day script: two months' supply for one co-payment. [How it works](#/costs/paying-less).",
+  "dose": "Only your prescriber can set or change your dose. These are the ranges Australian guidance works within, not a recommendation for you.",
+  "timing": "Most effects begin within a few months, but the full effect may take two to three years [@pos].",
+  "reviews": "Reviews every 3 to 4 months in the first year, then about once a year once things are stable [@auspath]. The 2019 position statement suggests every 6 to 12 months once stable [@pos]",
+  "organs-e": "Cancer screening follows the organs you have, not your gender [@pos]. That includes chest or breast tissue, and the prostate, which genital surgery does not remove [@pos][@auspath]",
+  "fertility-e": "**Fertility.** Sperm production falls over time on oestrogen [@pos]. If having genetically related children matters to you, ask about sperm freezing before you start [@pos].",
+  "inducers-e": "**Medicines that lower your level.** Some epilepsy medicines, rifampicin-type antibiotics, certain HIV medicines and St John's wort make the liver clear oestrogen faster, so your level can drop on the same dose [@pi]. Mention any new medicine or supplement to your prescriber or pharmacist.",
+  "lamotrigine": "**Lamotrigine.** Estradiol can lower the level of lamotrigine, a medicine for epilepsy and bipolar disorder, and seizures may become harder to control. Tell the doctor who prescribes it before you start, change or stop estradiol [@lamo].",
+  "surgery-e": "**Before surgery.** The product information says to stop oestrogen 4 to 6 weeks before an operation with a higher clot risk, where possible, and during long periods of being unable to move about [@surgery]. Australia's 2025 standards of care say there is not enough evidence to stop it routinely, and that stopping can cause real harm [@auspath]. Decide with your surgical team and prescriber, well ahead.",
+  "urgent-e": {
+   "now": [
+    "Sudden shortness of breath, chest pain, coughing up blood or fainting: possible blood clot in the lung [@pi]",
+    "Face drooping, arm weakness or slurred speech: signs of a stroke [@stroke]. Also sudden loss of vision [@stroke]",
+    "Pain, heat or swelling in one leg or arm: possible blood clot [@pi]",
+    "Swelling of the face, lips, mouth or throat, or trouble breathing: possible severe allergic reaction [@pi]"
+   ],
+   "soon": [
+    "Yellowing of the skin or eyes [@pi]",
+    "A new migraine-type headache, or a marked rise in blood pressure [@pi]",
+    "You find out you are pregnant [@pi]"
+   ]
+  },
+  "t-changes": "Most changes begin within a few months and take two to three years to reach their full effect [@pos]. **Some stay even if you stop:** a deeper voice, facial and body hair, genital growth and, for some people, hair loss on the head [@auspath, p24]. You cannot pick which changes happen [@auspath, p32]. [Low-dose and non-binary goals](#/low-dose) has more.",
+  "t-offlabel": "In Australia the product information covers testosterone for men whose bodies make too little of it, and says it should not be used by women [@label]. That describes the registered use. It does not rule out gender-affirming care, where prescribing outside the registered use (off-label) is normal: Australia's 2025 standards of care set out how GPs do it, with your informed consent [@auspath].",
+  "t-pregnancy": "**Pregnancy and contraception.** Testosterone can harm a developing pregnancy, and it does not reliably stop ovulation, even if your periods have stopped [@pos][@auspath, p22]. If pregnancy is possible for you, ask your prescriber about [contraception](#/related-care). Testosterone should not be used while pregnant or breastfeeding [@label].",
+  "t-fertility": "**Fertility.** For people with ovaries, ovulation usually returns after stopping testosterone, but that is not guaranteed [@pos][@auspath]. If you may want genetically related children, ask about storing eggs or embryos before you start [@pos][@auspath].",
+  "t-interactions": [
+   "Blood thinners such as warfarin: testosterone can make them stronger, so your clotting tests may need closer checks [@pi]",
+   "Diabetes medicines, including insulin: you may need less, because testosterone can improve how the body handles sugar [@pi]",
+   "Corticosteroids such as prednisolone: together they can make you hold on to fluid [@pi]",
+   "Ciclosporin: testosterone can raise its level, and the risk of kidney harm [@ciclo]",
+   "Empagliflozin, dapagliflozin and other SGLT-2 inhibitors, used for diabetes, heart failure and kidney disease: together they have been linked to too many red blood cells. Some brands' product information has this warning [@sglt] and some does not yet [@nosglt]"
+  ],
+  "t-blood": "**Haematocrit.** Testosterone thickens the blood, so a full blood count checks how much of it is red cells. At 0.50 L/L (50%) or above, read against the male range, your dose or interval is usually reviewed [@auspath].",
+  "t-screening": "Cervical screening every five years if you have a cervix. You can take the sample yourself [@cervical]",
+  "t-urgent": {
+   "now": [
+    "Swelling of the face, lips, mouth or throat, or trouble breathing: possible severe allergic reaction [@pi]",
+    "Sudden shortness of breath, chest pain or coughing up blood: possible blood clot in the lung [@pi]",
+    "Pain, heat or swelling in one leg or arm: possible blood clot [@pi]",
+    "Face drooping, arm weakness or slurred speech: signs of a stroke [@stroke]",
+    "An erection that is painful or does not go away, if you have erections [@pi]"
+   ],
+   "soon": [
+    "Yellowing of the skin or eyes [@pi]",
+    "{{S:mood}}"
+   ]
+  },
+  "mood": "Low mood, anxiety or a big change in how you feel. If you might not be safe, call 000, or Lifeline on 13 11 14 at any time [@lifeline]",
+  "t-pbs": [
+   "Your prescriber must get PBS approval (an Authority) before you go to the pharmacy. They can ask by phone or online, and the answer often comes straight away [@authphone][@authonline].",
+   "**Who can write it.** Your GP can write the PBS script once they have spoken with a sexual health physician, endocrinologist or urologist, or referred you to one [@pbs-t]. You may not need to wait for that visit. It only has to happen once: the same specialist's name can go on later applications [@auspath].",
+   "**The wording will not describe you.** The PBS lists testosterone for androgen deficiency, not gender affirmation [@pbs-t]. That is the listing your prescriber applies under [@pos]. It does not change what you can get or what you pay.",
+   "If the pharmacy says the approval is missing or has expired, ask them to call your prescriber before you pay a private price."
+  ],
+  "t-more": "[Testosterone doses and forms](#/doses/testosterone#sec-doses-testosterone-0) has more about approvals, e-scripts and why there are no testosterone patches.",
+  "combo-why": [
+   "**It is made for menopause.** This medicine is registered for menopause symptoms in someone who has a uterus [@pi]. There, the progestogen stops the lining of the uterus from building up on oestrogen alone [@pi]. Most people on estradiol-based hormone therapy do not have a uterus, so they do not need that protection.",
+   "**Should it be in your treatment?** Australian guidance does not support adding a progestogen as a routine. The 2019 position statement found no data that it helps breast growth, and lists blood clots, bloating, nausea and weight gain as risks [@pos]. The 2025 standards of care say it is no longer standard practice, and prefer micronised progesterone if one is used [@auspath].",
+   "That does not mean your script is a mistake. Some people do need it, such as intersex or non-binary people who have a uterus. Ask your prescriber what the progestogen is doing for you, and whether [estradiol tablets](#/medicines/estradiol-tablets), [patches](#/medicines/estradiol-patches) or [gel](#/medicines/estradiol-gel) alone would suit you."
+  ],
+  "combo-hyst": "The product information says not to use it after surgery to remove the uterus [@label].",
+  "combo-dose": "There is no dose guidance for this combination in gender-affirming care. Australian guidance covers oestrogen on its own [@pos][@auspath].",
+  "combo-monitor": "The yearly check-up on the leaflet is written for menopause: breast checks, mammograms and blood pressure [@pi]. It does not include oestradiol and testosterone levels, which estradiol-based hormone therapy is usually tracked with [@pos][@auspath]. Ask whether yours are being checked. [Blood tests for estradiol](#/monitoring/estradiol) shows what is usual.",
+  "combo-private": "It is not on the PBS, so you pay the pharmacy's full price, and it does not count towards your PBS Safety Net. Prices differ between pharmacies, so it is worth calling a few.",
+  "form-time": "Ask for the timing to be written on your blood test form, and tell the collection centre when you had your last dose.",
+  "kids": "Keep it out of reach of children and pets",
+  "return": "Take anything you no longer need to a pharmacy",
+  "ring": "Ask your pharmacist before you run low."
+ }
+}

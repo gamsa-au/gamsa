@@ -81,7 +81,8 @@ def _split(route, key, name, kids, keep, tiles_h, tiles_id, tiles_at, more_h, le
 _split("/using", "administration", "How to use your medicine", USPLIT, [0, 9, 10, 11, 12], "Choose your medicine", "forms", 1,
        "More on using your medicine", "Your prescriber’s and pharmacist’s instructions, and your product leaflet, always come first.",
        "How-to-use guide", title="How to use your medicine")   # one page name everywhere (Ted, 22 Nov 2026)
-medinfo = json.loads((R/"content/medicines.json").read_text())
+from . import shared
+medinfo = shared.load()   # content/medicines.json with the shared wording and references from content/shared.json filled in
 # v19.5 R5b (7 Nov 2026): search titles, descriptions and extra FAQ questions per medicine page live in content/seo.json
 # (so medicines.json and the Easy Read sources stay as they are). seoTitle is copied in so the app keeps the same title.
 SEO = json.loads((R/"content/seo.json").read_text()).get("medicines", {}) if (R/"content/seo.json").exists() else {}
