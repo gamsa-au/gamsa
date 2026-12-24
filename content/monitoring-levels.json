@@ -94,7 +94,7 @@
       "match": [
         "hyperkalaemia"
       ],
-      "text": "Spiractin (spironolactone) tablets, Australian Consumer Medicine Information (blood tests: weekly at the start, monthly for 3 months, every 3 months for a year, then every 6 months when the dose is increased) (July 2025); Aldactone Product Information sections 4.3 and 4.4 (hyperkalaemia) (date of revision 18 June 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 7 November 2026."
+      "text": "Spiractin (spironolactone) tablets, Australian Consumer Medicine Information (blood tests: about a week after starting or increasing, monthly for 3 months, every 3 months for a year, then every 6 months) (July 2025); Aldactone Product Information sections 4.3 and 4.4 (hyperkalaemia) (date of revision 18 June 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 7 November 2026."
     },
     "PI-BIC": {
       "name": "Cosudex PI",
@@ -388,7 +388,7 @@
         {
           "id": "spiro-potassium",
           "test": "Potassium, sodium and kidney function (eGFR)",
-          "when": "Before starting, then at each review. The product leaflet suggests more often at first: weekly, then monthly for 3 months, then every 3 months for a year, and then every 6 months when the dose is increased",
+          "when": "Before starting, then at each review. The product information suggests more often at first, and again after a dose increase: about a week in, monthly for 3 months, every 3 months for a year, then every 6 months",
           "aim": "Within the lab's range",
           "other": [
             {

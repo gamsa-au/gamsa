@@ -121,13 +121,15 @@ class Page:
     @staticmethod
     def _cites(s):
         def one(n): return f'<a href="#ref-{n}" aria-label="Reference {n}">{n}</a>'
+        def at(a, x):   # a page or section number: read out, and shown in the box that opens; the list at the end names them all
+            return re.sub(r' data-p="([^"]*)"', lambda m: f' data-p="{m[1]}, {x}"', a, count=1) if " data-p=" in a else a.replace("<a ", f'<a data-p="{x}" ', 1)
         def rep(m):
             parts, nums = [], []
             for g in re.findall(r"\[([^\]]+)\]", m[0]):
                 for x in g.split(","):
                     x = x.strip()
                     if x.isdigit(): parts.append(one(x)); nums.append(int(x))
-                    elif parts: parts[-1] += f'<span class="loc">{x}</span>'
+                    elif parts: parts[-1] = at(parts[-1], x)
             parts = [t for _, t in sorted(zip(nums, parts), key=lambda y: y[0])]   # smallest number first
             # the full stop or comma after a reference stays on the same line as the number and the word before it
             return '<sup class="cite">\u2060' + '<span aria-hidden="true">,</span>'.join(parts) + "</sup>"
@@ -184,12 +186,16 @@ class Page:
                 "reproduced with permission of the Australian Government Department of Health, Disability and Ageing. The rest of this page is GAMSA’s own explanation.</p>")
 
 
-def references(refs, title="References"):
+def references(refs, body="", title="References"):
+    """The list at the end of a page. `body` is the page so far: the pages it cites in a long source are listed with that source."""
     if not refs: return ""
-    lis = ""
+    lis, pages = "", {}
+    for loc, n in re.findall(r'<a data-p="([^"]*)" href="#ref-(\d+)"', body):
+        for a, b in re.findall(r"(\d+)(?:[\u2013-](\d+))?", loc): pages.setdefault(int(n), set()).add((int(a), int(b or a)))
     for r in refs:
         u = r.get("url", ""); t = esc(r.get("text", ""))
         if u.startswith("/"): t += f' <a href="{esc(u)}" class="file" download>Download <span class="meta">({esc(file_meta(u))})</span></a>'
         elif u: t += f' <a href="{esc(u)}" class="ext" target="_blank" rel="noopener">{esc(re.sub(r"^www[.]", "", u.split("/")[2]))}<span class="sr"> (opens in a new tab)</span></a>'
+        if r["n"] in pages: t += ' <span class="meta">Pages cited here: ' + ", ".join(f"{a}" if a == b else f"{a}\u2013{b}" for a, b in sorted(pages[r["n"]])) + ".</span>"
         lis += f'<li id="ref-{r["n"]}" tabindex="-1">{t}</li>'
     return (f'<details class="refs" id="references"><summary><h2>{title} <span class="count">{len(refs)}</span></h2></summary><ol>{lis}</ol></details>')

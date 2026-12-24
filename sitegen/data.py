@@ -22,6 +22,8 @@ PAGES = ("dosing","administration","costs","easyread","pharmacy","clinicians","a
 content = {k: json.loads((R/f"content/{k}.json").read_text()) for k in PAGES}
 for _x in sorted((R/"content").glob("page-*.json")):   # newer pages carry their own address: {"route": "/sport", ...}
     _d = json.loads(_x.read_text()); content[_x.stem] = _d
+from . import shared
+content = {k: shared.fill(v) for k, v in content.items()}   # {{S:name}} = wording kept once in content/shared.json
 # v19.9 (22 Nov 2026): /using is a short hub with choice cards; each form of medicine has its own page (/using/<slug>).
 # The sections are moved out of content/administration.json in memory (the file is unchanged, so Easy Read sources still match); references are renumbered per page.
 USPLIT = [("patches", "Estradiol patches", [1], "Estradot, Estraderm MX and other estradiol patches: putting on and changing a patch.", "Using estradiol patches",
@@ -30,9 +32,9 @@ USPLIT = [("patches", "Estradiol patches", [1], "Estradot, Estraderm MX and othe
            "How to apply hormone gel or cream in Australia: when to use it, letting it dry, and keeping it off partners, children and pets."),
           ("clinic-injection", "Long-acting testosterone injection (at the clinic)", [3, 4], "Testosterone undecanoate (Reandron): finding the right spot, and what happens at the appointment.", "Long-acting testosterone injection",
            "What to expect with a long-acting testosterone injection in Australia: the hip injection site, the appointment, the wait afterwards and your next doses."),
-          ("injecting-at-home", "Injecting testosterone at home", [5, 13, 6], "Testosterone you inject yourself: learning to inject, needle sizes and supplies, doing the injection, and what to watch for.", "Injecting testosterone at home",
+          ("injecting-at-home", "Injecting testosterone at home", [5, 13, 6, 14], "Testosterone you inject yourself: learning to inject, needle sizes and supplies, doing the injection, and what to watch for.", "Injecting testosterone at home",
            "How to inject testosterone at home in Australia: needle and syringe sizes, what you need, step by step, choosing and rotating sites, and what to watch for."),
-          ("tablets-and-implants", "Tablets, capsules and implants", [7, 8], "Estradiol, progesterone and spironolactone tablets and capsules, and estradiol or testosterone implants.", "Tablets, capsules and implants",
+          ("tablets-and-implants", "Tablets, capsules and implants", [7, 15, 8], "Estradiol, progesterone and spironolactone tablets and capsules, and estradiol or testosterone implants.", "Tablets, capsules and implants",
            "How to take hormone tablets and capsules, and what to expect when an implant is put in, for gender-affirming care in Australia.")]
 _KORD = {"h": 0, "body": 1, "downloads": 2, "listh": 3, "list": 4, "after": 5, "table": 6, "read": 7, "clin": 8, "figure": 9, "note": 10}
 _CIT = re.compile(r"\[(\d+(?:\s*,[^\]\[<>]*)*)\]")
@@ -44,7 +46,7 @@ def _renum(secs, refs, route="/using"):
                 for n in (y.strip() for y in g.split(",")):
                     if n.isdigit() and int(n) not in order: order.append(int(n))
         elif isinstance(x, dict):
-            for k in sorted(x, key=lambda k: _KORD.get(k, 50)): walk(x[k])
+            for k in (x if x.get("flow") else sorted(x, key=lambda k: _KORD.get(k, 50))): walk(x[k])   # "flow": shown in file order
         elif isinstance(x, list):
             for y in x: walk(y)
     walk(secs)
@@ -81,7 +83,6 @@ def _split(route, key, name, kids, keep, tiles_h, tiles_id, tiles_at, more_h, le
 _split("/using", "administration", "How to use your medicine", USPLIT, [0, 9, 10, 11, 12], "Choose your medicine", "forms", 1,
        "More on using your medicine", "Your prescriber’s and pharmacist’s instructions, and your product leaflet, always come first.",
        "How-to-use guide", title="How to use your medicine")   # one page name everywhere (Ted, 22 Nov 2026)
-from . import shared
 medinfo = shared.load()   # content/medicines.json with the shared wording and references from content/shared.json filled in
 # v19.5 R5b (7 Nov 2026): search titles, descriptions and extra FAQ questions per medicine page live in content/seo.json
 # (so medicines.json and the Easy Read sources stay as they are). seoTitle is copied in so the app keeps the same title.

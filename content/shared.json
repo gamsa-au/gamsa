@@ -124,6 +124,13 @@
    "If the pharmacy says the approval is missing or has expired, ask them to call your prescriber before you pay a private price."
   ],
   "t-more": "[Testosterone doses and forms](#/doses/testosterone#sec-doses-testosterone-0) has more about approvals, e-scripts and why there are no testosterone patches.",
+  "support": [
+   "**In an emergency:** call 000",
+   "**[Lifeline](https://www.lifeline.org.au/):** 13 11 14, any time, day or night. You can also text 0477 13 11 14",
+   "**[13YARN](https://www.13yarn.org.au/):** 13 92 76, any time, for Aboriginal and Torres Strait Islander people",
+   "**[QLife](https://qlife.org.au/):** 1800 184 527, 3pm to 9pm every day, for LGBTIQ+ people and those close to them"
+  ],
+  "t-specialist": "Your GP can write the PBS script once they have spoken with one of the named specialists, or referred you to one. You may not need to wait for the visit.",
   "combo-why": [
    "**It is made for menopause.** This medicine is registered for menopause symptoms in someone who has a uterus [@pi]. There, the progestogen stops the lining of the uterus from building up on oestrogen alone [@pi]. Most people on estradiol-based hormone therapy do not have a uterus, so they do not need that protection.",
    "**Should it be in your treatment?** Australian guidance does not support adding a progestogen as a routine. The 2019 position statement found no data that it helps breast growth, and lists blood clots, bloating, nausea and weight gain as risks [@pos]. The 2025 standards of care say it is no longer standard practice, and prefer micronised progesterone if one is used [@auspath].",

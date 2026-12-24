@@ -31,6 +31,23 @@
       var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\r\n") + "\r\n"], {type:"text/calendar"})); a.download = "reminders.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000); G.say("Calendar file saved"); });
   }
 
+  var sc = $("#scr");
+  if (sc) {
+    var scr = function(){
+      var a = parseInt($("#sc-a").value, 10), has = {}, L = [], add = function(t, h, w){ L.push('<li><a href="' + h + '">' + t + "</a>: " + w + "</li>"); };
+      $$("input[type=checkbox]", sc).forEach(function(x){ has[x.value] = x.checked; });
+      if (!(a >= 16 && a <= 110)) { $("#sc-out").innerHTML = '<p style="margin:0">Enter your age to see which checks fit you.</p>'; return; }
+      if (has.cx) { if (a >= 25 && a <= 74) add("Cervical screening", "#cervical-screening", "every 5 years. You can usually collect it yourself"); else if (a < 25) add("Cervical screening", "#cervical-screening", "starts at 25"); }
+      if (has.br || has.e5) { if (a >= 50 && a <= 74) add("Breast screen", "#breast-and-chest-screening", "every 2 years, free"); else if (a >= 40) add("Breast screen", "#breast-and-chest-screening", "free if you ask. Talk it through with your GP"); else add("Breast screen", "#breast-and-chest-screening", "free from 40, and offered from 50"); }
+      if (has.pr && a >= 40) add("Prostate", "#prostate-checks", "no set program. Talk with your GP, and tell them you take hormones");
+      if (a >= 45 && a <= 74) add("Bowel test at home", "#bowel-lung-and-skin", "every 2 years, free");
+      if (has.sm && a >= 50 && a <= 70) add("Lung scan", "#bowel-lung-and-skin", "ask your GP if your smoking history qualifies");
+      if (a <= 79 && (a >= 45 || (has.di && a >= 35) || (has.at && a >= 30))) add("Heart risk check", "#heart-health", "ask your GP");
+      add("Blood pressure and hormone reviews", "/monitoring", "at your usual check-ups, if you take hormones");
+      $("#sc-out").innerHTML = '<p style="margin:0;font-weight:700">Checks to ask about at ' + a + '</p><ul style="margin:.5rem 0 0">' + L.join("") + "</ul>"; };
+    sc.addEventListener("input", scr); sc.addEventListener("change", scr); scr();
+  }
+
   var u = $("#units");
   if (u) {
     var conv = function(){ var e = $("#un-t").value === "e", o = $("#un-u"), v = parseFloat($("#un-v").value); o.options[0].textContent = (e ? "pg/mL" : "ng/dL") + " (overseas)"; o.options[1].textContent = (e ? "pmol/L" : "nmol/L") + " (Australia)";

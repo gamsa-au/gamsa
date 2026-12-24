@@ -226,8 +226,10 @@ def pbs_codes(texts):
 
 def pbs_table(codes, P):
     """The PBS items on a page, with what a general patient pays (data/premiums.json, read from the PBS each month)."""
+    also = [f"{t} (item {c})" if t else f"item {c}" for c, t in codes if c not in PRICES]
     codes = [(c, t) for c, t in codes if c in PRICES]
-    if not codes: return ""
+    also = f'<p class="small muted">Also on the PBS: {esc("; ".join(also))}.</p>' if also else ""
+    if not codes: return also
     rows, ex, cheap = [], [], False
     for c, label in codes:
         it = PRICES[c]; g, q = it.get("general") or "", it.get("dpmq") or ""
@@ -238,16 +240,34 @@ def pbs_table(codes, P):
     nosub = [f"{b['name']} ({c})" for c, _ in codes for b in PRICES[c].get("brands", []) if not b.get("sub") and len(PRICES[c]["brands"]) > 1]
     if cheap: ex.append("Where the medicine itself costs less than the co-payment, the general patient charge is the most you pay.")
     ex.append("The PBS marks brands of the same item as equivalent, so a pharmacist can give you any of them unless your prescriber has written that substitution is not permitted." + (f" Not marked as equivalent: {', '.join(nosub)}." if nosub else "") if any(len(PRICES[c].get("brands", [])) > 1 for c, _ in codes) else "")
-    return t + f'<p class="small muted">{esc(" ".join(x for x in ex if x))}</p>'
+    return t + also + f'<p class="small muted">{esc(" ".join(x for x in ex if x))}</p>'
 
 
 # ---------- a content section ----------
+def triage(u, P):
+    """When to call 000, and when to see someone the same day."""
+    return ((f'<p>{P(u["lead"])}</p>' if u.get("lead") else "") + urgent(u.get("nowh") or "Call 000 or go to an emergency department for", u.get("now"), P)
+            + urgent(u.get("soonh") or "See a doctor the same day for", u.get("soon"), P, "soon", "steth") + (AFTER_HOURS if u.get("soon") else ""))
+
+
 def section_body(s, P, uid, deep=False):
     """Everything inside one section of a content file, in reading order. The keys are listed in docs/handover-guide.md."""
     o = ""
-    if s.get("urgent"):
-        u = s["urgent"]
-        o += (f'<p>{P(u["lead"])}</p>' if u.get("lead") else "") + urgent(u.get("nowh") or "Call 000 or go to an emergency department for", u.get("now"), P) + urgent(u.get("soonh") or "See a doctor the same day for", u.get("soon"), P, "soon", "steth") + (AFTER_HOURS if u.get("soon") else "")
+    if s.get("flow"):   # newer pages: everything shows in the order it has in the file
+        for k, v in s.items():
+            if k == "urgent": o += triage(v, P)
+            elif k in ("body", "after"): o += "".join(P.para(b) for b in v)
+            elif k == "list": o += (f'<h3>{esc(s["listh"])}</h3>' if s.get("listh") else "") + ul(v, P)
+            elif k == "steps": o += (f'<h3>{esc(s["stepsh"])}</h3>' if s.get("stepsh") else "") + steps(v, P)
+            elif k == "table": o += table(v, P, caption=v.get("caption") or "")
+            elif k == "tool": o += TOOLS[v]()
+            elif k == "note": o += note(f"<p>{P(v)}</p>")
+            elif k == "downloads": o += downloads(v, P)
+            elif k == "tiles": o += grid([card(t["h"], t["t"], t.get("d", ""), icon_for(t["h"])) for t in v])
+            elif k == "fig": o += figure(v, uid, P(v["cap"], auto=False))
+            if k in ("do", "dont") and not (k == "dont" and "do" in s): o += do_dont(s.get("do"), s.get("dont"), P)
+        return o + "".join(fold(esc(x["h"]), section_body(x, P, uid + slug(x["h"])), slug(x["h"]) if s.get("moreIds") else "") for x in s.get("more") or [])
+    if s.get("urgent"): o += triage(s["urgent"], P)
     bd = s.get("body") or s.get("paras") or []
     li = s.get("list") or s.get("bullets") or []
     at = s.get("listAt")

@@ -54,4 +54,14 @@ def units():
             '<div class="out" id="un-out" role="status" aria-live="polite"></div><p class="small muted">Australian laboratories use pmol/L for oestradiol and nmol/L for testosterone. Two laboratories can still give different numbers for the same sample.</p>' + _PRIV + _NJ + "</form>")
 
 
-X.TOOLS.update(calculator=calculator, planner=planner, units=units)
+def screening():
+    """Which health checks fit a person's body parts and age. The rules are the ones in the table under it (content/healthchecks.json)."""
+    box = lambda v, t: f'<label class="ck-l"><input type="checkbox" value="{v}"><span>{t}</span></label>'
+    return ('<form class="tool" id="scr" data-tool="scr"><div class="f"><label for="sc-a">Your age</label><input id="sc-a" type="number" min="16" max="110" inputmode="numeric" class="short"></div>'
+            '<fieldset class="f"><legend>Tick what is true for you</legend><div class="ck-g">'
+            + box("cx", "I have a cervix") + box("br", "I have breasts or chest tissue from birth, with no top surgery") + box("e5", "I have taken estradiol for more than 5 years") + box("pr", "I have a prostate")
+            + box("sm", "I smoke now, or quit in the last 10 years") + box("di", "I have diabetes") + box("at", "I am Aboriginal or Torres Strait Islander") + '</div></fieldset>'
+            '<div class="out" id="sc-out" role="status" aria-live="polite"></div><p class="small muted">A guide to talk through with your GP. If you have symptoms, do not wait for a screening test.</p>' + _PRIV + _NJ + "</form>")
+
+
+X.TOOLS.update(screening=screening, calculator=calculator, planner=planner, units=units)

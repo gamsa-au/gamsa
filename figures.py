@@ -901,8 +901,8 @@ def render_content(content):
                 raise ValueError(f"figure id {d['id']} used twice")
             seen.add(d["id"])
             r = render(d)
-            s["fig"] = r
-            del s["figure"]
+            keep = [("fig", r) if k == "figure" else (k, v) for k, v in s.items() if k != "fig"]   # same place in the section
+            s.clear(); s.update(keep)
             done.append((r["id"], len(r["html"].encode()), len(r["er"].encode())))
     return done
 

@@ -124,7 +124,7 @@
   Dc.addEventListener("click", function(e){
     var t = e.target.closest(".term"); if (t) { showPop(t, "<b>" + G.esc(t.textContent) + "</b>" + G.esc(t.dataset.w)); return; }
     var c = e.target.closest("sup.cite a");
-    if (c && !e.metaKey && !e.ctrlKey) { var li = Dc.getElementById(c.hash.slice(1)); if (li) { e.preventDefault(); showPop(c, "<b>Reference " + G.esc(c.textContent) + "</b>" + li.innerHTML); return; } }
+    if (c && !e.metaKey && !e.ctrlKey) { var li = Dc.getElementById(c.hash.slice(1)); if (li) { e.preventDefault(); showPop(c, "<b>Reference " + G.esc(c.textContent) + (c.dataset.p ? ", " + G.esc(c.dataset.p.replace(/\bpp?(?=\d)/g, function(m){ return m === "p" ? "page " : "pages "; })) : "") + "</b>" + li.innerHTML.replace(/ ?<span class="meta">Pages cited here[^<]*<\/span>/, "")); return; } }
     if (popFor && !e.target.closest(".pop")) hidePop();
   });
   addEventListener("resize", function(){ hidePop(); });

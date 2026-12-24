@@ -1,7 +1,8 @@
-"""Wording and references that more than one medicine page uses, kept once in content/shared.json.
+"""Wording and references that more than one page uses, kept once in content/shared.json.
 
-In content/medicines.json:
+In any content file:
   {{S:name}}   puts in the shared text called "name". On its own in a list, a shared list is spread into it.
+In content/medicines.json only:
   [@key]       cites the shared reference called "key" ([@key, p24] adds a page). It gets the page's next free number.
   [@pi]        cites the page's own product information. "own": {"pi": [2, 3]} says which of its references that means.
 A page's own references keep the numbers they have in the file. Shared ones are added after them, in the order they are cited.
@@ -62,6 +63,11 @@ def expand(med, shared):
     m = sub(m)
     m["references"] = refs
     return m
+
+
+def fill(x, root=R):
+    """Any other content file with its {{S:name}} texts put in (those pages keep their own reference lists)."""
+    return _fill(x, json.loads((root/"content/shared.json").read_text())["text"])
 
 
 def load(root=R):

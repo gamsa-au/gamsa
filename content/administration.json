@@ -3,13 +3,12 @@
   "intro": "Step-by-step guidance on how each form of gender-affirming hormone therapy is used: patches, gels and creams, injections, tablets and implants. It also covers missed doses, storage, and how to get rid of needles and old medicines safely in Australia.",
   "sections": [
     {
-      "h": "Before anything else: your own instructions win",
+      "h": "Before anything else",
+      "flow": true,
+      "nav": "Your own instructions win",
       "body": [
-        "Always follow the instructions your prescriber and pharmacist give you, and the Consumer Medicine Information leaflet that comes with your product. Brands differ, and so do people.",
-        "If anything below does not match what you were told, what you were told wins. Ask your pharmacist. You do not need an appointment, and you do not need to explain why you are taking it."
-      ],
-      "note": "Nothing here is advice for your particular situation. It is a description of how these products are generally used in Australia.",
-      "nav": "Your own instructions win"
+        "Follow what your prescriber and pharmacist told you, and the leaflet in your pack. Brands differ, and so do people. If this page says something different, they win, so ask your pharmacist. You do not need an appointment, and you do not have to say why you take it."
+      ]
     },
     {
       "h": "Putting on and changing a patch",
@@ -142,30 +141,63 @@
     },
     {
       "h": "Applying gel, and keeping it off other people",
-      "body": [
-        "Gels and creams are applied once a day, at about the same time, to clean dry skin.",
-        "Estradiol gel goes on different areas for each brand, so follow your own leaflet. Sandrena goes on the lower body or thighs, changing sides each day. Estrogel is spread over a large area of the outer arms and shoulders, or the inner thighs [26][27]. Neither goes on the breasts. Keep Estrogel away from the genital area, and keep Sandrena off the face and irritated skin [26][27].",
-        "Testogel goes on the upper arms, shoulders or abdomen. Do not put it on the upper chest or the genitals [6][7]. Testavan goes on the upper arm and shoulder only [28].",
-        "Testosterone cream (AndroForte 5) is measured with its applicator and goes on the upper body: the torso, abdomen and sides. Massage it in until it is absorbed, about 30 seconds, then cover the area with clothing. Do not shower or swim for at least six hours after applying it. Cream can pass to other people too, so leave six hours between applying it and intimate contact [43].",
-        "Wash your hands with soap and water straight after applying, every time [6][7].",
-        "Testosterone gel can pass to other people through skin contact. This is not harmless, and it matters most for children, partners and pets that sleep on or against you. Let the gel dry for three to five minutes, then cover the area with clothing. Wash the area with soap and water before close skin contact with anyone [6][7].",
-        "Testogel's leaflet says not to shower or bathe for at least one hour after applying (its product information says six hours is better). It also says to leave six hours between applying and intimate contact [6][7]. Testavan's leaflet says to avoid showering or swimming for at least two hours [28]. Follow the leaflet for your own brand.",
-        "If gel does get onto someone else's skin, wash that area well with soap and water [6]. Take care with towels, bedding and shared furniture too. Anything that touches the site before it is washed can carry medicine with it."
-      ],
-      "list": [
-        "Same time each day, onto clean dry skin",
-        "Let it dry fully (about 3–5 minutes), then cover it with clothing [6][7]",
-        "Wash your hands straight afterwards",
-        "Wash the site before close skin contact with children, partners or pets [6][7]"
-      ],
-      "listpics": [
-        "clock0",
-        "drycover",
-        "wash",
-        "washnear"
-      ],
-      "note": "If you are having a blood test to check your level, ask your prescriber when to have it. For estradiol gel, Testogel and testosterone cream, the blood is usually taken just before that day's dose. For estradiol gel, it is best taken from an arm you did not put gel on. For Testavan, it is taken 2 to 4 hours after applying [25].",
+      "flow": true,
       "nav": "About applying gel",
+      "stepsh": "Each day",
+      "steps": [
+        {
+          "t": "Choose the right area",
+          "d": "It differs by brand: see the table. Skin should be clean and dry."
+        },
+        {
+          "t": "Spread it, then wash your hands",
+          "d": "Use soap and water, straight away, every time [6][7]."
+        },
+        {
+          "t": "Let it dry",
+          "d": "Three to five minutes for most gels. Testosterone cream is massaged in for about 30 seconds [6][7][43]."
+        },
+        {
+          "t": "Cover it with clothing",
+          "d": "This is what protects other people [6][7]."
+        }
+      ],
+      "table": {
+        "head": [
+          "Product",
+          "Where it goes",
+          "Before you shower or swim"
+        ],
+        "rows": [
+          [
+            "Estrogel (estradiol)",
+            "Outer arms and shoulders, or inner thighs. Not the breasts or genitals [27]",
+            "See your leaflet"
+          ],
+          [
+            "Sandrena (estradiol)",
+            "Lower body or thighs, changing sides each day. Not the breasts or face [26]",
+            "See your leaflet"
+          ],
+          [
+            "Testogel",
+            "Upper arms, shoulders or belly. Not the upper chest or genitals [6][7]",
+            "At least 1 hour. Six is better [7]"
+          ],
+          [
+            "Testavan",
+            "Upper arm and shoulder only [28]",
+            "At least 2 hours [28]"
+          ],
+          [
+            "AndroForte 5 cream",
+            "Upper body: torso, belly and sides [43]",
+            "At least 6 hours [43]"
+          ]
+        ],
+        "caption": "Where each brand goes",
+        "stack": true
+      },
       "figure": {
         "id": "gel-sites",
         "type": "body-map",
@@ -235,28 +267,45 @@
           }
         ],
         "caption": "Where testosterone gel is applied, and the areas to keep it away from. Based on the Testogel patient information and Consumer Medicine Information (Besins Healthcare) and TransHub guidance [6][7][14]."
-      }
-    },
-    {
-      "h": "Your long-acting injection: finding the right spot",
-      "body": [
-        "Testosterone undecanoate (Reandron 1000 and other brands) is 1,000 mg of testosterone undecanoate in 4 mL of oil [8]. It is a large, thick injection, and in Australia a doctor, nurse or, in some places, a trained pharmacist gives it. It is not a medicine you inject yourself [9][10].",
-        "The recommended site is the side of your hip (the ventrogluteal site), over the gluteus medius muscle. It is not the back of the buttock. SA Health's brochure on long-acting intramuscular injections recommends this site. It is also the site taught in the clinician training package on this site [12][11].",
-        "SA Health describes the side of the hip as safer than other sites, with large muscles that absorb medicine well. Injecting into the buttock carries a chance of hitting a large nerve or blood vessel, which sit close to that site [12][11].",
-        "The clinician does not guess where it goes. You lie on your side with the upper hip uncovered; only that spot needs to be uncovered, and you can ask for a sheet [11][32]. They put the heel of the opposite hand on the bony knob at the top of your thigh bone. They point their index finger at the bony point at the front of your hip. Then they spread their middle finger back along the top ridge of your hip bone. The injection goes into the middle of the V their fingers make [11][32].",
-        "The needle goes straight in at ninety degrees. The 4 mL is pushed in very slowly, over about two minutes [11]. The product information is firm that this injection must go only into muscle, and very slowly. Injecting an oily solution quickly is what causes problems [9][11]. The needle has to be long enough to reach the muscle: the procedure on this site uses a 21-gauge needle 38 mm long, or 50 mm long if your body mass index (BMI) is over 30 [11][32].",
-        "The procedure on this site prefers the Z-track technique, and your clinic may use it. Before the needle goes in, the clinician pulls the skin firmly to one side and holds it there while the medicine goes in, waits about 10 seconds, takes the needle out, then lets the skin go. When the skin is let go, the needle track is no longer in a straight line, which helps keep the oil in the muscle [11][32]. It is not part of the product information, so whether it is used follows your clinic's own policy [11].",
-        "Afterwards the clinician presses gently on the spot with gauze and puts on a dressing [11].",
-        "You may have had this injection in the buttock before. If a clinic now gives it in the side of your hip, that is a planned change, not a mistake."
+      },
+      "after": [
+        "**Keeping it off other people.** Hormone gel and cream can pass to anyone who touches the area: a partner, a child or a pet. It is not harmless, above all for children."
       ],
       "list": [
-        "Given by a doctor, nurse or trained pharmacist, into the side of the hip, not the back of the buttock",
-        "You lie on your side with the upper hip uncovered",
-        "The spot is found from the bony points of your hip, every time",
-        "The needle goes in at ninety degrees, and the 4 mL goes in very slowly. Your clinic may also use the Z-track technique",
-        "Gentle pressure with gauze and a dressing afterwards"
+        "**Testosterone:** cover the area, and wash it with soap and water before close skin contact [6][7]. Leave six hours between applying it and intimate contact [7][43]",
+        "**Estradiol:** let it dry, cover it, and avoid close skin contact with a partner for one hour [27]",
+        "**If it gets on someone else,** wash their skin with soap and water straight away [6]",
+        "**Towels, bedding and shared furniture** can carry it too"
       ],
+      "note": "Having a blood test? For estradiol gel, Testogel and testosterone cream it is usually taken just before that day's dose. For estradiol gel, use the arm you did not put gel on. For Testavan, it is 2 to 4 hours after [25]."
+    },
+    {
+      "h": "Finding the right spot",
+      "flow": true,
       "nav": "Finding the injection spot",
+      "body": [
+        "Testosterone undecanoate (Reandron 1000 and other brands) is 4 mL of thick oil [8]. A doctor, a nurse or a trained pharmacist gives it. You do not inject this one yourself [9][10].",
+        "It goes into the **side of your hip,** not the back of the buttock. SA Health recommends this spot because the muscle is large, and it is away from the big nerve and blood vessels in the buttock [12][11]."
+      ],
+      "stepsh": "What the clinician does",
+      "steps": [
+        {
+          "t": "Uncovers one spot",
+          "d": "You lie on your side. Only the upper hip is uncovered, and you can ask for a sheet [11][32]."
+        },
+        {
+          "t": "Finds the place by feel",
+          "d": "The heel of their hand goes on the bony knob at the top of your thigh. Two fingers make a V along your hip bones. The injection goes in the middle of the V [11][32]."
+        },
+        {
+          "t": "Injects slowly",
+          "d": "The needle goes straight in, and the 4 mL takes about two minutes [11]. Going slowly, and only into muscle, is what makes it safe [9][11]."
+        },
+        {
+          "t": "Presses gently and covers it",
+          "d": "With gauze and a dressing [11]."
+        }
+      ],
       "figure": {
         "id": "vg-site",
         "type": "anatomy",
@@ -320,31 +369,63 @@
           }
         ],
         "caption": "The side of the hip (ventrogluteal site) and the three bony landmarks that locate it. Based on SA Health's long-acting intramuscular injections brochure, Canberra Health Services' intramuscular injection procedure and the training guide on this site [12][32][11]."
-      }
+      },
+      "more": [
+        {
+          "h": "If your clinic used to use the buttock",
+          "flow": true,
+          "body": [
+            "Some clinics have changed to the side of the hip. That is a planned change, not a mistake."
+          ]
+        },
+        {
+          "h": "The Z-track technique, and needle length",
+          "flow": true,
+          "body": [
+            "Your clinic may pull the skin to one side before the needle goes in and let it go afterwards. This helps keep the oil in the muscle [11][32]. It is not in the product information, so it depends on the clinic's own policy [11].",
+            "The needle has to reach the muscle. The procedure on this site uses a 21-gauge needle 38 mm long, or 50 mm if your body mass index is over 30 [11][32]."
+          ]
+        }
+      ]
     },
     {
-      "h": "What happens at the injection appointment",
-      "body": [
-        "The appointment is short, but you will be asked to stay afterwards. That part matters. The procedure on this site asks you to stay for at least 30 minutes after the injection [11]. The Product Information says to watch for a reaction during and straight after the injection, without giving a fixed time [9].",
-        "Before the injection, the clinician checks who you are with at least three details, such as your full name, date of birth and address [11][37]. They ask whether your health has changed since the last injection, including the skin where it was given, and about any side effects since your last dose. They check which side was used last time and use the other side where possible [11][32]. Tell them if you take a medicine that thins the blood, such as warfarin, apixaban or rivaroxaban, or if you have a bleeding disorder. With these, an injection into the muscle can bleed under the skin and leave a large bruise. Testosterone can also make warfarin work more strongly [9][11]. They clean their hands before they touch you and again before the injection [11][36].",
-        "You can bring a support person, or ask for a chaperone [11][38], and you can ask the clinician to pause or stop at any time [11]. If you could become pregnant, the clinic may offer you a pregnancy test first; they should explain why, and you can say no [9][11][25].",
-        "The reason is a rare reaction called pulmonary oil microembolism, or POME. A small amount of the oil can reach the lungs. It usually shows within minutes, and typically within 30 minutes. The signs are a sudden cough, breathlessness, chest tightness, dizziness or feeling faint. A very rare allergic reaction (anaphylaxis) is also possible [9][11][25].",
-        "A 2022 review of 29 studies, covering nearly 8,000 patients, found POME to be rare [13]. Australian standards say most episodes settle on their own within 30 minutes to a few hours, often without treatment [25]. Clinics keep you there because it can be managed and they want to be there if it happens, not because it is likely.",
-        "If you feel any of those things, tell staff straight away. Do not wait to see if it passes, and do not walk out to the car park. After you leave, ring 000 if any of these happen [11].",
-        "Afterwards the site can be sore. The leaflet lists injection site reactions, such as pain, bruising or redness, as a less serious side effect [9].",
-        "The usual schedule is a second dose about six weeks after the first (your prescriber decides), then one every 10 to 14 weeks [9][11]. Book the next one before you leave. That one habit prevents most gaps.",
-        "If your clinic is new to this injection, there is a free training package for health professionals on the [testosterone undecanoate page](#/medicines/testosterone-undecanoate#sec-med-9). It has a procedure and training guide (covering the ventrogluteal site, slow injection and the wait afterwards), a competency checklist and an adverse event form. You are welcome to download it and take it with you."
+      "h": "At the appointment",
+      "flow": true,
+      "nav": "What happens at the appointment",
+      "stepsh": "From start to finish",
+      "steps": [
+        {
+          "t": "A few checks",
+          "d": "They confirm who you are, ask about side effects since last time, and which side was used [11][37]."
+        },
+        {
+          "t": "Tell them about blood thinners",
+          "d": "Say so if you take warfarin, apixaban or rivaroxaban, or have a bleeding disorder. The injection can cause a large bruise, and testosterone can make warfarin work more strongly [9][11]."
+        },
+        {
+          "t": "The injection",
+          "d": "About two minutes [11]."
+        },
+        {
+          "t": "Stay for at least 30 minutes",
+          "d": "This part matters: see below [11]."
+        },
+        {
+          "t": "Book the next one before you leave",
+          "d": "The second is about six weeks after the first, then every 10 to 14 weeks [9][11]."
+        }
       ],
-      "list": [
-        "Before the injection: questions about any changes or side effects since your last dose, and the other side used where possible",
-        "Expect to be at the clinic for a while after the injection, not just for it",
-        "Stay for at least 30 minutes; the clinic will have emergency equipment ready",
-        "Tell staff straight away about a sudden cough, breathlessness, chest tightness, dizziness or faintness",
-        "Some soreness, bruising or redness at the site can happen [9]",
-        "Book the next appointment before you leave: it is usually 10 to 14 weeks away"
+      "after": [
+        "**Your say.** Bring a support person or ask for a chaperone [11][38]. Ask them to pause or stop at any time [11]. If you could become pregnant, you may be offered a test. They should explain why, and you can say no [9][11][25].",
+        "**Why you wait.** Rarely, a little of the oil reaches the lungs. This is called POME. It usually shows within minutes, and most episodes settle on their own within 30 minutes to a few hours [11][25]. A review of nearly 8,000 patients found it to be rare [13]. A serious allergic reaction is very rare [9].",
+        "Some soreness, bruising or redness where it went in can happen [9]."
       ],
-      "note": "Sudden cough, breathlessness, chest tightness, dizziness or feeling faint in the minutes after this injection are the symptoms to report on the spot. They are uncommon and they are treatable, and staff would far rather hear about it than not [9][13][11].",
-      "nav": "The injection appointment",
+      "urgent": {
+        "lead": "While you are at the clinic, tell staff straight away about a sudden cough, breathlessness, chest tightness, dizziness or feeling faint. Do not walk out to the car first.",
+        "now": [
+          "Any of those signs after you leave the clinic [11]"
+        ]
+      },
       "figure": {
         "id": "injection-appointment",
         "type": "steps",
@@ -402,31 +483,37 @@
           }
         ],
         "caption": "What happens, in order, at a long-acting testosterone injection appointment. From the clinician training package on this site, the SA Health brochure and the POME literature review [11][12][13]."
-      }
+      },
+      "more": [
+        {
+          "h": "If your clinic is new to this injection",
+          "flow": true,
+          "body": [
+            "There is a free [training package for health professionals](#/medicines/testosterone-undecanoate#training-package): a procedure and training guide, a skills checklist and a form for reporting side effects. You can take it with you."
+          ]
+        }
+      ]
     },
     {
-      "h": "Learning to inject testosterone yourself",
-      "body": [
-        "Many trans people inject testosterone themselves. In Australia that almost always means one of the shorter-acting esters: testosterone enantate (Primoteston Depot) or Sustanon. These are supplied on a private prescription [14][10]. Sustanon is made with peanut oil: do not use it if you are allergic to peanuts or soya [44].",
-        "The long-acting undecanoate injection is the exception. Australian general practice guidance states plainly that self-administration is not recommended, and that giving it under the skin rather than into muscle can cause a painful lump [10].",
-        "Intramuscular means into the muscle: a longer needle, straight in at ninety degrees. Subcutaneous means into the fat just under the skin, with a shorter, finer needle, and medicine there is taken up more slowly.",
-        "Australian guidance describes the esters as injections into a muscle that you may be able to give yourself [25][10]. Some people and some prescribers use subcutaneous injection instead, but that is a decision for your own prescriber. Only inject under the skin if you have specifically been told to.",
-        "Before you do any of this at home, two things need to happen. Someone trained has to teach you in person and watch you do it at least once. TransHub puts it the same way: injections are given by a medical practitioner, or by you or a friend who has been shown how [14]. And you should leave with a written plan: the product, the dose, the route, the site, how often, and who to ring if something does not look right.",
-        "Tell your prescriber and the person who trains you if you take a medicine that thins the blood, such as warfarin, or if you have a bleeding disorder. Testosterone can make warfarin-type medicines work more strongly, so your blood clotting may need closer checks [39][40]."
-      ],
-      "list": [
-        "Get taught in person, and show the person teaching you that you can do it before you do it alone [14]",
-        "Ask for the plan in writing: product, dose, route, site, how often, and who to call",
-        "Ask them to choose your needle and syringe sizes and write those down too; needle length in particular depends on your body. The next section lists the usual sizes",
-        "Get a script or a supply arrangement for needles, syringes and a sharps container at the same time"
-      ],
-      "listpics": [
-        "people",
-        "doc",
-        "syrnote",
-        "getkit"
-      ],
+      "h": "Before you inject at home",
+      "flow": true,
       "nav": "Learning to self-inject",
+      "body": [
+        "You can inject the short-acting testosterones yourself: Primoteston Depot or Sustanon 250. They come on a private script [14][10]. The long-acting injection is always given at a clinic [10]."
+      ],
+      "do": [
+        "Get taught in person, and show you can do it before you do it alone [14]",
+        "Get your plan in writing: product, dose, where, how often, and who to call",
+        "Ask them to choose your needle sizes, and write them down",
+        "Get needles, syringes and a sharps container at the same time as your medicine"
+      ],
+      "dont": [
+        "Use Sustanon if you are allergic to peanuts or soya. It is made with peanut oil [44]",
+        "Inject under the skin unless you have specifically been told to"
+      ],
+      "after": [
+        "Tell your prescriber and your trainer if you take a medicine that thins the blood, such as warfarin, or have a bleeding disorder. Testosterone can make warfarin-type medicines work more strongly [39][40]."
+      ],
       "figure": {
         "id": "sc-vs-im",
         "look": "b",
@@ -508,42 +595,353 @@
           }
         ],
         "caption": "Under the skin versus into the muscle, with example depths in millimetres; yours will differ. Based on the Fenway Health transgender health injection guide [15]."
-      }
+      },
+      "more": [
+        {
+          "h": "Into the muscle, or under the skin?",
+          "flow": true,
+          "body": [
+            "**Into the muscle** is what Australian guidance describes for these injections [25][10]. The needle is longer and goes straight in.",
+            "**Under the skin** means into the fat, with a shorter, finer needle at an angle. Some prescribers use it. That is a decision for yours."
+          ]
+        }
+      ]
     },
     {
-      "h": "Doing the injection, and what to watch for",
+      "h": "Doing the injection",
+      "flow": true,
       "body": [
-        "These steps are for the shorter-acting injections you give yourself: Primoteston Depot or Sustanon 250. The long-acting injection is always given at a clinic: see [Long-acting testosterone injection](#/using/clinic-injection). Wash your hands with soap and water, or use alcohol-based hand rub, and set out everything you need before you open anything [36]. Use the sizes your prescriber or trainer chose for you. Their instruction wins over anything on this page.",
-        "1. Check the medicine: right product, right strength, in date, and the oil clear rather than cloudy or full of particles [15]. Check that your last injection site has settled, and note any side effects since your last dose to tell your prescriber. Warm it a little in your hand first: slightly warm oil is easier to draw up and inject [45]. Do not keep Sustanon in the fridge, because cold makes it hard to inject [44].",
-        "2. Get the dose ready. This step depends on your product.",
-        "**Primoteston Depot (pre-filled syringe):** the medicine is already in the syringe [39]. Put your injecting needle on, then go straight to step 4.",
-        "**Sustanon 250 (glass ampoule):** hold the ampoule with the small dot on its neck facing away from you. Cover the top with gauze or a tissue to protect your fingers from the glass, and snap the top off towards you. Then draw it up with the drawing-up needle [45]. Draw slowly, because thick oil takes its time [15][44]. Use it straight away, because an open ampoule cannot be closed again [45].",
-        "3. Sustanon only: swap needles. Take the drawing-up needle off and put a fresh injecting needle on. A new needle is sharper and has no oil on the outside, so it hurts less [15].",
-        "4. Clear the air. Hold the syringe needle-up, tap until the bubbles rise, and press the plunger gently until they are gone and you are on your dose mark [15].",
-        "5. Clean the site with an alcohol swab and let it dry properly.",
-        "6. Put the needle in. Into the muscle (intramuscular): straight in at ninety degrees. Under the skin (subcutaneous): at a shallower angle; pinch up a fold of skin if you are lean.",
-        "**Z-track (into the muscle only):** the person who trains you may teach you this technique [32][45]. You pull the skin firmly to one side before the needle goes in, and hold it there until the needle is out [32].",
-        "**Checking for blood (aspirating):** ask the person who trains you whether to pull back on the plunger before you inject. Guidance differs. Canberra Health Services' procedure [32] and the New Zealand guidance [45] do this for injections into muscle, and if blood appears, Canberra's procedure starts again with new equipment [32]. The Royal Children's Hospital's guideline, written for children, does not [16].",
-        "7. Inject slowly and steadily [16]. Canberra Health Services' procedure allows about 10 seconds for each 1 mL [32].",
-        "8. If you are using the Z-track technique, keep holding the skin to the side, wait about 10 seconds, take the needle out, then let go of the skin. Otherwise, take the needle out. Then press gently with clean gauze and cover it [32].",
-        "9. Drop the whole syringe and needle straight into the sharps container [15][16]. Then write down the date, the dose and the side you used. There is a row for each injection in the [short-acting testosterone log](/guides/log-testosterone-short-acting.pdf)",
-        "Rotate your sites so no patch of skin is used twice in a row [15]. Subcutaneous injections generally go into the stomach, keeping clear of the belly button, or the thigh [15]. For intramuscular injections at home, overseas guidance gives the outer thigh as the usual site [15], and Canberra Health Services' intramuscular injection procedure lists the outer thigh as an intramuscular site [32]. New Zealand guidance says people who inject themselves usually use the thigh [45]. Australian injection guidance no longer treats the buttock as a preferred site, because of how close it sits to the sciatic nerve and large blood vessels [16]. Use the sites the person who trains you shows you.",
-        "Some pain at the injection site is a listed side effect [44].",
-        "Signs of a problem: redness spreading or streaking away from the site, pain getting worse rather than better, pus, new blisters, or a fever. Any of those, get it looked at the same day [17]. A sudden cough, breathlessness, chest pain or swelling of the face just after injecting: call 000 [39][44][48][49].",
-        "If you get hormones without a prescription, [Harm reduction for DIY hormones](#/diy-hormones#sec-diy-hormones-6) explains where to get clean needles and syringes."
+        "These steps are for **Primoteston Depot** and **Sustanon 250** only. What your prescriber or trainer told you wins over this page."
+      ],
+      "steps": [
+        {
+          "t": "Get ready",
+          "d": "Wash your hands [36]. Set out alcohol swabs, gauze, a plaster and your sharps container within reach."
+        },
+        {
+          "t": "Check the medicine",
+          "d": "Right product and strength, in date, and clear, not cloudy or full of bits [15]. Check that your last spot has healed. Warm the oil a little in your hand, because it goes in more easily [45]."
+        },
+        {
+          "t": "Put your needle on, or draw up",
+          "d": "**Primoteston Depot:** the medicine is already in the syringe. Put the injecting needle on [39]. **Sustanon 250:** see \"Drawing up Sustanon\" below, then come back."
+        },
+        {
+          "t": "Clear the air",
+          "d": "Hold the syringe needle-up and tap it. Press the plunger gently until the bubbles are gone and you are on your dose mark [15]."
+        },
+        {
+          "t": "Clean the spot",
+          "d": "Use an alcohol swab, and let it dry properly."
+        },
+        {
+          "t": "Put the needle in",
+          "d": "Into the muscle: straight in, at ninety degrees. Under the skin, only if you were told to: at an angle, into a pinched fold."
+        },
+        {
+          "t": "Push the plunger slowly",
+          "d": "About 10 seconds for each 1 mL [32][16]."
+        },
+        {
+          "t": "Take the needle out",
+          "d": "Press gently with gauze, then cover it [32]."
+        },
+        {
+          "t": "Finish safely",
+          "d": "Drop the whole syringe and needle straight into the sharps container [15][16]. Write the date, dose and side in your [injection log](/guides/log-testosterone-short-acting.pdf)."
+        }
+      ],
+      "note": "Not sure part-way through? Stop, and ring the clinic or your pharmacist. Nobody minds the question.",
+      "more": [
+        {
+          "h": "Drawing up Sustanon 250",
+          "flow": true,
+          "steps": [
+            {
+              "t": "Hold the ampoule",
+              "d": "The small dot on its neck faces away from you."
+            },
+            {
+              "t": "Snap the top off",
+              "d": "Cover it with gauze to protect your fingers, and snap it towards you [45]."
+            },
+            {
+              "t": "Draw it up slowly",
+              "d": "Use the drawing-up needle. Thick oil takes its time [15][44]."
+            },
+            {
+              "t": "Swap needles",
+              "d": "Put on a fresh injecting needle. It is sharper and has no oil on the outside, so it hurts less [15]."
+            }
+          ],
+          "after": [
+            "Use it straight away, because an open ampoule cannot be closed again [45]. Do not keep Sustanon in the fridge. Cold makes it hard to inject [44]."
+          ]
+        },
+        {
+          "h": "Z-track, and checking for blood",
+          "flow": true,
+          "body": [
+            "Ask the person who trains you about both.",
+            "**Z-track:** pull the skin firmly to one side before the needle goes in, hold it there, wait about 10 seconds after injecting, take the needle out, then let go [32]. It is for injections into muscle only.",
+            "**Pulling back on the plunger to check for blood:** guidance differs. Canberra Health Services and the New Zealand guidance do this [32][45]. The Royal Children's Hospital's guideline, written for children, does not [16]."
+          ]
+        }
+      ],
+      "nav": "Doing the injection"
+    },
+    {
+      "h": "Tablets and capsules",
+      "flow": true,
+      "body": [
+        "Take them with water at about the same time each day. Link it to something you always do, such as brushing your teeth."
+      ],
+      "table": {
+        "head": [
+          "Medicine",
+          "How to take it"
+        ],
+        "rows": [
+          [
+            "Estradiol tablets",
+            "Swallow whole, with or without food. Under the tongue only if you have been told to"
+          ],
+          [
+            "Micronised progesterone capsules",
+            "At bedtime [25]"
+          ],
+          [
+            "Spironolactone tablets",
+            "With food, at the same time each day [29]. It makes you pass more urine [25], so ask if earlier in the day would suit you"
+          ]
+        ],
+        "caption": "How to take each one"
+      },
+      "after": [
+        "**Weekly packs.** If your pharmacy makes up a blister pack for you, ask whether your hormones can go in it."
+      ],
+      "nav": "Tablets and capsules"
+    },
+    {
+      "h": "Having an implant put in",
+      "flow": true,
+      "body": [
+        "Implants are small pellets placed under the skin, with a local anaesthetic. They release hormone slowly over months."
       ],
       "list": [
-        "Ask your prescriber or the person who trains you which syringe, drawing-up needle and injecting needle to use, and write it down [15]. [Needles and supplies](#/using/injecting-at-home#sec-using-injecting-at-home-1) has the usual sizes",
-        "Alcohol swabs, clean gauze or cotton wool, and a small plaster",
-        "A proper sharps container, within reach before you start"
+        "**Estradiol pellets:** the procedure takes about fifteen minutes. They are replaced every 6 to 24 months, depending on how you respond [18]",
+        "**Testosterone pellets:** used by a small number of people, and made only by a compounding pharmacy [14]",
+        "**Puberty blockers:** goserelin (Zoladex) is a small implant, and leuprorelin is a long-acting injection. Each one's schedule is on the [GnRH analogues page](#/medicines/gnrh-analogues) [41][42]"
       ],
-      "listpics": [
-        "syrnote",
-        "swabs",
-        "sharps"
+      "after": [
+        "Estradiol and testosterone pellets are not registered or on the PBS, so you pay for them privately [14][18].",
+        "Ask before you leave how long to keep the dressing on and dry, what to avoid lifting, and who to call after hours. Clinics differ, so follow your own clinic's instructions. Keep an [implant log](/guides/log-implant.pdf)."
       ],
-      "note": "If you are ever unsure part-way through, stop and ring the clinic or your pharmacist. Nobody minds the question, and it is a much better outcome than guessing.",
-      "nav": "Doing the injection",
+      "urgent": {
+        "soonh": "Contact the clinic the same day if the spot",
+        "soon": [
+          "becomes red, hot or more painful [17]",
+          "starts to weep or discharge [17]"
+        ]
+      },
+      "nav": "Implants"
+    },
+    {
+      "h": "When you miss a dose",
+      "flow": true,
+      "nav": "Missed doses",
+      "id": "when-you-miss-a-dose",
+      "table": {
+        "head": [
+          "What you use",
+          "What to do"
+        ],
+        "rows": [
+          [
+            "A daily tablet, gel or cream",
+            "Take it when you remember. If the next one is nearly due, skip it and carry on [28][29]"
+          ],
+          [
+            "Patches",
+            "Put a new one on as soon as you notice, and keep your usual change days [3]"
+          ],
+          [
+            "Injections at home",
+            "Talk to your doctor or nurse as soon as you can [44]"
+          ],
+          [
+            "Injections at a clinic",
+            "Ring and rebook. Do not wait for the next slot"
+          ]
+        ],
+        "caption": "What to do about a missed dose"
+      },
+      "after": [
+        "Never take a double dose to catch up [28][29][44].",
+        "Missing one dose is not an emergency. If it keeps happening, say so: a different form, schedule or reminder often fixes it.",
+        "**About to run out?** Talk to your pharmacist before you stop. If your ovaries or testicles have been removed, your body needs hormone therapy [25]. [What to do if you run out](#/pharmacy#if-you-run-out)."
+      ],
+      "note": "Some products have their own rule, so check the leaflet in your pack."
+    },
+    {
+      "h": "Storing medicine at home",
+      "flow": true,
+      "nav": "Storing medicine",
+      "do": [
+        "Keep most of these medicines below 25°C, dry, and out of the sun [1][7]",
+        "Keep patches in their pouches, gels with the cap on, and ampoules in the carton",
+        "Keep everything where children cannot reach it, above all testosterone gel [7]",
+        "Check the expiry date when you pick up a new supply"
+      ],
+      "dont": [
+        "Keep them in the bathroom or the car [1][7]"
+      ],
+      "after": [
+        "**Some have a time limit.** Estalis patches keep for up to a month below 25°C after you get them. A Testavan pump keeps for 60 days after you open it [30][31]. Each medicine's page has its own rule.",
+        "Going away? See [Travelling with hormones](#/travel)."
+      ]
+    },
+    {
+      "h": "Needles and leftover medicine",
+      "flow": true,
+      "nav": "Needles and disposal",
+      "body": [
+        "**Used needles** go straight into a sharps container, or a hard, puncture-proof container with a screw top. Never put them in a household bin. Soft drink bottles, jars and cans are not safe [20][21].",
+        "**When it is full,** take it to a public sharps bin, or a pharmacy, medical centre or hospital that accepts them [20][21]. In South Australia, 1300 131 340 will tell you the nearest one [22].",
+        "**Leftover or expired medicine** goes back to any pharmacy. It is free, and you do not have to explain anything [23]. Do not put it in the bin or down the sink [24]."
+      ],
+      "more": [
+        {
+          "h": "If someone is pricked by a needle you used",
+          "flow": true,
+          "steps": [
+            "Let the wound bleed, then wash it with soap and water [33]",
+            "Cover it with a waterproof dressing [33]",
+            {
+              "t": "Get medical advice straight away",
+              "d": "A doctor decides whether treatment is needed to prevent hepatitis B or HIV, and it works best early [33][35]."
+            }
+          ],
+          "after": [
+            "**Blood in the eyes:** take out contact lenses, and rinse with water [33][34].",
+            "**HIV prevention treatment (PEP)** has to start within 72 hours, and sooner is better. In South Australia, ring the PEP Hotline on 1800 022 226, any time, or go to a hospital emergency department [46][47]."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Dose and symptom logs to print",
+      "nav": "Logs to print",
+      "body": [
+        "A log helps you keep track of each dose, patch change or injection, and any symptoms, to bring to your appointments."
+      ],
+      "downloads": [
+        {
+          "t": "Dose and symptom logs",
+          "d": "To fill in and bring to appointments. One for each medicine:",
+          "items": [
+            {
+              "t": "Short-acting testosterone",
+              "u": "/guides/log-testosterone-short-acting.pdf"
+            },
+            {
+              "t": "Long-acting testosterone injection",
+              "u": "/guides/log-testosterone-undecanoate.pdf"
+            },
+            {
+              "t": "Estradiol patches",
+              "u": "/guides/log-oestradiol-patch.pdf"
+            },
+            {
+              "t": "Implants",
+              "u": "/guides/log-implant.pdf"
+            },
+            {
+              "t": "GnRH analogues",
+              "u": "/guides/log-gnrh.pdf"
+            },
+            {
+              "t": "Blood tests",
+              "u": "/guides/log-blood-tests.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Needles and supplies",
+      "flow": true,
+      "body": [
+        "Check which product you have, because it changes what you need."
+      ],
+      "list": [
+        "**Primoteston Depot** is a pre-filled syringe. You add an injecting needle, and that is all [39]",
+        "**Sustanon 250** is a glass ampoule you snap open. You also need an empty syringe and a separate needle to draw it up [44][45]"
+      ],
+      "table": {
+        "head": [
+          "What",
+          "Usual size for adults",
+          "Good to know"
+        ],
+        "rows": [
+          [
+            "Injecting needle, into the muscle",
+            "21 G or 22 G, 38 mm long [32][45]",
+            "The right length depends on your body. Too short, and the oil goes into fat, which can cause an abscess [45]"
+          ],
+          [
+            "Injecting needle, under the skin",
+            "Your prescriber chooses",
+            "Only if they have chosen this route. There is not yet enough evidence for Sustanon [45]"
+          ],
+          [
+            "Syringe (Sustanon)",
+            "3 mL, or 1 mL [45]",
+            "3 mL is usually easier to fill [45]"
+          ],
+          [
+            "Drawing-up needle (Sustanon)",
+            "18 G blunt, or a blunt filter needle [32][45]",
+            "A filter needle keeps out tiny pieces of glass [45]"
+          ],
+          [
+            "Everything else",
+            "Alcohol swabs, gauze, a small plaster, a sharps container [32][15]",
+            "New needle and syringe every time [15]"
+          ]
+        ],
+        "stack": true,
+        "caption": "Sizes in Australian and New Zealand guidance"
+      },
+      "after": [
+        "Use this table to talk through your own kit. It is not a prescription. The dose is usually 0.5 to 1 mL, every two to four weeks [25], and yours is on your script.",
+        "Pharmacies sell needles, and [South Australia's Needle and Syringe Program](#/diy-hormones#clean-needles) gives them out free with sharps containers."
+      ],
+      "more": [
+        {
+          "h": "What the numbers and colours mean",
+          "flow": true,
+          "body": [
+            "**G is the gauge,** or thickness: the higher the number, the thinner the needle. **The length** is in millimetres. Needles are colour-coded. At the Royal Children's Hospital, 21 G × 38 mm is green, 23 G × 25 mm is blue and 25 G × 25 mm is orange [16].",
+            "Canberra Health Services uses a 50 mm needle if your BMI is over 30 [32]. The Royal Children's Hospital's guidance for children and teenagers also lists 23 G × 25 mm, and prefers 38 mm in larger people [16]. Only use a shorter needle if the person who trains you chooses it."
+          ]
+        }
+      ],
+      "nav": "Needles and supplies"
+    },
+    {
+      "h": "Where to inject, and what to watch for",
+      "flow": true,
+      "nav": "Where, and what to watch for",
+      "body": [
+        "Do not use the same patch of skin twice in a row [15]. Use the spots your trainer shows you."
+      ],
+      "list": [
+        "**Into the muscle:** the outer thigh is the usual spot for people who inject themselves [15][32][45]",
+        "**Under the skin:** the stomach, clear of the belly button, or the thigh [15]",
+        "**Not the buttock:** the sciatic nerve and large blood vessels are close by [16]"
+      ],
       "figure": {
         "id": "injection-rotation",
         "type": "body-map",
@@ -642,157 +1040,33 @@
           }
         ],
         "caption": "Rotating injection sites: the belly for injections under the skin, the outer thigh for injections into the muscle. Based on the Fenway Health transgender health injection guide, an overseas source [15]; the outer thigh as an intramuscular site is also in Canberra Health Services' injection procedure [32]."
-      }
-    },
-    {
-      "h": "Taking tablets and capsules",
-      "body": [
-        "Most tablets are swallowed with water at about the same time each day. Link it to something you do every day, such as brushing your teeth or putting the kettle on, rather than relying on memory.",
-        "Some prescribers direct estradiol tablets to be taken sublingually, dissolved under the tongue or between the cheek and gum [18]. That changes how fast the medicine gets in and how blood levels rise and fall, which affects blood test results, so only do it if you have been told to [25].",
-        "Micronised progesterone capsules are usually taken at night [25].",
-        "Spironolactone is a diuretic, so it can make you pass more urine [25]. Its leaflet says to take it at the same time each day [29]; ask your pharmacist whether earlier in the day would suit you.",
-        "If you use a dose administration aid (a weekly blister pack made up by your pharmacy), ask whether your hormone medicines can be packed in it."
-      ],
-      "nav": "Tablets and capsules"
-    },
-    {
-      "h": "Having an implant put in",
-      "body": [
-        "Implants are small pellets placed under the skin during a short procedure with local anaesthetic, releasing hormone slowly over months.",
-        "TransHub describes estradiol pellets being inserted in a procedure of about fifteen minutes, and replaced every six to twenty-four months depending on how you respond [18]. Testosterone pellets are used by a small number of people, and can only be made by a compounding pharmacy [14]. Neither is a registered, PBS-subsidised product in Australia, so both are paid for privately [14][18].",
-        "GnRH analogues used for puberty suppression are also given in a clinic, as an implant or a long-acting injection. Goserelin (Zoladex) is a small implant placed under the skin. Australian standards for young people list the 10.8 mg implant, about every 10 to 12 weeks [41]. Leuprorelin is a depot injection. Eligard strengths last one, three, four or six months [42], and the Australian standards list leuprorelin 22.5 mg or 30 mg every three to four months [41]. Each product's schedule is on the [GnRH analogues page](#/medicines/gnrh-analogues).",
-        "Contact the clinic if it becomes red, hot, painful or starts to discharge [17]."
-      ],
-      "nav": "Implants"
-    },
-    {
-      "h": "When you miss a dose",
-      "body": [
-        "For daily medicines, leaflets usually say to take a missed dose when you remember. If it is nearly time for the next one, skip the missed dose and carry on. Never take a double dose to catch up [28][29].",
-        "For patches, put a new one on as soon as you notice and keep your normal change days [3].",
-        "The Sustanon 250 leaflet says that if you miss a scheduled injection, talk to your doctor or nurse as soon as possible. Never inject a double dose to make up for a missed one [44].",
-        "For a missed injection appointment, ring the clinic and rebook rather than waiting for the next scheduled slot.",
-        "Missing one dose is not an emergency. Missing them repeatedly is worth mentioning, without embarrassment. The fix is usually a different form, a different schedule, or a reminder that works.",
-        "If you are ever about to run out because of cost, a shortage, or an appointment you cannot get, talk to your pharmacist before you stop. Hormone therapy is usually meant to be long term. If your ovaries or testes have been removed, your body needs hormone therapy [25]. International guidance says established hormone therapy should be continued, not interrupted, unless there is a medical reason to stop [19]."
-      ],
-      "note": "This is general guidance only. Some products have specific instructions, so check the leaflet in your pack or ask your pharmacist.",
-      "nav": "Missed doses"
-    },
-    {
-      "h": "Storing your medicine safely at home",
-      "body": [
-        "Most of these medicines are stored below 25 degrees, in a cool dry place, away from direct sunlight. Do not keep them in the bathroom or in a car [1][7].",
-        "Patches stay in their sealed pouches until you use them; gels and creams keep their caps on and stay upright; ampoules and vials stay in their carton, away from light.",
-        "A few have a time limit once dispensed or opened: Estalis patches keep for up to one month below 25°C after the pharmacy hands them over, and a Testavan pump for 60 days after it is first opened. Each medicine page gives its brand's rules [30][31].",
-        "Keep everything out of reach of children. Testosterone gel in particular should be stored where a child cannot get to it [7].",
-        "Check the expiry date when you pick up a new supply, especially if shortages have you keeping a buffer at home. Your pharmacist can confirm the storage rules for your brand. Going away? [Travelling with hormones](#/travel) covers flights, customs and storage on the road."
-      ],
-      "nav": "Storing medicine"
-    },
-    {
-      "h": "Disposing of needles and leftover medicine",
-      "body": [
-        "Used needles and syringes are sharps, and they never go in a household bin. Put them straight into a sharps container that meets the Australian standard, or at least a rigid, puncture-proof container with a secure screw top. Soft drink bottles, glass jars and cans are not safe. Pharmacies sell them [20][21].",
-        "If someone else is pricked by a needle you have used, they should let the wound bleed [33]. Then they should wash it with soap and water, rinse well, and cover it with a waterproof dressing [33]. If your blood splashes into someone's eyes, they should take out any contact lenses and rinse the eyes with water [33][34]. Then they should get medical advice straight away: a doctor decides whether treatment is needed to prevent hepatitis B or HIV, and it works best when given early [33][35]. Treatment to prevent HIV (called PEP) has to start within 72 hours, and the sooner the better. In South Australia, ring the PEP Hotline on 1800 022 226, 24 hours a day, or go to a hospital emergency department [46][47].",
-        "When the container is full, take it to a disposal point: a public sharps bin, or a pharmacy, medical centre or hospital that accepts them. Councils provide many of the public bins, and requirements differ between states [20][21]. In South Australia, the Alcohol and Drug Information Service on 1300 131 340 will tell you your nearest sharps disposal outlet [22].",
-        "Unused or expired medicines, such as tablets, patches, gels and leftover ampoules, go back to any community pharmacy under the national Return of Unwanted Medicines program. Every PBS-approved pharmacy has a RUM bin, it is free, and you do not need to explain anything [23].",
-        "Hand them in rather than putting them in the rubbish or flushing them [24]. The TGA advises pharmacy return because household bins and sinks are dangerous to other people and harmful to the environment [24]. Flying with needles? [Travelling with hormones](#/travel) explains what airport security needs to see."
-      ],
-      "list": [
-        "Sharps container: rigid, puncture-proof, screw top, kept out of reach",
-        "Full container goes to a public sharps bin, pharmacy, medical centre or hospital",
-        "Someone else pricked by your used needle: let it bleed, wash it, cover it, and get medical advice straight away [33]",
-        "In South Australia, ring 1300 131 340 for your nearest disposal point",
-        "Old medicines: hand them in at any pharmacy, free of charge"
-      ],
-      "nav": "Needles and disposal"
-    },
-    {
-      "h": "Dose and symptom logs to print",
-      "nav": "Logs to print",
-      "body": [
-        "A log helps you keep track of each dose, patch change or injection, and any symptoms, to bring to your appointments."
-      ],
-      "downloads": [
-        {
-          "t": "Dose and symptom logs",
-          "d": "To fill in and bring to appointments. One for each medicine:",
-          "items": [
-            {
-              "t": "Short-acting testosterone",
-              "u": "/guides/log-testosterone-short-acting.pdf"
-            },
-            {
-              "t": "Long-acting testosterone injection",
-              "u": "/guides/log-testosterone-undecanoate.pdf"
-            },
-            {
-              "t": "Estradiol patches",
-              "u": "/guides/log-oestradiol-patch.pdf"
-            },
-            {
-              "t": "Implants",
-              "u": "/guides/log-implant.pdf"
-            },
-            {
-              "t": "GnRH analogues",
-              "u": "/guides/log-gnrh.pdf"
-            },
-            {
-              "t": "Blood tests",
-              "u": "/guides/log-blood-tests.pdf"
-            }
-          ]
-        }
+      },
+      "urgent": {
+        "now": [
+          "A sudden cough, breathlessness, chest pain, or swelling of the face just after injecting [39][44][48][49]"
+        ],
+        "soon": [
+          "Redness spreading or streaking away from the spot [17]",
+          "Pain getting worse, not better [17]",
+          "Pus, new blisters or a fever [17]"
+        ]
+      },
+      "after": [
+        "Some pain at the spot is a listed side effect [44]."
       ]
     },
     {
-      "h": "What you need, and which needle sizes",
-      "nav": "Needles and supplies",
+      "h": "Estradiol under the tongue",
+      "flow": true,
+      "nav": "Under the tongue",
       "body": [
-        "First, check which product you have. They come in different packs, and that changes what you need and which steps you do.",
-        "**Primoteston Depot: a pre-filled syringe.** Each pack has one 1 mL syringe with the medicine already in it [39]. You add an injecting needle, and that is all. There is nothing to draw up, so you skip the drawing-up and needle-swap steps.",
-        "**Sustanon 250: a glass ampoule.** The medicine comes in a 1 mL glass ampoule that you snap open [44][45]. You also need an empty syringe and a separate needle to draw it up with, then you swap to your injecting needle [45].",
-        "Needle sizes have two numbers. The gauge, written G, is how thick the needle is: the higher the number, the thinner the needle. The length is in millimetres. Needles are colour-coded. For example, at the Royal Children's Hospital the 21 G × 38 mm needle is green, the 23 G × 25 mm needle is blue and the 25 G × 25 mm needle is orange [16].",
-        "The table shows the sizes that Australian and New Zealand guidance gives for adults. Use it to talk through your own kit with the person who trains you. It is not a prescription. The injecting needle has to be long enough to reach the muscle through the fat under your skin, so the right length depends on your body [32][16]. Testosterone given too shallow, into the fat, can cause an abscess or damage the tissue [45].",
-        "Your dose is usually 0.5 to 1 mL (125 to 250 mg), every two to four weeks [25]. Your prescriber sets yours: see [Testosterone doses and forms](#/doses/testosterone).",
-        "Write down the sizes you are given, so you can ask for the same ones each time. Pharmacies sell needles and syringes, and South Australia's Needle and Syringe Program gives them out free, along with sharps containers: see [where to get clean needles and syringes](#/diy-hormones#sec-diy-hormones-6). Ask for the exact sizes on your list."
+        "Some prescribers ask you to let an estradiol tablet dissolve under the tongue, or between the cheek and gum [18]. Tablets sold in Australia are made to be swallowed, so do this only if yours has told you to."
       ],
-      "table": {
-        "stack": true,
-        "head": [
-          "What",
-          "Sizes in the guidance",
-          "Notes"
-        ],
-        "rows": [
-          [
-            "Syringe (Sustanon only)",
-            "3 mL, or 1 mL [45]",
-            "A 3 mL syringe is usually easier to fill with a 1 mL dose [45]. Primoteston Depot comes in its own syringe [39]."
-          ],
-          [
-            "Drawing-up needle (Sustanon only)",
-            "18 G blunt needle [32], or a blunt filter needle, which suits a glass ampoule [45]",
-            "A filter needle stops tiny pieces of glass from the ampoule getting into the syringe [45]. Swap to your injecting needle before you inject [45][15]."
-          ],
-          [
-            "Injecting needle, into the muscle (both products)",
-            "21 G or 22 G, 38 mm long, for most adults [32][45]",
-            "Canberra Health Services uses a 50 mm needle if your BMI is over 30 [32]. The Royal Children's Hospital's guidance for children and teenagers also lists 23 G × 25 mm, and prefers 38 mm in larger people [16]. Only use a shorter needle if the person who trains you chooses it."
-          ],
-          [
-            "Injecting needle, under the skin",
-            "A short, fine needle, only if your prescriber has chosen this route",
-            "Your prescriber chooses the size. There is not yet enough evidence on giving Sustanon under the skin [45]."
-          ],
-          [
-            "Also needed (both products)",
-            "Alcohol swabs, gauze or cotton wool, a small plaster, and a sharps container [32][15]",
-            "Use a new needle and syringe for every injection [15]. For Sustanon, gauze or a tissue to protect your fingers when you snap the ampoule [45]."
-          ]
-        ]
-      }
+      "list": [
+        "**What changes:** the medicine gets in faster, and your level rises and falls more sharply [25, pp31-32]",
+        "**What is not known:** there are no good studies showing it works better or is more harmful [25, pp31-32]",
+        "**Blood tests are harder to read,** because the result depends on when you took it [25, pp31-32]. Write down the time of your last dose, and tell your prescriber how you take it"
+      ]
     }
   ],
   "references": [
@@ -885,11 +1159,6 @@
       "n": 18,
       "text": "TransHub (ACON). Hormones — Feminising. Sydney: ACON. Accessed 24 September 2026.",
       "url": "https://www.transhub.org.au/medical/hormones-feminising/"
-    },
-    {
-      "n": 19,
-      "text": "Coleman E, Radix AE, Bouman WP, et al. Standards of Care for the Health of Transgender and Gender Diverse People, Version 8. Int J Transgend Health. 2022;23(Suppl 1):S1-259. Accessed 24 October 2026.",
-      "url": "https://doi.org/10.1080/26895269.2022.2100644"
     },
     {
       "n": 20,

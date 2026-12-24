@@ -135,10 +135,10 @@ def guide(path):
     if parent == "/monitoring": secs = once(secs, "form" if path != "/monitoring/other-medicines" else "medicine")
     body, items, need = "".join(f"<p>{P(x)}</p>" for x in intro[1:]), [], []
     for i, s in enumerate(secs):
-        idx = s.get("idx", i); need = need + [n for n in ("tools.js",) if s.get("tool")]; old = [f"sec-{vid[2:]}-{idx}"] + NAMED.get((vid, idx), [])
+        idx = s.get("idx", i); need = need + [n for n in ("tools.js",) if s.get("tool")]; old = [f"sec-{vid[2:]}-{n}" for n in s.get("old", [idx])] + [a for n in s.get("old", [idx]) for a in NAMED.get((vid, n), [])]
         body += section(s, P, vid, i, old=old)
         items.append((s.get("id") or slug(s.get("nav") or s["h"]), s.get("nav") or s["h"]))
-    if c.get("references"): body += references(c["references"])
+    if c.get("references"): body += references(c["references"], body)
     rl = C["reviewlines"].get(vid[2:])
     if rl: body += reviewed(rl)
     body += ASK if path not in ("/privacy", "/disclaimer") else ""
@@ -269,7 +269,7 @@ def medicine(m):
     if m.get("links"):
         li = "".join(f'<li><a class="ext" href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["label"])}<span class="sr"> (opens in a new tab)</span></a></li>' for l in m["links"])
         body += f'<span class="anchor" id="sec-med-links"></span>' + fold("Official leaflets and records", "<p>The Consumer Medicine Information is the leaflet that comes with the medicine. The ARTG entry is its Australian registration. The PBS page shows how it is subsidised.</p><ul>" + li + "</ul>", "links", "h2")
-    body += references(m.get("references"))
+    body += references(m.get("references"), body)
     body += reviewed(f"Written and reviewed by Theodore South, BPharm (Hons), registered pharmacist. Last reviewed {m.get('reviewed') or L.REVIEWED}.") + ASK
     cards = [use_page(m)] + CLASS_PAGES.get(m["category"], [])
     cards += ["/easy/" + e for e in {"/using/patches": ["patches-gel"], "/using/gel": ["patches-gel"], "/using/clinic-injection": ["injections"], "/using/injecting-at-home": ["injections"], "/using/tablets-and-implants": ["tablets"]}.get(use_page(m) or "", [])]

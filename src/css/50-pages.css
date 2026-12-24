@@ -45,7 +45,7 @@
 /* pictures of figures opened large */
 .zw{width:min(100vw - 2rem,72rem);max-height:92dvh} .zw figure.gf{max-width:none!important;border:0;margin:0;padding:.5rem;font-size:1.0625rem} .zw .gf-bod{max-width:min(36rem,68dvh)} .zw .gf-v1 .gf-bod{max-width:min(20rem,36dvh)} .zw .fz{display:none}
 .fz{position:absolute;top:.75rem;right:.75rem;z-index:2;display:inline-flex;align-items:center;gap:.35rem;min-height:2.25rem;padding:.25rem .8rem;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--brand);font-weight:650;font-size:.875rem} .fz:hover{background:var(--brand);color:var(--on-brand)}
-figure.gf{max-width:46rem}
+figure.gf{max-width:calc(var(--measure) + 2rem)}
 /* save button and saved list */
 .savb svg.i{width:1.2em;height:1.2em} .savb[aria-pressed=true] svg.i{fill:currentColor}
 /* read aloud bar */

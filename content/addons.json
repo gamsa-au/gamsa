@@ -1,14 +1,14 @@
 {
   "title": "Add-on therapies",
-  "intro": "Some medicines and treatments are used with gender-affirming hormone therapy to manage some of its effects. On testosterone, these effects are acne, scalp hair loss, periods that continue, and vaginal dryness. On oestrogen or androgen blockers, they are facial and body hair that stays, scalp hair, and changes in sex drive and erections. None of these is hormone therapy in another form. None is automatic. It is background reading, not a prescription.",
+  "intro": "Hormones change more than the things you are aiming for. These medicines and treatments can help with acne, hair, periods, dryness or sexual function. None is automatic.",
   "sections": [
     {
-      "h": "What add-on therapies are",
-      "body": [
-        "Hormone therapy changes more than the things you are aiming for. Some effects come up often enough to have their own treatments. Each effect may or may not happen. The medicines used for them are ordinary prescriptions, not hormone therapy in another form [1].",
-        "Most medicines named here have their own page in the Medicines A–Z with doses, side effects and cost."
+      "h": "Find yours",
+      "old": [
+        0
       ],
-      "nav": "Overview",
+      "flow": true,
+      "nav": "Find yours",
       "figure": {
         "id": "effects-medicines",
         "type": "table",
@@ -80,112 +80,195 @@
             "text": "Ask your doctor which, if any, is right for you."
           }
         ],
-        "caption": "The effects of hormone therapy that are often treated, and what Australian guidance and product information name for each. Based on the Australian position statement, Australia's 2025 standards of care, the AJGP hormone therapy article and Australian product information [2][1][3][11][12]."
-      }
+        "caption": "The effects of hormone therapy that are often treated, and what Australian guidance and product information name for each. Based on the Australian position statement, Australia's 2025 standards of care, the AJGP hormone therapy article and Australian product information [1][2][3][4][5]."
+      },
+      "note": "Not every effect happens to everyone. Ask your prescriber which treatment, if any, suits you."
     },
     {
       "h": "Acne",
-      "body": [
-        "These four sections are for people taking testosterone.",
-        "Acne on testosterone happens the same way as other acne. Androgens (hormones such as testosterone) make the skin's oil (sebaceous) glands bigger, and they make more oil [4]. More oil means more pimples on the face and body [4]. Acne usually peaks at about 6 months and gradually improves over time [2]. It is common in the first two years [3].",
-        "For mild to moderate acne, a retinoid, or a retinoid with benzoyl peroxide, on the skin can help [2]. Moderate to severe acne may need a tablet: an antibiotic such as doxycycline, or isotretinoin [2][3]. Isotretinoin is a stronger retinoid taken by mouth. It is usually managed with a dermatologist (skin specialist) [3]."
+      "old": [
+        1
       ],
-      "nav": "Acne",
-      "group": "On testosterone"
-    },
-    {
-      "h": "Scalp hair loss",
+      "flow": true,
+      "group": "On testosterone",
       "body": [
-        "The body turns testosterone into dihydrotestosterone (DHT), using an enzyme called 5-alpha reductase [5]. DHT drives most of the body changes from testosterone. But its effect on hair roots (follicles) depends on where they are [1]. Follicles on the beard, underarms and pubic area grow larger. Follicles at the temples, crown and front of the scalp tend to shrink. This is the same process behind male-pattern baldness [1]. It is slower to show than acne. It usually takes over twelve months to notice, and it can go on for as long as testosterone does [1].",
-        "Minoxidil, used on the scalp, is an option that is not a hormone. Australian product information says it is not known exactly how it works [6].",
-        "Finasteride works in a different way. It blocks the enzyme that makes DHT in the scalp [5]. A small review of trans men taking low-dose finasteride found some improvement [1]. They did not have the sexual side effects reported in cisgender men on the same drug. But the evidence is still limited [1]. Depression, anxiety and thoughts of suicide have been reported with finasteride, sometimes continuing after stopping [18]. If your mood changes, tell a health professional straight away [18].",
-        "Like testosterone, finasteride must not be used during pregnancy [1]. Anyone who is or may be pregnant must not handle crushed or broken tablets [5]. It also acts on the same pathway that drives the changes from testosterone. So some prescribers treat it as a trade-off to talk through, not a routine add-on [1].",
-        "Hair loss can also take over a year to appear. So it is reasonable to wait before you decide on treatment [1]."
+        "Testosterone makes the skin's oil glands bigger, so they make more oil and more pimples [6]. Acne is common in the first two years [3], usually peaks at about 6 months, and slowly improves [1]."
       ],
       "list": [
-        "Finasteride may help scalp hair loss on testosterone, but it might work against the changes testosterone brings, so weigh it against your goals [1]"
+        "**Mild to moderate:** a retinoid on the skin, with or without benzoyl peroxide [1]. See [Adapalene and benzoyl peroxide](#/medicines/topical-retinoid-bpo)",
+        "**Moderate to severe:** a tablet, such as [doxycycline](#/medicines/doxycycline) or [isotretinoin](#/medicines/isotretinoin) [1][3]"
       ],
+      "after": [
+        "Only some specialists can prescribe isotretinoin, mostly dermatologists, so your GP refers you."
+      ]
+    },
+    {
+      "h": "Scalp hair loss on testosterone",
+      "old": [
+        2
+      ],
+      "flow": true,
       "nav": "Scalp hair loss",
-      "group": "On testosterone"
+      "group": "On testosterone",
+      "body": [
+        "Your body turns some testosterone into DHT. It thickens the beard but can thin the hair at the temples and crown, like male-pattern baldness. It usually takes over a year to show [2]. It is fine to wait and see before you treat it."
+      ],
+      "list": [
+        "**[Minoxidil](#/medicines/minoxidil-topical)** on the scalp is not a hormone, and you can buy it at a pharmacy",
+        "**[Finasteride](#/medicines/finasteride)** blocks DHT [7]. A small review of trans men found some improvement, but evidence is limited [2]"
+      ],
+      "after": [
+        "**Think about your goals first.** Finasteride may slow changes you want, such as facial and body hair, because they use the same pathway [2]. It must not be used in pregnancy [2], and low mood and thoughts of suicide have been reported [8]. If your mood changes, tell a health professional straight away."
+      ]
     },
     {
       "h": "Periods that continue on testosterone",
-      "body": [
-        "Testosterone at gender-affirming doses does not reliably stop ovulation (the release of an egg). So periods can continue, especially in the first months of treatment [4]. On full-dose testosterone, periods usually stop within about six months [1]. This varies, and not everyone gets there on testosterone alone [1]. Testosterone is not contraception, even if your periods have stopped [1].",
-        "If periods continue and cause distress, there are three options [2]. One is to check whether the testosterone dose has reached its target. Another is a progestogen taken by mouth, such as norethisterone or medroxyprogesterone acetate. The third is a levonorgestrel intrauterine device (IUD) [2]. Norethisterone is taken as tablets [7]. Medroxyprogesterone acetate comes as tablets, or as an injection given every three months [8]. The IUD is put in once and can stay in place for several years [9]. The IUD and the three-monthly medroxyprogesterone injection also work as contraception. Norethisterone and medroxyprogesterone tablets do not [1][7][8]."
+      "old": [
+        3
       ],
+      "flow": true,
       "nav": "Periods",
-      "group": "On testosterone"
+      "group": "On testosterone",
+      "body": [
+        "On full-dose testosterone, periods usually stop within about six months, but not for everyone [2]. If they carry on and bother you, the options are [1]:"
+      ],
+      "table": {
+        "head": [
+          "Option",
+          "How it is used",
+          "Is it contraception?"
+        ],
+        "rows": [
+          [
+            "Check your testosterone dose",
+            "A blood test shows whether it has reached its target [1]",
+            "No [2]"
+          ],
+          [
+            "[Norethisterone](#/medicines/norethisterone)",
+            "A tablet [9]",
+            "No [9]"
+          ],
+          [
+            "[Medroxyprogesterone](#/medicines/medroxyprogesterone-acetate) tablets",
+            "A tablet [10]",
+            "No [10]"
+          ],
+          [
+            "[Medroxyprogesterone](#/medicines/medroxyprogesterone-acetate) injection",
+            "Every three months [10]",
+            "Yes [10]"
+          ],
+          [
+            "[Hormonal IUD](#/medicines/levonorgestrel-iud)",
+            "Fitted once, works for years [11]",
+            "Yes [11]"
+          ]
+        ],
+        "stack": true
+      },
+      "after": [
+        "Testosterone is not contraception, even if your periods have stopped [2]."
+      ]
     },
     {
       "h": "Vaginal dryness",
-      "body": [
-        "Testosterone lowers the oestrogen your ovaries make. The lining of the vagina needs oestrogen to stay thick and moist. With less oestrogen, the tissue can get thinner and drier, as in menopause. This can cause irritation, dryness or pain with penetration [4].",
-        "Low-dose vaginal oestrogen treats the tissue directly. It is used daily for the first two weeks, then twice a week [10]. Product information says very little gets into the blood, so blood oestradiol stays within the usual range after menopause [10]. It acts only where it is used. It does not work against the effects of testosterone in the rest of the body [4]. Vaginal moisturisers do not need a prescription. Some people try them first, as an option that is not a hormone [1]."
+      "old": [
+        4
       ],
-      "nav": "Vaginal dryness",
-      "group": "On testosterone"
+      "flow": true,
+      "group": "On testosterone",
+      "body": [
+        "Testosterone lowers the oestrogen your ovaries make, so the tissue can get thin and dry. That can cause irritation, or pain with penetration [6]."
+      ],
+      "list": [
+        "**Moisturisers** need no script, and are not a hormone [2]",
+        "**[Low-dose vaginal oestrogen](#/medicines/vaginal-oestrogen)** treats the tissue directly. It is used daily for two weeks, then twice a week [12]"
+      ],
+      "after": [
+        "Very little gets into the blood [12], and it does not work against testosterone in the rest of your body [6]."
+      ]
     },
     {
       "h": "Facial and body hair",
+      "old": [
+        5
+      ],
+      "flow": true,
       "group": "On oestrogen or blockers",
       "body": [
-        "These three sections are for people taking oestrogen, an androgen blocker, or both. Micronised progesterone is part of estradiol-based hormone therapy, not an add-on. It is covered in the [doses guide](#/doses/progestogens#sec-doses-progestogens-0).",
-        "Oestrogen and androgen blockers lower the effect of testosterone on hair roots (follicles). So facial and body hair usually grows more slowly. The change is gradual, and is largest after one to two years [15]. Hormones work on body hair more than on facial hair. They cannot remove hair that has already grown, so many people also use hair removal [16][15].",
-        "Two androgen blockers used in Australia are also approved, in their product information, for unwanted hair growth (hirsutism) in women. They are spironolactone [11] and cyproterone acetate [12]. If you already take one as part of estradiol-based therapy, it is already working on hair growth. It is not usually added a second time for hair.",
-        "Shaving, waxing and hair-removal creams are temporary. Laser hair removal and electrolysis give longer-lasting results, but need several sessions [16]. They are procedures, not medicines, so they are not on the PBS [16][17]. Medicare has no item for hair removal [16][17]. You pay for them yourself, and Australian guidance says they are costly [16][17]. If you take isotretinoin for acne, the product information says to avoid waxing, dermabrasion and laser treatment [13]. This applies during the course and for five to six months after it [13]. The patient leaflet also says to avoid electrolysis [13]."
+        "Hair grows more slowly on oestrogen and blockers. The biggest change comes after one to two years, and body hair slows more than facial hair [13][14]. Hormones cannot remove hair you already have, so many people also use hair removal."
       ],
       "list": [
-        "Body hair usually slows more than facial hair. The largest change is after one to two years [15][16]",
-        "Spironolactone and cyproterone are approved, in their product information, for unwanted hair growth in women. They are already part of many estradiol-based treatment plans [11][12]",
-        "Laser and electrolysis are procedures, not prescriptions. There is no Medicare or PBS cover, so you pay for them yourself [16][17]",
-        "On isotretinoin, wait five to six months after the course before laser or waxing [13]"
+        "**Shaving, waxing and creams** are temporary",
+        "**Laser and electrolysis** last longer but take several sessions [14]. There is no Medicare or PBS cover, so you pay for them yourself [14][15]"
       ],
-      "note": "Hormones keep slowing hair growth for one to two years. Ask your prescriber when it makes sense to start or plan hair removal [15].",
-      "nav": "Facial and body hair"
+      "after": [
+        "If you take isotretinoin, do not wax or have laser treatment during the course, or for five to six months after it [16]. The leaflet also says to avoid electrolysis [16]."
+      ],
+      "more": [
+        {
+          "h": "What about more spironolactone or cyproterone?",
+          "flow": true,
+          "body": [
+            "Both are approved for unwanted hair growth in women [4][5]. If you already take one as part of estradiol-based therapy, it is already doing that job. A second one is not usually added for hair."
+          ]
+        }
+      ]
     },
     {
-      "h": "Scalp hair",
+      "h": "Scalp hair on oestrogen",
+      "old": [
+        6
+      ],
+      "flow": true,
+      "nav": "Scalp hair (oestrogen)",
       "group": "On oestrogen or blockers",
       "body": [
-        "Male-pattern scalp hair loss is driven by DHT (dihydrotestosterone). The body makes DHT from testosterone, using an enzyme called 5-alpha reductase [5][1]. Oestrogen and an androgen blocker lower testosterone, which removes much of that drive. So further hair loss often slows or stops [16][15]. Australian guidance says spironolactone and cyproterone have been shown to improve it [16][15].",
-        "Minoxidil, used on the scalp, is an option that is not a hormone. Australian product information says it is not known exactly how it works [6]. If it spreads from the scalp, it can cause unwanted hair on other parts of the body, such as the face. So wash your hands well after you put it on [6].",
-        "Finasteride and dutasteride block 5-alpha reductase. They are not general androgen blockers. They are often added for scalp hair loss. But Australian guidance says it is unclear if they add benefit [16]. Finasteride lowers the results of a prostate blood test called PSA (prostate-specific antigen) [5]. In studies of older men it lowered PSA by about half, and by less in younger men [5]. If you have prostate testing, tell the person who orders it [5]. This applies to anyone with a prostate. In December 2026 the TGA announced stronger warnings about mood for finasteride and dutasteride [18]. Depression, anxiety and thoughts of suicide have been reported, sometimes continuing after stopping [18]. If your mood changes, tell a health professional straight away [18]. For support any time, call Lifeline on 13 11 14 [18]. The finasteride leaflet also lists loss of libido (sex drive) that can continue after stopping [5]."
+        "Oestrogen and a blocker lower testosterone, so hair loss often slows or stops without anything extra [13][14]."
       ],
       "list": [
-        "Estradiol-based therapy itself often slows or stops scalp hair loss [16][15]",
-        "Minoxidil is not a hormone. Wash your hands after use to avoid unwanted facial hair [6]",
-        "Finasteride or dutasteride: it is unclear if they add benefit on top of estradiol-based therapy [16]",
-        "Finasteride lowers PSA results, by about half in studies of older men and less in younger men. Tell whoever orders a prostate test [5]"
+        "**[Minoxidil](#/medicines/minoxidil-topical)** is not a hormone. Wash your hands after you use it, because it can cause hair to grow on the face [17]",
+        "**[Finasteride](#/medicines/finasteride)** and dutasteride are often added, but Australian guidance says it is unclear whether they help [14]"
       ],
-      "note": "Most of these medicines have their own page in the Medicines A–Z with doses, side effects and cost.",
-      "nav": "Scalp hair (oestrogen)"
+      "after": [
+        "In December 2026 the TGA strengthened its warning about finasteride and dutasteride: depression, anxiety and thoughts of suicide have been reported, sometimes continuing after stopping [8]. If your mood changes, tell a health professional straight away. Lifeline is on 13 11 14, any time.",
+        "**If you have a prostate:** finasteride lowers the PSA blood test, by about half in studies of older men. Tell whoever orders it [7]."
+      ]
     },
     {
       "h": "Sexual function",
+      "old": [
+        7
+      ],
+      "flow": true,
       "group": "On oestrogen or blockers",
       "body": [
-        "Oestrogen and androgen blockers can lower libido, or sex drive. They can also mean fewer erections that happen on their own. Erections can be harder to get or keep. Some people welcome these changes. For others, they cause distress [14].",
-        "Australia's 2025 standards of care describe several options. These include a lower dose of oestrogen or of the blocker. They also include sildenafil or tadalafil, which help erections but not sex drive. Low-dose testosterone may be used in some situations. You and your prescriber weigh each one against your own goals [14]. The full list is on the [Fertility, PrEP and surgery](#/related-care#sec-related-care-1) page, in the section on sexual function."
+        "Oestrogen and blockers can lower sex drive and make erections less frequent or harder to keep. Some people welcome this. For others it is distressing [18]. Options in Australia's 2025 standards of care include [18]:"
       ],
       "list": [
-        "A lower dose of the blocker or oestrogen. This may bring back some effects of testosterone [14]",
-        "Sildenafil or tadalafil: these help erections, not sex drive [14]. Never take them with nitrates (such as GTN for chest pain) or amyl nitrite (\"poppers\"): your blood pressure can drop dangerously low [19][20]",
-        "Low-dose testosterone after orchidectomy (removal of the testes) or with full suppression, guided by blood tests. Low-dose testosterone cream on the genitals for penile pain (pain in the penis), based on clinical experience [14]"
+        "**A lower dose** of the blocker or oestrogen. Some effects of testosterone may come back",
+        "**Sildenafil or tadalafil,** which help erections, not sex drive",
+        "**Low-dose testosterone,** after surgery to remove the testicles or with full suppression, guided by blood tests"
       ],
-      "nav": "Sexual function"
+      "dont": [
+        "Take sildenafil or tadalafil with nitrates, such as GTN for chest pain, or with amyl nitrite (\"poppers\"). Your blood pressure can drop dangerously low [19][20]"
+      ],
+      "after": [
+        "[Fertility, PrEP and surgery](#/related-care#sexual-function) has the full list."
+      ]
     }
   ],
   "references": [
     {
       "n": 1,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
-      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+      "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
+      "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
     },
     {
       "n": 2,
-      "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
-      "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
       "n": 3,
@@ -194,78 +277,78 @@
     },
     {
       "n": 4,
-      "text": "TransHub (ACON). Hormones — Masculinising. Sydney: ACON. Accessed 24 September 2026.",
-      "url": "https://www.transhub.org.au/medical/hormones-masculinising/"
-    },
-    {
-      "n": 5,
-      "text": "Finasteride GH 1 (finasteride 1 mg) tablets, Australian Product Information (section 4.4, PSA) and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 6 December 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/finasteride-gh-1?cid=f38ef489-8d61-46bd-9500-a7ac00f279bb"
-    },
-    {
-      "n": 6,
-      "text": "Regaine (minoxidil) solutions and foams, including Men's Regaine Extra Strength Foam (minoxidil 5%): Australian Product Information (date of revision 30 June 2025) and Consumer Medicine Information. ACSQHC Medicine Finder. Accessed 12 December 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/regaine?bid=65b07d7b-2116-4a13-b2aa-a53300fd7655"
-    },
-    {
-      "n": 7,
-      "text": "Primolut N (norethisterone) 5 mg tablets, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n?cid=9024c6e7-a061-4676-8d2d-a53300fefeb3"
-    },
-    {
-      "n": 8,
-      "text": "Depo-Provera (medroxyprogesterone acetate 150 mg/mL) injection, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/depo-provera?cid=0f1b730f-3def-47f5-ad17-a53300fec5e2"
-    },
-    {
-      "n": 9,
-      "text": "Mirena (levonorgestrel 52 mg) intrauterine device, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/mirena?cid=0932af54-cd1d-4842-beae-a53300ff37ab"
-    },
-    {
-      "n": 10,
-      "text": "Vagifem Low (estradiol 10 microgram) modified release vaginal pessary, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/vagifem-low?cid=dcef087c-5d3d-4e3f-9c1a-a53300fee18e"
-    },
-    {
-      "n": 11,
       "text": "Spironolactone (Aldactone, Spiractin, Spironolactone Viatris) Australian Product Information, section 4.1 Therapeutic indications (female hirsutism) and 4.2 (date of revision Aldactone 18 June 2025). ACSQHC Medicine Finder. Accessed 17 October 2026.",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/aldactone?bid=823cb014-8838-4adc-81d7-a53300fd61f9"
     },
     {
-      "n": 12,
+      "n": 5,
       "text": "Cyproterone acetate (Androcur) Australian Product Information, section 4.1 Therapeutic indications (androgenisation in women: hirsutism, alopecia, acne) (date of revision 25 November 2024). ACSQHC Medicine Finder. Accessed 17 October 2026.",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/androcur?bid=382f617c-ba3b-4c71-b611-a53300fd619f"
     },
     {
+      "n": 6,
+      "text": "TransHub (ACON). Hormones — Masculinising. Sydney: ACON. Accessed 24 September 2026.",
+      "url": "https://www.transhub.org.au/medical/hormones-masculinising/"
+    },
+    {
+      "n": 7,
+      "text": "Finasteride GH 1 (finasteride 1 mg) tablets, Australian Product Information (section 4.4, PSA) and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 6 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/finasteride-gh-1?cid=f38ef489-8d61-46bd-9500-a7ac00f279bb"
+    },
+    {
+      "n": 8,
+      "text": "Therapeutic Goods Administration. Safety warning for people taking finasteride or dutasteride. Safety alert, 1 December 2026. Accessed 6 December 2026.",
+      "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/safety-warning-people-taking-finasteride-or-dutasteride"
+    },
+    {
+      "n": 9,
+      "text": "Primolut N (norethisterone) 5 mg tablets, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n?cid=9024c6e7-a061-4676-8d2d-a53300fefeb3"
+    },
+    {
+      "n": 10,
+      "text": "Depo-Provera (medroxyprogesterone acetate 150 mg/mL) injection, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/depo-provera?cid=0f1b730f-3def-47f5-ad17-a53300fec5e2"
+    },
+    {
+      "n": 11,
+      "text": "Mirena (levonorgestrel 52 mg) intrauterine device, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/mirena?cid=0932af54-cd1d-4842-beae-a53300ff37ab"
+    },
+    {
+      "n": 12,
+      "text": "Vagifem Low (estradiol 10 microgram) modified release vaginal pessary, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/vagifem-low?cid=dcef087c-5d3d-4e3f-9c1a-a53300fee18e"
+    },
+    {
       "n": 13,
-      "text": "Oratane (isotretinoin) capsules, Australian Product Information, section 4.4 (wax epilation, dermabrasion and laser treatment) (date of revision 26 March 2025), and Consumer Medicine Information (avoid waxing and dermabrasion during treatment and for 5–6 months after; avoid facial peels and electrolysis). ACSQHC Medicine Finder. Accessed 17 October 2026.",
-      "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane?bid=3ba70e57-e214-4509-856a-a53300fd9674"
-    },
-    {
-      "n": 14,
-      "text": "AusPATH. Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), pages 53–54 (Penile pain and erectile dysfunction). Accessed 24 October 2026.",
-      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
-    },
-    {
-      "n": 15,
       "text": "TransHub (ACON). Hormones — Feminising (typical changes from oestrogen and anti-androgens; Hair). Sydney: ACON. Accessed 24 September 2026.",
       "url": "https://www.transhub.org.au/medical/hormones-feminising/"
     },
     {
-      "n": 16,
+      "n": 14,
       "text": "AusPATH. Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), pages 41 (Androgenic alopecia) and 49–50 (Hair removal; Table 11, Hair removal options). Accessed 6 November 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
-      "n": 17,
+      "n": 15,
       "text": "Australian Government Department of Health, Disability and Ageing. MBS Online, Medicare Benefits Schedule search (\"hair removal\" and \"hirsutism\": no items; \"electrolysis\": items 42587 and 42588, eyelash treatment only). Accessed 6 November 2026.",
       "url": "https://www9.health.gov.au/mbs/search.cfm"
     },
     {
+      "n": 16,
+      "text": "Oratane (isotretinoin) capsules, Australian Product Information, section 4.4 (wax epilation, dermabrasion and laser treatment) (date of revision 26 March 2025), and Consumer Medicine Information (avoid waxing and dermabrasion during treatment and for 5–6 months after; avoid facial peels and electrolysis). ACSQHC Medicine Finder. Accessed 17 October 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane?bid=3ba70e57-e214-4509-856a-a53300fd9674"
+    },
+    {
+      "n": 17,
+      "text": "Regaine (minoxidil) solutions and foams, including Men's Regaine Extra Strength Foam (minoxidil 5%): Australian Product Information (date of revision 30 June 2025) and Consumer Medicine Information. ACSQHC Medicine Finder. Accessed 12 December 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/regaine?bid=65b07d7b-2116-4a13-b2aa-a53300fd7655"
+    },
+    {
       "n": 18,
-      "text": "Therapeutic Goods Administration. Safety warning for people taking finasteride or dutasteride. Safety alert, 1 December 2026. Accessed 6 December 2026.",
-      "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/safety-warning-people-taking-finasteride-or-dutasteride"
+      "text": "AusPATH. Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), pages 53–54 (Penile pain and erectile dysfunction). Accessed 24 October 2026.",
+      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
     },
     {
       "n": 19,
