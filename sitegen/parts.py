@@ -190,7 +190,7 @@ def urgent(lead, items, P, kind="", ic="phone"):
     return f'<div class="urgent{" " + kind if kind else ""}"><p class="urgent-h">{icon(ic)}<span>{P(lead, auto=False)}</span></p><div class="urgent-b">{ul(items, P)}</div></div>'
 
 
-AFTER_HOURS = '<p class="meta">Clinic closed? Call healthdirect on <a href="tel:1800022222">1800 022 222</a>, any time, day or night. A nurse can tell you where to go.</p>'
+AFTER_HOURS = '<p class="meta">Clinic closed? Call 1800MEDICARE on <a href="tel:1800633422">1800 633 422</a>, any time, day or night. It is free, and a nurse can tell you where to go.</p>'
 
 
 def steps(items, P, pics=None):
