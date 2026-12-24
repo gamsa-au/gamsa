@@ -1,4 +1,6 @@
--- Run once in the D1 console (Cloudflare dashboard → Storage & databases → D1 → gamsa → Console)
+-- Every table in the site's database (D1 "gamsa"). You only need this to start again with an empty database: run it once in
+-- the D1 console (Cloudflare dashboard → Storage & databases → D1 → gamsa → Console). tools/test_functions.mjs checks that
+-- this file and the statements in the code make the same tables.
 CREATE TABLE IF NOT EXISTS feedback (
   id      INTEGER PRIMARY KEY AUTOINCREMENT,
   created TEXT NOT NULL,
@@ -6,7 +8,8 @@ CREATE TABLE IF NOT EXISTS feedback (
   page    TEXT,
   message TEXT NOT NULL,
   email   TEXT,
-  notified INTEGER NOT NULL DEFAULT 0   -- set by the daily inbox step once reported; existing DBs: ALTER TABLE feedback ADD COLUMN notified INTEGER NOT NULL DEFAULT 0;
+  notified INTEGER NOT NULL DEFAULT 0,  -- set by the daily inbox step once reported
+  done    TEXT                          -- Dec 2026: when "Mark done" was pressed on /admin
 );
 
 CREATE TABLE IF NOT EXISTS pharmacists (
@@ -60,14 +63,6 @@ CREATE TABLE IF NOT EXISTS csp_reports (
   UNIQUE (day, directive, blocked, page, mode)
 );
 
--- v19 upgrade of an existing database: nothing to run by hand. The functions add the three new columns and the
--- csp_reports table themselves the first time they run (functions/_lib/util.js ensureSchema; add-only, nothing is
--- dropped or rewritten). The same statements, if you ever want to run them in the D1 console yourself:
---   ALTER TABLE pharmacists ADD COLUMN key_hash TEXT;
---   ALTER TABLE pharmacists ADD COLUMN key_issued TEXT;
---   ALTER TABLE sightings ADD COLUMN published INTEGER NOT NULL DEFAULT 1;
---   (and the CREATE TABLE csp_reports statement above)
-
 -- v19.5 (7 Nov 2026): privacy-safe daily totals. kind = 'file' (key = PDF or zip path) or 'ref' (key = outreach tag).
 -- Only a number per day; no IP, user agent, cookie or referrer. The functions also create it themselves on first use
 -- (functions/_lib/counts.js), so nothing has to be run by hand.
@@ -80,3 +75,65 @@ CREATE TABLE IF NOT EXISTS counts (
 );
 -- Read the totals (D1 console or connector):
 --   SELECT kind, key, SUM(n) AS total FROM counts WHERE day >= date('now','-30 days') GROUP BY kind, key ORDER BY kind, total DESC;
+
+-- Dec 2026: copies of emails to enquiries@ and updates@gamsa.au, filed by the gamsa-helper Worker (workers/helper/src/mail.js).
+CREATE TABLE IF NOT EXISTS mail (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  received    TEXT NOT NULL,
+  kind        TEXT NOT NULL,       -- enquiry | alert
+  to_addr     TEXT NOT NULL,
+  from_addr   TEXT NOT NULL,
+  from_name   TEXT,
+  subject     TEXT,
+  body        TEXT,
+  attachments TEXT,                -- names only
+  size        INTEGER,
+  auth        TEXT,                -- Cloudflare's sender checks (spf, dkim, dmarc)
+  message_id  TEXT UNIQUE,
+  forwarded   INTEGER NOT NULL DEFAULT 0,
+  status      TEXT NOT NULL DEFAULT 'new',
+  done        TEXT,
+  notified    INTEGER NOT NULL DEFAULT 0
+);
+
+-- Dec 2026: one row per sign-in to /admin (functions/_lib/signins.js). Deleted after 12 months.
+CREATE TABLE IF NOT EXISTS admin_signins (
+  email   TEXT NOT NULL,
+  iat     INTEGER NOT NULL,
+  at      TEXT NOT NULL,
+  country TEXT,
+  city    TEXT,
+  ip      TEXT,
+  agent   TEXT,
+  sent    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (email, iat)
+);
+
+-- Dec 2026: the hub at /admin/hub (functions/_lib/hubstore.js). hub_log keeps each document as it was before a change.
+CREATE TABLE IF NOT EXISTS hub_docs (
+  coll    TEXT NOT NULL,
+  id      TEXT NOT NULL,
+  data    TEXT NOT NULL,
+  version INTEGER NOT NULL DEFAULT 1,
+  updated TEXT NOT NULL,
+  PRIMARY KEY (coll, id)
+);
+CREATE TABLE IF NOT EXISTS hub_log (
+  id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  at     TEXT NOT NULL,
+  who    TEXT,
+  coll   TEXT NOT NULL,
+  doc    TEXT NOT NULL,
+  op     TEXT NOT NULL,
+  before TEXT,
+  patch  TEXT
+);
+
+-- Dec 2026: what the gamsa-helper Worker's watchdog last saw (workers/helper/src/watchdog.js).
+CREATE TABLE IF NOT EXISTS helper_watch (
+  name    TEXT PRIMARY KEY,
+  fails   INTEGER NOT NULL DEFAULT 0,
+  alerted INTEGER NOT NULL DEFAULT 0,
+  detail  TEXT,
+  changed TEXT
+);

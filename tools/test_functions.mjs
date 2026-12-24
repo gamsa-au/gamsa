@@ -10,6 +10,14 @@ import { DatabaseSync } from "node:sqlite";
 import * as reports from "../functions/api/reports.js";
 import * as feedback from "../functions/api/feedback.js";
 import * as pharmacy from "../functions/api/pharmacy.js";
+import * as admin from "../functions/api/admin.js";
+import * as csp from "../functions/api/csp-report.js";
+import { onRequest as adminDoor } from "../functions/admin/_middleware.js";
+import { reviewPost } from "../functions/api/admin.js";
+import { MAIL_TABLE } from "../functions/_lib/util.js";
+import { CREATE as SIGNINS } from "../functions/_lib/signins.js";
+import { ensureHubSchema } from "../functions/_lib/hubstore.js";
+import { SCHEMA as WATCH } from "../workers/helper/src/watchdog.js";
 
 // ---------- a small D1 stand-in over SQLite ----------
 function d1() {
@@ -19,15 +27,17 @@ function d1() {
     let args = [];
     const st = {
       bind: (...a) => { args = a; return st; },
-      run: async () => { db.prepare(sql).run(...args); return { success: true }; },
+      run: async () => ({ success: true, meta: { changes: Number(db.prepare(sql).run(...args).changes) } }),
       first: async () => db.prepare(sql).get(...args) ?? null,
       all: async () => ({ results: db.prepare(sql).all(...args) }),
     };
     return st;
   };
-  return { prepare, raw: db };
+  return { prepare, raw: db, batch: (list) => Promise.all(list.map((s) => s.run())) };
 }
-const env = () => ({ DB: d1(), TURNSTILE_SECRET: "test-secret" });
+const TOKEN = "test-admin-token-of-32-characters";
+const env = () => ({ DB: d1(), TURNSTILE_SECRET: "test-secret", ADMIN_TOKEN: TOKEN });
+const count = (e, where) => e.DB.raw.prepare("SELECT COUNT(*) AS n FROM " + where).get().n;
 
 // Fake Turnstile: Cloudflare says yes only to the token "good", solved on gamsa.au.
 globalThis.fetch = async (url, opts) => {
@@ -61,11 +71,19 @@ test("sightings: a note, an unknown medicine or an odd place name is held for re
   for (const [change, held] of [[{ note: "Ordering more in for Thursday" }, "note"], [{ medicine: "my boss is a crook" }, "medicine"],
       [{ medicine: "patches" }, "medicine"], [{ medicine: "Estradot from Sam" }, "medicine"],
       [{ region: "ask for the tall one at the back" }, "place"], [{ pharmacy: "the staff here were very rude to me today" }, "place"],
-      [{ pharmacy: "Corner <b>" }, "place"]]) {
+      [{ pharmacy: "Corner <b>" }, "place"], [{ pharmacy: "ring Sam on 0412 345 678" }, null], [{ pharmacy: "Sam 0412 345 678" }, null],
+      [{ pharmacy: "Smith Pharmacy staff are rude and transphobic" }, "place"], [{ region: "Norwood 0412 345 678" }, null],
+      [{ region: "5067 5068" }, "place"], [{ medicine: "estradiol 0412 345 678" }, null],
+      [{ pharmacy: "O\u2019Brien & Sons Pharmacy (Mt Barker)" }, "place"]]) {
     const e = env();
     const r = await reports.onRequestPost({ request: post("/api/reports", { ...sighting, ...change }), env: e });
+    if (!held) {   // a phone number: refused, or kept for a person, but never shown
+      if (r.status === 200) assert.equal((await r.json()).published, false, JSON.stringify(change));
+      assert.equal(count(e, "sightings WHERE published = 1"), 0, JSON.stringify(change));
+      continue;
+    }
     assert.equal(r.status, 200);
-    assert.deepEqual(await r.json(), { ok: true, published: false, verified: false, held });
+    assert.deepEqual(await r.json(), { ok: true, published: false, verified: false, held }, JSON.stringify(change));
     assert.equal(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM sightings WHERE published = 0").get().n, 1);
     assert.deepEqual((await (await reports.onRequestGet({ env: e })).json()).reports, []);
   }
@@ -74,7 +92,7 @@ test("sightings: usual ways of writing a medicine and a suburb show straight awa
   for (const change of [{ medicine: "Estradot 50" }, { medicine: "estradiol patches 100 mcg" }, { medicine: "Primolut N" }, { medicine: "Reandron 1000mg/4mL injection" },
       { medicine: "Men's Regaine Extra Strength" }, { medicine: "Femoston 2/10" }, { medicine: "Estalis Sequi" }, { medicine: "Diphereline" },
       { region: "Norwood 5067" }, { region: "Port Noarlunga South 5167" }, { region: "5000" }, { pharmacy: "" }, { pharmacy: "Chemist on Prospect Rd" },
-      { pharmacy: "O\u2019Brien & Sons Pharmacy (Mt Barker)" }]) {
+      { pharmacy: "Chemist Warehouse Mt Barker" }, { pharmacy: "TerryWhite Chemmart Norwood" }, { region: "Mount Gambier SA 5290" }]) {
     const r = await reports.onRequestPost({ request: post("/api/reports", { ...sighting, ...change }), env: env() });
     assert.deepEqual(await r.json(), { ok: true, published: true, verified: false }, JSON.stringify(change));
   }
@@ -85,8 +103,11 @@ test("sightings: every medicine and brand on the site is known to the check", as
   for (const m of medicines) for (const n of [m.name, ...(m.brands || [])]) assert.ok(knownMedicine(n), n);
 });
 test("sightings: only JSON is accepted", async () => {
-  const r = await reports.onRequestPost({ request: post("/api/reports", "medicine=x", { type: "application/x-www-form-urlencoded" }), env: env() });
-  assert.equal(r.status, 415);
+  // the second one is a type another website could send without the browser asking this site first
+  for (const type of ["application/x-www-form-urlencoded", "text/plain; x=application/json", "text/plain"]) {
+    const r = await reports.onRequestPost({ request: post("/api/reports", JSON.stringify(sighting), { type }), env: env() });
+    assert.equal(r.status, 415, type);
+  }
 });
 
 test("sightings: the honeypot stores nothing", async () => {
@@ -199,4 +220,146 @@ test("pharmacist: the public list never shows the registration number, name or e
   const text = await (await pharmacy.onRequestGet({ env: e })).text();
   assert.ok(!text.includes(pr.ahpra));
   assert.deepEqual(Object.keys(JSON.parse(text).reports[0]).sort(), ["created", "medicine", "note", "pharmacy", "status", "suburb"]);
+});
+
+// ---------- the robots' entrance (/api/admin) ----------
+const robot = (e, query, body, token = TOKEN) => {
+  const request = new Request("https://gamsa.au/api/admin" + (query ? "?" + query : ""), { method: body ? "POST" : "GET",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2." + (++ipN % 250) },
+    body: body ? JSON.stringify(body) : undefined });
+  return (body ? admin.onRequestPost : admin.onRequestGet)({ request, env: e });
+};
+function filled() {
+  const e = env(), q = e.DB.raw;
+  q.prepare("INSERT INTO feedback (created, topic, page, message, email) VALUES (?, 'other', '/supply', 'SECRET-MESSAGE', 'secret@example.com')").run(daysAgo(1));
+  q.prepare("INSERT INTO pharmacists (ahpra, name, email, state, created) VALUES (?, 'SECRET-NAME', 'secret@example.com', 'pending', ?)").run(pr.ahpra, daysAgo(1));
+  q.prepare("INSERT INTO pharmacy_reports (created, ahpra, pharmacy, suburb, medicine, status, note, published) VALUES (?, ?, 'SECRET-SHOP', 'S', 'M', 'in_stock', 'SECRET-NOTE', 0)").run(daysAgo(1), pr.ahpra);
+  q.prepare("INSERT INTO sightings (created, medicine, pharmacy, region, status, note, published) VALUES (?, 'M', 'SECRET-SHOP', 'R', 'in_stock', 'SECRET-NOTE', 0)").run(daysAgo(1));
+  for (const kind of ["enquiry", "alert"]) q.prepare("INSERT INTO mail (received, kind, to_addr, from_addr, from_name, subject, body) VALUES (?, ?, 't@gamsa.au', ?, 'N', ?, ?)")
+    .run(daysAgo(1), kind, kind === "alert" ? "alerts@tga.gov.au" : "secret@example.com", kind === "alert" ? "TGA update" : "SECRET-SUBJECT", kind === "alert" ? "Estradiol" : "SECRET-BODY");
+  return e;
+}
+
+test("robots: no token, a wrong token and a token in the link are refused", async () => {
+  const e = env();
+  assert.equal((await robot(e, "list=summary", null, "wrong-token-of-at-least-24-chars")).status, 401);
+  const r = await admin.onRequestGet({ request: new Request("https://gamsa.au/api/admin?list=summary&token=" + TOKEN), env: e });
+  assert.equal(r.status, 401);
+  assert.equal((await robot({ ...e, ADMIN_TOKEN: "short" }, "list=summary", null, "short")).status, 401);
+});
+
+test("robots: lists carry numbers, dates and states, never a name, message, email, shop or registration number", async () => {
+  const e = filled();
+  for (const list of ["summary", "feedback&new=1", "pharmacists", "sightings", "mail", "mail&kind=enquiry&new=1"]) {
+    const r = await robot(e, "list=" + list), text = await r.text();
+    assert.equal(r.status, 200, list);
+    assert.ok(!/SECRET|secret@/.test(text) && !text.includes(pr.ahpra), list + ": " + text);
+  }
+  const p = (await (await robot(e, "list=pharmacists")).json()).pending;
+  assert.match(p[0].tag, /^[0-9a-f]{16}$/);
+  const alert = (await (await robot(e, "list=mail&kind=alert")).json()).mail[0];
+  assert.equal(alert.subject, "TGA update");   // public newsletters keep their text for the weekly update check
+  assert.equal((await robot(e, "list=csp")).status, 200);
+});
+
+test("robots: can mark things as reported and tidy, but not approve, publish or delete", async () => {
+  const e = filled();
+  for (const b of [{ action: "approve", ahpra: pr.ahpra }, { action: "publish", kind: "sighting", id: 1 }, { action: "delete", kind: "feedback", id: 1 },
+                   { action: "block", ahpra: pr.ahpra }, { action: "newkey", ahpra: pr.ahpra }, { action: "done", kind: "mail", id: 1 }])
+    assert.equal((await robot(e, "", b)).status, 400, b.action);
+  assert.equal(count(e, "pharmacists WHERE state = 'pending'"), 1);
+  assert.equal((await (await robot(e, "", { action: "ack", ids: [1] })).json()).acked, 1);
+  assert.equal(count(e, "feedback WHERE notified = 1"), 1);
+});
+
+test("tidy: a dry run counts, a real run removes only what is older than 12 months", async () => {
+  const e = filled(), q = e.DB.raw;
+  q.prepare("INSERT INTO feedback (created, topic, message) VALUES (?, 'other', 'old')").run(daysAgo(400));
+  q.prepare("INSERT INTO pharmacists (ahpra, name, email, state, created) VALUES ('PHA0000000009', 'Old', 'o@example.com', 'blocked', ?)").run(daysAgo(400));
+  const dry = await (await robot(e, "", { action: "tidy", dry: true })).json();
+  assert.equal(dry.counts.feedback, 1);
+  assert.equal(count(e, "feedback"), 2);
+  await robot(e, "", { action: "tidy", dry: false });
+  assert.equal(count(e, "feedback"), 1);
+  const b = q.prepare("SELECT name, email, state FROM pharmacists WHERE ahpra = 'PHA0000000009'").get();
+  assert.deepEqual({ ...b }, { name: "", email: null, state: "blocked" });   // the block stays, the person's details go
+});
+
+test("approve: publishes the pharmacist's reports and gives a key that works once hashed", async () => {
+  const e = filled();
+  const j = await (await reviewPost(e, { action: "approve", ahpra: pr.ahpra })).json();
+  assert.match(j.key, /^[2-9A-Z]{5}(-[2-9A-Z]{5}){3}$/);
+  assert.equal(j.published, 1);
+  assert.ok(!JSON.stringify(e.DB.raw.prepare("SELECT * FROM pharmacists").all()).includes(j.key.replace(/-/g, "")));
+  const r = await (await pharmacy.onRequestPost({ request: post("/api/pharmacy", { ...pr, key: j.key }), env: e })).json();
+  assert.equal(r.published, true);
+});
+
+// ---------- the door to /admin ----------
+const door = (url, init, e = {}) => {
+  let let_in = false;
+  const context = { request: new Request(url, init), env: e, waitUntil() {}, next: async () => { let_in = true; return new Response("inside"); } };
+  return adminDoor(context).then((r) => ({ r, let_in }));
+};
+test("admin: nobody gets in without a Cloudflare Access login, with or without the admin key", async () => {
+  for (const [url, headers, code] of [["https://gamsa.au/admin", {}, 403], ["https://gamsa.au/admin/api/review?list=feedback", {}, 401],
+      ["https://gamsa.au/admin/api/review?list=feedback", { Authorization: "Bearer " + TOKEN }, 401],
+      ["https://gamsa.au/admin", { "Cf-Access-Jwt-Assertion": "a.b.c" }, 403], ["https://gamsa.pages.dev/admin", {}, 302]]) {
+    const { r, let_in } = await door(url, { headers }, { ADMIN_TOKEN: TOKEN });
+    assert.equal(r.status, code, url);
+    assert.equal(let_in, false, url);
+  }
+});
+test("admin: a change sent from another website is refused before anything else", async () => {
+  const body = JSON.stringify({ action: "approve", ahpra: pr.ahpra });
+  for (const headers of [{ Origin: "https://evil.example" }, { "Sec-Fetch-Site": "cross-site" }, { Origin: "null" }]) {
+    const { r, let_in } = await door("https://gamsa.au/admin/api/review", { method: "POST", headers, body });
+    assert.equal(r.status, 403);
+    assert.equal(let_in, false);
+  }
+});
+test("admin: a signed login for this team and application gets in; a changed, expired or other one does not", async () => {
+  const { verifyAccessToken, ACCESS_TEAM, ACCESS_AUD } = await import("../functions/_lib/access.js");
+  const pair = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", pair.publicKey)), kid: "k1" };
+  const old = globalThis.fetch;
+  globalThis.fetch = async (u) => { assert.equal(String(u), ACCESS_TEAM + "/cdn-cgi/access/certs"); return Response.json({ keys: [jwk] }); };
+  try {
+    const b64 = (x) => Buffer.from(typeof x === "string" ? x : JSON.stringify(x)).toString("base64url"), now = Math.floor(Date.now() / 1000);
+    const make = async (claims, head = { alg: "RS256", kid: "k1" }) => {
+      const text = b64(head) + "." + b64({ iss: ACCESS_TEAM, aud: [ACCESS_AUD], exp: now + 600, email: "a@example.com", ...claims });
+      return text + "." + Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", pair.privateKey, new TextEncoder().encode(text))).toString("base64url");
+    };
+    const cfg = { team: ACCESS_TEAM, aud: ACCESS_AUD }, good = await make({});
+    assert.equal((await verifyAccessToken(good, cfg)).email, "a@example.com");
+    const [h, , sig] = good.split(".");
+    for (const bad of [await make({ exp: now - 600 }), await make({ aud: ["other"] }), await make({ iss: "https://other.cloudflareaccess.com" }),
+                       await make({ nbf: now + 600 }), await make({}, { alg: "none", kid: "k1" }), await make({}, { alg: "RS256", kid: "other" }),
+                       h + "." + b64({ iss: ACCESS_TEAM, aud: [ACCESS_AUD], exp: now + 600, email: "evil@example.com" }) + "." + sig, "a.b", ""])
+      assert.equal(await verifyAccessToken(bad, cfg), null);
+  } finally { globalThis.fetch = old; }
+});
+
+// ---------- blocked-content reports ----------
+test("csp reports: one noisy day stops at its limit, and the next day still records", async () => {
+  const e = env(), send = (page) => csp.onRequestPost({ request: post("/api/csp-report", { "csp-report": { "blocked-uri": "https://x.example", "effective-directive": "img-src", "document-uri": "https://gamsa.au" + page + "?q=private" } }), env: e });
+  const add = e.DB.raw.prepare("INSERT INTO csp_reports (day, directive, blocked, page, mode, last) VALUES (?, 'd', 'b', ?, 'enforced', '')");
+  for (let i = 0; i < 200; i++) add.run(daysAgo(1).slice(0, 10), "/old" + i);
+  await send("/a");
+  assert.equal(count(e, "csp_reports WHERE page = '/a'"), 1);
+  for (let i = 0; i < 199; i++) add.run(new Date().toISOString().slice(0, 10), "/new" + i);
+  await send("/b"); await send("/a");
+  assert.equal(count(e, "csp_reports WHERE page = '/b'"), 0);
+  assert.equal(e.DB.raw.prepare("SELECT count FROM csp_reports WHERE page = '/a'").get().count, 2);
+});
+
+// ---------- the list of tables ----------
+test("schema.sql and the statements in the code make the same tables", async () => {
+  const cols = (db, t) => db.prepare(`SELECT name, type, "notnull" AS n, pk FROM pragma_table_info('${t}')`).all().map((r) => ({ ...r }));
+  const a = d1().raw;
+  const fresh = new DatabaseSync(":memory:");
+  const E = { DB: { prepare: (sql) => ({ run: async () => fresh.exec(sql) }), batch: (l) => Promise.all(l.map((s) => s.run())) } };
+  for (const sql of [MAIL_TABLE, SIGNINS, WATCH]) fresh.exec(sql);
+  await ensureHubSchema(E);
+  for (const t of ["mail", "admin_signins", "helper_watch", "hub_docs", "hub_log"]) assert.deepEqual(cols(a, t), cols(fresh, t), t);
 });

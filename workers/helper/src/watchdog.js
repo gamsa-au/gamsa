@@ -6,7 +6,7 @@
 //   refresh  the daily data refresh finished in the last 36 hours (data/status.json)
 //
 // When one goes wrong it emails the GAMSA Gmail straight from Cloudflare (no GitHub involved), and once more when it
-// is fine again. "site" waits for two failed checks in a row (15 minutes apart) so a blip sends nothing.
+// is fine again. "site" and "github" wait for two failed checks in a row (15 minutes apart) so a blip sends nothing.
 // What it last saw is kept in the site's database (table helper_watch), so each problem sends one email, not one
 // every 15 minutes. Since UptimeRobot was closed (Dec 2026), this is the check that does not depend on GitHub.
 // It cannot email if all of Cloudflare is down at once: see https://www.cloudflarestatus.com.
@@ -15,7 +15,7 @@ export const FROM = "site-watch@gamsa.au";
 export const SITE = "https://gamsa.au/";
 const GITHUB_HOURS = 2, REFRESH_HOURS = 36;
 
-const SCHEMA = "CREATE TABLE IF NOT EXISTS helper_watch (name TEXT PRIMARY KEY, fails INTEGER NOT NULL DEFAULT 0, " +
+export const SCHEMA = "CREATE TABLE IF NOT EXISTS helper_watch (name TEXT PRIMARY KEY, fails INTEGER NOT NULL DEFAULT 0, " +
   "alerted INTEGER NOT NULL DEFAULT 0, detail TEXT, changed TEXT)";
 
 const TEXT = {
@@ -88,6 +88,7 @@ export async function checkGithub(fetcher, env, now) {
     const res = await timed(fetcher, `https://api.github.com/repos/${env.REPO}/actions/workflows/uptime.yml/runs?status=success&per_page=1`, {
       headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "gamsa-helper" },
     });
+    if (res.status >= 500 || res.status === 429) return null;   // GitHub is having trouble answering: ask again next time
     if (!res.ok) return { ok: false, detail: `GitHub answered HTTP ${res.status} when asked for the uptime check's runs` };
     const run = ((await res.json()).workflow_runs || [])[0];
     const at = run && Date.parse(run.updated_at || run.created_at);
@@ -129,7 +130,7 @@ export async function watchdog(env, now, EmailMessage, fetcher = fetch) {
     const was = state[name] || { fails: 0, alerted: 0 };
     const fails = r.ok ? 0 : was.fails + 1;
     let alerted = was.alerted;
-    const needed = name === "site" ? 2 : 1;
+    const needed = name === "refresh" ? 1 : 2;
     let send = null;
     if (!r.ok && !was.alerted && fails >= needed) { send = false; alerted = 1; }
     if (r.ok && was.alerted) { send = true; alerted = 0; }

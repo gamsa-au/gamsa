@@ -81,8 +81,12 @@ export async function signinAlerts(env, now, EmailMessage) {
   }
   if (!env.SEND_EMAIL || !env.FORWARD_TO) { console.error("sign-in emails: SEND_EMAIL or FORWARD_TO is missing; will retry"); return; }
   for (const r of rows) {
-    await env.SEND_EMAIL.send(new EmailMessage(FROM, env.FORWARD_TO, signinEmail(r, env.FORWARD_TO, until, `${r.iat}-${r.id}`)));
-    await mark(r.id, 1);
-    console.log("sign-in email sent for row " + r.id);
+    try {   // one email that can't be sent must not hold up the others; it is tried again in 15 minutes
+      await env.SEND_EMAIL.send(new EmailMessage(FROM, env.FORWARD_TO, signinEmail(r, env.FORWARD_TO, until, `${r.iat}-${r.id}`)));
+      await mark(r.id, 1);
+      console.log("sign-in email sent for row " + r.id);
+    } catch (e) {
+      console.error("sign-in email failed for row " + r.id + ": " + oneLine((e && e.message) || e));
+    }
   }
 }

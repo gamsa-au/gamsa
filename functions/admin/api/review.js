@@ -1,6 +1,6 @@
 // /admin/api/review (Dec 2026) — the lists and buttons of the admin page (/admin): feedback, pharmacists, held
-// reports, sightings and blocked-content reports. The same code as /api/admin (functions/api/admin.js), but behind
-// the admin area's lock (functions/admin/_middleware.js: email login, or the admin key until that is set up).
+// reports, sightings and blocked-content reports. The code is in functions/api/admin.js (which gives the robots a short version), and this address is behind
+// the admin area's lock (functions/admin/_middleware.js: email login).
 // Only the page's own buttons are allowed here; the robots' "ack", "mailack" and "tidy" stay on /api/admin.
 import { json, readJson, ensureSchema } from "../../_lib/util.js";
 import { reviewGet, reviewPost } from "../../api/admin.js";

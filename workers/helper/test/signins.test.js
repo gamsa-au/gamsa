@@ -66,3 +66,11 @@ test("SIGNIN_ALERTS_UNTIL = always keeps emailing and says how to stop", async (
   assert.equal(sent.length, 1);
   assert.match(signinEmail({ email: "a@example.com", at: "2030-01-01T00:00:00Z" }, "g@example.com", "always"), /To stop these emails/);
 });
+
+test("one email that can't be sent does not hold up the next", async () => {
+  const sent = [], DB = fakeDb([row, { ...row, id: 8, email: "b@example.com" }]);
+  await signinAlerts({ DB, FORWARD_TO: "g@example.com", SIGNIN_ALERTS_UNTIL: "always",
+    SEND_EMAIL: { send: async (m) => { if (/ted@/.test(m.raw)) throw new Error("refused"); sent.push(m); } } }, new Date(), FakeEmail);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(DB.marks, [[1, 8]]);   // the first stays unsent and is tried again
+});

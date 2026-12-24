@@ -1,7 +1,7 @@
 // npm test   (run from workers/helper)
 import test from "node:test";
 import assert from "node:assert/strict";
-import { watchdog, watchEmail, checkSite } from "../src/watchdog.js";
+import { watchdog, watchEmail, checkSite, checkGithub } from "../src/watchdog.js";
 
 class FakeEmail { constructor(from, to, raw) { Object.assign(this, { from, to, raw }); } }
 
@@ -58,11 +58,13 @@ test("site down: one email after the second failed check, one when back", async 
   assert.match(sent[1].raw, /Subject: Fixed: gamsa\.au is back up/);
 });
 
-test("GitHub stopped and refresh stale: one email each, straight away", async () => {
-  const sent = [], DB = fakeDb();
-  await watchdog(env(DB, sent), NOW, FakeEmail, fetcher({ uptimeHoursAgo: 3, refreshHoursAgo: 40 }));
+test("refresh stale: an email straight away; GitHub stopped: after the second look", async () => {
+  const sent = [], DB = fakeDb(), stale = fetcher({ uptimeHoursAgo: 3, refreshHoursAgo: 40 });
+  await watchdog(env(DB, sent), NOW, FakeEmail, stale);
+  assert.equal(sent.length, 1);
+  await watchdog(env(DB, sent), NOW, FakeEmail, stale);
   assert.deepEqual(sent.map((m) => m.raw.match(/Subject: (.*)/)[1]),
-    ["Needs a look: GitHub's checks have stopped", "Needs a look: the daily data refresh has stopped"]);
+    ["Needs a look: the daily data refresh has stopped", "Needs a look: GitHub's checks have stopped"]);
 });
 
 test("a page without its content counts as down", async () => {
@@ -73,4 +75,9 @@ test("a page without its content counts as down", async () => {
 test("email headers cannot be broken by odd text", () => {
   const raw = watchEmail("site", false, "x\r\nBcc: evil@example.com", "g@example.com\r\nBcc: x", NOW);
   assert.equal((raw.match(/^Bcc:/gm) || []).length, 0);
+});
+
+test("GitHub having trouble answering is not the same as its robots stopping", async () => {
+  for (const status of [500, 502, 503, 429]) assert.equal(await checkGithub(async () => new Response("", { status }), { GITHUB_TOKEN: "t", REPO: "r" }, NOW), null);
+  assert.equal((await checkGithub(async () => new Response("", { status: 401 }), { GITHUB_TOKEN: "t", REPO: "r" }, NOW)).ok, false);   // the token ran out
 });

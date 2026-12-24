@@ -25,6 +25,19 @@ export const json = (obj, status = 200, extra = {}) =>
     },
   });
 
+// A public list that is the same for everyone: Cloudflare keeps the answer for a minute, so a busy day is one database
+// read a minute, not one a visitor. A failure of the cache itself never stops the list.
+export async function edgeCached(context, make, seconds = 60) {
+  const { request } = context, store = typeof caches !== "undefined" && caches.default;
+  const key = request && new Request(new URL(new URL(request.url).pathname, request.url).href);
+  if (store && key) try { const hit = await store.match(key); if (hit) return hit; } catch { /* read it fresh */ }
+  const res = await make(context);
+  if (res.status !== 200) return res;
+  res.headers.set("Cache-Control", "public, max-age=" + seconds);
+  if (store && key) try { const put = store.put(key, res.clone()); if (context.waitUntil) context.waitUntil(put); else await put; } catch { /* not kept this time */ }
+  return res;
+}
+
 // Collapse whitespace, drop control characters, trim and cut to n characters.
 export const clean = (v, n) =>
   String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
@@ -34,8 +47,9 @@ export const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
 // Read a JSON object body. Rejects other content types (blocks cross-site plain form posts), bodies over
 // `max` bytes and anything that is not a plain object. Returns {b} or {res} (an error response).
 export async function readJson(request, max = 16384) {
-  const type = (request.headers.get("Content-Type") || "").toLowerCase();
-  if (!type.includes("application/json")) return { res: json({ ok: false, error: "type" }, 415) };
+  // the exact type: "text/plain; x=application/json" can be sent by another website without the browser asking first
+  const type = (request.headers.get("Content-Type") || "").toLowerCase().split(";")[0].trim();
+  if (type !== "application/json") return { res: json({ ok: false, error: "type" }, 415) };
   const len = Number(request.headers.get("Content-Length") || 0);
   if (len > max) return { res: json({ ok: false, error: "size" }, 413) };
   let text;
