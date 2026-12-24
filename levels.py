@@ -3,8 +3,9 @@
 apply(monitoring, medinfo, levels) is called by build.py (and by tools/site_check.py before its reference check):
 - /monitoring: every section with "levels": "<group id>" gets a table (Test | When | Aim | Talk to your prescriber if),
   a "clin" list (shown under "For clinicians") and reference numbers. "{{SRC:ID}}" in any /monitoring text becomes "[n]".
-- each medicine page named in a group's "pages" gets m["bloodTests"] (the short "Blood tests" box drawn by template.html
+- each medicine page named in a group's "pages" gets m["bloodTests"] (the short "Blood tests" box drawn by sitegen/pages.py
   at the top of "What is monitored"); content/medicines.json itself is never written.
+A source marked "aim": false backs the clinician notes only, not the aim itself.
 Reference numbers are never typed: a source reuses a page reference with the same URL (and all of its "match" words, if
 given), otherwise its own text is added at the end of that page's reference list.
 """
@@ -33,7 +34,7 @@ def _cites(page, L, ids):
 
 def _aim(page, L, row):
     if row["aim"].strip() in ("", "—"): return "—"
-    t = row["aim"].rstrip(".") + _cites(page, L, [s["id"] for s in row.get("sources", [])]) + "."
+    t = row["aim"].rstrip(".") + _cites(page, L, [s["id"] for s in row.get("sources", []) if s.get("aim", True)]) + "."
     for o in row.get("other", []):
         t += f" Other guidance ({L['sources'][o['src']]['name']}): {o['text']}" + _cites(page, L, [o["src"]]) + "."
     return t
@@ -118,7 +119,7 @@ def apply(monitoring, medinfo, levels):
                                "href": "#/monitoring#sec-monitoring-" + str(secidx[sh["id"]]) if sh["id"] in secidx else "#/monitoring",
                                "dl": [sheet_card(sh)] if sh.get("file") else [],
                                "rows": [{"t": r["test"], "w": r["when"],
-                                         "a": "" if r["aim"].strip() in ("", "\u2014") else r["aim"].rstrip(".") + _cites(m, L, [s["id"] for s in r.get("sources", [])][:2]) + "."}
+                                         "a": "" if r["aim"].strip() in ("", "\u2014") else r["aim"].rstrip(".") + _cites(m, L, [s["id"] for s in r.get("sources", []) if s.get("aim", True)][:2]) + "."}
                                         for r in _rows_for(g, sh["forms"])]}
     return monitoring, medinfo
 

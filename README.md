@@ -12,8 +12,12 @@ private accounts section, at gamsa.au/admin/guide. Rebuilding GAMSA on a new Clo
 ```
 content/*.json     page text, references and figure definitions, written and reviewed by hand (see "Which file holds which page")
 data/*.json        supply, PBS and run data written by the robots (data/manual.json is the hand-kept overlay)
-template.html      the page shell, all the styling and the site script (design changes go here)
-build.py           template + content + data  ->  dist/ (the hosted site), preview.html, index.html
+sitegen/           turns content + data into pages: data.py loads and checks, parts.py draws the building blocks (cards, tables, notes),
+                   pages.py lays out each page, layout.py is the frame (header, footer, windows), search.py the search list, outputs.py the
+                   sitemap, feed, headers and saved-copies worker, assets.py joins and names the styles, scripts and fonts
+src/css/           the look: 10-base (colours, type, sizes), 20-shell (header, footer, windows), 30-parts, 40-figures, 50-pages, 60-easy, 90-print
+src/js/            head.js (runs first: the reader's display settings), site.js (menus, windows, saving, Quick exit); the rest load only when used
+build.py           runs all of it  ->  dist/ (the hosted site)
 figures.py         draws the infographics from the figure definitions in content/
 levels.py          fills the blood-test target tables from content/monitoring-levels.json
 easy_sync.py       keeps each Easy Read guide in step with its full page (build warns when one is out of step)
@@ -23,15 +27,24 @@ static/            copied into dist/ as is: printables (guides/, clinicians/, al
 functions/         Cloudflare Pages Functions: the forms, the admin area, download counts (see "Hosting")
 workers/helper/    gamsa-helper, a small Cloudflare Worker: starts the robots on time and files email (its own README)
 scraper/           the robots' data jobs (TGA supply, PBS costs and premiums, links, product information, watch)
-tools/             checks (site_check.py, live_check.py, extra_checks.py, ...) and the analytics, expiry and brand tools
+tools/             checks (site_check.py runs static_checks.py and browser_checks.py; live_check.py) and the analytics, expiry and brand tools
 docs/              the handover guide and its pictures
 ```
 
-`python3 build.py` writes `dist/`: one real HTML page per address, the shared site script (`dist/js/app.<hash>.js`,
-cached for a year), each page's own text (`dist/js/t/`), `sitemap.xml`, `feed.xml`, `robots.txt`, `llms.txt` and
-`_headers` (security headers and the Content-Security-Policy). `preview.html` is a single file for viewing on a computer;
-`index.html` is a fragment for claude.ai previews. Cloudflare runs `build.py` on every push, so the committed `dist/`
-can lag behind and does not matter.
+`python3 build.py` writes `dist/`: one finished HTML page per address (every word is in the page, so it reads without scripts), one
+stylesheet and a few small scripts with a hash in their names (cached for a year), `sitemap.xml`, `feed.xml`, `robots.txt`, `llms.txt`
+and `_headers` (security headers and the Content-Security-Policy). `dist/` is not kept in the repo: Cloudflare runs `build.py` on every push.
+To look at it: `python3 tools/pages_gz.py`, then http://127.0.0.1:8767.
+
+## How a content file is written
+
+A guide is a list of `sections`. Each has a heading `h` and any of: `sub`, `body`, `paras`, `list` (heading `listh`, pictures `listpics`), `steps` (heading `stepsh`),
+`table`, `fig` (a diagram), `do`, `dont`, `note`, `urgent`, `tool`, `tiles`, `downloads`, `after`.
+Blocks are drawn in a set order; with `"flow": true` they are drawn in the order they are written. `more` is a list of folds
+("Read more"), `credit` adds the PBS source line, `id` names the section for links, and `old` lists the numbers the section had before, so
+old links still work. Words can use `**bold**`, `[words](#/page)` and `[1]` for a reference; in `content/medicines.json` references are named
+instead, `[@pi]`. `{{S:name}}` puts in a shared sentence from `content/shared.json`. A page file with its own `route` (`content/page-*.json`)
+needs nothing else to appear. `"draft": true` marks a page that is not ready: it shows on test copies only, and the build stops if it reaches `main`.
 
 PBS amounts are never typed into pages: write `{{PBS:general_copay}}`, `{{PBS:conc_copay}}`, `{{PBS:sn_general}}`
 or `{{PBS:sn_conc}}`, and the year they are for as `{{PBS:year}}`, and the build fills them from `pbsFigures` in `content/costs.json`, which the monthly robot updates.
@@ -41,7 +54,9 @@ The build stops if any `{{...}}` placeholder is left in the output.
 
 | Page | File |
 |---|---|
-| Home, Supply & shortages, Medicines A–Z, community sightings, alerts | `template.html` + `data/medicines.json` (robot) + `data/manual.json` (by hand) |
+| Home, Supply & shortages, Medicines A–Z, community sightings, alerts | `sitegen/pages.py` + `data/medicines.json` (robot) + `data/manual.json` (by hand) |
+| Sentences used on several pages (when to call 000, missed doses, ...) | `content/shared.json` |
+| My Health Record, Name and gender documents, Sport | `content/page-my-health-record.json`, `page-documents.json`, `page-sport.json` |
 | Each medicine, /medicines/... | `content/medicines.json` (one entry per medicine) |
 | Doses, /doses/... | `content/dosing.json` |
 | How to use your medicine, /using/... | `content/administration.json` |
@@ -75,13 +90,15 @@ Clinical wording is always reviewed by a person before it goes live.
 ## Checking a change locally
 
 ```
-pip install requests beautifulsoup4 rjsmin rcssmin
+pip install -r requirements.txt -c requirements-robots.txt requests beautifulsoup4 playwright pymupdf
+python3 -m playwright install chromium
 python3 build.py
-python3 tools/site_check.py
+python3 tools/site_check.py            # about 15 minutes; --quick leaves out the browser part
+python3 tools/browser_checks.py pages /costs   # one check, one page
 ```
 
-`site_check.py` runs the local checks (build, links, accessibility, phones). Some parts need extra tools
-(Playwright browsers, PyMuPDF) and skip themselves when those are missing. The same check runs on GitHub for every
+`requirements.txt` is what Cloudflare needs to build the site; `requirements-robots.txt` pins the versions the robots and tests use.
+`site_check.py` runs the local checks (build, links, accessibility on every page, screen sizes, behaviour, search, forms, speed). The same check runs on GitHub for every
 pull request that changes the site, or by hand from Actions > Full site check (`full-check.yml`), so no particular computer is needed.
 
 ## Hosting
@@ -119,11 +136,11 @@ pull request that changes the site, or by hand from Actions > Full site check (`
 
 Times are UTC (Adelaide is 9.5 h ahead, 10.5 h in summer). The scheduled ones are started on time by gamsa-helper;
 GitHub's own timer is the back-up. Most open an issue when something is wrong and close it themselves once fixed
-(`recheck.yml`); `pbs`, `pi` and watch issues need a person.
+(`recheck.yml`); `pbs`, `refreview` and watch issues need a person.
 
 | File | When | What it does |
 |---|---|---|
-| `refresh.yml` | daily 19:00; monthly part on the 1st at 19:30 | TGA supply data, inbox check, data check, rebuild, commit, `data/status.json`, weekly clinical-update watch (Sundays). Monthly: PBS costs and premiums, outside links, product information, 12-month form clean-up. Issues: `scraper`, `inbox`, `pbs`, `links`, `pi`, `watch`, `watchfail`, `watchhand` |
+| `refresh.yml` | daily 19:00; monthly part on the 1st at 19:30 | TGA supply data, inbox check, data check, rebuild, commit, `data/status.json`, weekly clinical-update watch (Sundays). Monthly: PBS costs and premiums, outside links, 12-month form clean-up. A shortage that vanishes from the TGA's list is kept for up to 7 days. Issues: `scraper`, `supply`, `inbox`, `pbs`, `links`, `watch`, `watchfail`, `watchhand` |
 | `uptime.yml` | every 15 minutes | Loads `/`, `/supply`, `/medicines`; opens or closes a `down` issue |
 | `recheck.yml` | after each uptime check | Re-runs the check behind each open problem issue and closes the fixed ones |
 | `live.yml` | each push that changes the site | Waits for Cloudflare, then checks the live site (`tools/live_check.py`); `live` issue |
@@ -134,7 +151,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `expiry.yml` | weekly | Renewal reminders (`renewal` issue) |
 | `on-time-gate.yml` | called by the others | Stops a late GitHub-timer run when gamsa-helper already started that job |
 | `preview.yml` | push to a `preview-` branch | Posts the test copy's link |
-| `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, about 25 minutes) on a GitHub machine |
+| `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, about 15 minutes) on a GitHub machine |
 
 GitHub emails the people watching the repo about every new issue.
 

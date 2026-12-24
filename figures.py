@@ -7,7 +7,7 @@ becomes section["fig"] = {"id", "type", "cap", "html", "er"} in the page payload
 script runs through its citation linker; medicine pages show it without the guide's citation numbers):
   html  the page view: <figure class="gf">, title, art (shapes only), every word in HTML, key, steps, notes, caption
   er    the Easy Read panel view of the same figure (one idea per panel), shown inside the Easy Read guides
-Art carries role classes only (k-*): no colours, no words. template.html's ".gf" CSS gives weight and colour per
+Art carries role classes only (k-*): no colours, no words. src/css/40-figures.css gives weight and colour per
 mode (light, dark, high contrast, colour-blind, print). Words are sized with the site's Text size (var(--fs)).
 IDs inside a figure start with "gfU"; the page script swaps that for a unique prefix wherever the figure is shown.
 

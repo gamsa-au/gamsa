@@ -5,10 +5,9 @@ Each guide in content/easyread.json lists what it summarises and a fingerprint o
 checked against them:
   "sources": ["content/costs.json",                                    whole file
               "content/administration.json#Taking tablets and capsules", one section (by its heading "h")
-              "content/medicines.json#testosterone-gel",                 one medicine (by "id")
-              "template.html#renderMeds"],                               one function in the page script
+              "content/medicines.json#testosterone-gel"],                one medicine (by "id")
   "synced": {"date": "2026-11-07", "fp": {"content/costs.json": "1a2b3c4d5e6f", ...}}
-build.py prints a WARN, and tools/site_check.py and tools/quick_check.py FAIL, naming the guide, when a source has
+build.py prints a WARN, and tools/site_check.py FAILs, naming the guide, when a source has
 changed (or gone) since the guide was synced. Fingerprints ignore JSON layout and whitespace.
 
   python3 easy_sync.py                 list guides that are out of step (exit 1 if any)
@@ -21,16 +20,6 @@ R = pathlib.Path(__file__).resolve().parent
 EASY = R / "content/easyread.json"
 
 
-def _js_function(text, name):
-    i = text.find("function " + name + "(")
-    if i < 0: return None
-    j = text.find("{", i); depth = 0
-    for k in range(j, len(text)):
-        depth += {"{": 1, "}": -1}.get(text[k], 0)
-        if depth == 0: return text[i:k + 1]
-    return text[i:]
-
-
 def _piece(src, cache):
     path, _, part = src.partition("#")
     f = R / path
@@ -38,8 +27,7 @@ def _piece(src, cache):
     if path not in cache: cache[path] = f.read_text()
     raw = cache[path]
     if not path.endswith(".json"):
-        got = _js_function(raw, part) if part else raw
-        return None if got is None else re.sub(r"\s+", " ", got).strip()
+        return re.sub(r"\s+", " ", raw).strip()
     c = json.loads(raw)
     if part:
         hits = [s for key in ("sections", "medicines") for s in (c.get(key) or []) if isinstance(s, dict) and part in (s.get("h"), s.get("id"))]

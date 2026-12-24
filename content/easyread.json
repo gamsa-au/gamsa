@@ -135,7 +135,7 @@
         "date": "2026-12-24",
         "fp": {
           "content/about.json#Who made this site and why": "87e5f8597553",
-          "content/about.json#How GAMSA stays current": "3c549e5635fe"
+          "content/about.json#How GAMSA stays current": "349badab3628"
         }
       }
     },
@@ -1286,7 +1286,7 @@
         "date": "2026-12-24",
         "fp": {
           "content/dosing.json#The dose is yours, and only your prescriber sets it": "8d144e084b51",
-          "content/monitoring.json#Blood tests and reviews": "981f65fd12e1",
+          "content/monitoring.json#Blood tests and reviews": "51a6f2c06e93",
           "content/monitoring.json#Timing your blood test": "dd284df9b887",
           "content/monitoring.json#Reading your results": "cf35f7bb3a18",
           "content/administration.json#Dose and symptom logs to print": "342f20ce3253"
@@ -1490,8 +1490,8 @@
             {
               "icon": "warn",
               "lines": [
-                "Do not use it if the seal is broken.",
-                "Do not use oil that looks cloudy or has bits in it."
+                "Do not use oil that looks cloudy.",
+                "Do not use oil that has bits in it."
               ]
             }
           ]
@@ -1638,7 +1638,7 @@
       "synced": {
         "date": "2026-12-24",
         "fp": {
-          "content/diyhormones.json": "c36277a48660"
+          "content/diyhormones.json": "1dab66e084fd"
         }
       }
     },
@@ -2117,7 +2117,7 @@
         "fp": {
           "content/allies.json#What tends to go wrong": "2e8dc428ec4f",
           "content/allies.json#When to get help straight away": "72cd0c857b3c",
-          "content/monitoring.json#Blood tests and reviews": "981f65fd12e1"
+          "content/monitoring.json#Blood tests and reviews": "51a6f2c06e93"
         }
       }
     },

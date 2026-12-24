@@ -76,14 +76,14 @@
       ],
       "flow": true,
       "do": [
-        "Use a new needle and syringe every time",
+        "Use a new needle and syringe every time [27]",
         "Have a doctor or nurse show you how [12]",
-        "Change the spot each time",
-        "Ask which needle sizes suit you, and write them down"
+        "Change the spot each time, to avoid pain and scarring [27]",
+        "Ask which needle sizes suit you, and write them down [27]"
       ],
       "dont": [
         "Share needles, syringes or vials, even with a partner. It can spread HIV and hepatitis C [5][13]",
-        "Use a product if the seal is broken, or if the oil looks cloudy or has bits in it"
+        "Use an oil that looks cloudy or has bits in it [27]"
       ],
       "after": [
         "[Injecting testosterone at home](#/using/injecting-at-home) has the full steps with pictures, and [the usual needle sizes](#/using/injecting-at-home#needles-and-supplies)."
@@ -303,6 +303,11 @@
       "n": 26,
       "text": "Hepatitis SA. Home page (\"Call 1800 437 222\"). Adelaide: Hepatitis SA. Accessed 29 November 2026.",
       "url": "https://hepatitissa.asn.au/"
+    },
+    {
+      "n": 27,
+      "text": "Fenway Health. Safer hormone injection guide. Boston: Fenway Health. Accessed 24 December 2026.",
+      "url": "https://fenwayhealth.org/wp-content/uploads/2025/06/Hormone-Injection-Guide-V2024-FINAL_WEB.pdf"
     }
   ]
 }

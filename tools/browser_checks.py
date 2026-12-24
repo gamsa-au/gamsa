@@ -2,13 +2,15 @@
 """Checks that need a browser (run by tools/site_check.py; needs the local server: python3 tools/pages_gz.py &).
 
   python3 tools/browser_checks.py                all of them
-  python3 tools/browser_checks.py pages sizes    only these: pages sizes behaviour search forms keyboard print nojs speed engines
+  python3 tools/browser_checks.py pages sizes    only these: pages sizes panels diagrams behaviour search forms keyboard print nojs speed engines
   python3 tools/browser_checks.py pages /costs   only these pages
 
 Prints one line per check: "PASS name — detail", "FAIL name — detail" or "SKIP name — why".
   pages      every page: accessibility (axe: WCAG 2.0 to 2.2 A and AA, and best practice) with every fold open, script errors and
              sideways scrolling, in light and dark on a computer and light on a phone; colours again in high contrast, light and dark
   sizes      key pages from a 280 px phone to a 3440 px monitor: no sideways scrolling, buttons and links at least 24 px, menu
+  panels     open windows, menus and pop-ups: accessibility and contrast in four colour settings
+  diagrams   lines and marks in the diagrams stand out (3 to 1) in six colour settings
   behaviour  menus, windows, folds, old addresses, display options, saved medicines, tools, Quick exit, discreet browsing
   search     everyday questions find the right page first (including misspellings)
   forms      the three forms say what is wrong, and send the right things
@@ -102,6 +104,13 @@ OVER = """() => { const els = [...document.querySelectorAll('main h1, main h2, m
 LONG = """() => [...document.querySelectorAll('main p')].filter(p => p.offsetWidth && p.textContent.trim().length > 200 && !p.closest('table')).slice(0, 30).map(p => { const c = p.cloneNode(true); c.querySelectorAll('.sr,.cite').forEach(x => x.remove()); return Math.round(c.textContent.trim().length / Math.max(1, Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)))); }).filter(c => c > 90).slice(0, 2)"""
 
 
+# Ted's rule: a reference number, and the full stop after it, stay on the line of the word they follow
+CITE = """() => { const bad = [], mid = r => (r.top + r.bottom) / 2, at = (n, i) => { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const c = g.getClientRects(); return c[c.length - 1]; };
+  for (const s of document.querySelectorAll('main sup.cite')) { if (!s.checkVisibility()) continue; const a = s.getClientRects()[0], z = [...s.getClientRects()].pop(), p = s.previousSibling, n = s.nextSibling, H = parseFloat(getComputedStyle(s.parentElement).lineHeight) * .7; if (!a) continue;
+    if (p && p.nodeType === 3 && p.data.trim()) { const r = at(p, p.data.trimEnd().length - 1); if (r && Math.abs(mid(r) - mid(a)) > H) bad.push('number alone after "' + p.data.trim().slice(-18) + '"'); }
+    if (n && n.nodeType === 3 && /^[.,;:)]/.test(n.data)) { const r = at(n, 0); if (r && Math.abs(mid(r) - mid(z)) > H) bad.push('"' + n.data[0] + '" alone after "' + (p && p.data || '').slice(-18) + '"'); } } return bad.slice(0, 2); }"""
+
+
 def size(job):
     w, h = job; bad = []
     with sync_playwright() as p:
@@ -110,7 +119,7 @@ def size(job):
             pg.goto(B + r, wait_until="load"); pg.wait_for_timeout(120); t = f"{w}x{h} {r}"
             if (x := pg.evaluate(WIDE)): bad.append(f"{t}: wider than the screen: {x}")
             if r == "/explore": continue
-            bad += [f"{t}: small target {x}" for x in pg.evaluate(SMALL)] + [f"{t}: text on text: {x}" for x in pg.evaluate(OVER)] + [f"{t}: lines of {x} letters" for x in pg.evaluate(LONG)]
+            bad += [f"{t}: small target {x}" for x in pg.evaluate(SMALL)] + [f"{t}: text on text: {x}" for x in pg.evaluate(OVER)] + [f"{t}: lines of {x} letters" for x in pg.evaluate(LONG)] + [f"{t}: {x}" for x in pg.evaluate(CITE)]
         pg.goto(B + "/"); m = pg.locator("#menu")
         if m.is_visible():
             m.click(); pg.wait_for_timeout(80)
@@ -135,7 +144,67 @@ def sizes():
     bad = []
     with mp.Pool(min(4, os.cpu_count() or 2)) as pool:
         for x in pool.imap(size, SIZES): bad += x
-    out(not bad, "screen sizes", many(bad) or f"{len(SIZES)} sizes from 280 to 3440 px, {len(KEY)} pages: fits, no small targets, no overlaps, readable line length")
+    out(not bad, "screen sizes", many(bad) or f"{len(SIZES)} sizes from 280 to 3440 px, {len(KEY)} pages: fits, no small targets, no overlaps, readable line length, reference numbers stay with their words")
+
+
+# ---------- windows, menus and diagrams, in every colour setting ----------
+COLOURS = {"light": {"theme": "light"}, "dark": {"theme": "dark"}, "high contrast": {"theme": "light", "hc": "1"}, "high contrast, dark": {"theme": "dark", "hc": "1"}, "colour-blind": {"theme": "light", "cb": "1"}, "colour-blind, dark": {"theme": "dark", "cb": "1"}}
+
+
+def panels():
+    """What the every-page run cannot see: open windows, menus, pop-ups and the read-aloud bar."""
+    bad, n = [], 0; ax = AXE.read_text()
+    with sync_playwright() as p:
+        b = browser(p)
+        for mode, st in list(COLOURS.items())[:4]:
+            for w in (1280, 390):
+                pg = context(b, w, 900, st, bypass_csp=True).new_page()
+
+                def see(what):
+                    nonlocal n; n += 1; pg.wait_for_timeout(60); pg.evaluate(ax + ";0"); bad.extend(f"{mode} {w}px {what}: {x}" for x in pg.evaluate("""async () => { const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}); return r.violations.map(v => v.id + ' x' + v.nodes.length + ' ' + v.nodes[0].html.slice(0, 110) + ' ' + ((v.nodes[0].any[0] || {}).message || '').slice(0, 110)); }""") if not (what == "reference pop-up" and x.startswith("target-size")))   # it lies over the page for a moment
+                pg.goto(B + "/medicines/spironolactone")
+                if w > 800:
+                    for i in range(pg.locator("#nav .top[aria-expanded]").count()): pg.locator("#nav .top[aria-expanded]").nth(i).click(); see(f"menu {i + 1}")
+                else: pg.locator("#menu").click(); pg.locator("#nav .top[aria-expanded]").first.click(); see("menu"); pg.locator("#menu").click()
+                pg.keyboard.press("Escape"); display(pg); see("display options"); pg.keyboard.press("Escape")
+                if w < 800 and pg.evaluate("document.querySelector('#nav').classList.contains('open')"): pg.locator("#menu").click()
+                pg.locator(".act.help").click(); see("help window"); pg.keyboard.press("Escape")
+                pg.locator(".act.search").click(); pg.fill("#sq", "patch"); pg.wait_for_selector("#sr a"); see("search window"); pg.keyboard.press("Escape")
+                c1 = pg.locator("main sup.cite a").first; c1.evaluate("e => e.scrollIntoView({block: 'center'})"); c1.click(); see("reference pop-up"); pg.keyboard.press("Escape")
+                pg.goto(B + "/using/patches"); z = pg.locator("[data-zoom]").first
+                if z.count(): z.click(); pg.wait_for_timeout(300); see("large diagram"); pg.keyboard.press("Escape")
+                pg.goto(B + "/feedback"); pg.locator("form button[type=submit]").click(); see("form with mistakes")
+        b.close()
+    if os.environ.get("ALL"): print("\n".join("  " + x for x in bad))
+    out(not bad, "windows and menus", many(bad) or f"{n} open windows, menus and pop-ups checked in 4 colour settings, computer and phone")
+
+
+FIG_JS = """() => { const out=[]; const lum=c=>{const m=c.match(/[\\d.]+/g);if(!m)return null;const [r,g,b]=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return {L:.2126*r+.7152*g+.0722*b,a:m.length>3?+m[3]:1}};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);if(!x||!y)return 99;return (Math.max(x.L,y.L)+.05)/(Math.min(x.L,y.L)+.05)};
+  for(const f of document.querySelectorAll('main figure.gf')){ const bg=getComputedStyle(f).backgroundColor;
+    for(const e of f.querySelectorAll('svg :is(.k-body,.k-body *,.k-bone,.k-bonef,.k-boneln,.k-ra,.k-v,.k-mark,.k-site,.k-not rect,.k-x,.k-band,.k-edge,.k-edge2,.k-needle,.k-hub,.k-axis,.k-line,.k-p,.k-pl,.k-pa,.k-za,.k-pf,.k-pm,.k-arrow,.gf-sw .k-spot,.k-zb,.gf-bod .k-zone *,.k-pn rect)')){
+      const s=getComputedStyle(e); if(s.display==='none'||!e.getBoundingClientRect().width) continue;
+      const paint=(s.stroke&&s.stroke!=='none'&&parseFloat(s.strokeWidth)>0&&!e.matches('.k-site'))?s.stroke:s.fill;
+      if(!paint||paint==='none'||/url/.test(paint)) continue;
+      const r=ratio(paint,bg); if(r<3) out.push(f.dataset.fig+' '+e.getAttribute('class')+' '+paint+' on '+bg+' '+r.toFixed(2)); }
+    for(const e of f.querySelectorAll('.gf-mk')){ const s=getComputedStyle(e), b=e.getBoundingClientRect(); if(s.display==='none'||!(b.width||b.height)) continue;
+      let paint=(s.backgroundImage==='none'&&!e.matches('.gf-win,.gf-ring')&&s.backgroundColor!=='rgba(0, 0, 0, 0)')?s.backgroundColor:null;
+      if(!paint&&parseFloat(s.borderTopWidth)>0) paint=s.borderTopColor; if(!paint) continue;   /* hatching is texture: its stripes are checked by eye */
+      const r=ratio(paint,bg); if(r<3) out.push(f.dataset.fig+' '+e.className+' '+paint+' on '+bg+' '+r.toFixed(2)); }
+    for(const sv of f.querySelectorAll('svg')){ const b=getComputedStyle(sv).backgroundColor; if(b!=='rgba(0, 0, 0, 0)') out.push(f.dataset.fig+' plate '+b); }
+    if(document.documentElement.classList.contains('dark') && lum(bg) && lum(bg).L>.5) out.push(f.dataset.fig+' light figure in dark mode');
+  } return out; }"""
+
+
+def diagrams():
+    bad, n = [], 0; rs = [r for r in routes() if 'class="gf' in (D / ((r.strip("/") or "index") + ".html")).read_text()]
+    with sync_playwright() as p:
+        b = browser(p)
+        for mode, st in COLOURS.items():
+            pg = context(b, 1280, 900, st).new_page()
+            for r in rs: pg.goto(B + r); pg.evaluate("document.querySelectorAll('main details').forEach(d => d.open = true)"); n += pg.locator("main figure.gf").count(); bad += [f"{mode} {r}: {x}" for x in pg.evaluate(FIG_JS)[:3]]
+        b.close()
+    out(not bad, "diagrams", many(bad) or f"lines and marks at least 3 to 1 in {len(COLOURS)} colour settings ({n} diagrams on {len(rs)} pages)")
 
 
 # ---------- how things behave ----------
@@ -365,7 +434,7 @@ def engines():
             b.close(); out(not bad, f"engine {name}", many(bad) or f"{len(KEY)} pages at phone and computer width")
 
 
-ALL = {"pages": pages, "sizes": sizes, "behaviour": behaviour, "search": search, "forms": forms, "keyboard": keyboard, "print": printing, "nojs": nojs, "speed": speed, "engines": engines}
+ALL = {"pages": pages, "sizes": sizes, "panels": panels, "diagrams": diagrams, "behaviour": behaviour, "search": search, "forms": forms, "keyboard": keyboard, "print": printing, "nojs": nojs, "speed": speed, "engines": engines}
 if __name__ == "__main__":
     for k in [a.lstrip("-").replace("engines-only", "engines") for a in sys.argv[1:] if not a.startswith("/")] or ALL:
         try: ALL[k]()

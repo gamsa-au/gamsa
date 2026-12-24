@@ -56,7 +56,7 @@
       "h": "How pages are made",
       "paras": [],
       "bullets": [
-        "Clinical pages are based on the AusPATH 2025 standards of care, the Australian Product Information for each medicine, the PBS, the TGA and published research. Each page lists its sources under References.",
+        "Clinical pages are based on the AusPATH 2025 standards of care, the Australian Product Information for each medicine, the PBS, the TGA and published research. Each page lists its sources under References.", "Australian sources come first. A statement without a source that can be checked is changed or taken out.",
         "Pages use plain words and short sentences.",
         "PBS Schedule information is reproduced with permission of the Australian Government Department of Health, Disability and Ageing. It is PBS information, not GAMSA's own, and it is shown with the date it was extracted from www.pbs.gov.au.",
         "**AI-assisted:** AI tools help draft wording and build the code for the website. The pharmacist checks every statement against its source before it goes on the site. Nothing is published without that check."
@@ -69,7 +69,8 @@
       ],
       "bullets": [
         "A page is reviewed again when AusPATH, a Product Information, the PBS or a TGA safety notice changes.",
-        "Each medicine page shows the date it was last reviewed.",
+        "Every three months, the sources cited on this site are compared with the last copy, and the pharmacist reads the ones that changed. Each page is read against its sources at least once a year.",
+        "Pages show the date they were last reviewed.",
         "Dated changes to the information on this site are listed on [What's changed](#/changes)."
       ],
       "figure": {
@@ -100,7 +101,7 @@
             "head": "Every month",
             "items": [
               "PBS prices, Safety Net amounts, brand premiums and listings are read just after the PBS changes on the 1st.",
-              "The date each Product Information was last changed, and links to other sites, are checked."
+              "Links to other sites are checked."
             ]
           }
         ],

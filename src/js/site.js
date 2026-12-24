@@ -17,9 +17,10 @@
   var opener = null;
   G.open = function(id){ var d = $("#w-" + id); if (!d || d.open || !d.showModal) return false; closeMenu(); hidePop(); opener = Dc.activeElement; d.showModal(); H.classList.add("navlock"); return true; };
   $$("dialog").forEach(function(d){
-    d.addEventListener("close", function(){ H.classList.remove("navlock"); if (opener && opener.focus) opener.focus({preventScroll:true}); opener = null; });
+    d.addEventListener("close", function(){ H.classList.remove("navlock"); var o = opener && opener.getClientRects().length ? opener : mb; if (o && o.focus) o.focus({preventScroll:true}); opener = null; });
     d.addEventListener("click", function(e){ if (e.target === d) { var r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
     d.addEventListener("cancel", function(){ escUsed = Date.now(); });
+    d.addEventListener("keydown", function(e){ if (e.key === "Escape" && e.target.type === "search") { e.preventDefault(); d.close(); } });   /* one press closes the search, where browsers would only clear the box */
   });
   Dc.addEventListener("click", function(e){
     var t = e.target.closest("[data-open],[data-close]"); if (!t) return;

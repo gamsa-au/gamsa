@@ -86,7 +86,7 @@ SEO = json.loads((R/"content/seo.json").read_text()).get("medicines", {}) if (R/
 for _m in medinfo["medicines"]:
     if SEO.get(_m["id"], {}).get("title"): _m["seoTitle"] = SEO[_m["id"]]["title"]
 # B-36 (v19.5, 7 Nov 2026): each Easy Read guide lists the content it summarises ("sources") and a fingerprint from the day it
-# was last checked ("synced"); see easy_sync.py. A changed source is a WARN here and a FAIL in tools/site_check.py and quick_check.py.
+# was last checked ("synced"); see easy_sync.py. A changed source is a WARN here and a FAIL in tools/site_check.py.
 import easy_sync
 for _m in easy_sync.stale(content["easyread"]["guides"]): print("WARN Easy Read out of step: " + _m + " (update the guide, then python3 easy_sync.py --sync ID)")
 for _g in content["easyread"]["guides"]: _g.pop("sources", None); _g["checked"] = (_g.pop("synced", None) or {}).get("date", "")

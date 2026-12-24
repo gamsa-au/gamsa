@@ -171,7 +171,8 @@
             },
             {
               "id": "ES17",
-              "loc": "Table 15"
+              "loc": "Table 15",
+              "aim": false
             }
           ],
           "printable": true,
@@ -216,7 +217,7 @@
               "text": "250 to 600 pmol/L"
             }
           ],
-          "talkIf": "It is much higher than expected: gel left on the skin where the blood was taken can make the result look far too high",
+          "talkIf": "It is below about 250 pmol/L, or much higher than expected: gel left on the skin where the blood was taken can make the result look far too high",
           "clinician": "Trough; steady state 3 to 5 days; venipuncture from the non-application arm (contamination from topical oestrogen at the collection site gives falsely high results); split dosing changes the level.",
           "sources": [
             {

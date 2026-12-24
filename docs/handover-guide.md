@@ -12,7 +12,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 **How it works, in five parts.**
 
-1. **The files** live on GitHub, in the repository `gamsa-au/gamsa` (organisation gamsa-au, owned by the GitHub login gamsa-admin). Page wording is in the `content` folder, the page design is `template.html`, and `build.py` turns them into the website.
+1. **The files** live on GitHub, in the repository `gamsa-au/gamsa` (organisation gamsa-au, owned by the GitHub login gamsa-admin). Page wording is in the `content` folder, the look is in `src/css`, the page layouts are in `sitegen`, and `build.py` turns them into the website.
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
 3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
 4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with an emailed one-time code. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
@@ -29,7 +29,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 There are 21 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
-![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, medicine leaflets, the backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person glances at the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
+![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, the backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person glances at the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Claude for help when he wants it, for example to draft wording, replies or a release.
 
 | # | Job | What starts it | How often | Done now by |
@@ -39,11 +39,11 @@ Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Cla
 | 3 | Answer form entries (feedback, pharmacists, sightings) | "inbox" issue from the daily check | When they come (about 1 or 2 a month so far) | Ted |
 | 4 | Answer GAMSA email | New mail to the GAMSA mailbox | Look daily | Ted |
 | 5 | Site is down | "down" issue | Rare (once, Oct 2026) | Robots spot it; Ted acts |
-| 6 | Shortage data stopped updating | "scraper" issue | A few times a year, usually the TGA site being down | Usually fixes itself; otherwise Ted |
+| 6 | Shortage data stopped updating, or a shortage could not be matched | "scraper" or "supply" issue | A few times a year, usually the TGA site being down | Usually fixes itself; otherwise Ted |
 | 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Ted |
 | 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Ted |
 | 9 | Outside links broken | "links" issue, after the 1st | Most months | Ted |
-| 10 | Medicine leaflet (product information) revised | "pi" issue, after the 1st | Some months | Ted |
+| 10 | Medicine leaflet (product information) revised | Part of job 21 now (the monthly robot could never read the leaflets, so it was retired) | Every 3 months | Ted |
 | 11 | Monthly check | Retired 21 Dec 2026: the live check after every change and data update, and the Monday digest, cover it | None | Nobody |
 | 12 | Clinical and policy news | "CLINICAL UPDATE" issue from the weekly robot | When something new turns up | Ted |
 | 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Ted |
@@ -71,7 +71,7 @@ These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 
 
 - **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
-- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "pi", "watch" and "refreview" issues need a person to close them.
+- **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "watch" and "refreview" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token, the GitHub key that saves the backup or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18). The same file holds one-off dates that a page depends on, such as the end of the patch swap approval. Add one when a page gains a date that will pass.
 - **Previews.** Push a change to a branch whose name starts with preview- and a "Preview ready" issue gives private test links. It closes when the change reaches main.
 - **Automatic undo (22 Dec 2026).** After each release the live check looks at every page. If pages don't load or don't draw, it looks again 2 minutes later, and if they are still broken it puts every file (except the robots' own settings in .github) back as it was at the last release that passed, with one "Undo release" commit. Cloudflare publishes that in about 5 minutes and another live check confirms it. It never undoes an undo, a re-check or a check started by hand, and does nothing when the whole site is down (that is Cloudflare, not a release). Each checked commit gets a "Live check" tick or cross on GitHub; the undo goes back to the newest commit with a tick.
@@ -85,10 +85,10 @@ Robots on GitHub check for news that could make a page out of date. They never c
 
 | When | What the robot checks | What you get |
 | --- | --- | --- |
-| Every day | TGA medicine shortage data for the Supply page, and that this data still matches the medicine pages | A "scraper" issue, only if it fails |
+| Every day | TGA medicine shortage data for the Supply page, and that this data still matches the medicine pages | A "scraper" issue, only if it fails. A "supply" issue if a TGA shortage notice stopped matching a product on the site (the shortage stays on the site for up to a week so a person can look) |
 | Every day (about 5:30 am Adelaide) | Government alert emails sent to updates@gamsa.au (TGA safety information and health professional updates, PBS news, NHMRC and Health Department updates): any that name a GAMSA medicine or care topic | A **"CLINICAL UPDATE: TGA email – check Finasteride page"** style issue (it names the source and the topic), which GitHub emails, listing the GAMSA pages it may affect. Nothing if nothing is relevant |
 | Every Sunday (the email comes Monday morning) | Guideline, regulator and news sources, looking for new items that mention a GAMSA medicine or gender care: NHMRC guidelines and puberty suppressant advice, AusPATH standards of care, TGA safety alerts, TGA news, PBS news, Health Department news, Queensland Government statements, the RCH gender service, UK HRA news (PATHWAYS trial), TGA's RSS feeds, and government alert emails sent to updates@gamsa.au | A **"CLINICAL UPDATE: ..."** issue (label "watch") listing each new item with its link and the GAMSA pages it may affect |
-| 1st of each month | PBS prices and Safety Net figures (the site updates these by itself), brand premiums and listings, revised product information and consumer leaflets, and broken outside links | "pbs", "pi" and "links" issues, when something changed |
+| 1st of each month | PBS prices and Safety Net figures (the site updates these by itself), brand premiums and listings, and broken outside links | "pbs" and "links" issues, when something changed |
 | Every Monday | Nothing new: it rolls up the week | The Monday digest email, listing every open issue and failed check |
 | About the 5th of January, April, July and October | Every source cited on gamsa.au (about 275): whether its text, or the gamsa.au sentences that cite it, changed since a person last checked it, and whether its link still works | A **"Needs a look: Reference review"** issue (label "refreview") with a tick box for each source to check, and a review sheet. Job 21 |
 
@@ -116,8 +116,8 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ### Jobs 1 and 2: alert emails and the Monday digest (10 minutes a week)
 
-![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, browsers, backup, renewal, pbs, links, pi, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
-1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `pbs`, `links`, `pi`, `backup`, `digest`, and every 3 months `refreview` (job 21).
+![What to do when GitHub emails you. Each label in the email title has a card showing how urgent it is (do it now, this week, this month, or just read it) and which job in this guide covers it: down, live, inbox, scraper, supply, browsers, backup, renewal, pbs, links, watchfail, ontime, digest, Dependabot and Preview ready.](handover-pictures/3-when-github-emails.svg)
+1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `supply`, `pbs`, `links`, `backup`, `digest`, and every 3 months `refreview` (job 21).
 2. On Mondays a "Weekly digest" issue comes only when a problem is still unresolved: a failed check that has not recovered, or an open issue other than a "Preview ready" note or the quarterly reference review (which stays open for weeks by design, so it is only listed when a digest goes out anyway). It lists those, and shows the week's already-recovered failures separately. No Monday email means nothing to do.
 3. For each open issue, follow the matching job below.
 4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "watchhand" (a source has been unreadable for 21 days, so a person must look at it by hand: see the section on clinical updates), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
@@ -155,12 +155,14 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 4. Check the domain has not expired (VentraIP).
 5. The "down" issue closes itself when the site is back.
 
-### Job 6: shortage data stopped updating (5 minutes, unless it lasts)
+### Job 6: shortage data stopped updating, or a shortage could not be matched (5 minutes, unless it lasts)
 
 1. Open the "scraper" issue and its link to the failed run.
 2. The usual cause is the TGA website being down. Wait: a robot re-runs the refresh as soon as the TGA answers again, and the issue closes by itself.
 3. To try now: GitHub, Actions, Refresh site data, Run workflow, Run workflow.
 4. If it fails three days running, the TGA site may have changed. That needs a developer (section 7). Meanwhile the site keeps the last good data, shows the date it was last checked and, once the data is over 2 days old, an amber notice strip on every page (see "Site notices and the offline switch").
+
+**A "supply" issue** means the TGA page answered, but one or more products that had a shortage notice yesterday could not be found on it today. That can be a renamed product, a change to the TGA page, or a shortage that ended. For up to 7 days the site keeps showing the shortage instead of "no problem". Search the product on the TGA page linked in the issue. If it was renamed there, add its new name in `data/manual.json` (the issue says how). If the shortage really ended, there is nothing to do: the issue closes itself.
 
 **Past problem, 10 to 13 Dec 2026:** the daily refresh failed because the TGA's shortage database (apps.tga.gov.au) refused all connections, from GitHub and from ordinary browsers. [Issue 47](https://github.com/gamsa-au/gamsa/issues/47) and issue 49 tracked it. The site kept its last good data and showed a notice strip naming the TGA database. The TGA answered again on 13 Dec: the refresh worked, the issue closed itself and the strip went away. If it happens again, nothing needs doing.
 
@@ -171,11 +173,11 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 3. If it is a wording or link mistake, fix the file (job 13). Anything else needs a developer.
 4. The issue closes itself when the next check passes.
 
-### Jobs 8, 9 and 10: the monthly issues (1 to 2 hours a month)
+### Jobs 8 and 9: the monthly issues (1 to 2 hours a month)
 
 1. **"pbs" issue:** it names the PBS items whose prices or listings changed. The dollar figures on the site update by themselves. Read the Costs page and the named medicine pages for any sentence that no longer fits, and fix it (job 13).
 2. **"links" issue:** it lists each broken outside link and the page it is on. Find the new address on the other organisation's site, then change it in the content file (job 13). If the document is gone, remove the link. Until it is fixed, the page shows a small "This link isn't working right now" note beside that link. The links are re-checked every day, and the note and the issue clear by themselves once the link works.
-3. **"pi" issue:** a medicine's product information or consumer leaflet was revised. Open the new version (link in the issue) and read its "Summary table of changes" at the end. If a warning or dose changed, update the medicine page and its reference date (job 13). This needs a pharmacist.
+3. Revised product information and consumer leaflets are part of the quarterly reference review (job 21). For a revised one, read its "Summary table of changes" at the end. If a warning or dose changed, update the medicine page and its reference date (job 13). This needs a pharmacist.
 4. TGA safety alerts reach the weekly robot by email (job 12), so they need no separate monthly look. Google Search Console (Performance, last 28 days) is optional: open it when you want to know how people find the site.
 
 ### Job 12: clinical and policy news (15 minutes a week)
@@ -189,7 +191,7 @@ Whenever a "CLINICAL UPDATE:" issue email arrives (about 5:30 am Adelaide, on th
 
 ### Job 13: updating a page by hand (15 minutes for a small fix)
 
-Each page's words are in the `content` folder on GitHub, in a file whose first line is the page's title. For example "Costs and the PBS" is `content/costs.json` and "Doses and formulations" is `content/dosing.json`. Medicine pages are all in `content/medicines.json`, and Easy Read guides are in `content/easyread.json`. Notes on the Supply page are in `data/manual.json`.
+Each page's words are in the `content` folder on GitHub, in a file whose first line is the page's title. For example "Costs and the PBS" is `content/costs.json` and "Doses and formulations" is `content/dosing.json`. Medicine pages are all in `content/medicines.json`, and Easy Read guides are in `content/easyread.json`. Notes on the Supply page are in `data/manual.json`. Sentences that appear on several pages (for example when to call 000) are written once, in `content/shared.json`; a page shows one with `{{S:its-name}}`, so a change there changes every page.
 
 There is no date to change inside a page's own file (the About page, with its "updated" line, is the only exception). The date readers see comes from content/changes.json ("Last updated") or content/review-dates.json ("Last reviewed"): steps 5 and 6 below. Cloudflare rebuilds the site a few minutes after each change, and if the build fails, the live site stays as it was.
 
@@ -208,7 +210,9 @@ There is no date to change inside a page's own file (the About page, with its "u
 
 **A bigger change, tried first:** when you press Commit changes, choose "Create a new branch" instead. Cloudflare builds a private preview copy of the site at its own address (shown in Cloudflare, Workers & Pages, gamsa, Deployments). Check it there, then open the pull request on GitHub and press Merge. **(Branch previews are on: Cloudflare built one for a branch on 12 Dec 2026.)**
 
-**Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `pi-state.json`, `analytics.json`, `watch-state.json` and `refs-state.json`, or the review sheet in `docs/reference-review`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
+**Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `analytics.json`, `watch-state.json` and `refs-state.json`, or the review sheet in `docs/reference-review`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
+
+**A new page that is not ready for readers** has `"draft": true` in its file. It shows on test copies, with a Draft label, and the build refuses to publish it on the live site until that line is taken out.
 
 **Clinical wording rules** (Ted's): use Australian sources first, cite a source for every clinical fact, and remove anything without a reputable source.
 
@@ -223,7 +227,7 @@ Four settings in `site-config.json` change what every page shows. Change them on
 
 ### Job 14: robot updates (2 minutes)
 
-1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site. Since 21 Dec 2026 it does the same for the Python helpers the robots install (requirements.txt) and for the gamsa-helper Worker's packages (workers/helper/package-lock.json, which also gives the backup its copy of wrangler). Those are held at known-good versions, so nothing changes until a pull request is merged. That makes up to three pull requests a month.
+1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site. Since 21 Dec 2026 it does the same for the Python helpers the robots install (requirements.txt for the website, requirements-robots.txt for the robots and tests) and for the gamsa-helper Worker's packages (workers/helper/package-lock.json, which also gives the backup its copy of wrangler). Those are held at known-good versions, so nothing changes until a pull request is merged. That makes up to three pull requests a month.
 2. Open it, wait for the checks to show green ticks, press Merge pull request, then Confirm merge. GitHub then deletes the pull request's branch by itself. If a check fails, leave it open and ask for help; the robots keep the versions they had.
 
 ### Job 15: backups (5 minutes a month)
@@ -354,7 +358,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 
 | Hard part | Why | Simpler way |
 | --- | --- | --- |
-| Big releases and the full check | The 25-minute full check used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
+| Big releases and the full check | The full check (about 15 minutes) used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
 | January PBS figures | They used to be typed into pages and one printable | Done: the web pages update themselves, year included, and the printable no longer shows the Safety Net amounts (Dec 2026) |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |

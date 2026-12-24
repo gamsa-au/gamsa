@@ -54,7 +54,7 @@ jobs:
         id: e
         run: |
           (python tools/pages_gz.py >/dev/null 2>&1 &) ; sleep 3
-          rc=0; python tools/extra_checks.py --engines-only 2>&1 | tee /tmp/engines.log || rc=$?
+          rc=0; python tools/browser_checks.py engines 2>&1 | tee /tmp/engines.log || rc=$?
           # a pass needs PASS lines and a clean finish: a check that crashed is not a pass
           if [ "$rc" != 0 ] || grep -q "^FAIL" /tmp/engines.log || ! grep -q "^PASS" /tmp/engines.log; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
       - name: Open or close the browsers issue

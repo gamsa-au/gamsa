@@ -168,6 +168,7 @@ def plain_head(full, desc, path, schemas=(), noindex=False):
     """The part of <head> every page shares: title, description, address, sharing picture, icons, structured data."""
     t, d, url = esc(full), esc(desc), SITE + path
     o = D.R/"static/og"/((path.strip("/").replace("/", "-") or "home") + ".jpg")
+    if not o.exists(): o = o.with_name((path.strip("/").split("/")[0] or "home") + ".jpg")   # a page under another one: its parent's picture
     img = f"{SITE}/og/{o.name}" if o.exists() else f"{SITE}/og-image.png"
     return ('<!doctype html>\n<html lang="en-AU">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f"<title>{t}</title>\n<meta name=\"description\" content=\"{d}\">\n"
