@@ -9,7 +9,7 @@
 
 Every page is a complete HTML file, readable with no script at all. dist/ is made fresh each time and is not kept in the repository.
 """
-import base64, datetime, hashlib, json, os, re, shutil
+import base64, datetime, hashlib, html as H, json, os, re, shutil
 from sitegen import assets, data as D, layout as L, outputs, pages, search, tools  # noqa: F401  (tools registers itself)
 
 R, OUT = D.R, D.R/"dist"
@@ -41,7 +41,15 @@ pages.build()
 if pages.DRAFTS and os.environ.get("CF_PAGES_BRANCH") == "main":
     raise SystemExit("FAIL: still marked as a draft, so it can't go live: " + ", ".join(sorted(set(pages.DRAFTS))) + '. Once a person has checked the wording, take "draft": true out of its content file.')
 (OUT/INDEX[1:]).write_text(search.index(pages.OUT))
+DOWN = {H.escape(u): when for u, when in D.DOWNLINKS.items()}   # outside links the link check found broken: say so next to each one
+
+
+def down_note(m):
+    return m[0] + (f' <span class="meta down">(This link isn’t working right now. Checked {DOWN[m[1]]}.)</span>' if m[1] in DOWN else "")
+
+
 for path, html in pages.OUT.items():
+    if DOWN: html = re.sub(r'<a\b[^>]*?href="(https://[^"]+)"[^>]*>.*?</a>', down_note, html, flags=re.S)
     f = OUT/("index.html" if path == "/" else path.strip("/") + ".html"); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)
 
 outputs.static(OUT)

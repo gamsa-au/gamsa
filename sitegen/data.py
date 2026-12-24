@@ -1,21 +1,17 @@
 """Loads content/ and data/, splits the long guides into pages, fills in PBS amounts and dates, and draws the figures.
 Everything here is data only: no page layout (see pages.py) and no styling (see src/css).
 """
-import datetime, json, re, pathlib
+import datetime, json, re, pathlib, zlib
 R = pathlib.Path(__file__).resolve().parent.parent
-KEEP = ("id","genericName","brand","brands","form","strengthLabel","category","status","statusLabel","expectedReturn","sourceUrl")
 meds = json.loads((R/"data/medicines.json").read_text())
 # Supply and shortage lists (Ted, 6 Nov 2026): newest first (latest date in "since"), then A-Z; rows with no date go last, A-Z.
 def _since(m):
-    import datetime
     ds = []
     for d, mo, y in re.findall(r"(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{4})", str(m.get("since", ""))):
         ds.append(datetime.datetime.strptime(f"{d} {mo} {y}", "%d %b %Y").toordinal())
     return max(ds) if ds else 0
 def _nat(t): return [(0, int(x), "") if x.isdigit() else (1, 0, x.lower()) for x in re.split(r"(\d+)", str(t or ""))]
 meds["medicines"].sort(key=lambda m: (-_since(m), (m.get("genericName") or m.get("brand") or "").lower(), (m.get("brand") or "").lower(), _nat(m.get("strengthLabel"))))
-payload = {"generatedAt": meds["generatedAt"],
-           "medicines": [{k:m[k] for k in KEEP if k in m} for m in meds["medicines"]]}
 # every guide page: content/<file>.json -> content["<file>"]
 PAGES = ("dosing","administration","costs","easyread","pharmacy","clinicians","allies","resources","privacy","accessibility","disclaimer","addons",
          "monitoring","related","downloads","parents","startinghormones","terminology","wheretostart","diyhormones","healthchecks","travel","lowdose","stopping")
@@ -42,7 +38,7 @@ def _renum(secs, refs, route="/using"):
     order = []
     def walk(x):
         if isinstance(x, str):
-            for g in _CIT.findall(x):   # [4] and lists such as [13, 14] or [4, p33] (as cite() in template.html reads them)
+            for g in _CIT.findall(x):   # [4] and lists such as [13, 14] or [4, p33] 
                 for n in (y.strip() for y in g.split(",")):
                     if n.isdigit() and int(n) not in order: order.append(int(n))
         elif isinstance(x, dict):
@@ -61,8 +57,8 @@ def _renum(secs, refs, route="/using"):
         return x
     return sub(secs), [dict(byn[o], n=m[o]) for o in order]
 # v20.1 (Ted, 26 Nov 2026): the same "starting page with cards, one page per topic" layout for /doses, /costs and /monitoring.
-# _split() does every split from one table; SPL (passed to the page script as CONTENT.splits) feeds the routes, titles,
-# old-address forwarding, menu highlight, breadcrumbs, Previous/Next and search, so template.html has no per-page lists.
+# _split() does every split from one table; SPL feeds the routes, titles, old-address forwarding, menu highlight, breadcrumbs,
+# Previous/Next and search.
 SPL = {}
 def _split(route, key, name, kids, keep, tiles_h, tiles_id, tiles_at, more_h, lede, label, title=None):
     """kids: (slug, card title, [section indices], card line, page title, meta description); keep: the sections that stay
@@ -137,8 +133,16 @@ if not any(s.get("h") == "Sources and copyright" for s in _disc):
         "The Product Information (PI) and Consumer Medicine Information (CMI) for each medicine belong to the company that supplies that medicine in Australia (the sponsor). This site does not copy them: it puts what they say into plain words, and each medicine page links to the full documents.",
         "Supply status comes from the Therapeutic Goods Administration (TGA). Prices and PBS listings come from the Pharmaceutical Benefits Scheme (PBS) Schedule, www.pbs.gov.au; that material is © Commonwealth of Australia, reproduced with permission of the Department of Health, Disability and Ageing, and is not GAMSA's own: it is shown unaltered, marked \"PBS information\", with the date it was extracted. The PBS Schedule in force on the day governs. Each page names its sources, with the date they were checked, and links to them.",
         "To ask about using something from this site, [send feedback](#/feedback)."]})
-COPYRIGHT_SEC = "sec-disclaimer-" + str(next(i for i, s in enumerate(_disc) if s.get("h") == "Sources and copyright"))
 # /clinicians (and /allies) downloads: file type and size from the files themselves, e.g. "PDF, 182 KB" (24 Oct 2026)
+def _pages(f):
+    """How many pages a PDF has, from the file itself: its page objects, also inside its compressed parts. No add-on needed,
+    so Cloudflare's build counts the same as a computer with PDF tools."""
+    b = f.read_bytes(); n = len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", b))
+    for m in re.finditer(rb"stream\r?\n", b):
+        if b[max(0, m.start() - 3):m.start()] == b"end" or b"/ObjStm" not in b[b.rfind(b"obj", 0, m.start()):m.start()]: continue
+        try: n += len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", zlib.decompressobj().decompress(b[m.end():])))
+        except zlib.error: pass
+    return n
 def _files():
     out = {}
     for f in sorted((R/"static").glob("*/*")):
@@ -146,18 +150,13 @@ def _files():
             n = f.stat().st_size
             size = f"{n/1e6:.1f} MB" if n >= 1e6 else f"{max(1, round(n/1e3))} KB"
             out[f"/{f.parent.name}/{f.name}"] = {"type": f.suffix[1:].upper(), "size": size}
-            if f.suffix.lower() == ".pdf":   # real page count from the file itself (7 Nov 2026), never typed
-                try:
-                    import fitz
-                    out[f"/{f.parent.name}/{f.name}"]["pages"] = len(fitz.open(f))
-                except Exception: pass
+            if f.suffix.lower() == ".pdf" and _pages(f): out[f"/{f.parent.name}/{f.name}"]["pages"] = _pages(f)
     return out
 FILES = _files()
 # Dec 2026: outside links the link check found broken (data/links-state.json: found monthly by scraper/links.py,
 # re-checked daily). The pages put a small "This link isn't working right now" note after each one; a link that
 # works again (or is changed) drops off the list, so its note goes at the next rebuild.
 def _downlinks():
-    import datetime
     try:
         broken = json.loads((R/"data"/"links-state.json").read_text()).get("broken", {})
     except Exception:
@@ -172,7 +171,7 @@ def _downlinks():
     return out
 DOWNLINKS = _downlinks()
 # R4 (Ted, 7 Nov 2026): /downloads lists every file GAMSA made. Groups come from content/downloads.json; any PDF or zip in
-# static/ that no group names is added at the end ("More downloads", title from the PDF itself), so a new file shows up by itself.
+# static/ that no group names is added at the end ("More downloads", titled from the file's name), so a new file shows up by itself.
 def _dl_listed(secs):
     for s in secs:
         for x in s.get("downloads", []):
@@ -183,16 +182,10 @@ def _dl_auto():
     for u in sorted(FILES):
         if u in have: continue
         t = u.rsplit("/", 1)[1].rsplit(".", 1)[0].replace("-", " ").capitalize()
-        try:
-            import fitz
-            t = (fitz.open(R/("static" + u)).metadata.get("title") or t).split(" — ")[0]
-        except Exception: pass
         extra.append({"t": t, "u": u})
     if extra: content["downloads"]["sections"].append({"h": "More downloads", "downloads": extra})
 _dl_auto()
 CFG = json.loads((R/"site-config.json").read_text()) if (R/"site-config.json").exists() else {}
-# Dec 2026: a notice strip on every page, set in site-config.json "notice" (empty = no strip). Plain text only.
-import html as _html
 def _why_attr():
     """data/status.json (written by every refresh run) says why the last supply refresh failed: "tga-down" lets the
     strip name the TGA database as the cause. Anything else gives the plain wording."""
@@ -201,12 +194,6 @@ def _why_attr():
     except Exception:
         return ""
     return ' data-why="tga"' if "supply" in (st.get("failedSteps") or []) and st.get("supplyWhy") == "tga-down" else ""
-# A typed notice always wins. With no typed notice, an empty strip waits for the page script: it shows by itself
-# when the TGA supply data is more than 2 days old (the daily refresh has stopped, for example because the TGA
-# site is down) and stays hidden once a refresh succeeds. "autoNotice": false in site-config.json turns that off.
-SITE_NOTICE = (('<div class="site-notice" role="status"><strong>Notice:</strong> ' + _html.escape(CFG["notice"].strip()) + '</div>')
-               if str(CFG.get("notice") or "").strip() else
-               ('<div class="site-notice" id="autoNotice" role="status"' + _why_attr() + ' hidden></div>' if CFG.get("autoNotice", True) is not False else ""))
 # Dec 2026: saved copies for returning visitors when gamsa.au can't be reached (static/sw.js). "savedCopy": false in
 # site-config.json switches them off: sw.js is then replaced by one that deletes the saved copies and removes itself.
 SAVED_COPY = CFG.get("savedCopy", True) is not False
@@ -272,7 +259,7 @@ def _premium_example(costs, prem):
     """B-11 (24 Oct 2026): figure F10 "What a brand premium adds" is drawn from the monthly PBS brand-premium data
     (data/premiums.json) and the PBS co-payment (content/costs.json pbsFigures), not fixed text. Example: one script
     (one pack) of spironolactone 25 mg if it carries a premium, else the first single-pack premium on the list; the
-    no-premium bar is a benchmark brand without its own premium on that strength (as template.html premiumList() does).
+    no-premium bar is a benchmark brand without its own premium on that strength.
     With no usable row the figure keeps its written example."""
     sec = next((x for x in costs.get("sections", []) if (x.get("figure") or {}).get("id") == "brand-premium"), None)
     rows = (prem or {}).get("rows", [])
