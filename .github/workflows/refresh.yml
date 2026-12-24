@@ -25,6 +25,16 @@ run-name: "${{ inputs.started_by == 'cloudflare' && format('On time: {0} refresh
 # actions: write (Dec 2026) lets this start the live check after a data update (see "Live check after a data update")
 permissions: {contents: write, issues: write, actions: write}
 
+# Every script step stops at the first error, also inside a pipe (python ... | tee ...), so a crash can't look like a pass.
+defaults:
+  run:
+    shell: bash
+
+# one refresh at a time: two runs saving at once could undo each other's data
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
 jobs:
   gate:
     permissions: {actions: read, issues: write}
@@ -37,6 +47,7 @@ jobs:
     needs: gate
     if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest moves to Ubuntu 26 from 19 Oct 2026
+    timeout-minutes: 75
     env:
       # daily | monthly | all (by hand). Monthly steps run for monthly and all; the weekly watch for daily (on the Sunday) and all.
       KIND: ${{ github.event.schedule == '30 19 1 * *' && 'monthly' || (github.event_name == 'schedule' && 'daily' || inputs.kind) }}
@@ -44,7 +55,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin
+      - run: pip install -c requirements-robots.txt -r requirements.txt requests beautifulsoup4
 
       # continue-on-error (v19.4, 2 Nov 2026): a TGA outage (503 from 31 Oct) used to skip the inbox
       # alert, build and commit too. refresh.py writes nothing when it fails, so later steps are safe;
@@ -53,31 +64,42 @@ jobs:
         id: supply
         continue-on-error: true
         timeout-minutes: 15
-        run: python scraper/refresh.py
+        run: |
+          python scraper/refresh.py | tee /tmp/refresh.log
+          grep -qx REFRESH_NONE_HELD /tmp/refresh.log && echo "noneheld=true" >> "$GITHUB_OUTPUT" || true
+          grep -qx REFRESH_HELD /tmp/refresh.log && echo "held=true" >> "$GITHUB_OUTPUT" || true
+          grep -qx REFRESH_HELD_NEW /tmp/refresh.log && echo "heldnew=true" >> "$GITHUB_OUTPUT" || true
 
       # Dec 2026 (full review M1): in January the PBS page can be late with the new year's amounts. Until the site has them,
       # the daily run tries again too (otherwise the next try would be on 1 February).
-      - name: Are the PBS amounts still last year's?
-        id: pbsyear
+      # Dec 2026 (second review): a monthly part that failed last time is tried again every day, instead of a month later.
+      - name: Are the PBS amounts still last year's, or did a monthly part fail last time?
+        id: again
         run: |
-          python3 -c "import json, time; print('stale=' + str(json.load(open('content/costs.json'))['pbsFigures'].get('year') != time.strftime('%Y')).lower())" | tee -a "$GITHUB_OUTPUT"
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json, time
+          print("stale=" + str(json.load(open("content/costs.json"))["pbsFigures"].get("year") != time.strftime("%Y")).lower())
+          try: failed = json.load(open("data/status.json")).get("failedSteps") or []
+          except Exception: failed = []
+          print("failed=" + ",".join(k for k in failed if k in ("costs", "premiums")))
+          PY
 
       - name: Costs and PBS figures (monthly)
         continue-on-error: true
         id: costs
-        if: env.KIND != 'daily' || steps.pbsyear.outputs.stale == 'true'
+        if: env.KIND != 'daily' || steps.again.outputs.stale == 'true' || contains(steps.again.outputs.failed, 'costs')
         run: |
-          set -o pipefail
           python scraper/costs.py | tee /tmp/costs.log
           grep -q COSTS_CHANGED /tmp/costs.log && echo "changed=true" >> "$GITHUB_OUTPUT" || true
 
       - name: Brand premiums, listings and substitution (monthly)
-        if: env.KIND != 'daily'
+        if: env.KIND != 'daily' || contains(steps.again.outputs.failed, 'premiums')
         continue-on-error: true
         id: premiums
         run: |
-          python scraper/premiums.py | tee /tmp/premiums.log
+          rc=0; python scraper/premiums.py 2>&1 | tee /tmp/premiums.log || rc=$?
           grep -q PREMIUMS_CHANGED /tmp/premiums.log && echo "changed=true" >> "$GITHUB_OUTPUT" || true
+          exit $rc
 
       # B-08 (v19.4): on the monthly run (the 1st) the same step also runs the 12-month clean-up (dry-run count, then delete);
       # a manual run only counts. Same ADMIN_TOKEN, no new secret; numbers only in the log and the run summary.
@@ -88,9 +110,10 @@ jobs:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
           TIDY: ${{ env.KIND == 'monthly' && 'run' || (env.KIND == 'all' && 'dry' || '') }}
         run: |
-          python scraper/inbox.py | tee /tmp/inbox.log
-          grep -q INBOX_NEW /tmp/inbox.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
-          grep -q INBOX_CLEAR /tmp/inbox.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
+          rc=0; python scraper/inbox.py | tee /tmp/inbox.log || rc=$?
+          grep -qx INBOX_NEW /tmp/inbox.log && echo "new=true" >> "$GITHUB_OUTPUT" || true
+          grep -qx INBOX_CLEAR /tmp/inbox.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
+          exit $rc
 
       - name: Check the data still matches the content pages
         id: check
@@ -119,15 +142,6 @@ jobs:
         run: |
           python scraper/links.py --recheck | tee /tmp/relinks.log
           grep -q LINKS_CLEAR /tmp/relinks.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
-
-      - name: Product information revisions (monthly)
-        if: env.KIND != 'daily'
-        continue-on-error: true
-        timeout-minutes: 10
-        id: pi
-        run: |
-          python scraper/pi_check.py | tee /tmp/pi.log
-          grep -q PI_CHANGED /tmp/pi.log && echo "changed=true" >> "$GITHUB_OUTPUT" || true
 
       # v19.8 (Ted, 17 Nov 2026): weekly watch of guideline, TGA, PBS and policy pages for new items
       # (Sunday 19:00 UTC = Monday morning in Adelaide). Lists only; a person decides what changes.
@@ -160,70 +174,70 @@ jobs:
           grep -qx WATCH_HAND /tmp/watch.log && echo "hand=true" >> "$GITHUB_OUTPUT" || true
           grep -qx WATCH_HANDCLEAR /tmp/watch.log && echo "handclear=true" >> "$GITHUB_OUTPUT" || true
 
-      - name: Commit if anything changed
-        id: commit
-        run: |
-          git config user.name "site-bot"
-          git config user.email "actions@github.com"
-          if git diff --quiet; then echo "No change."; else
-            git add -A && git commit -m "Refresh data ($(date -u +%Y-%m-%d))"
-            # Dec 2026: if something reached main during the run (an upload, a guide change, an auto-fix), catch up
-            # and try again, rather than failing and opening a false "Data refresh failed" issue.
-            for try in 1 2 3; do if git pull --rebase --autostash -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      # Dec 2026 (outside review): a data-only commit never started the live check, because a push made with
-      # this workflow's own token does not start other workflows. Starting it by hand (workflow_dispatch) does.
-      # live.yml waits for Cloudflare to publish this commit, checks every page, and opens a "live" issue if not.
-      - name: Live check after a data update
-        if: steps.commit.outputs.changed == 'true'
-        continue-on-error: true
+      # One "scraper" issue for the parts that keep the figures current. It names the parts that failed, and closes only when
+      # each of those parts has worked again: a monthly part (costs, premiums) is not "fixed" by a daily run that skipped it.
+      - name: Open, update or close the refresh issue
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v9
+        env:
+          OUTCOMES: '{"supply": "${{ steps.supply.outcome }}", "costs": "${{ steps.costs.outcome }}", "premiums": "${{ steps.premiums.outcome }}", "check": "${{ steps.check.outcome }}", "build": "${{ steps.build.outcome }}"}'
+          JOB: ${{ job.status }}
         with:
           script: |
-            await github.rest.actions.createWorkflowDispatch({owner: context.repo.owner, repo: context.repo.repo,
-              workflow_id: "live.yml", ref: "main", inputs: {started_by: "refresh"}});
-            core.info("Started the live check for this data update.");
-
-      - name: Tell search engines what changed (IndexNow)
-        if: steps.commit.outputs.changed == 'true' || env.KIND == 'all'
-        continue-on-error: true
-        run: |
-          sleep 120   # give Cloudflare Pages time to publish the new build
-          python scraper/indexnow.py ${{ env.KIND == 'all' && 'all' || 'data' }}
-
-      - name: Open an issue if a refresh broke
-        if: (failure() || steps.supply.outcome == 'failure' || steps.costs.outcome == 'failure' || steps.premiums.outcome == 'failure') && !cancelled()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const {data: open} = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "scraper"});
-            if (open.length) return;
-            // Dec 2026: the supply step writes why it failed (TGA down, or its page layout changed) to /tmp/refresh-why.txt
-            let why = "";
-            try { why = require("fs").readFileSync("/tmp/refresh-why.txt", "utf8").trim(); } catch (e) { /* no note */ }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "Needs a look: Data refresh failed - site figures are going stale", labels: ["scraper"],
-              body: "A scheduled refresh failed, so the site is serving its last good data. " +
-                (why ? "Medicine supply: " + why : "Usual causes: the TGA or PBS site is down, or changed its page layout.") +
-                " The site degrades rather than breaking - nothing is overwritten with bad data. This issue closes itself after the next good refresh."});
-
-      # Not in a run where the monthly costs or premiums step failed (that run has just opened the issue).
-      - name: Close the refresh issue once data refreshes again
-        if: success() && steps.supply.outcome == 'success' && steps.check.outcome == 'success' && steps.costs.outcome != 'failure' && steps.premiums.outcome != 'failure'
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "scraper"});
+            const fs = require("fs"), o = context.repo.owner, r = context.repo.repo, out = JSON.parse(process.env.OUTCOMES);
+            const failed = Object.keys(out).filter((k) => out[k] === "failure"), fine = Object.keys(out).filter((k) => out[k] === "success");
+            if (process.env.JOB === "failure" && !failed.length) failed.push("other");
+            if (process.env.JOB === "success") fine.push("other");
+            const names = {supply: "medicine supply (TGA)", costs: "PBS amounts", premiums: "PBS brand premiums and listings", check: "the data check", build: "building the site", other: "another step"};
+            const mark = (l) => `<!-- steps: ${l.join(", ")} -->`;
+            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "scraper"});
+            if (!open.length) {
+              if (!failed.length) return;
+              // Dec 2026: the supply step writes why it failed (TGA down, or its page layout changed) to /tmp/refresh-why.txt
+              let why = "";
+              try { why = fs.readFileSync("/tmp/refresh-why.txt", "utf8").trim(); } catch (e) { /* no note */ }
+              await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Data refresh failed - site figures are going stale", labels: ["scraper"],
+                body: `A scheduled refresh failed (${failed.map((k) => names[k]).join(", ")}), so the site is serving its last good data. ` +
+                  (why ? "Medicine supply: " + why : "Usual causes: the TGA or PBS site is down, or changed its page layout.") +
+                  " The site degrades rather than breaking - nothing is overwritten with bad data. The failed part is tried again every day, and this issue closes itself once it has worked." +
+                  `\n\n${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}\n\n${mark(failed)}`});
+              return;
+            }
             for (const i of open) {
-              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: "Data refreshed successfully again. Closing."});
-              await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: "closed"});
+              const was = ((i.body || "").match(/<!-- steps: ([a-z, ]*) -->/) || [null, "supply"])[1].split(", ").filter(Boolean);
+              const left = [...new Set([...was.filter((k) => !fine.includes(k)), ...failed])];
+              if (!left.length) {
+                await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Data refreshed successfully again. Closing."});
+                await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
+              } else if (left.join() !== was.join()) {   // a silent edit: no extra email
+                const body = (i.body || "").replace(/\n*<!-- steps: [a-z, ]* -->/, "") + `\n\nStill failing: ${left.map((k) => names[k]).join(", ")}.\n\n${mark(left)}`;
+                await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, body});
+              }
+            }
+
+      # Dec 2026 (second review): a shortage that vanishes from the TGA's list is not shown as fixed straight away (the product may
+      # only have been renamed there). It stays on the site for up to 7 days, and this issue says which ones to look at.
+      - name: Shortages that vanished from the TGA's list
+        if: ${{ !cancelled() && (steps.supply.outputs.held == 'true' || steps.supply.outputs.noneheld == 'true') }}
+        uses: actions/github-script@v9
+        env:
+          HELD: ${{ steps.supply.outputs.held }}
+          FRESH: ${{ steps.supply.outputs.heldnew }}
+        with:
+          script: |
+            const o = context.repo.owner, r = context.repo.repo;
+            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "supply"});
+            if (process.env.HELD === "true") {
+              const body = require("fs").readFileSync("/tmp/refresh-held.md", "utf8");
+              if (!open.length) await github.rest.issues.create({owner: o, repo: r, labels: ["supply"], title: "Needs a look: A shortage vanished from the TGA's list", body});
+              else if (process.env.FRESH === "true") await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
+            } else for (const i of open) {
+              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Settled: every one is either back on the TGA's list or has been gone for a week, and the site shows that. Closing."});
+              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
             }
 
       - name: Note when brand premiums or listings changed
-        if: steps.premiums.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.premiums.outputs.changed == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -238,7 +252,7 @@ jobs:
       # printable shows the Safety Net amounts, so the January change needs nobody. Only the co-payment itself is typed in
       # one printable. It is frozen until the end of the decade; if it ever changes, a person is asked to redo that file.
       - name: Note when the PBS co-payment changed
-        if: steps.costs.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.costs.outputs.changed == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -254,7 +268,7 @@ jobs:
               title: "Needs a look: New PBS co-payment: update the pharmacy visit checklist", labels: ["pbs"], body});
 
       - name: Report broken outside links
-        if: steps.links.outputs.broken == 'true'
+        if: ${{ !cancelled() && steps.links.outputs.broken == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -264,7 +278,7 @@ jobs:
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Some outside links on gamsa.au are broken", labels: ["links"], body});
 
       - name: Close the links issue once links are fixed
-        if: (steps.links.outcome == 'success' && steps.links.outputs.broken != 'true') || steps.relinks.outputs.clear == 'true'
+        if: ${{ !cancelled() && ((steps.links.outcome == 'success' && steps.links.outputs.broken != 'true') || steps.relinks.outputs.clear == 'true') }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -274,23 +288,13 @@ jobs:
               await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: "closed"});
             }
 
-      - name: Report revised product information
-        if: steps.pi.outputs.changed == 'true'
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const body = require("fs").readFileSync("/tmp/pi.md", "utf8");
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pi"});
-            if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Product information revised - re-check medicine pages", labels: ["pi"], body});
-
       # 19 Dec 2026 (Ted: "I can't tell when there are relevant clinical updates, make this more obvious"): each run that
       # finds something clinical opens ONE NEW issue whose title starts "CLINICAL UPDATE:" and names the source and the
       # GAMSA pages it may affect (watch.py writes the title and text). Routine finds do not open an issue. The alert
       # emails it read are marked as reported only after the issue exists, so a failure here loses nothing.
       - name: Report clinical updates
         id: report
-        if: steps.watch.outputs.new == 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.new == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -300,14 +304,14 @@ jobs:
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, labels: ["watch"], body});
 
       - name: Mark the alert emails as reported
-        if: steps.watch.outputs.ack == 'true' && (steps.watch.outputs.new != 'true' || steps.report.outcome == 'success')
+        if: ${{ !cancelled() && steps.watch.outputs.ack == 'true' && (steps.watch.outputs.new != 'true' || steps.report.outcome == 'success') }}
         continue-on-error: true
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: python scraper/watch.py --ack
 
       - name: Report sites the update check could not read
-        if: steps.watch.outputs.unread == 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.unread == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -317,7 +321,7 @@ jobs:
             else await github.rest.issues.create({owner: o, repo: r, labels: ["watchfail"], title: "Needs a look: Weekly update check could not read some sites", body});
 
       - name: Close the could-not-read issue once every site is read again
-        if: steps.watch.outputs.ran == 'true' && steps.watch.outcome == 'success' && steps.watch.outputs.unread != 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.ran == 'true' && steps.watch.outcome == 'success' && steps.watch.outputs.unread != 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -333,7 +337,7 @@ jobs:
       # a month while it stays unreadable (only when the issue has been quiet for 28 days: a person's "checked" comment
       # starts the month again). The daily run closes it the day every source reads again.
       - name: Ask a person to check unreadable sources by hand
-        if: steps.watch.outputs.hand == 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.hand == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -344,7 +348,7 @@ jobs:
             if (quietDays >= 28) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body: "Monthly reminder.\n\n" + body});
 
       - name: Close the check-by-hand reminder once every source reads again
-        if: steps.watch.outputs.handclear == 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.handclear == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -356,7 +360,8 @@ jobs:
             }
 
       - name: Tell Ted about new feedback or registrations
-        if: steps.inbox.outputs.new == 'true'
+        id: tell
+        if: ${{ !cancelled() && steps.inbox.outputs.new == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -369,10 +374,18 @@ jobs:
               await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: " + title, body, labels: ["inbox"]});
             }
 
+      # Dec 2026 (second review): feedback and emails are marked as reported only once the issue really exists.
+      - name: Mark the feedback and emails as reported
+        if: ${{ !cancelled() && steps.inbox.outputs.new == 'true' && steps.tell.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: python scraper/inbox.py --ack
+
       # Dec 2026: the inbox issue closes itself once nothing in /admin is waiting for Ted (no pharmacist to check,
       # nothing held, no feedback or email left unmarked). Checked only on days with nothing new.
       - name: Close the inbox issue once nothing is waiting
-        if: steps.inbox.outputs.clear == 'true'
+        if: ${{ !cancelled() && steps.inbox.outputs.clear == 'true' }}
         uses: actions/github-script@v9
         with:
           script: |
@@ -387,14 +400,16 @@ jobs:
       # success or failure. Never a drift-guard input. Dec 2026: build.py reads only "supplyWhy" from it, so the
       # automatic notice strip can say the TGA database isn't responding (rather than a plain "may be out of date").
       - name: Write run status
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require("fs");
             const outcomes = {supply: "${{ steps.supply.outcome }}", costs: "${{ steps.costs.outcome }}", premiums: "${{ steps.premiums.outcome }}",
-              inbox: "${{ steps.inbox.outcome }}", check: "${{ steps.check.outcome }}", build: "${{ steps.build.outcome }}", links: "${{ steps.links.outcome }}", commit: "${{ steps.commit.outcome }}"};
+              inbox: "${{ steps.inbox.outcome }}", check: "${{ steps.check.outcome }}", build: "${{ steps.build.outcome }}", links: "${{ steps.links.outcome }}", watch: "${{ steps.watch.outcome }}"};
             const failed = Object.keys(outcomes).filter(k => outcomes[k] === "failure");
+            // a monthly part that failed before and was not tried in this run is still failed (see "did a monthly part fail last time?")
+            const kept = "${{ steps.again.outputs.failed }}".split(",").filter(k => k && !failed.includes(k) && outcomes[k] !== "success");
             let issue = null;
             try {
               const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "scraper"});
@@ -407,22 +422,50 @@ jobs:
               try { why = fs.readFileSync("/tmp/refresh-why.txt", "utf8"); } catch (e) { /* no note */ }
               supplyWhy = /could not be reached/.test(why) ? "tga-down" : "layout";
             }
-            const status = {finishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"), ok: failed.length === 0, failedSteps: failed,
+            const status = {finishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"), ok: failed.length === 0, failedSteps: failed.concat(kept),
               issue, monthlyCostsRun: outcomes.costs !== "skipped", linksBroken: "${{ steps.links.outputs.broken }}" === "true", supplyWhy};
             fs.mkdirSync("data", {recursive: true});
             fs.writeFileSync("data/status.json", JSON.stringify(status, null, 2) + "\n");
             core.info(JSON.stringify(status));
 
-      - name: Commit run status
-        if: always()
-        continue-on-error: true
+      # One commit a run (until Dec 2026 there were two, so the site was built twice and the automatic undo in live.yml could
+      # never fire: the second commit always landed on top). Only data files are saved, never anything the build made. If the
+      # data check or the build failed, only the run status is saved. Data a failed report step was about is left for next time.
+      - name: Save the new data
+        id: commit
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "site-bot"
           git config user.email "actions@github.com"
-          git add data/status.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Run status ($(date -u +%Y-%m-%dT%H:%MZ))"
-          for try in 1 2 3; do if git pull --rebase --autostash -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null; [ "$try" = 3 ] && exit 1; sleep 10; done
+          if [ "${{ steps.tell.outcome }}" = failure ]; then git checkout -q -- data/inbox-state.json; fi
+          if [ "${{ steps.report.outcome }}" = failure ]; then git checkout -q -- data/watch-state.json; fi
+          if [ "${{ steps.check.outcome }}" = success ] && [ "${{ steps.build.outcome }}" = success ]; then git add data content/costs.json; else git add data/status.json; fi
+          git diff --cached --quiet && { echo "No change."; exit 0; }
+          if git diff --cached --quiet -- . ':(exclude)data/status.json'; then what="Run status"; else what="Refresh data"; echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          git commit -qm "$what ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git checkout -q -- .   # what the build changed is not saved
+          # if something reached main during the run (an upload, a guide change), catch up and try again
+          for try in 1 2 3; do if git pull --rebase -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null || true; [ "$try" = 3 ] && exit 1; sleep 10; done
+
+      # Dec 2026 (outside review): a data-only commit never started the live check, because a push made with
+      # this workflow's own token does not start other workflows. Starting it by hand (workflow_dispatch) does.
+      # live.yml waits for Cloudflare to publish this commit, checks every page, and opens a "live" issue if not.
+      - name: Live check after a data update
+        if: ${{ !cancelled() && steps.commit.outputs.changed == 'true' }}
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({owner: context.repo.owner, repo: context.repo.repo,
+              workflow_id: "live.yml", ref: "main", inputs: {started_by: "refresh"}});
+            core.info("Started the live check for this data update.");
+
+      - name: Tell search engines what changed (IndexNow)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && (steps.commit.outputs.changed == 'true' || env.KIND == 'all') }}
+        continue-on-error: true
+        run: |
+          sleep 120   # give Cloudflare Pages time to publish the new build
+          python scraper/indexnow.py ${{ env.KIND == 'all' && 'all' || 'data' }}
 
       # Hub item B-13 (v19). Healthchecks.io emails when a daily run is missed or fails (a run that never
       # starts opens no issue). Secret HEALTHCHECKS_URL (the ping address); without it this step skips.

@@ -9,7 +9,7 @@
 
 Every page is a complete HTML file, readable with no script at all. dist/ is made fresh each time and is not kept in the repository.
 """
-import base64, datetime, hashlib, json, re, shutil
+import base64, datetime, hashlib, json, os, re, shutil
 from sitegen import assets, data as D, layout as L, outputs, pages, search, tools  # noqa: F401  (tools registers itself)
 
 R, OUT = D.R, D.R/"dist"
@@ -37,6 +37,9 @@ lazy = {"search.js": script("search.js", ICONS=icons), "listen.js": script("list
 L.JS.update({n: script(n) for n in ("list.js", "forms.js", "tools.js")}, **{"search.js": lazy["search.js"], "site.js": script("site.js", FILES=json.dumps(lazy))})
 
 pages.build()
+# A draft (content "draft": true) is clinical or legal wording nobody has checked yet. It shows on a test copy, never on gamsa.au.
+if pages.DRAFTS and os.environ.get("CF_PAGES_BRANCH") == "main":
+    raise SystemExit("FAIL: still marked as a draft, so it can't go live: " + ", ".join(sorted(set(pages.DRAFTS))) + '. Once a person has checked the wording, take "draft": true out of its content file.')
 (OUT/INDEX[1:]).write_text(search.index(pages.OUT))
 for path, html in pages.OUT.items():
     f = OUT/("index.html" if path == "/" else path.strip("/") + ".html"); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)

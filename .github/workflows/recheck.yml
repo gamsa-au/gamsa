@@ -16,7 +16,7 @@ name: Re-check open problems
 #   digest            close it once nothing it reported is still open or still failing (no comment, no email)
 #
 # Closed elsewhere, already promptly: down (uptime, every 15 minutes), ontime (next on-time run), links and
-# watchfail and watchhand (the daily refresh re-checks only what failed), pbs, pi and watch (a person closes them once read).
+# watchfail, watchhand and supply (the daily refresh re-checks only what failed), pbs and watch (a person closes them once read).
 on:
   workflow_call:
   workflow_dispatch:
@@ -25,6 +25,11 @@ permissions:
   actions: write
   issues: write
   contents: read
+
+# Every script step stops at the first error, also inside a pipe (python ... | tee ...), so a crash can't look like a pass.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   recheck:
@@ -59,7 +64,7 @@ jobs:
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: |
-          pip install --quiet -c requirements.txt requests
+          pip install --quiet -c requirements-robots.txt requests
           python scraper/inbox.py --clear-only | tee /tmp/inbox.log
           grep -q INBOX_CLEAR /tmp/inbox.log && echo "clear=true" >> "$GITHUB_OUTPUT" || true
 
@@ -100,6 +105,8 @@ jobs:
               let st = {};
               try { st = JSON.parse(fs.readFileSync("data/status.json", "utf8")); } catch (e) { /* no status yet */ }
               let go = false;
+              const parts = st.failedSteps || [];
+              if (parts.length && parts.every((k) => k === "costs" || k === "premiums")) return core.info("Only a PBS part failed: the daily refresh tries it again.");
               if (st.supplyWhy === "layout") {
                 // the TGA answered but its page could not be read: wait for a change to the scraper, then try it
                 const {data: commits} = await github.rest.repos.listCommits({owner: o, repo: r, sha: "main", path: "scraper/refresh.py", since: st.finishedAt, per_page: 1});

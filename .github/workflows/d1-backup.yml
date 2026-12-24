@@ -197,6 +197,7 @@ jobs:
         if: always() && !cancelled()
         uses: actions/github-script@v9
         env:
+          BY: ${{ inputs.started_by }}
           OK: ${{ job.status == 'success' }}
           DB: ${{ steps.secrets.outputs.ready }}
         with:
@@ -205,7 +206,7 @@ jobs:
             const run = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
             // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
             // so no extra comment or email; it only closes the issue once the check passes.
-            const recheck = "${{ inputs.started_by }}" === "recheck";
+            const recheck = process.env.BY === "recheck";
             const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "backup"});
             if (process.env.OK !== "true") {
               const body = "The monthly backup failed, so there is no new database copy this month. Details: " + run;

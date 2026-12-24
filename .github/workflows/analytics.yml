@@ -32,6 +32,11 @@ concurrency:
   group: analytics
   cancel-in-progress: false
 
+# Every script step stops at the first error, also inside a pipe (python ... | tee ...), so a crash can't look like a pass.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   gate:
     permissions: {actions: read, issues: write}

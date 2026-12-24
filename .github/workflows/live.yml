@@ -15,7 +15,8 @@ name: Live check after release
 on:
   push:
     branches: [main]
-    paths: ["template.html", "build.py", "content/**", "static/**", "functions/**"]
+    # everything a page is made from. Tests, robots, papers and workflow files don't change the site.
+    paths: ["build.py", "easy_sync.py", "explore_page.py", "figures.py", "levels.py", "site-config.json", "requirements.txt", "sitegen/**", "src/**", "content/**", "data/**", "static/**", "explore/**", "functions/**"]
   workflow_dispatch:
     inputs:
       started_by:
@@ -36,6 +37,11 @@ concurrency:
   group: live-check
   cancel-in-progress: false
 
+# Every script step stops at the first error, also inside a pipe (python ... | tee ...), so a crash can't look like a pass.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   live:
     runs-on: ubuntu-24.04
@@ -50,8 +56,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python tools/live_check.py | tee /tmp/live.log
-          grep -q "^FAIL" /tmp/live.log && echo "failed=true" >> "$GITHUB_OUTPUT" || true
+          python tools/live_check.py 2>&1 | tee /tmp/live.log || true
+          # a pass needs its closing line ("21/21 live checks passed"): a check that crashed half-way is not a pass
+          grep -qE '^([0-9]+)/\1 live checks passed$' /tmp/live.log || echo "failed=true" >> "$GITHUB_OUTPUT"
           grep -q "^BROKEN" /tmp/live.log && echo "broken=true" >> "$GITHUB_OUTPUT" || true
       - name: Broken pages? Look again in 2 minutes
         id: again
@@ -98,13 +105,14 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/github-script@v9
         env:
+          BY: ${{ inputs.started_by }}
           FAILED: ${{ steps.c.outputs.failed }}
         with:
           script: |
             const log = require("fs").readFileSync("/tmp/live.log", "utf8"), o = context.repo.owner, r = context.repo.repo;
             // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
             // so no extra comment or email; it only closes the issue once the check passes.
-            const recheck = "${{ inputs.started_by }}" === "recheck";
+            const recheck = process.env.BY === "recheck";
             await github.rest.repos.createCommitStatus({owner: o, repo: r, sha: context.sha, context: "Live check",
               state: process.env.FAILED === "true" ? "failure" : "success",
               description: process.env.FAILED === "true" ? "gamsa.au had a problem after this release" : "gamsa.au passed the live check"}).catch(e => core.warning(e.message));
@@ -114,7 +122,7 @@ jobs:
               let body = "The after-release live check found a problem on gamsa.au:\n\n```\n" + log + "\n```";
               if (undo) body = "**Automatic undo:** " + undo + "\n\n" + body +
                 "\n\nThe change that broke the pages is still in the history: ask Claude to fix it and release it again.";
-              else if ("${{ inputs.started_by }}" === "undo") body = "**The undo did not fix it.** Needs a person.\n\n" + body;
+              else if (process.env.BY === "undo") body = "**The undo did not fix it.** Needs a person.\n\n" + body;
               if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
               else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
               else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Live site problem after release", labels: ["live"], body});

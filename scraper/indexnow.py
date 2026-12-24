@@ -15,8 +15,8 @@ def main():
     sm = (R / "dist/sitemap.xml").read_text()
     urls = re.findall(r"<loc>([^<]+)</loc>", sm)
     if mode != "all":
-        keep = ("/", "/supply", "/alerts", "/costs", "/medicines")
-        urls = [u for u in urls if u[len(SITE):] in keep or u[len(SITE):] in ("",) or "/medicines/" in u]
+        keep = ("", "/", "/supply", "/alerts", "/costs", "/medicines")
+        urls = [u for u in urls if u[len(SITE):] in keep or u[len(SITE):].startswith(("/medicines/", "/costs/"))]
     body = json.dumps({"host": "gamsa.au", "key": KEY, "keyLocation": f"{SITE}/{KEY}.txt", "urlList": urls[:10000]}).encode()
     req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
     try:

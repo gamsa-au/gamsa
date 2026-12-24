@@ -1,5 +1,5 @@
 """The frame round every page: <head>, top strip, header and menus, footer, and the small windows (search, display options, help)."""
-import datetime, json, re
+import datetime, json, os, re
 from . import assets, data as D
 from .assets import icon
 from .text import day, esc, href, sentence
@@ -149,6 +149,12 @@ def footer(year):
             f'<a class="up" href="#main" id="up">{icon("up")}<span class="sr">Back to the top</span></a>')
 
 
+def preview_bar():
+    """On a test copy (any branch but main), a strip on every page says so, so nobody mistakes it for the live site."""
+    b = os.environ.get("CF_PAGES_BRANCH") or ("" if os.environ.get("CF_PAGES") else "local")
+    return "" if b in ("main", "local", "") else f'<div class="bar-n prev" role="note"><div class="wrap">{icon("info")}<p><strong>Test copy, not the live site.</strong> Forms don’t send from here. The live site is <a href="{SITE}/">gamsa.au</a>.</p></div></div>'
+
+
 def notices():
     """The strip under the header: a hand-written notice (site-config.json "notice"), or the automatic one that site.js
     shows by itself when the supply data is more than 2 days old ("autoNotice": false turns that off)."""
@@ -182,7 +188,7 @@ def page(path, title, desc, body, *, view, area="", schemas=(), noindex=False, f
     head = (plain_head(full or full_title(title), desc, path, schemas, noindex) + extra
             + f'<script src="{JS["site.js"]}" defer></script>\n' + "".join(f'<script src="{JS[x]}" defer></script>\n' for x in scripts) + "</head>\n")
     dd = "".join(f'<script type="application/json" id="{k}">{json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>' for k, v in (data or {}).items())
-    return (head + f'<body class="a-{area or "meds"}{" " + cls if cls else ""}">\n{header(path)}\n{notices()}'
+    return (head + f'<body class="a-{area or "meds"}{" " + cls if cls else ""}">\n{header(path)}\n{preview_bar()}{notices()}'
             f'<main id="main" tabindex="-1">\n<div class="view on" id="{view}">{body}</div>\n</main>\n{footer(year or datetime.date.today().year)}\n{windows()}\n{dd}</body>\n</html>\n')
 
 

@@ -128,4 +128,6 @@ def headers(out, script_hash):
     (out/"_headers").write_text("\n".join(["/*", "  Content-Security-Policy: " + csp, "  Strict-Transport-Security: max-age=31536000; includeSubDomains", "  X-Content-Type-Options: nosniff",
         "  X-Frame-Options: DENY", "  Referrer-Policy: strict-origin-when-cross-origin", "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()", "  Cross-Origin-Opener-Policy: same-origin",
         # scripts and styles have their contents' hash in their names, so a browser may keep them for a year; the fonts keep their names, so a reload still checks them
-        "/js/*", "  Cache-Control: public, max-age=31536000, immutable", "/css/*", "  Cache-Control: public, max-age=31536000, immutable", "/fonts/*", "  Cache-Control: public, max-age=31536000", ""]))
+        "/js/*", "  Cache-Control: public, max-age=31536000, immutable", "/css/*", "  Cache-Control: public, max-age=31536000, immutable", "/fonts/*", "  Cache-Control: public, max-age=31536000",
+        # test copies and Cloudflare's own address for the site stay out of search engines
+        "https://:project.pages.dev/*", "  X-Robots-Tag: noindex", "https://:version.:project.pages.dev/*", "  X-Robots-Tag: noindex", ""]))

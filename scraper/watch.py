@@ -7,7 +7,7 @@ For each source page below it collects the link texts, headings and sentences th
 and the script prints WATCH_NEW, so the workflow adds it to the open "watch" issue (GitHub emails Ted).
 The first run for a page only records a baseline. Pages that do not load are skipped and tried next week.
 It never changes the site: a person reads the item and decides whether a page needs updating.
-Same manners as pi_check.py: one request at a time, a pause between pages, a time budget. Always exits 0.
+Good manners: one request at a time, a pause between pages, a time budget. Always exits 0.
 
 Dec 2026 (Ted: "fix the weekly check"): NHMRC, the TGA and the Health Department stall or reset requests from
 GitHub's servers (and Cloudflare's), so on 7 Dec only 5 of 10 sites were read. Now:

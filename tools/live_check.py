@@ -1,7 +1,7 @@
 """After-release live check for gamsa.au (runs in GitHub Actions after every site push).
 
-1. Waits until Cloudflare Pages is serving this commit: the live Content-Security-Policy
-   must carry the same script hashes as the dist/_headers built from this commit.
+1. Waits for Cloudflare Pages to finish publishing this commit, then checks that gamsa.au really serves it:
+   /version.txt (written by the build) must name this commit, or a newer one.
 2. Then checks the live site: every sitemap page (200, unique title, canonical, rendered view,
    no template tokens), 404s, security headers, every inline script hashed, no cookies,
    only allowed outside hosts referenced, downloads, a few redirects and /api/reports.
@@ -10,9 +10,8 @@ Dec 2026: also prints one "BROKEN ..." line when visitors would see broken pages
 answer 200 or does not draw its page) while the site itself is reachable (/robots.txt answers). live.yml looks
 again 2 minutes later and, if the pages are still broken, puts the site back as it was at the last good release.
 """
-import base64, hashlib, re, sys, time, urllib.error, urllib.request
+import base64, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
-import os
 SITE = os.environ.get("LIVE_SITE", "https://gamsa.au")
 UA = {"User-Agent": "gamsa-live-check (+https://gamsa.au)", "Cache-Control": "no-cache"}
 ALLOWED_HOSTS = {"gamsa.au", "www.gamsa.au", "static.cloudflareinsights.com",
@@ -50,7 +49,6 @@ def hashes(csp):
 
 def wait_for_deploy(max_wait=900):
     """Wait for the "Cloudflare Pages" check on this commit (posted by Cloudflare's GitHub app) to finish."""
-    import json, os
     sha, repo, tok = os.environ.get("GITHUB_SHA"), os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if os.environ.get("LIVE_NOWAIT") or not (sha and repo and tok):
         print("NOTE not waiting for deploy")
@@ -76,10 +74,40 @@ def wait_for_deploy(max_wait=900):
     return False
 
 
+def newer(live, sha):
+    """True when the version being served contains this commit (a later push went live first)."""
+    repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and tok): return False
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/compare/{sha}...{live}?per_page=1",
+                                 headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "User-Agent": "gamsa-live-check"})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=30)).get("status") in ("ahead", "identical")
+    except Exception as e:
+        print("could not compare versions:", e)
+        return False
+
+
+def check_version(tries=6, pause=30):
+    """Is gamsa.au serving this commit? Without this, a build that never went live looked like a pass: every page of the OLD version is fine."""
+    sha = os.environ.get("GITHUB_SHA", "")
+    if not sha: return
+    if os.environ.get("LIVE_NOWAIT"): tries = 1
+    live = ""
+    for n in range(tries):
+        if n: time.sleep(pause)
+        st, _, b, _ = get(f"/version.txt?t={int(time.time())}")
+        live = b.decode("utf-8", "replace").strip() if st == 200 else ""
+        if live == sha: return result(True, "this version is live", sha[:7])
+    if re.fullmatch(r"[0-9a-f]{40}", live) and newer(live, sha):
+        return result(True, "this version is live", f"a newer one, {live[:7]}, is being served")
+    result(False, "this version is live", f"gamsa.au is still serving {live[:7] or 'a version without a number'}, not {sha[:7]}. Look at Cloudflare > Workers & Pages > gamsa > Deployments")
+
+
 def main():
     if not wait_for_deploy():
         result(False, "deploy", "Cloudflare Pages deploy failed or did not finish within 15 minutes")
         return finish()
+    check_version()
 
     # Pages
     st, _, body, _ = get("/sitemap.xml")
