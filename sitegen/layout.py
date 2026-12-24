@@ -181,7 +181,8 @@ def plain_head(full, desc, path, schemas=(), noindex=False):
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="en_AU">\n<meta name="twitter:card" content="summary_large_image">\n'
             + "".join(ld(s) for s in schemas) + ('<meta name="robots" content="noindex">\n' if noindex else "")
             + f'<link rel="stylesheet" href="{CSS_URL}">\n'
-            '<link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n')
+            # fonts early on wide screens only: on a slow phone that held the first words back by 0.4 s, and the stand-in fonts (10-base.css) are as wide
+            + "".join(f'<link rel="preload" href="/fonts/{f}-latin-wght-normal.woff2" as="font" type="font/woff2" media="(min-width:48em)" crossorigin>\n' for f in ("public-sans", "plus-jakarta-sans")))
 
 
 def _table_names(body):
