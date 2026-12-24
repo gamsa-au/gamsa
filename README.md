@@ -40,6 +40,7 @@ To look at it: `python3 tools/pages_gz.py`, then http://127.0.0.1:8767.
 
 A guide is a list of `sections`. Each has a heading `h` and any of: `sub`, `body`, `paras`, `list` (heading `listh`, pictures `listpics`), `steps` (heading `stepsh`),
 `table`, `fig` (a diagram), `do`, `dont`, `note`, `urgent`, `tool`, `tiles`, `downloads`, `after`.
+In a table, ` || ` inside a cell makes it a short list. `figFold` puts the diagram in a closed box with that title.
 Blocks are drawn in a set order; with `"flow": true` they are drawn in the order they are written. `more` is a list of folds
 ("Read more"), `credit` adds the PBS source line, `id` names the section for links, and `old` lists the numbers the section had before, so
 old links still work. Words can use `**bold**`, `[words](#/page)` and `[1]` for a reference; in `content/medicines.json` references are named

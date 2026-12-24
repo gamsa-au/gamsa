@@ -392,6 +392,7 @@
       "h": "At the appointment",
       "flow": true,
       "nav": "What happens at the appointment",
+      "figFold": "The whole visit in pictures",
       "stepsh": "From start to finish",
       "steps": [
         {

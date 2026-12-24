@@ -6,6 +6,7 @@ explained, whether "Pharmaceutical Benefits Scheme" was already spelled out, and
 """
 import html, re
 from . import data as D
+from .assets import icon
 
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 _MONTH = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -198,4 +199,4 @@ def references(refs, body="", title="References"):
         elif u: t += f' <a href="{esc(u)}" class="ext" target="_blank" rel="noopener">{esc(re.sub(r"^www[.]", "", u.split("/")[2]))}<span class="sr"> (opens in a new tab)</span></a>'
         if r["n"] in pages: t += ' <span class="meta">Pages cited here: ' + ", ".join(f"{a}" if a == b else f"{a}\u2013{b}" for a, b in sorted(pages[r["n"]])) + ".</span>"
         lis += f'<li id="ref-{r["n"]}" tabindex="-1">{t}</li>'
-    return (f'<details class="refs" id="references"><summary><h2>{title} <span class="count">{len(refs)}</span></h2></summary><ol>{lis}</ol></details>')
+    return (f'<details class="refs" id="references"><summary><h2>{title} <span class="count">{len(refs)}</span></h2>{icon("chev", "chev")}</summary><ol>{lis}</ol></details>')

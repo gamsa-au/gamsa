@@ -125,12 +125,12 @@ def note(html, kind="", ic="info"):
 
 
 def table(t, P, cls="", caption="", num=()):
-    head = t["head"]
+    head = t["head"]      # " || " inside a cell makes it a short list
     stack = t.get("stack", len(head) > 2)
     h = "".join(f'<th scope="col"{" class=num" if i in num else ""}>{P(x, auto=False)}</th>' if x else "<td></td>" for i, x in enumerate(head))
     b = ""
     for r in t["rows"]:
-        b += "<tr>" + "".join((f'<th scope="row">{P(c)}</th>' if not i else f'<td{" class=num" if i in num else ""} data-l="{esc(plain(head[i]))}">{P(c)}</td>') for i, c in enumerate(r)) + "</tr>"
+        b += "<tr>" + "".join((f'<th scope="row">{P(c)}</th>' if not i else f'<td{" class=num" if i in num else ""} data-l="{esc(plain(head[i]))}">{ul(c.split(" || "), P, "cell") if " || " in str(c) else P(c)}</td>') for i, c in enumerate(r)) + "</tr>"
     if len(head) == 4 and not num: cls = (cls + " n4").strip()
     return (f'<div class="tblw" role="region" tabindex="0" aria-label="{esc(caption) if caption else "%TABLE%"}"><table class="tbl{" stk" if stack else ""}{" " + cls if cls else ""}">'
             + (f"<caption>{esc(caption)}</caption>" if caption and t.get("caption", True) else "") + f"<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>")
@@ -141,7 +141,7 @@ def figure(f, uid, cap=None):
     if not f: return ""
     x = f["html"].replace("gfU", "gf" + re.sub(r"[^a-z0-9]", "", uid.lower()))
     if cap is not None: x = re.sub(r"<figcaption>.*?</figcaption>", lambda m: f"<figcaption>{cap}</figcaption>", x, flags=re.S)
-    if "gf-art" in x or "gf-chart" in x or "gf-cv" in x:
+    if "gf-plain" not in x.split(">", 1)[0]:   # a drawing, not only words
         x = re.sub(r"(<figure\b[^>]*>)", r'\1<button type="button" class="fz" data-zoom>' + icon("zoom") + "Enlarge</button>", x, count=1)
     return x
 
@@ -251,8 +251,14 @@ def triage(u, P):
             + urgent(u.get("soonh") or "See a doctor the same day for", u.get("soon"), P, "soon", "steth") + (AFTER_HOURS if u.get("soon") else ""))
 
 
+def sec_figure(s, uid, P):
+    """A section's figure. "figFold" gives the title of a closed box to put it in: for pictures of steps already given in words."""
+    f = figure(s["fig"], uid, P(s["fig"]["cap"], auto=False))
+    return fold(esc(s["figFold"]), f) if s.get("figFold") else f
+
+
 def section_body(s, P, uid, deep=False):
-    """Everything inside one section of a content file, in reading order. The keys are listed in docs/handover-guide.md."""
+    """Everything inside one section of a content file, in reading order. The keys are listed in README.md."""
     o = ""
     if s.get("flow"):   # newer pages: everything shows in the order it has in the file
         for k, v in s.items():
@@ -266,7 +272,7 @@ def section_body(s, P, uid, deep=False):
             elif k == "note": o += note(f"<p>{P(v)}</p>")
             elif k == "downloads": o += downloads(v, P)
             elif k == "tiles": o += grid([card(t["h"], t["t"], t.get("d", ""), icon_for(t["h"])) for t in v])
-            elif k == "fig": o += figure(v, uid, P(v["cap"], auto=False))
+            elif k == "fig": o += sec_figure(s, uid, P)
             if k in ("do", "dont") and not (k == "dont" and "do" in s): o += do_dont(s.get("do"), s.get("dont"), P)
         o += "".join(fold(esc(x["h"]), section_body(x, P, uid + slug(x["h"])), slug(x["h"]) if s.get("moreIds") else "") for x in s.get("more") or [])
         return o + "".join(P.para(b) for b in s.get("credit") or [])   # where PBS wording or prices came from
@@ -294,7 +300,7 @@ def section_body(s, P, uid, deep=False):
         r = s["read"]
         inner = ul(r["points"], P) + (f'<h3>{esc(r["listh"])}</h3>' + ul(r["wrong"], P) if r["wrong"] else "")
         o += fold("Reading your results", inner) if deep else f'<div class="rd"><h3>Reading your results</h3>{inner}</div>'
-    if s.get("fig") and not s.get("figTop"): o += figure(s["fig"], uid, P(s["fig"]["cap"], auto=False))
+    if s.get("fig") and not s.get("figTop"): o += sec_figure(s, uid, P)
     if s.get("sub") and s["sub"]["list"]: o += f'<h3>{esc(s["sub"]["h"])}</h3>' + ul(s["sub"]["list"], P)
     for x in s.get("more") or []: o += fold(esc(x["h"]), section_body(x, P, uid + slug(x["h"])))
     if s.get("clin"): o += fold("For clinicians: detail and sources", "<ul>" + "".join(f'<li><strong>{esc(c["t"])}:</strong> {P(c["x"], auto=False)}</li>' for c in s["clin"]) + "</ul>", cls="clin")
@@ -328,8 +334,9 @@ def icon_for(h):
     if FILE_RX.search(h): return "file"
     if h.startswith("/medicines/"): return "pill"
     if h.startswith("/using"): return {"patches": "patch", "gel": "gel", "clinic-injection": "syringe", "injecting-at-home": "syringe", "tablets-and-implants": "tablets"}.get(h.split("/")[-1], "patch")
-    if h.startswith("/doses"): return "scale"
-    if h.startswith("/monitoring"): return "tube"
+    if h.startswith("/doses"): return {"oestrogen": "patch", "androgen-blockers": "shield", "progestogens": "tablets", "testosterone": "bottle", "puberty-blockers": "pause"}.get(h.split("/")[-1], "scale")
+    if h.startswith("/monitoring"): return {"estradiol": "patch", "blockers-and-progesterone": "shield", "testosterone": "bottle", "other-medicines": "plus", "timing": "clock", "results": "eye"}.get(h.split("/")[-1], "tube")
+    if h.startswith("/costs/"): return {"at-the-counter": "coins", "paying-less": "handheart", "pbs-medicines": "list", "authority": "clipcheck", "brands": "compare"}.get(h.split("/")[-1], "wallet")
     if h.startswith("/costs"): return "wallet"
     if h.startswith("/easy"): return "smile"
     return ICON_OF.get(h, "arrow")

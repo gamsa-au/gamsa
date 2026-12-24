@@ -8,7 +8,7 @@
   .foot{margin-top:8mm;background:none;color:#333;font-size:8.5pt} .foot::before{display:none} .foot-b{border-color:#bbb;padding:3mm 0 0} .foot a{color:#333}
   h2,h3,.urgent-h{break-after:avoid} .sec{break-inside:auto} .sec+.sec{margin-top:6mm} :is(.urgent,.note,.card,.kv,.steps>li,.tbl tr,.er-row,.sl>li,figure.gf){break-inside:avoid} .urgent,.note,.kv{border:1pt solid #888}
   details::details-content{content-visibility:visible!important;display:block!important;block-size:auto!important} details>summary .chev{display:none}
-  a{color:#000;text-decoration-color:#888} .refs a.ext::after{content:" (" attr(href) ")";width:auto;height:auto;background:none;-webkit-mask:none;mask:none;font-size:8pt;overflow-wrap:anywhere;opacity:1}
+  a{color:#000;text-decoration-color:#888} .refs a.ext::after{content:" (" attr(href) ")";padding-left:0;background:none;-webkit-mask:none;mask:none;font-size:8pt;overflow-wrap:anywhere;opacity:1}
   .steps>li::before{background:#fff!important;color:#000!important;border:1pt solid #000} .st{border:1pt solid currentColor}
   .er{font-size:14pt} .er-icon{width:24mm;height:24mm;--er-c:#0B5D7A;--er-ko:#fff} .er-row{grid-template-columns:28mm 1fr;padding:3mm 0} .er-sec{margin-top:8mm}
 }

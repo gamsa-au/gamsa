@@ -184,7 +184,7 @@ def use_page(m):
 
 # diagrams from the guides that also belong on a medicine page: figure -> (heading it sits under, medicines)
 FIGS = {"patch-sites": ("How it is used", ["estradiol-patches"]), "estradiol-forms": ("How it is used", ["estradiol-tablets", "estradiol-gel"]), "vg-site": ("How it is used", ["testosterone-undecanoate"]),
-        "injection-appointment": ("How it is used", ["testosterone-undecanoate"]), "sc-vs-im": ("How it is used", ["testosterone-esters"]), "injection-rotation": ("How it is used", ["testosterone-esters"]),
+        "sc-vs-im": ("How it is used", ["testosterone-esters"]), "injection-rotation": ("How it is used", ["testosterone-esters"]),
         "gel-sites": ("How it is used", ["testosterone-gel"]), "review-rhythm": ("What is monitored", ["cyproterone-acetate", "spironolactone", "micronised-progesterone"])}
 MED_ICON = {"What it is": "info", "How it is used": "clipcheck", "Doses used in Australia": "scale", "Side effects to expect": "pulse", "Side effects that need attention": "warn", "What is monitored": "tube",
             "Storage and disposal": "thermo", "Cost and PBS": "wallet", "Supply in Australia": "truck", "Questions worth asking": "msg", "For health professionals": "steth"}

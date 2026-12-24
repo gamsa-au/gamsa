@@ -1,4 +1,4 @@
-# mimics Cloudflare Pages: clean URLs, 404.html, _headers
+# mimics Cloudflare Pages: clean URLs, 404.html, _headers, _redirects
 import http.server, functools, pathlib, os, gzip, io
 D=pathlib.Path("dist")
 def hdrs(path):
@@ -9,6 +9,12 @@ def hdrs(path):
             pat=cur.rstrip("*")
             if path.startswith(pat): out.append(l.strip().split(": ",1))
     return out
+def moved(path):
+    for l in (D/"_redirects").read_text().splitlines():
+        f=l.split()
+        if len(f)<2 or f[0].startswith("#"): continue
+        if f[0]==path: return f[1],int(f[2]) if len(f)>2 else 302
+        if f[0].endswith("*") and path.startswith(f[0][:-1]): return f[1].replace(":splat",path[len(f[0])-1:]),int(f[2]) if len(f)>2 else 302
 class S(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/"):
@@ -18,6 +24,8 @@ class S(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
     def send_head(self):
         p=self.path.split("?")[0].split("#")[0]
+        m=moved(p)
+        if m: self.send_response(m[1]); self.send_header("Location",m[0]); self.end_headers(); return None
         if p!="/" and not os.path.splitext(p)[1]:
             cand=D/(p.strip("/")+".html")
             if cand.exists(): self.path="/"+p.strip("/")+".html"
