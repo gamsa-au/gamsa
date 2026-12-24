@@ -215,6 +215,30 @@
   "ingredient": "spironolactone"
  },
  {
+  "id": "bicalutamide",
+  "brand": "Bicalutamide",
+  "strengthLabel": "50 mg tablets",
+  "category": "anti-androgen",
+  "status": "unverified",
+  "statusLabel": "Not independently confirmed",
+  "since": "—",
+  "expectedReturn": "—",
+  "mechanism": "—",
+  "note": "Checked daily against the TGA shortage database.",
+  "sourceUrl": "https://apps.tga.gov.au/prod/msi/search",
+  "sourceLabel": "TGA shortage database",
+  "genericName": "Bicalutamide",
+  "form": "oral tablet",
+  "brands": [
+   "Cosudex",
+   "Calutex",
+   "Cosamide 50",
+   "Bicalox",
+   "APO-Bicalutamide"
+  ],
+  "ingredient": "bicalutamide"
+ },
+ {
   "id": "estraderm-mx-100",
   "brand": "Estraderm MX 100",
   "strengthLabel": "100 mcg/24h patch",

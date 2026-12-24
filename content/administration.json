@@ -489,7 +489,7 @@
           "h": "If your clinic is new to this injection",
           "flow": true,
           "body": [
-            "There is a free [training package for health professionals](#/medicines/testosterone-undecanoate#training-package): a procedure and training guide, a skills checklist and a form for reporting side effects. You can take it with you."
+            "There is a free [training package for health professionals](#/medicines/testosterone-undecanoate#injection-training): a procedure and training guide, a skills checklist and a form for reporting side effects. You can take it with you."
           ]
         }
       ]
@@ -1066,6 +1066,16 @@
         "**What changes:** the medicine gets in faster, and your level rises and falls more sharply [25, pp31-32]",
         "**What is not known:** there are no good studies showing it works better or is more harmful [25, pp31-32]",
         "**Blood tests are harder to read,** because the result depends on when you took it [25, pp31-32]. Write down the time of your last dose, and tell your prescriber how you take it"
+      ]
+    },
+    {
+      "h": "When is my next one due?",
+      "flow": true,
+      "nav": "Work out your next dates",
+      "id": "planner",
+      "tool": "planner",
+      "body": [
+        "Put in your last patch change or injection to see the next dates. You can add plain reminders to your calendar."
       ]
     }
   ],

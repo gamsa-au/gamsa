@@ -1,42 +1,58 @@
 {
   "title": "Doses and formulations",
-  "intro": "A plain-language guide to the medicines used for gender-affirming hormone therapy in Australia. It covers what each one is, the forms it comes in, and the dose ranges Australian prescribers work within. It is background reading, not a prescription. Blood tests are on the [Blood tests and monitoring](#/monitoring) page. Fertility, PrEP and surgery are on the [Fertility, PrEP and surgery](#/related-care) page. If you have not started hormones yet, the first steps are on [Where to start with hormones](#/where-to-start).",
+  "intro": "The medicines used for gender-affirming hormone therapy in Australia: what each one is, the forms it comes in, and the dose ranges prescribers work within. This is background reading, not a prescription. New to hormones? Begin with [Where to start](#/where-to-start).",
   "sections": [
     {
-      "h": "Start here: the dose is yours, and only your prescriber sets it",
+      "h": "The dose is yours, and only your prescriber sets it",
+      "flow": true,
+      "nav": "Start here",
       "body": [
-        "Every number on this page is a typical range that Australian prescribers work within. None of it is a recommendation for you.",
-        "Two people on the same medicine can be on very different doses, and both can be right. It depends on your goals and your blood results. It also depends on your other health conditions, your age, and how your body handles the medicine.",
-        "Guidance is clear that doses are set for each person. Some people, including many non-binary people, choose to aim for partial effects on a lower dose. A low dose is not no dose. It is a valid goal to raise with your prescriber [1][2]. Aiming for a lower dose or only some changes? See [Low-dose and non-binary hormone goals](#/low-dose). Thinking of stopping? See [Stopping or pausing hormones](#/stopping)."
+        "Every number here is a typical range, not a recommendation for you. Two people on the same medicine can be on very different doses, and both can be right. It depends on your goals, blood results, other health conditions and age, and how your body handles the medicine.",
+        "Some people, including many non-binary people, aim for partial effects on a lower dose. That is a valid goal to raise with your prescriber [1][2]. See [Low-dose and non-binary goals](#/low-dose), or [Stopping or pausing hormones](#/stopping)."
       ],
-      "list": [
-        "Only a prescriber can set your dose, and only a prescriber should change it",
-        "Never start, stop, increase or skip a dose on your own",
-        "If your dose is not working for you, talk with your prescriber. Do not change it at home",
-        "Your pharmacist can talk it through with you for free, without an appointment"
-      ],
-      "note": "If you are reading this to work out whether your own dose is right, the answer is not on this page. Take the question to your prescriber or your pharmacist.",
-      "nav": "Start here"
+      "note": "Do not start, stop or change a dose on your own. If yours is not working for you, talk with your prescriber. Your pharmacist can talk it through for free, without an appointment."
     },
     {
       "h": "Oestrogen (estradiol)",
-      "body": [
-        "Estradiol is the oestrogen used in gender-affirming hormone therapy in Australia. It is the same hormone a body makes naturally, given as a medicine.",
-        "It comes as tablets, skin patches and skin gel. You and your prescriber choose the form together, based on your health and what suits your life.",
-        "Australian guidance says patches and gel may be preferred when the risk of blood clots is higher [1][4].",
-        "Ethinylestradiol, the oestrogen in the combined pill, is not used for gender affirmation. The high doses used until 1989 were linked to more clots [1].",
-        "Estradiol injections and implants are not available as registered products here. Compounded (pharmacy-made) versions exist. But they are not tested for strength, how well they work, safety or quality control. Australian guidance advises caution [1].",
-        "Australia's 2025 standards of care say implants are not recommended for starting therapy. But many people prefer them for maintenance, once treatment is settled. They often give higher oestradiol levels. They come only from pharmacies that make and sterilise them, and private fees apply. Blood tests are used to time the next implant. Their clot risk is not known [3]."
-      ],
-      "list": [
-        "Tablets: estradiol valerate (Progynova) or estradiol (Zumenon). Commonly 2–8 mg daily, taken once a day or split into two doses [4]. Other guidance: the 2019 position statement gives 2–6 mg daily [1]. The Zumenon product information, written for menopause, uses one 2 mg tablet a day [5]",
-        "Tablets under the tongue: this changes how the medicine is absorbed, so only do this if your prescriber has told you to [6]",
-        "Patches: Estradot or Estraderm MX, changed twice a week. Australian guidance gives a common range of 50–200 micrograms per 24 hours. Many prescribers start low and build up every two to three months. This may mean wearing more than one patch at a time [4]",
-        "Gel: once daily, measured in pumps or sachets. Australian guidance gives one to four pumps of Estrogel (0.75 mg estradiol each) or one to two 1 g Sandrena sachets daily [4]. Other guidance: the Estrogel product information, written for menopause, says the long-term safety of more than two pumps a day has not been shown [7]",
-        "Monitoring: oestradiol and total testosterone [4]"
-      ],
-      "note": "Estradiol tablets and patches are on the PBS with no restriction, so the usual co-payment applies. Both estradiol gels, Sandrena sachets and the Estrogel pump, are listed too [8][9].",
+      "flow": true,
       "nav": "Oestrogen",
+      "body": [
+        "Estradiol is the same hormone a body makes naturally. In Australia it comes as tablets, skin patches and skin gel. Patches and gel may be preferred when the risk of blood clots is higher [1][4]."
+      ],
+      "table": {
+        "head": [
+          "Form",
+          "How it is used",
+          "Usual range"
+        ],
+        "rows": [
+          [
+            "[Tablets](#/medicines/estradiol-tablets) (Progynova, Zumenon)",
+            "Once a day, or split into two doses",
+            "2 to 8 mg a day [4]"
+          ],
+          [
+            "[Patches](#/medicines/estradiol-patches) (Estradot, Estraderm MX)",
+            "Changed twice a week. You may wear more than one",
+            "50 to 200 micrograms per 24 hours [4]"
+          ],
+          [
+            "[Gel](#/medicines/estradiol-gel) (Estrogel pump)",
+            "Once a day, on the skin",
+            "1 to 4 pumps of 0.75 mg [4]"
+          ],
+          [
+            "[Gel](#/medicines/estradiol-gel) (Sandrena sachets)",
+            "Once a day, on the skin",
+            "1 to 2 sachets of 1 g [4]"
+          ]
+        ],
+        "stack": true
+      },
+      "after": [
+        "Many prescribers start low and build up every two to three months [4]. All of these are on the PBS with no restriction [8][9].",
+        "**Under the tongue.** This changes how a tablet is absorbed, so only do it if your prescriber has told you to [6]."
+      ],
       "figure": {
         "id": "estradiol-forms",
         "type": "comparison",
@@ -99,63 +115,129 @@
           }
         ],
         "caption": "The three forms of estradiol available in Australia, and how often each is used. From Australia's 2025 standards of care and TransHub's guide to estradiol-based hormones. The 2019 position statement and the Zumenon and Estrogel product information are shown for comparison [1][4][5][6][7]."
-      }
+      },
+      "more": [
+        {
+          "h": "What other guidance says",
+          "flow": true,
+          "list": [
+            "The 2019 position statement gives 2 to 6 mg a day for tablets [1]",
+            "The Zumenon product information, written for menopause, uses one 2 mg tablet a day [5]",
+            "The Estrogel product information, also for menopause, says long-term safety above two pumps a day has not been shown [7]"
+          ]
+        },
+        {
+          "h": "Injections, implants and the combined pill",
+          "flow": true,
+          "body": [
+            "**Injections and implants** are not registered products in Australia. Compounded (pharmacy-made) versions exist, but they are not tested for strength, how well they work, safety or quality control, and Australian guidance advises caution [1].",
+            "**Implants** are not recommended for starting therapy. Many people prefer them once treatment is settled. They often give higher levels, private fees apply, and their clot risk is not known. Blood tests time the next one [3].",
+            "**Ethinylestradiol,** the oestrogen in the combined pill, is not used for gender affirmation. The high doses used until 1989 were linked to more clots [1]."
+          ]
+        }
+      ]
     },
     {
-      "h": "Androgen blockers (anti-androgens)",
+      "h": "Androgen blockers",
+      "flow": true,
+      "nav": "Androgen blockers",
       "body": [
-        "These medicines lower the effect of testosterone. Oestrogen on its own does not usually lower testosterone enough, so a blocker is often added.",
-        "Two are used in Australia: spironolactone and cyproterone acetate. There is no good evidence comparing the two that shows one is better. So the choice comes down to your health history and how you tolerate it [1].",
-        "The advice is to use the lowest dose of cyproterone that works. The Australian product information reports meningioma (a tumour of the brain's lining) with long-term use at doses of 25 mg a day and above. The risk rises as the total dose taken over the years adds up. If a meningioma is diagnosed, cyproterone must be stopped for good. Prolactinoma (a pituitary gland tumour) has also been reported [1][10].",
-        "Bicalutamide, a prostate cancer medicine, is sometimes used as a blocker. In Australia it is registered only for treating advanced prostate cancer, so using it as a blocker is off-label (outside its registered use) [45]. Australia's 2025 standards of care say it should not be a first choice, because there is very little evidence for it in gender-affirming care [11]. Liver damage, liver failure and lung damage, including deaths, have been reported. So anyone taking it needs regular liver blood tests for as long as they take it [11].",
-        "The Australian product information says most liver changes happen in the first 6 months. It says the medicine is stopped for jaundice, or if the liver test ALT rises above twice the upper limit of normal [12]. In July 2026 it added a warning about interstitial lung disease, a lung inflammation that has caused deaths. Bicalutamide is stopped if this is diagnosed [12].",
-        "Bicalutamide can make warfarin work more strongly, so anyone on warfarin needs closer INR blood tests. In rare cases it can make skin burn more easily in the sun [12].",
-        "After an orchidectomy (removal of the testes), a blocker is no longer needed [1]. Whether to stop hormones before an operation is covered in [Hormones around surgery](#/related-care#sec-related-care-3) on the Fertility, PrEP and surgery page."
+        "These lower the effect of testosterone. Oestrogen on its own does not usually lower testosterone enough, so a blocker is often added. There is no good evidence that one of the two below is better, so it comes down to your health history and how you tolerate it [1]."
       ],
-      "list": [
-        "Spironolactone (Spiractin, Aldactone and generics): a daily tablet, usually 50–200 mg daily in Australian guidance [4], and 100–200 mg in the 2019 position statement [1]",
-        "Spironolactone monitoring: it is also a diuretic (a water tablet). So blood tests check electrolytes (blood salts such as potassium) and kidney function, along with your blood pressure [4][22]",
-        "Cyproterone acetate (Androcur, Anterone, Cyproterone Sandoz): a potent blocker, favoured when strong testosterone suppression is wanted, and a progestogen in its own right. Australian guidance gives a range, from lowest to highest: 12.5 mg once a week, 12.5 mg (a quarter tablet) twice a week or every second day, up to 25 mg daily [4]",
-        "Cyproterone monitoring: blood tests usually include liver function [4]",
-        "Finasteride and dutasteride are not general blockers. They are commonly added for scalp hair loss. But Australian guidance notes it is unclear whether they add benefit [4]. In December 2026 the TGA announced stronger warnings about mood: depression, anxiety and thoughts of suicide have been reported [4][41]"
+      "table": {
+        "head": [
+          "Medicine",
+          "Usual range",
+          "What is checked"
+        ],
+        "rows": [
+          [
+            "[Spironolactone](#/medicines/spironolactone) (Spiractin, Aldactone)",
+            "50 to 200 mg a day [4]. The 2019 position statement gives 100 to 200 mg [1]",
+            "Potassium, kidney function and blood pressure [4][22]"
+          ],
+          [
+            "[Cyproterone](#/medicines/cyproterone-acetate) (Androcur, Anterone)",
+            "From 12.5 mg once a week, up to 25 mg a day [4]",
+            "Liver function [4]"
+          ]
+        ],
+        "stack": true
+      },
+      "after": [
+        "**Cyproterone: the lowest dose that works.** The product information reports meningioma, a tumour of the brain's lining, with long-term use at 25 mg a day and above. The risk rises with the total taken over the years. If one is found, cyproterone is stopped for good [1][10].",
+        "**Spironolactone: watch potassium.** Tell your pharmacist about potassium supplements, salt substitutes and blood pressure medicines before you start [4][43].",
+        "**After removal of the testes,** a blocker is no longer needed [1]. Before any operation, see [Hormones around surgery](#/related-care#sec-related-care-3)."
       ],
-      "note": "Spironolactone and potassium interact. Tell your pharmacist about any potassium supplements, salt substitutes or blood pressure medicines before you start [4][43].",
-      "nav": "Androgen blockers"
+      "more": [
+        {
+          "h": "Bicalutamide",
+          "flow": true,
+          "body": [
+            "It is a prostate cancer medicine, and using it as a blocker is off-label [45]. Australia's standards say it should not be a first choice: there is very little evidence for it here, and liver failure and lung damage, including deaths, have been reported [11]. Anyone taking it needs regular liver blood tests [11]. [More about bicalutamide](#/medicines/bicalutamide)."
+          ]
+        },
+        {
+          "h": "Finasteride and dutasteride",
+          "flow": true,
+          "body": [
+            "These are not general blockers. They are commonly added for scalp hair loss, but it is unclear whether they add benefit alongside estradiol [4]. In December 2026 the TGA announced stronger warnings: depression, anxiety and thoughts of suicide have been reported [4][41]. [More about finasteride](#/medicines/finasteride)."
+          ]
+        }
+      ]
     },
     {
       "h": "Progestogens",
+      "flow": true,
+      "nav": "Progestogens",
       "body": [
-        "Progestogens are a separate group of hormones that some people take with oestrogen. If one is used, Australia's 2025 standards of care prefer micronised progesterone (for example Prometrium) [4].",
-        "There is limited evidence on whether progestogens add anything to breast development or mood [4]. That is why prescribers do not all do the same thing. It is a fair thing to ask about.",
-        "They are also used the other way around. Periods may continue on testosterone and cause distress. If so, the options include a higher testosterone dose, a progestogen tablet, or an IUD that releases a progestogen [1]."
-      ],
-      "list": [
-        "Micronised progesterone (Prometrium): commonly 100–200 mg nightly, reviewed after three to six months [4]",
-        "No progesterone blood level target is given [4]"
-      ],
-      "nav": "Progestogens"
+        "Some people take a progestogen with oestrogen. Australia's 2025 standards of care prefer [micronised progesterone](#/medicines/micronised-progesterone), such as Prometrium: commonly 100 to 200 mg at night, reviewed after three to six months [4]. No blood level target is given [4].",
+        "There is limited evidence on whether it adds anything to breast development or mood [4]. That is why prescribers differ, and it is a fair thing to ask about.",
+        "**On testosterone,** a different progestogen can help if periods continue. The options include a tablet or a hormonal IUD [1]. See [Add-on therapies](#/add-on-therapies)."
+      ]
     },
     {
       "h": "Testosterone",
-      "body": [
-        "Testosterone is the hormone used in testosterone-based hormone therapy. In Australia it comes as a long-acting injection into the muscle, a daily gel, a daily cream, and shorter-acting injections [13].",
-        "The gels and cream suit a daily routine. They also let the dose be changed in smaller steps. A clinician gives the long-acting injection every few months.",
-        "A small number of people use testosterone implants (pellets). They last several months. But they are not PBS-subsidised and can only be made by a compounding pharmacy [13].",
-        "On the PBS, every testosterone product needs an Authority prescription. Your prescriber arranges that before you get to the pharmacy [14][15].",
-        "**Why does testosterone need a PBS Authority?** Every PBS testosterone product is listed as Authority Required [15][16]. For gender-affirming care, a GP who prescribes needs a one-time specialist visit with an endocrinologist, urologist or sexual health physician. It can be in person or by telehealth. That specialist's name is then used on later scripts. If one of these specialists prescribes for you, they can write the PBS script themselves [15]. A GP or nurse practitioner can also write the script once they have consulted one of these specialists, or referred you to one for assessment [15]. The [Authority wording card](#/clinician-guide) explains the wording for prescribers and pharmacists.",
-        "**Which testosterone injections are there?** The long-acting testosterone undecanoate injection, 1,000 mg in 4 mL, is on the PBS under four brands: Reandron 1000, Gonadron, Rejunon 1000 and Testosterone ADVZ 1000 [15]. Two shorter-acting injections, Primoteston Depot and Sustanon 250, are not PBS-subsidised [16].",
-        "**Are there testosterone patches?** Not at present. The TGA cancelled the Androderm testosterone patches at the sponsor's request. The 12.2 mg patch was cancelled from 29 June 2022, and the 24.3 mg patch from 26 June 2025 [17][18]. Australia's 2025 standards of care list testosterone as gels, a cream and injections [16].",
-        "**Can testosterone be an e-script?** Electronic prescriptions can be used for any medicine anywhere in Australia. You can still ask for a paper script. An e-script arrives as a token, usually a QR code, by SMS or email [19]."
-      ],
-      "list": [
-        "Testosterone undecanoate (Reandron 1000, and newer brands including Gonadron and Rejunon 1000): 1,000 mg in 4 mL, injected deep into a muscle. A second dose about six weeks after the first, then one every 10 to 14 weeks [1][16][20]",
-        "Testosterone 1% gel (Testogel): a metered pump giving 12.5 mg per press, or 5 g sachets, applied daily. Australian standards give one to eight pumps, or one to two sachets, daily. Four pumps is often enough for the full effects of testosterone [4][14]",
-        "Testosterone 2% gel (Testavan): 23 mg per press, one to three presses daily. And 5% cream (AndroForte 5): 1–4 mL daily, often 2 mL [4][14]",
-        "Shorter-acting esters: testosterone enantate (Primoteston Depot) and Sustanon, usually 125–250 mg every two to four weeks [4]. Primoteston Depot was removed from the PBS on 1 February 2018 [21]. It is now a private prescription [38]. Sustanon is not PBS-subsidised either [14][22]. Sustanon is made with peanut oil, so it must not be used by anyone allergic to peanuts or soya [16][42]",
-        "Monitoring: trough total testosterone (the level just before a dose is due) and haematocrit (the share of the blood made up of red cells). See the [blood tests section](#/monitoring#sec-monitoring-0) on the Blood tests and monitoring page [1][4]"
-      ],
-      "note": "Testosterone can harm a developing pregnancy and does not reliably stop ovulation. If pregnancy is possible for you, talk with your prescriber about contraception. Do not assume testosterone covers it [1].",
+      "flow": true,
       "nav": "Testosterone",
+      "body": [
+        "Gels and cream suit a daily routine and let the dose change in small steps. The long-acting injection is given by a clinician every few months."
+      ],
+      "table": {
+        "head": [
+          "Form",
+          "Usual range",
+          "On the PBS"
+        ],
+        "rows": [
+          [
+            "[Long-acting injection](#/medicines/testosterone-undecanoate) (Reandron 1000, Gonadron, Rejunon 1000, Testosterone ADVZ 1000)",
+            "1,000 mg in 4 mL. A second dose about 6 weeks after the first, then every 10 to 14 weeks [1][16][20]",
+            "Yes, with an Authority [15]"
+          ],
+          [
+            "[1% gel](#/medicines/testosterone-gel) (Testogel)",
+            "1 to 8 pumps of 12.5 mg, or 1 to 2 sachets, a day. Four pumps is often enough [4][14]",
+            "Yes, with an Authority [14]"
+          ],
+          [
+            "[2% gel](#/medicines/testosterone-gel) (Testavan)",
+            "1 to 3 presses of 23 mg a day [4][14]",
+            "Yes, with an Authority [14]"
+          ],
+          [
+            "[5% cream](#/medicines/testosterone-cream) (AndroForte 5)",
+            "1 to 4 mL a day, often 2 mL [4][14]",
+            "Yes, with an Authority [14]"
+          ],
+          [
+            "[Short-acting injections](#/medicines/testosterone-esters) (Primoteston Depot, Sustanon)",
+            "125 to 250 mg every 2 to 4 weeks [4]",
+            "No: private script [14][21][38]"
+          ]
+        ],
+        "stack": true
+      },
       "figure": {
         "id": "testosterone-intervals",
         "labels": true,
@@ -242,36 +324,70 @@
           }
         ],
         "caption": "How often each form of testosterone is given, compared over fourteen weeks. Intervals from Australia's 2025 standards of care and the Reandron consumer medicine information [4][20]."
-      }
+      },
+      "note": "Testosterone can harm a developing pregnancy and does not reliably stop ovulation. If pregnancy is possible for you, talk with your prescriber about contraception [1].",
+      "after": [
+        "Sustanon is made with peanut oil, so it must not be used by anyone allergic to peanuts or soya [16][42].",
+        "**Why it needs an Authority.** {{S:t-specialist}} [The testosterone pathway](#/costs/authority) explains the wording [15][16].",
+        "**Blood tests.** Testosterone level and haematocrit: see [Blood tests for testosterone](#/monitoring/testosterone) [1][4]."
+      ],
+      "more": [
+        {
+          "h": "Implants, patches and e-scripts",
+          "flow": true,
+          "body": [
+            "**Implants (pellets)** are used by a small number of people. They last several months, are not PBS-subsidised, and only a compounding pharmacy can make them [13].",
+            "**Patches** are not available. The TGA cancelled Androderm at the company's request, the last strength from 26 June 2025 [17][18].",
+            "**E-scripts** can be used for any medicine, including testosterone. You can still ask for a paper script [19]."
+          ]
+        }
+      ]
     },
     {
-      "h": "Puberty blockers (GnRH analogues)",
+      "h": "Puberty blockers",
+      "flow": true,
+      "nav": "Puberty blockers",
       "body": [
-        "These medicines pause puberty. They switch off the signal from the brain that drives it. They are given as an implant or a long-acting (depot) injection, always under specialist care.",
+        "[GnRH analogues](#/medicines/gnrh-analogues) pause puberty by switching off the signal from the brain that drives it. They are an implant or long-acting injection, always under specialist care.",
         "Australia's standards of care for children and adolescents name goserelin (Zoladex), leuprorelin (Lucrin, Eligard) and triptorelin (Diphereline). They are repeated every one to six months, depending on the product and strength [23][44].",
-        "Since 1 October 2026, triptorelin 3.75 mg (Diphereline), a monthly injection, has been on the PBS with no restriction (item 9378N) [24]. Since 1 December 2026, so has the goserelin 10.8 mg implant (Zoladex 10.8, item 8093Y) [39][40]. But both listings carry a note that the medicine \"is not for use in gender dysphoria in minors\" [24][39]. Goserelin 3.6 mg and leuprorelin are PBS-listed only for other conditions. So all of them are private prescriptions for puberty suppression. SA Health's model of care (2023) notes the cost if a young person cannot get them through a hospital: several thousand dollars a year [25].",
-        "Access to goserelin has been changing. The 3.6 mg implant was due to leave the PBS on 1 November 2026. A free Zoladex Continuity Program was planned in its place [26]. On 23 September 2026 the sponsor, AstraZeneca, said instead that the implant will stay on the PBS until 1 May 2027. It also said that PBS prescriptions written by 30 April 2027 can be filled until 1 May 2028, and that the Continuity Program will not go ahead [27]. The implant did not leave. In December 2026 it is still PBS-listed, for other conditions only. The PBS Summaries of Changes for 1 November and 1 December 2026 list no change to it, and no deletion notice up to 1 February 2027 [28][29][40]. The 1 May 2027 date is the sponsor's. The PBS has not yet published an end date. If this affects you or your child, ask your prescriber and your pharmacist well before the next dose is due.",
-        "PBS information (not GAMSA's own): the triptorelin and goserelin 10.8 mg listings and the PBS note quoted in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 6 November 2026 (triptorelin) and 4 December 2026 (goserelin)."
+        "**Cost.** For puberty suppression they are private scripts. Two are on the PBS without restriction, triptorelin 3.75 mg and goserelin 10.8 mg, but both listings say the medicine \"is not for use in gender dysphoria in minors\" [24][39][40]. SA Health's 2023 model of care puts the private cost at several thousand dollars a year for a young person who cannot get them through a hospital [25]."
       ],
-      "nav": "Puberty blockers"
+      "more": [
+        {
+          "h": "Goserelin 3.6 mg (Zoladex): staying until May 2027",
+          "flow": true,
+          "body": [
+            "It was due to leave the PBS on 1 November 2026 [26]. On 23 September 2026 the company said it will stay until 1 May 2027, and that scripts written by 30 April 2027 can be filled until 1 May 2028 [27]. In December 2026 it is still listed, for other conditions only [28][29][40]. If this affects you or your child, ask your prescriber and pharmacist well before the next dose."
+          ]
+        }
+      ],
+      "credit": [
+        "PBS information (not GAMSA's own): the triptorelin and goserelin 10.8 mg listings and the PBS note quoted in this section. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on 6 November 2026 (triptorelin) and 4 December 2026 (goserelin)."
+      ]
     },
     {
       "h": "If your medicine is hard to get",
+      "flow": true,
+      "nav": "If it is hard to get",
       "body": [
-        "Shortages happen, and estradiol patches have been the long-running one. The 25, 50, 75 and 100 microgram Estradot patches are still in short supply [30]. The TGA estimates normal supply will return by 30 June 2027 [30]. The [supply page](#/supply) shows the latest position.",
-        "The TGA has approved substitution for these patches. Where it is appropriate, your pharmacist can supply a different brand or strength that gives the same amount of estradiol per day. You do not need a new prescription. That approval runs to 28 February 2027 [31].",
-        "Ask your pharmacist what is available and whether the product they can get is PBS-subsidised. Ask before you run out, not on your last day of supply.",
-        "International guidance is clear that established hormone therapy should be continued rather than stopped. This includes times when your mental health is poor, unless there is a medical reason to stop [2]. Keeping it going is part of the treatment."
-      ],
-      "nav": "If it is hard to get"
+        "Ask your pharmacist before you run out, not on your last day. Estradot patches (25, 50, 75 and 100 micrograms) are still in short supply, and the TGA expects normal supply by 30 June 2027 [30]. The [supply page](#/supply) shows today's position.",
+        "Until 28 February 2027 your pharmacist can swap these patches for a different brand or strength that gives the same amount each day, without a new script [31]. Ask whether the one they can get is PBS-subsidised.",
+        "International guidance says established hormone therapy should be continued, including when your mental health is poor, unless there is a medical reason to stop [2]."
+      ]
     },
     {
-      "h": "Other medicines used alongside hormone therapy",
+      "h": "Other medicines used alongside",
+      "flow": true,
+      "nav": "Other medicines",
       "body": [
-        "Some effects of hormone therapy have their own treatments. For acne: a retinoid cream or gel with benzoyl peroxide, doxycycline or isotretinoin [22]. For scalp hair loss: minoxidil applied to the scalp [32] or finasteride [33]. For periods that continue on testosterone [13]: norethisterone [34], medroxyprogesterone acetate [35] or a levonorgestrel IUD [36]. For vaginal dryness: low-dose vaginal oestrogen [37]. They are not hormone therapy in a different form, and none is given automatically [4].",
-        "The [add-on therapies page](#/add-on-therapies) explains each one: why the effect happens, what is usually tried first, and what to ask your prescriber."
+        "Some effects have their own treatments [4]. [Add-on therapies](#/add-on-therapies) explains why each happens, what is tried first, and what to ask."
       ],
-      "nav": "Other medicines"
+      "list": [
+        "**Acne:** a retinoid with benzoyl peroxide, doxycycline or isotretinoin [22]",
+        "**Scalp hair loss:** minoxidil [32] or finasteride [33]",
+        "**Periods on testosterone** [13]**:** norethisterone [34], medroxyprogesterone [35] or a hormonal IUD [36]",
+        "**Vaginal dryness:** low-dose vaginal oestrogen [37]"
+      ]
     }
   ],
   "references": [
@@ -329,11 +445,6 @@
       "n": 11,
       "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 28 (Bicalutamide). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
       "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
-    },
-    {
-      "n": 12,
-      "text": "AstraZeneca Pty Ltd. Cosudex (bicalutamide) Australian Product Information, section 4.4 Special warnings and precautions for use (liver; coumarin anticoagulants; interstitial lung disease), section 4.5 Interactions (cytochrome P450; warfarin), section 4.8 Adverse effects (photosensitivity reaction) and Summary table of changes. Date of revision 9 July 2026. Accessed 31 October 2026.",
-      "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=bicalutamide"
     },
     {
       "n": 13,

@@ -80,7 +80,7 @@ def _split(route, key, name, kids, keep, tiles_h, tiles_id, tiles_at, more_h, le
     hs, hr = _renum(hub, C["references"], route)
     content[key] = dict(C, title=title or C["title"], sections=hs, references=hr)
     SPL[route] = {"key": key, "label": label, "kids": [k[:4] for k in kl], "fwd": fwd, "_md": [k[4] for k in kl]}
-_split("/using", "administration", "How to use your medicine", USPLIT, [0, 9, 10, 11, 12], "Choose your medicine", "forms", 1,
+_split("/using", "administration", "How to use your medicine", USPLIT, [0, 9, 16, 10, 11, 12], "Choose your medicine", "forms", 1,
        "More on using your medicine", "Your prescriber’s and pharmacist’s instructions, and your product leaflet, always come first.",
        "How-to-use guide", title="How to use your medicine")   # one page name everywhere (Ted, 22 Nov 2026)
 medinfo = shared.load()   # content/medicines.json with the shared wording and references from content/shared.json filled in
@@ -333,7 +333,7 @@ _split("/monitoring", "monitoring", "Blood tests and monitoring", [
      "Blood tests for GnRH analogues (puberty blockers) and for other medicines used alongside gender-affirming hormones in Australia."),
     ("timing", "Timing your blood test", [17], "When to have the sample taken for your medicine.", "Timing your blood test",
      "Getting the timing of a blood test right for gender-affirming hormones in Australia: when to have the sample taken for your medicine."),
-    ("results", "Reading your results", [18], "How to read your blood test numbers, and what to check first.", "Reading your blood test results",
+    ("results", "Reading your results", [18, 19], "How to read your blood test numbers, and what to check first.", "Reading your blood test results",
      "Reading blood test results for gender-affirming hormones in Australia: what the numbers mean, and what to check first if one looks wrong.")],
     [0, 1], "Choose a topic", "topics", 2, "More on blood tests", "", "Blood tests guide")
 # links to a section that moved go straight to its new page (content files are already updated; this also covers links that are

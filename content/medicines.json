@@ -1357,6 +1357,234 @@
       ]
     },
     {
+      "id": "bicalutamide",
+      "name": "Bicalutamide",
+      "generic": "Bicalutamide",
+      "brands": [
+        "Cosudex",
+        "Calutex",
+        "Cosamide 50",
+        "Bicalox",
+        "APO-Bicalutamide"
+      ],
+      "for": "A testosterone blocker that is not a first choice",
+      "alt": "bica cosudex calutex anti-androgen blocker",
+      "category": "anti-androgen",
+      "forms": "Oral tablet, 50 mg",
+      "supplyIds": [
+        "bicalutamide"
+      ],
+      "summary": "A prostate cancer tablet that blocks testosterone. Australia's standards say it should not be a first choice for gender-affirming care, because there is very little evidence and it can, rarely, badly harm the liver or lungs.",
+      "glance": [
+        {
+          "i": "tablets",
+          "k": "What it is",
+          "v": "A testosterone blocker in a tablet, used off-label"
+        },
+        {
+          "i": "cal",
+          "k": "How often",
+          "v": "Once a day, with or without food [1]"
+        },
+        {
+          "i": "scale",
+          "k": "Range",
+          "v": "25 to 50 mg a day in the one small study [@auspath, p28]"
+        },
+        {
+          "i": "warn",
+          "k": "Main risks",
+          "v": "Serious liver and lung damage, rarely fatal [@auspath, p28][2]"
+        },
+        {
+          "i": "flask",
+          "k": "Extra blood tests",
+          "v": "Liver tests, for as long as you take it [@auspath, p28]"
+        },
+        {
+          "i": "wallet",
+          "k": "Cost",
+          "v": "Private script: not PBS-subsidised for this use [3]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Cosudex Consumer Medicine Information",
+          "url": "https://www.medsinfo.com.au/consumer-information/document/Cosudex_CMI"
+        },
+        {
+          "label": "TGA ARTG entry: Cosudex bicalutamide 50 mg tablet (54639)",
+          "url": "https://www.tga.gov.au/resources/artg/54639"
+        },
+        {
+          "label": "PBS item page: bicalutamide 50 mg tablet, 28 (8094B)",
+          "url": "https://www.pbs.gov.au/medicine/item/8094B"
+        }
+      ],
+      "references": [
+        {
+          "n": 1,
+          "text": "Cosudex (bicalutamide) 50 mg tablets, Australian Consumer Medicine Information (prepared July 2026). AstraZeneca Pty Ltd. Accessed 24 December 2026.",
+          "url": "https://www.medsinfo.com.au/consumer-information/document/Cosudex_CMI"
+        },
+        {
+          "n": 2,
+          "text": "AstraZeneca Pty Ltd. Cosudex (bicalutamide) Australian Product Information, sections 4.4 Special warnings and precautions for use (liver; interstitial lung disease; QT interval; warfarin), 4.5 Interactions and 4.8 Adverse effects (photosensitivity). Date of revision 9 July 2026. Accessed 7 November 2026.",
+          "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=bicalutamide"
+        },
+        {
+          "n": 3,
+          "text": "Pharmaceutical Benefits Scheme. Bicalutamide 50 mg tablet, 28, PBS item 8094B: Authority required (streamlined) for metastatic (stage D) carcinoma of the prostate. Accessed 24 December 2026.",
+          "url": "https://www.pbs.gov.au/medicine/item/8094B"
+        },
+        {
+          "n": 4,
+          "text": "Therapeutic Goods Administration. Cosudex bicalutamide 50 mg tablet blister pack (ARTG 54639), Australian Register of Therapeutic Goods public summary: specific indications, advanced prostate cancer (effective date 15 July 2026). Accessed 13 December 2026.",
+          "url": "https://www.tga.gov.au/resources/artg/54639"
+        }
+      ],
+      "draft": true,
+      "sections": [
+        {
+          "h": "What it is",
+          "body": [
+            "Bicalutamide is a prostate cancer medicine. In Australia that is its only registered use, so taking it as a blocker is off-label [4]. It stops testosterone from acting in the body. It does not lower the amount in your blood, so your testosterone result may not look low [@auspath, p28].",
+            "**It is not a first choice.** Australia's 2025 standards of care say there is very little data for gender-affirming care, and that the major clinical guidelines do not endorse it [@auspath, pp27-28]. [Spironolactone](#/medicines/spironolactone) and [cyproterone](#/medicines/cyproterone-acetate) are the usual ones. Bicalutamide may come up when neither suits you."
+          ]
+        },
+        {
+          "h": "How it is used",
+          "do": [
+            "Take it at about the same time each day, with or without food. Swallow it whole with water [1]",
+            "Have your liver tests when they are due, even if you feel well [@auspath, p28]",
+            "Tell every doctor, dentist and pharmacist that you take it",
+            "Leave tablets in the foil until you need them. They do not keep well outside it [1]"
+          ],
+          "dont": [
+            "Stop, or change the dose, without talking to your prescriber [1]",
+            "Take a double dose. If you miss one, take it only if the next is at least 12 hours away [1]"
+          ],
+          "more": [
+            {
+              "h": "When it should not be used",
+              "body": [
+                "The product information says not to take it if you are allergic to it or another anti-androgen, or take cisapride, terfenadine or astemizole [1]. It is not for children [1]. The leaflet says it is not for women, because it was written for prostate cancer. Talk with your prescriber about what that means for you.",
+                "Tell your prescriber first if you have liver problems, a heart rhythm condition or diabetes [1]."
+              ]
+            },
+            {
+              "h": "If you could make someone pregnant",
+              "body": [
+                "The leaflet says to use contraception while you take it, and for at least 130 days after you stop [1]."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Doses used in Australia",
+          "bullets": [
+            "**No guideline dose for gender-affirming care.** Australia's standards describe one small study, in which 24 people took 25 to 50 mg a day [@auspath, p28]",
+            "**For prostate cancer,** the leaflet says one 50 mg tablet a day [1]"
+          ],
+          "note": "{{S:dose}}"
+        },
+        {
+          "h": "Side effects to expect",
+          "body": [
+            "Tell your prescriber if any of these worry you."
+          ],
+          "bullets": [
+            "Breast tenderness or growth [1]",
+            "Hot flushes and sweating [1]",
+            "Tiredness, weakness, dizziness or sleepiness. Take care with driving [1]",
+            "Nausea, stomach pain, constipation, indigestion or wind [1]",
+            "Lower sex drive, or trouble with erections [1]",
+            "Dry or itchy skin, a rash, or changes in hair growth [1]",
+            "Skin that burns more easily in the sun, rarely [2]"
+          ]
+        },
+        {
+          "h": "Side effects that need attention",
+          "urgent": {
+            "lead": "Liver and lung damage are uncommon but have caused deaths [@auspath, p28][2]. Get checked early.",
+            "now": [
+              "Sudden or serious breathlessness, with or without a cough or fever [1][2]",
+              "Yellow skin or eyes, or dark or bloody urine [1]",
+              "Chest pain [1]",
+              "Swelling of the face, lips, tongue or throat, or trouble swallowing or breathing [1]"
+            ],
+            "soon": [
+              "A new cough, or getting breathless more easily [2]",
+              "Feeling depressed, or a change in your mood [1]",
+              "Swelling of your hands, feet or ankles [1]",
+              "Being very thirsty, losing weight or passing a lot of urine [1]"
+            ]
+          },
+          "more": [
+            {
+              "h": "Medicines to tell your prescriber about",
+              "bullets": [
+                "**Warfarin:** bicalutamide can make it work more strongly, so you need closer INR blood tests [2]",
+                "**Medicines that affect heart rhythm** [2]",
+                "**Others:** ciclosporin, some cholesterol and blood pressure medicines, midazolam, carbamazepine and HIV medicines [1]"
+              ]
+            },
+            {
+              "h": "If you take too much",
+              "body": [
+                "Call the Poisons Information Centre on 13 11 26, or go to an emergency department, even if you feel well [1]."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "What is monitored",
+          "body": [
+            "**Liver tests** before you start, then regularly for as long as you take it [@auspath, p28]. Most liver changes happen in the first six months. It is stopped if you get jaundice, or if the liver test called ALT rises above twice the upper limit of normal [2].",
+            "**Lungs.** There is no routine test. Tell someone about a new cough or breathlessness straight away. If inflammation of the lungs is found, bicalutamide is stopped [2]."
+          ],
+          "bullets": [
+            "Your prescriber goes by the changes in your body, not your testosterone number. In the small study the middle result was 7.7 nmol/L [@auspath, p28]",
+            "{{S:reviews}}"
+          ]
+        },
+        {
+          "h": "Storage and disposal",
+          "bullets": [
+            "Below 30°C, somewhere cool and dry, in its foil [1]",
+            "Out of reach of children [1]",
+            "{{S:return}}"
+          ]
+        },
+        {
+          "h": "Cost and PBS",
+          "body": [
+            "The PBS covers bicalutamide only for metastatic prostate cancer [3]. For gender-affirming care it is a private script, so you pay the pharmacy's full price, and it does not count towards the Safety Net.",
+            "Prices differ between pharmacies, so it is worth ringing around. [What a private script means](#/costs/pbs-medicines)."
+          ]
+        },
+        {
+          "h": "Supply in Australia",
+          "body": [
+            "Several brands are sold here, including Cosudex, Calutex, Cosamide, Bicalox and APO-Bicalutamide [3]. Ask your pharmacist what they can get."
+          ]
+        },
+        {
+          "h": "Questions worth asking",
+          "bullets": [
+            "Why this one, and not spironolactone or cyproterone?",
+            "When are my liver tests, and who will tell me the results?",
+            "What signs should make me stop and call you?",
+            "What will it cost me each month?"
+          ]
+        }
+      ],
+      "related": [
+        "/monitoring/blockers-and-progesterone",
+        "/doses/androgen-blockers"
+      ]
+    },
+    {
       "id": "spironolactone",
       "name": "Spironolactone",
       "generic": "Spironolactone",

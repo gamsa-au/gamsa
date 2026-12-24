@@ -261,12 +261,14 @@ def section_body(s, P, uid, deep=False):
             elif k == "steps": o += (f'<h3>{esc(s["stepsh"])}</h3>' if s.get("stepsh") else "") + steps(v, P)
             elif k == "table": o += table(v, P, caption=v.get("caption") or "")
             elif k == "tool": o += TOOLS[v]()
+            elif k == "premiums": o += premium_list(P)
             elif k == "note": o += note(f"<p>{P(v)}</p>")
             elif k == "downloads": o += downloads(v, P)
             elif k == "tiles": o += grid([card(t["h"], t["t"], t.get("d", ""), icon_for(t["h"])) for t in v])
             elif k == "fig": o += figure(v, uid, P(v["cap"], auto=False))
             if k in ("do", "dont") and not (k == "dont" and "do" in s): o += do_dont(s.get("do"), s.get("dont"), P)
-        return o + "".join(fold(esc(x["h"]), section_body(x, P, uid + slug(x["h"])), slug(x["h"]) if s.get("moreIds") else "") for x in s.get("more") or [])
+        o += "".join(fold(esc(x["h"]), section_body(x, P, uid + slug(x["h"])), slug(x["h"]) if s.get("moreIds") else "") for x in s.get("more") or [])
+        return o + "".join(P.para(b) for b in s.get("credit") or [])   # where PBS wording or prices came from
     if s.get("urgent"): o += triage(s["urgent"], P)
     bd = s.get("body") or s.get("paras") or []
     li = s.get("list") or s.get("bullets") or []

@@ -175,6 +175,10 @@
   function savers(){ var L = mine().map(function(x){ return x.i; }); $$("[data-save]").forEach(function(b){ var on = L.indexOf(b.dataset.save) > -1; b.setAttribute("aria-pressed", on ? "true" : "false"); $("span", b).textContent = on ? "Saved" : "Save"; }); }
   function save(b){ if (DM) { G.say("Saving is off while discreet browsing is on."); $("span", b).textContent = "Off (discreet)"; return; } var L = mine(), i = b.dataset.save, had = L.some(function(x){ return x.i === i; }); L = L.filter(function(x){ return x.i !== i; }); if (!had) L.push({i:i, n:b.dataset.name}); if (L.length) LS.set("mine", JSON.stringify(L)); else LS.del("mine"); savers(); G.say(had ? "Removed from your saved medicines." : "Saved on this device. You will find it on the home page."); }
   savers();
+  function mineBox(){ var box = $("#mine"); if (!box) return; var L = mine(), now = {}; try { now = JSON.parse(box.dataset.now); } catch(_){}
+    box.hidden = !L.length; $("ul", box).innerHTML = L.map(function(x){ var s = now[x.i]; return s ? '<li><a href="/medicines/' + x.i + '#supply"><span>' + G.esc(x.n) + '</span><span class="st st-' + s[0] + '">' + G.esc(s[1]) + '</span></a></li>' : ""; }).join(""); }
+  mineBox();
+  Dc.addEventListener("click", function(e){ if (!e.target.closest("[data-unsave]")) return; LS.del("mine"); mineBox(); var h = $("#tasks a"); if (h) h.focus(); G.say("Your saved medicines are cleared."); });
 
   /* ---------- fetch a page a moment early when the pointer rests on its link ---------- */
   if (!(navigator.connection && navigator.connection.saveData) && !DM && Dc.createElement("link").relList.supports("prefetch")) {

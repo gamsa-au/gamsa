@@ -84,6 +84,33 @@
    "icon": "plane",
    "desc": "How to travel with gender-affirming hormones: doctor's letters, needles and gels on planes, PBS medicine overseas, customs, time zones and storage."
   },
+  "/documents": {
+   "key": "page-documents",
+   "title": "Updating your name and gender",
+   "nav": "Name and gender on documents",
+   "line": "Medicare, your legal name, birth certificate, licence and passport, step by step.",
+   "area": "guides",
+   "icon": "file",
+   "desc": "How to change your name and gender marker in South Australia: Medicare, legal name, birth certificate, driver licence and passport, with costs and proof needed."
+  },
+  "/my-health-record": {
+   "key": "page-my-health-record",
+   "title": "My Health Record and your privacy",
+   "nav": "My Health Record",
+   "line": "What it shows about hormones, who can see it, and how to hide or limit it.",
+   "area": "guides",
+   "icon": "shield",
+   "desc": "What My Health Record shows about hormones, who can see it, how to hide a document or stop an upload, access codes, and rules for people aged 14 to 17."
+  },
+  "/sport": {
+   "key": "page-sport",
+   "title": "Sport and drug testing",
+   "nav": "Sport and drug testing",
+   "line": "Which hormones need an exemption, how to get one, and who sets team rules.",
+   "area": "guides",
+   "icon": "trophy",
+   "desc": "Testosterone and spironolactone in Australian sport: which medicines are banned, how to get a Therapeutic Use Exemption (TUE), and who decides team rules."
+  },
   "/using": {
    "key": "administration",
    "title": "How to use your medicine",
@@ -341,80 +368,48 @@
   {
    "id": "guides",
    "t": "Guides",
-   "all": [
-    "/trans",
-    "See all guides"
-   ],
+   "all": ["/trans", "See all guides"],
    "cols": [
     {
      "h": "Getting started",
-     "l": [
-      "/where-to-start",
-      "/doses",
-      "/low-dose"
-     ]
+     "l": ["/where-to-start", "/doses", "/low-dose"]
     },
     {
      "h": "Getting it and paying",
-     "l": [
-      "/costs",
-      "/pharmacy",
-      "/travel"
-     ]
+     "l": ["/costs", "/pharmacy"]
     },
     {
      "h": "Using it well",
-     "l": [
-      "/using",
-      "/monitoring",
-      "/health-checks",
-      "/add-on-therapies"
-     ]
+     "l": ["/using", "/monitoring", "/health-checks", "/add-on-therapies"]
     },
     {
      "h": "Changes and other care",
-     "l": [
-      "/related-care",
-      "/stopping",
-      "/diy-hormones"
-     ]
+     "l": ["/related-care", "/stopping", "/diy-hormones"]
+    },
+    {
+     "h": "Records, travel and sport",
+     "l": ["/documents", "/my-health-record", "/travel", "/sport"]
     },
     {
      "h": "Other formats",
-     "l": [
-      "/easy",
-      "/downloads"
-     ]
+     "l": ["/easy", "/downloads"]
     }
    ]
   },
   {
    "id": "family",
    "t": "Family & carers",
-   "all": [
-    "/allies",
-    "Start here"
-   ],
+   "all": ["/allies", "Start here"],
    "cols": [
     {
      "h": "For supporters",
-     "l": [
-      "/ally-guide",
-      "/parents",
-      "/terminology"
-     ]
+     "l": ["/ally-guide", "/parents", "/terminology"]
     },
     {
      "h": "To use and print",
      "l": [
-      [
-       "Easy Read for helpers",
-       "/easy#for-helpers"
-      ],
-      [
-       "Pharmacy visit checklist",
-       "/allies/pharmacy-visit-checklist.pdf"
-      ]
+      ["Easy Read for helpers", "/easy#for-helpers"],
+      ["Pharmacy visit checklist", "/allies/pharmacy-visit-checklist.pdf"]
      ]
     }
    ]
@@ -422,33 +417,21 @@
   {
    "id": "clin",
    "t": "Clinicians",
-   "all": [
-    "/clinicians",
-    "Start here"
-   ],
+   "all": ["/clinicians", "Start here"],
    "cols": [
     {
      "h": "Prescribing",
      "l": [
       "/starting-hormones",
       "/clinician-guide",
-      [
-       "Monitoring schedule",
-       "/clinician-guide#monitoring-schedule"
-      ],
-      [
-       "PBS Authority wording card",
-       "/clinicians/pbs-authority-wording-card.pdf"
-      ]
+      ["Monitoring schedule", "/clinician-guide#monitoring-schedule"],
+      ["PBS Authority wording card", "/clinicians/pbs-authority-wording-card.pdf"]
      ]
     },
     {
      "h": "Injections and stock",
      "l": [
-      [
-       "Injection training package",
-       "/medicines/testosterone-undecanoate#injection-training"
-      ],
+      ["Injection training package", "/medicines/testosterone-undecanoate#injection-training"],
       "/pharmacy-reports",
       "/alerts"
      ]
@@ -459,27 +442,13 @@
  "footer": [
   {
    "h": "Your medicines",
-   "l": [
-    "/medicines",
-    "/supply",
-    "/trans",
-    "/costs",
-    "/monitoring",
-    "/easy",
-    "/downloads"
-   ]
+   "l": ["/medicines", "/supply", "/trans", "/costs", "/monitoring", "/easy", "/downloads"]
   },
   {
    "h": "For others",
    "l": [
-    [
-     "Family, friends and carers",
-     "/allies"
-    ],
-    [
-     "Prescribers, nurses and pharmacists",
-     "/clinicians"
-    ],
+    ["Family, friends and carers", "/allies"],
+    ["Prescribers, nurses and pharmacists", "/clinicians"],
     "/pharmacy-reports",
     "/alerts",
     "/resources"
@@ -494,99 +463,31 @@
     "/accessibility",
     "/privacy",
     "/disclaimer",
-    [
-     "Explore this site in 3D",
-     "/explore"
-    ]
+    ["Explore this site in 3D", "/explore"]
    ]
   }
  ],
  "related": {
-  "/where-to-start": [
-   "/costs",
-   "/pharmacy",
-   "/monitoring"
-  ],
-  "/low-dose": [
-   "/where-to-start",
-   "/doses",
-   "/stopping"
-  ],
-  "/pharmacy": [
-   "/supply",
-   "/costs",
-   "/travel"
-  ],
-  "/travel": [
-   "/pharmacy",
-   "/using",
-   "/downloads"
-  ],
-  "/health-checks": [
-   "/monitoring",
-   "/add-on-therapies",
-   "/related-care"
-  ],
-  "/add-on-therapies": [
-   "/health-checks",
-   "/monitoring",
-   "/medicines"
-  ],
-  "/related-care": [
-   "/where-to-start",
-   "/stopping",
-   "/health-checks"
-  ],
-  "/stopping": [
-   "/low-dose",
-   "/related-care",
-   "/monitoring"
-  ],
-  "/diy-hormones": [
-   "/where-to-start",
-   "/monitoring",
-   "/using/injecting-at-home"
-  ],
-  "/downloads": [
-   "/easy",
-   "/monitoring",
-   "/clinicians"
-  ],
-  "/ally-guide": [
-   "/parents",
-   "/terminology",
-   "/pharmacy"
-  ],
-  "/parents": [
-   "/terminology",
-   "/ally-guide",
-   "/medicines/gnrh-analogues"
-  ],
-  "/terminology": [
-   "/ally-guide",
-   "/parents",
-   "/resources"
-  ],
-  "/starting-hormones": [
-   "/clinician-guide",
-   "/monitoring",
-   "/costs/authority"
-  ],
-  "/clinician-guide": [
-   "/starting-hormones",
-   "/alerts",
-   "/monitoring"
-  ],
-  "/resources": [
-   "/where-to-start",
-   "/allies",
-   "/feedback"
-  ],
-  "/about": [
-   "/changes",
-   "/feedback",
-   "/privacy"
-  ]
+  "/where-to-start": ["/costs", "/pharmacy", "/monitoring"],
+  "/low-dose": ["/where-to-start", "/doses", "/stopping"],
+  "/pharmacy": ["/supply", "/costs", "/travel"],
+  "/travel": ["/documents", "/pharmacy", "/using"],
+  "/health-checks": ["/monitoring", "/add-on-therapies", "/related-care"],
+  "/add-on-therapies": ["/health-checks", "/monitoring", "/medicines"],
+  "/related-care": ["/where-to-start", "/stopping", "/health-checks"],
+  "/stopping": ["/low-dose", "/related-care", "/monitoring"],
+  "/diy-hormones": ["/where-to-start", "/monitoring", "/using/injecting-at-home"],
+  "/downloads": ["/easy", "/monitoring", "/clinicians"],
+  "/ally-guide": ["/parents", "/terminology", "/pharmacy"],
+  "/parents": ["/terminology", "/ally-guide", "/medicines/gnrh-analogues"],
+  "/terminology": ["/ally-guide", "/parents", "/resources"],
+  "/starting-hormones": ["/clinician-guide", "/monitoring", "/costs/authority"],
+  "/clinician-guide": ["/starting-hormones", "/alerts", "/monitoring"],
+  "/resources": ["/where-to-start", "/allies", "/feedback"],
+  "/about": ["/changes", "/feedback", "/privacy"],
+  "/documents": ["/my-health-record", "/pharmacy", "/travel"],
+  "/my-health-record": ["/documents", "/monitoring/results", "/privacy"],
+  "/sport": ["/doses/testosterone", "/doses/androgen-blockers", "/travel"]
  },
  "ack": "GAMSA acknowledges the Kaurna People, the Traditional Custodians of the Adelaide Plains where this site is made, and the Traditional Custodians of Country across South Australia and all of Australia. We pay our respects to Elders past, present and emerging, and to all Aboriginal and Torres Strait Islander peoples, and recognise that sovereignty was never ceded. GAMSA welcomes everyone, and stands with trans and gender diverse people of every background.",
  "flagCredit": "The Torres Strait Islander flag was designed by the late Mr Bernard Namok and is used with the permission of the Torres Strait Island Regional Council.",

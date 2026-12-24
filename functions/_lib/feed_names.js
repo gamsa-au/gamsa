@@ -1,6 +1,7 @@
 // Written by build.py from content/medicines.json. Do not edit by hand.
 export const FEED_NAMES = {
  "angeliq": "Estradiol and drospirenone tablets (Angeliq)",
+ "bicalutamide": "Bicalutamide",
  "cyproterone-acetate": "Cyproterone acetate",
  "doxycycline": "Doxycycline",
  "estalis-patches": "Estradiol and norethisterone patches (Estalis and Estalis Sequi)",

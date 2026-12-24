@@ -1,30 +1,73 @@
 {
   "title": "Blood tests and monitoring",
-  "intro": "This page is about the blood tests and reviews that go with gender-affirming hormone therapy. It covers what is checked for each medicine, when the sample is taken, and what it usually aims for. It also explains how to read your results. It is background reading, not a prescription. Fertility, sexual function, PrEP and surgery are on the [Fertility, PrEP and surgery](#/related-care) page. The forms each medicine comes in and the dose ranges are on the [Medicines, doses and formulations](#/doses) page. If you are about to start hormones, the first steps, including the first blood tests, are on [Where to start with hormones](#/where-to-start). If you take a lower dose by choice, [Low-dose and non-binary goals](#/low-dose) explains how reviews and blood tests work for you.",
+  "intro": "Which blood tests go with each medicine, when the sample is taken, what it aims for, and how to read your results. This is background reading. Your prescriber sets your own tests and timing.",
   "sections": [
     {
       "h": "Blood tests and reviews",
+      "flow": true,
       "body": [
-        "Blood tests are not something you pass or fail. They tell your prescriber whether the dose is doing what you both want, and whether anything needs watching.",
-        "For estradiol-based therapy, Australia's 2025 standards of care recommend a trough oestradiol above about 250 pmol/L [1]. The trough is the lowest level, just before the next dose. There is no fixed upper limit [1]. For people who want full suppression, they recommend total testosterone below 2 nmol/L [1]. The 2019 position statement suggested 250–600 pmol/L [2].",
-        "For testosterone-based therapy, the usual target is a trough total testosterone of about 10–20 nmol/L [1]. This is for the long-acting injection, Testogel and cream [1]. Testavan and the short-acting injections are tested at a different time and read against different numbers. See the testosterone sections below [1].",
-        "Other guidance differs. The 2019 position statement and a 2020 Australian GP guide suggest 10–15 nmol/L [2][3]. Australia's 2025 standards of care, which this site follows, give about 10–20 [1].",
-        "Testosterone also thickens the blood, so haematocrit (the share of the blood that is red cells) is checked [1][2]. If it is 0.50 L/L (50%) or above, the dose or the time between doses is usually reviewed [1][2].",
-        "The product information for several testosterone injections now also warns about SGLT-2 inhibitors [4]. These are medicines for diabetes, heart failure or kidney disease, such as empagliflozin or dapagliflozin. Taken with testosterone, they have been linked to too many red blood cells. So the blood count is checked more closely [4]. This warning is not yet in every product information [5]. So tell your prescriber if you take one, whatever form of testosterone you use [5].",
-        "Reviews cover more than levels. They also cover blood pressure, weight and smoking [2][6]. And they cover how you are going in yourself: your mood, energy and sleep, and whether the changes match what you hoped for [2][6].",
-        "Screening follows the organs you have, not your gender and not your hormones [2][6]. If you have a cervix, screening is still due every five years [7]. You can collect your own swab. Many people find this far easier than a speculum examination [7]. The same applies to breast or chest tissue [6]. It also applies to prostate tissue, which genital surgery does not remove [6]. For cancer screening, bone and heart checks, see [Health checks and screening on hormones](#/health-checks)."
+        "Blood tests are not something you pass or fail. They tell you and your prescriber whether the dose is doing what you both want, and whether anything needs watching."
       ],
+      "table": {
+        "head": [
+          "Checked",
+          "On estradiol",
+          "On testosterone"
+        ],
+        "rows": [
+          [
+            "**Hormone level**",
+            "Oestradiol above about 250 pmol/L just before the next dose, with no fixed upper limit [1]",
+            "Testosterone about 10 to 20 nmol/L just before the next dose [1]"
+          ],
+          [
+            "**Testosterone**",
+            "Below 2 nmol/L, if you want full suppression [1]",
+            "As above. [Testavan and short-acting injections](#/monitoring/testosterone) are read differently [1]"
+          ],
+          [
+            "**Blood count**",
+            "At each review [1]",
+            "Haematocrit below 0.50 (50%). At or above that, the dose or timing is usually reviewed [1][2]"
+          ],
+          [
+            "**Other bloods**",
+            "Potassium and kidney function with spironolactone. Liver function with cyproterone [1][2]",
+            "Liver function and lipids, as your prescriber decides [1][2]"
+          ],
+          [
+            "**Every review**",
+            "Blood pressure, weight, smoking, mood, and how the changes are going [2][6]",
+            "The same [2][6]"
+          ]
+        ],
+        "stack": true
+      },
+      "after": [
+        "**How often.** Usually every three to four months in the first year, then about once a year when things are stable [1]. Older Australian guidance suggests every six to twelve months once stable [2].",
+        "Cervical, breast and prostate screening follow the organs you have, not your hormones [2][6]. [Health checks](#/health-checks) shows which ones apply to you."
+      ],
+      "listh": "Before you start",
       "list": [
-        "Estradiol-based: oestradiol and total testosterone. Electrolytes (blood salts such as potassium) and kidney function if you take spironolactone. Liver function if you take cyproterone [1][2]",
-        "Testosterone-based: total testosterone, and a full blood count for haematocrit. Liver function and lipids (blood fats) as your prescriber decides [1][2]",
-        "Either therapy: blood pressure and weight at each review. Glucose or HbA1c (blood sugar tests) and lipids from time to time, especially if you have other risk factors [2][6]",
-        "Puberty blockers: bone health is checked. This is because blockers pause the bone strengthening that puberty normally brings [2][6]",
-        "Before starting: baseline blood tests, with a pregnancy test if a pregnancy is possible. A routine blood-clotting test is not needed [17]. You also talk about fertility, and about contraception if pregnancy is possible. Neither testosterone nor oestrogen is reliable contraception [2][6]",
-        "Sexual health: STI and blood-borne virus testing as relevant to you, the same as for anyone [6]",
-        "Timing: Australia's 2025 standards of care suggest a review every three to four months in the first year. After that, they suggest a yearly review once things are stable [1]. Other guidance: the 2019 position statement suggests every three months in the first year, then every six to twelve months [2]. On the long-acting testosterone injection, the level is not tested and the dose is not changed until after the first three injections [1]"
+        "Baseline blood tests, and a pregnancy test if you could be pregnant [2][6]. A routine clotting test is not needed [17]",
+        "A talk about fertility, and about contraception if pregnancy is possible. Neither testosterone nor estradiol is reliable contraception [2][6]"
       ],
-      "note": "Screening and monitoring are easy to lose track of when you move between services. Ask your GP to keep a written list of what is due and when. Ask for a copy for yourself.",
-      "nav": "Blood tests and reviews",
+      "more": [
+        {
+          "h": "Do you take a diabetes, heart failure or kidney medicine?",
+          "flow": true,
+          "body": [
+            "Tell your prescriber if you take an SGLT-2 inhibitor, such as empagliflozin or dapagliflozin, and use any form of testosterone. Together they have been linked to too many red blood cells, so the blood count is checked more closely [4]. The warning is in some testosterone product information and not yet in all of it [5]."
+          ]
+        },
+        {
+          "h": "Why the numbers differ between guidelines",
+          "flow": true,
+          "body": [
+            "This site follows Australia's 2025 standards of care [1]. The 2019 position statement suggests oestradiol of 250 to 600 pmol/L [2]. It and a 2020 Australian GP guide suggest testosterone of 10 to 15 nmol/L [2][3]."
+          ]
+        }
+      ],
       "figure": {
         "id": "review-rhythm",
         "type": "chart-timeline",
@@ -107,18 +150,18 @@
         ],
         "caption": "The usual schedule of reviews and blood tests, from Australia's 2025 standards of care. The Australian position statement and WPATH Standards of Care version 8 are shown for comparison [1][2][6].",
         "note": "Other guidance: the 2019 position statement suggests a review every 6 to 12 months once things are stable."
-      }
+      },
+      "nav": "Blood tests and reviews"
     },
     {
       "h": "Blood tests for each medicine",
+      "flow": true,
       "nav": "Tests for each medicine",
-      "group": "Blood tests for each medicine",
       "body": [
-        "Each medicine below has its own table. It shows the tests usually done before starting, in the first year, and after that. The tables are a guide to what to expect, not a schedule to follow on your own. Your prescriber sets the actual timing. It can change with your health, other medicines and how you are going [1][2].",
-        "In the first year, reviews are usually every three to four months [1]. The 2019 position statement says every three months [2]. Once things are stable, Australia's 2025 standards of care suggest a yearly review [1]. The position statement suggests every six to twelve months [2]. Each table shows the test, when it is done, what it usually aims for, and when to talk to your prescriber. Under each table, \"For clinicians\" gives more detail and the page numbers of the sources.",
-        "Every review, whatever the medicine, also covers blood pressure, weight, mood and how the changes are going for you [2][6]."
+        "Each medicine has a table with the tests, when they are done, what they usually aim for, and when to talk to your prescriber. The timing can change with your health and your other medicines [1][2]."
       ],
-      "note": "Each medicine has a blood test guide to print, under its heading. Bring it to your appointment. Ask your prescriber to mark which tests apply to you. To keep track of your own results, use the blood test record: [Blood test record](/guides/log-blood-tests.pdf)"
+      "group": "Blood tests for each medicine",
+      "note": "Each one also has a one-page guide to print and take to your appointment. To keep your own results, use the [blood test record](/guides/log-blood-tests.pdf)."
     },
     {
       "h": "Estradiol tablets",
@@ -261,14 +304,53 @@
       "note": "These are on the [Add-on therapies](#/add-on-therapies) page."
     },
     {
-      "h": "Getting the timing of the blood test right",
-      "body": [
-        "When the sample is taken matters as much as what is measured. Most targets in the guidelines are trough levels [1][2]. A trough is the lowest point, just before the next dose is due [1][2].",
-        "A sample taken at the wrong time can look far too high or too low, even when nothing is wrong. This can lead to a dose change you did not need.",
-        "For Testogel or testosterone cream, the sample is taken in the morning, before you put on that day's dose [1]{{SRC:PI-TGL}}{{SRC:PI-AF5}}. For Testavan, it is taken 2 to 4 hours after you put it on [1]. For the long-acting injection, the test is booked just before the next injection is due, not soon after one [1]. For the short-acting injections, the sample is usually taken halfway between injections [1]. Estradiol implants are usually tested every 3 months in the first year [9]."
-      ],
-      "note": "Ask for the right timing to be written on your pathology form. Tell the collection centre when your last dose was. It takes ten seconds, and it saves repeat tests.",
+      "h": "Timing your blood test",
+      "flow": true,
       "nav": "Timing your blood test",
+      "body": [
+        "When the sample is taken matters as much as what is measured. Most targets are trough levels: the lowest point, just before your next dose [1][2]. At the wrong time, a level can look far too high or too low, and lead to a dose change you did not need."
+      ],
+      "table": {
+        "head": [
+          "Your medicine",
+          "When the sample is taken"
+        ],
+        "rows": [
+          [
+            "Estradiol tablets",
+            "Just before your next tablet [1]"
+          ],
+          [
+            "Estradiol patches",
+            "Just before a new patch goes on [1]"
+          ],
+          [
+            "Estradiol gel",
+            "Before that day's gel, from the arm you did not put gel on [1]"
+          ],
+          [
+            "Estradiol implants",
+            "Usually every 3 months in the first year [9]"
+          ],
+          [
+            "Testogel, testosterone cream",
+            "In the morning, before that day's dose [1]{{SRC:PI-TGL}}{{SRC:PI-AF5}}"
+          ],
+          [
+            "Testavan",
+            "2 to 4 hours after you put it on [1]"
+          ],
+          [
+            "Long-acting testosterone injection",
+            "Just before the next injection is due [1]"
+          ],
+          [
+            "Short-acting testosterone injection",
+            "Usually halfway between injections [1]"
+          ]
+        ]
+      },
+      "note": "Ask for the timing to be written on your pathology form, and tell the collection centre when your last dose was.",
       "figure": {
         "id": "trough-timing",
         "look": "b",
@@ -428,6 +510,16 @@
         "Kidney function (eGFR) is worked out from your creatinine, age and recorded sex. So the change over time tells you more than one result [1]",
         "Iron studies: the range for your affirmed gender is used, unless you are pregnant or have periods. Then the female range is used. Your prescriber will tell you which range fits your hormones [1]"
       ]
+    },
+    {
+      "h": "Compare with an overseas number",
+      "flow": true,
+      "nav": "Convert units",
+      "id": "convert-units",
+      "tool": "units",
+      "body": [
+        "Much of what you read online uses American units. Change a number here before you compare it with yours."
+      ]
     }
   ],
   "references": [
@@ -460,11 +552,6 @@
       "n": 6,
       "text": "Coleman E, Radix AE, Bouman WP, et al. Standards of Care for the Health of Transgender and Gender Diverse People, Version 8. Int J Transgend Health. 2022;23(Suppl 1):S1-259. Accessed 24 October 2026.",
       "url": "https://doi.org/10.1080/26895269.2022.2100644"
-    },
-    {
-      "n": 7,
-      "text": "Australian Centre for the Prevention of Cervical Cancer. Cervical screening for trans and gender diverse people. Canberra: Department of Health, Disability and Ageing; 2025. Accessed 17 October 2026.",
-      "url": "https://www.health.gov.au/sites/default/files/2025-06/cervical-screening-for-trans-and-gender-diverse-people.pdf"
     },
     {
       "n": 8,

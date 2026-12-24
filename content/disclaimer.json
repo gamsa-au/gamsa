@@ -5,6 +5,7 @@
   "sections": [
     {
       "h": "Who makes this site",
+      "flow": true,
       "nav": "Who",
       "body": [
         "GAMSA is built and maintained by Theodore South, BPharm (Hons), a registered pharmacist in Adelaide, as an independent, non-commercial project offered freely to South Australians. It is not affiliated with any clinic, pharmacy, manufacturer, government body or advocacy organisation, carries no advertising, and receives no funding."
@@ -12,45 +13,91 @@
     },
     {
       "h": "Not medical advice",
+      "flow": true,
       "nav": "Not advice",
       "body": [
-        "Every page describes how gender-affirming medicines are generally used, priced and supplied in Australia so you can walk into an appointment or a pharmacy better informed. It is general information, not advice about your situation. Never start, stop or change how you take a medicine based on this site alone. Your prescriber and pharmacist know your history; in an emergency call 000."
+        "Every page describes how gender-affirming medicines are generally used, priced and supplied in Australia, so you can walk into an appointment or a pharmacy better informed. It is general information, not advice about your situation. Never start, stop or change how you take a medicine based on this site alone. In an emergency, call 000."
       ]
     },
     {
       "h": "How the information is kept current",
+      "flow": true,
       "nav": "Currency",
-      "body": [
-        "Supply status is read from the TGA shortages database every morning. PBS co-payments, Safety Net thresholds, brand premiums and listings are read from the PBS at the start of each month, just after the PBS schedule changes on the 1st. Clinical content is checked against the Australian Product Information, the AusPATH standards of care and the sources listed under References on each page, and medicine pages show the date they were last reviewed. The footer of every page shows when supply and PBS figures were last checked. Even so, prices, listings, guidelines and supply change, sometimes quickly; confirm anything important with your pharmacist or an official source before relying on it.",
-        "PBS Schedule information on this site (item numbers, listings, restriction and Authority wording, co-payments, Safety Net amounts, brands and prices) is reproduced with permission of the Australian Government Department of Health, Disability and Ageing, granted by the PBS Webmaster on 6 November 2026. It is shown as the PBS publishes it, without alteration, and is not GAMSA's own information. Each place it appears is marked \"PBS information (not GAMSA's own)\", with the source (Pharmaceutical Benefits Scheme, www.pbs.gov.au) and the date it was extracted; dates for figures the site checks each month update themselves. GAMSA's own plain-language explanations sit outside those marked parts. The PBS Schedule changes often, and the PBS Schedule in force on the day governs: if anything here differs from it, the Schedule applies. Check www.pbs.gov.au or ask your pharmacist for the current position."
+      "list": [
+        "**Supply** is read from the TGA shortages database every morning",
+        "**PBS** co-payments, Safety Net amounts, brand premiums and listings are read at the start of each month",
+        "**Clinical content** is checked against the Australian Product Information, the AusPATH standards of care and the sources on each page. Medicine pages show when they were last reviewed"
+      ],
+      "after": [
+        "Even so, prices, listings, guidelines and supply change, sometimes quickly. Confirm anything important with your pharmacist or an official source before relying on it."
+      ],
+      "more": [
+        {
+          "h": "PBS information on this site",
+          "flow": true,
+          "body": [
+            "PBS Schedule information (item numbers, listings, restriction and Authority wording, co-payments, Safety Net amounts, brands and prices) is reproduced with permission of the Australian Government Department of Health, Disability and Ageing, granted by the PBS Webmaster on 6 November 2026. It is shown as the PBS publishes it, without alteration, and is not GAMSA's own information.",
+            "Each place it appears is marked \"From the PBS\", with the source (Pharmaceutical Benefits Scheme, www.pbs.gov.au) and the date it was extracted. GAMSA's own explanations sit outside those marked parts. The PBS Schedule in force on the day governs: if anything here differs from it, the Schedule applies."
+          ]
+        }
       ]
     },
     {
       "h": "Links and documents",
+      "flow": true,
       "nav": "Links",
       "body": [
-        "Links to other organisations, documents and services are pointers, not endorsements. Their content, accuracy, accessibility and privacy practices are outside this site's control. The clinician training package and the printable cards are offered as templates for clinics to adapt under their own governance; using them does not create a clinical relationship with the author."
+        "Links to other organisations are pointers, not endorsements. Their content, accuracy, accessibility and privacy practices are outside this site's control. The clinician training package and printable cards are templates for clinics to adapt under their own governance. Using them does not create a clinical relationship with the author."
       ]
     },
     {
       "h": "Corrections",
+      "flow": true,
+      "nav": "Corrections",
       "body": [
-        "If something is wrong, out of date or missing, [send feedback](#/feedback); if you cannot use the form, email enquiries@gamsa.au. Corrections are made as quickly as possible, and pharmacist reports or sightings are removed on request without asking why."
+        "If something is wrong, out of date or missing, [send feedback](#/feedback), or email enquiries@gamsa.au. Corrections are made as quickly as possible, and stock reports or sightings are removed on request without asking why."
       ]
     },
     {
-      "h": "Stock reports and sightings: terms of use and moderation",
+      "h": "Stock reports and sightings: terms of use",
+      "flow": true,
+      "nav": "Stock reports and sightings",
       "body": [
-        "Community sightings and pharmacist stock reports show what one person saw on one day. They are not advice, not a guarantee that a pharmacy has a medicine, and not a check of stock by GAMSA. A sighting with a note, or with a medicine name the site does not know, is read by a person before it appears; other sightings appear straight away. Pharmacists' first reports are held until their registration is checked against the AHPRA register. Pharmacist stock reports are posted by people whose AHPRA registration has been checked once; patient sightings are posted by the public. Neither is independently verified. Always phone the pharmacy before you travel.",
-        "Please only report what you saw yourself, at a real pharmacy, recently. Do not include names, health details, phone numbers or anything that identifies a person.",
-        "Reports are removed, without notice, if they are false or misleading, spam or advertising, abusive or discriminatory, identify a person, or name a pharmacy unfairly (for example a complaint rather than a stock report). Pharmacists who repeatedly break these rules are blocked. To ask for a report to be removed or corrected, use the feedback form.",
-        "Pharmacist reports and \"none available\" sightings are shown for 14 days. Sightings of a medicine in stock or low on stock are shown for 7 days, because what is on a shelf changes fastest. Then they drop off the site. No account, cookie or tracking is used; see the Privacy page."
+        "They show what one person saw on one day. They are not advice, not a guarantee that a pharmacy has a medicine, and not a check of stock by GAMSA. Always phone the pharmacy before you travel."
+      ],
+      "do": [
+        "Report what you saw yourself, at a real pharmacy, recently"
+      ],
+      "dont": [
+        "Include names, health details, phone numbers or anything that identifies a person"
+      ],
+      "more": [
+        {
+          "h": "How they are checked",
+          "flow": true,
+          "list": [
+            "**Community sightings** are posted by the public. One with a note, or a medicine name the site does not know, is read by a person before it appears. Others appear straight away",
+            "**Pharmacist reports** are posted by people whose Ahpra registration has been checked once. The first is held until that check is done",
+            "Neither is independently verified"
+          ]
+        },
+        {
+          "h": "How long they show, and when they are removed",
+          "flow": true,
+          "body": [
+            "\"None available\" sightings and pharmacist reports show for 14 days. Reports of a medicine in stock or low on stock show for 7, because what is on a shelf changes fastest.",
+            "Reports are removed, without notice, if they are false or misleading, spam or advertising, abusive or discriminatory, identify a person, or name a pharmacy unfairly (for example a complaint rather than a stock report). Pharmacists who repeatedly break these rules are blocked. To ask for a report to be removed or corrected, use the [feedback page](#/feedback)."
+          ]
+        }
       ]
     },
     {
       "h": "Liability",
+      "flow": true,
+      "nav": "Liability",
       "body": [
-        "This site is provided in good faith and free of charge. To the extent the law allows, the author accepts no liability for loss or harm arising from reliance on information here or from dealings with any pharmacy or service mentioned. Nothing on this page limits rights under the Australian Consumer Law that cannot be excluded. Last reviewed 19 December 2026."
+        "This site is provided in good faith and free of charge. To the extent the law allows, the author accepts no liability for loss or harm arising from reliance on information here or from dealings with any pharmacy or service mentioned. Nothing on this page limits rights under the Australian Consumer Law that cannot be excluded.",
+        "Last reviewed 24 December 2026."
       ]
     }
   ],

@@ -1,65 +1,155 @@
 {
   "title": "Fertility, PrEP and surgery",
-  "intro": "This page is about care that goes with gender-affirming hormone therapy. It covers fertility before you start, sex drive and erections, PrEP, and hormones around surgery. It is background reading, not a prescription. Blood tests and reviews are on the [Blood tests and monitoring](#/monitoring) page.",
+  "intro": "Care that goes with hormones: fertility, contraception, sex, PrEP and surgery. This is background reading, not a prescription.",
   "sections": [
     {
-      "h": "Fertility: what to know before you start",
+      "h": "Fertility: before you start",
+      "old": [
+        0
+      ],
+      "flow": true,
+      "nav": "Fertility",
+      "id": "fertility",
       "body": [
-        "Hormones can lower fertility. The loss may be permanent. There is not enough evidence to say how often this happens. Stopping hormones may bring fertility back. This is not certain, and it differs from person to person [1].",
-        "Hormones are not contraception. If a pregnancy could happen, you still need contraception [1].",
-        "If you are getting ready to start hormones, the first steps are on [Where to start with hormones](#/where-to-start)."
+        "Hormones can lower fertility, and the loss may be permanent. Stopping may bring it back, but that is not certain, and there is not enough evidence to say how often it happens [1]."
       ],
       "list": [
-        "You can store sperm or eggs before you start hormones. Talk this through with your prescriber [1]",
-        "You do not have to. You can start hormones without storing sperm or eggs [1]",
-        "If you store them, you may need to wait before you start hormones [1]",
-        "Storing eggs and storing sperm differ in cost. They also differ in how invasive they are [1]",
-        "Adoption is possible in Australia. It is complex and can take careful planning [1]"
+        "**You can store sperm or eggs before you start.** The cost, and how invasive it is, differ between the two. You may need to wait before starting hormones [1]",
+        "**You do not have to.** You can start hormones without storing anything [1]",
+        "**Adoption** is possible in Australia. It is complex and takes careful planning [1]"
       ],
-      "note": "The [Trans Health SA directory](https://transhealthsa.com/directory/) lists South Australian practitioners. Its listings show which ones offer fertility services [6].",
-      "nav": "Fertility"
+      "note": "The [Trans Health SA directory](https://transhealthsa.com/directory/) shows which South Australian practitioners offer fertility services [2]."
     },
     {
-      "h": "Sexual function on oestrogen and blockers",
+      "h": "Contraception",
+      "old": [],
+      "flow": true,
+      "nav": "Contraception",
+      "id": "contraception",
       "body": [
-        "Oestrogen can lower libido, or sex drive, and so can androgen blockers (testosterone blockers). They can also mean fewer erections that happen on their own. Erections can be harder to get or keep. Some people welcome these changes. For others, they cause distress [2].",
-        "Australia's 2025 standards of care list the options below. You and your prescriber weigh each one against your own goals [2]."
+        "**Hormones are not contraception.** That is true of testosterone and of estradiol-based hormones. If a pregnancy could happen and you do not want one, use contraception as well [1][3].",
+        "Most methods are open to you. Ones that contain oestrogen may affect how your body takes up testosterone, and some people find methods that are inserted distressing [4]. A GP or [SHINE SA](https://shinesa.org.au/) can go through the choices with you."
+      ]
+    },
+    {
+      "h": "Emergency contraception",
+      "old": [],
+      "flow": true,
+      "nav": "Emergency contraception",
+      "id": "emergency-contraception",
+      "urgent": {
+        "lead": "If you had sex that could lead to a pregnancy, act as soon as you can. The sooner, the better it works [3].",
+        "soon": [
+          "**Pharmacy:** ask for emergency contraception. You do not need a script [3]",
+          "**Your GP, or SHINE SA:** for a copper IUD, the most effective type [5]"
+        ],
+        "soonh": "Today: ask a pharmacist, GP or sexual health clinic"
+      },
+      "table": {
+        "head": [
+          "Type",
+          "How soon",
+          "Good to know"
+        ],
+        "rows": [
+          [
+            "Levonorgestrel pill",
+            "Within 3 days (72 hours) [5]",
+            "You can keep taking a hormonal pill straight after it [5]"
+          ],
+          [
+            "Ulipristal pill",
+            "Within 5 days [5]",
+            "More effective than levonorgestrel, above all on days 3 to 5 or if you weigh over 70 kg [5][6]. Wait 5 days before using hormonal contraception, because it can stop it working [5][6]"
+          ],
+          [
+            "Copper IUD",
+            "Put in within 5 days [5]",
+            "The most effective type [5]"
+          ]
+        ],
+        "stack": true
+      },
+      "after": [
+        "Tell the pharmacist everything you take, including hormones (such as progesterone, norethisterone or medroxyprogesterone) and epilepsy medicines. Some medicines stop the pill working [5][6]. If you vomit within two to three hours, you need another dose [5].",
+        "Do a pregnancy test three to four weeks later, even if you bleed [6]."
+      ],
+      "note": "Testosterone can harm a developing pregnancy. If you might be pregnant, talk with your prescriber straight away [1]."
+    },
+    {
+      "h": "Sex drive and erections on estradiol",
+      "old": [
+        1
+      ],
+      "flow": true,
+      "nav": "Sexual function",
+      "id": "sexual-function",
+      "body": [
+        "Oestrogen and blockers can lower sex drive, and make erections less frequent or harder to keep. Some people welcome this. For others it is distressing [7]. Australia's standards list these options, to weigh against your own goals [7]."
       ],
       "list": [
-        "A lower dose of oestrogen or of the androgen blocker. This lets testosterone rise a little. It may also bring back some effects of testosterone [2]",
-        "Sildenafil or tadalafil. These help erections but do not change sex drive [2]. Never take either one with nitrates (such as GTN spray, tablets or patches for chest pain) or with amyl nitrite (\"poppers\"). Together they can make your blood pressure drop dangerously low [7][8]",
-        "Low-dose testosterone after an orchidectomy (removal of the testes), or when testosterone is fully suppressed. Blood tests guide the dose [2]",
-        "Low-dose testosterone cream on the genitals, for penile pain (pain in the penis) linked to oestrogen. The standards say this is based on clinical experience, not research [2]",
-        "Support from a mental health professional who knows gender-affirming care. They can help with body image and the emotional side of sex [2]"
+        "**A lower dose** of estradiol or the blocker, which lets testosterone rise a little and may bring back some of its effects",
+        "**Sildenafil or tadalafil,** which help erections but do not change sex drive",
+        "**Low-dose testosterone** after removal of the testes, or when testosterone is fully suppressed. Blood tests guide the dose",
+        "**Low-dose testosterone cream on the genitals** for penile pain linked to oestrogen. This rests on clinical experience, not research",
+        "**A mental health professional** who knows gender-affirming care, for body image and the emotional side of sex"
       ],
-      "nav": "Sexual function"
+      "note": "Never take sildenafil or tadalafil with nitrates (such as GTN spray, tablets or patches for chest pain) or with amyl nitrite (\"poppers\"). Your blood pressure can drop dangerously low [8][9]."
     },
     {
       "h": "PrEP and hormones",
-      "body": [
-        "PrEP (pre-exposure prophylaxis) is a medicine that prevents HIV. It does not interact with estradiol-based or testosterone-based hormone therapy. You can take them together [3].",
-        "Australian guidelines suggest that anyone on hormones who takes PrEP should take it every day, not only around the time of sex (\"on-demand\"). This includes people who have a vagina [3].",
-        "PrEP needs regular kidney tests, HIV tests and STI checks. The kidney test matters even more if you also take spironolactone [3]."
+      "old": [
+        2
       ],
-      "nav": "PrEP"
+      "flow": true,
+      "nav": "PrEP",
+      "id": "prep",
+      "body": [
+        "PrEP is medicine that prevents HIV. It does not interact with estradiol-based or testosterone-based hormone therapy, so you can take them together [10]."
+      ],
+      "list": [
+        "**Take it every day.** Australian guidelines suggest daily PrEP, not \"on-demand\", for anyone on hormones, including people who have a vagina [10]",
+        "**Keep up the checks:** kidney tests, HIV tests and STI checks. The kidney test matters even more with spironolactone [10]"
+      ]
     },
     {
       "h": "Hormones around surgery",
+      "old": [
+        3
+      ],
+      "flow": true,
+      "nav": "Around surgery",
+      "id": "surgery",
       "body": [
-        "People often ask if they should stop oestrogen or testosterone before an operation. They also ask how long before, and when to restart. This applies to any surgery, not only gender-affirming surgery. Any major operation raises the risk of blood clots (venous thromboembolism) [4].",
-        "Australia's 2025 standards of care say there is not enough evidence to stop estradiol-based therapy as a routine around surgery. They also say that going without gender-affirming hormones can have significant negative effects. Staying on hormones is especially important during and after removal of the testes or ovaries (gonadectomy) [4].",
-        "Instead, the plan is made for you. It weighs your risk of bleeding and of clots against the effects of going without hormones. It is made with the surgical team. People at medium to high clot risk are advised to have medicine to prevent clots. Whether to pause hormones is a shared decision, based on your own goals [4].",
-        "Older Australian guidance is different. The 2019 position statement says estradiol is usually stopped around the time of surgery to avoid clots. It also says a blocker is not needed after an orchidectomy [5].",
-        "**Where to read more.** TransHub (ACON) has plain-language pages on each [gender-affirming surgery](https://www.transhub.org.au/trans-folk/#surgeries). They cover facial surgery, orchidectomy, genital reconfiguration surgery, top surgery, breast implants, hysterectomy and vocal surgery. Genital reconfiguration surgery changes the shape and function of the genitals. One kind is vaginoplasty, which creates a vagina and vulva. Top surgery removes breast tissue and shapes the chest. A hysterectomy removes the uterus (womb). TransHub's [genital reconfiguration surgery page](https://www.transhub.org.au/medical/grs/) says some surgeons ask for oestrogen to be lowered for a time before vaginoplasty. It also says people with estradiol implants may time surgery for when blood levels are low. The [Trans Health SA directory](https://transhealthsa.com/directory/) lists South Australian practitioners, including surgeons. It has no pages of surgery information. For pausing for other reasons, see [Stopping or pausing hormones](#/stopping)."
+        "**You do not always need to stop.** Any major operation raises the risk of blood clots, whatever it is for. Australia's 2025 standards of care say there is not enough evidence to stop estradiol as a routine, and that going without hormones can do harm [11].",
+        "Your surgical team weighs your risk of clots and bleeding with you. If your clot risk is medium or high, you may be given medicine to prevent clots [11]. Staying on hormones is especially important during and after removal of the testes or ovaries [11]."
       ],
-      "list": [
-        "Tell your surgeon and your prescriber about every medicine you take. This includes any blocker, progesterone, testosterone injection or implant, and PrEP",
-        "For blockers, progesterone or implants, ask your surgeon and prescriber what to do around your operation",
-        "If you are told to stop a hormone, ask why, for how long, and when you can restart",
-        "Do not stop any other medicine unless your surgeon or prescriber asks you to"
+      "do": [
+        "Tell your surgeon and prescriber about every medicine: blockers, progesterone, injections, implants and PrEP",
+        "Ask them, well before the operation, what to do with each one",
+        "If you are told to stop a hormone, ask why, for how long, and when you can restart"
       ],
-      "note": "Your surgeon and prescriber decide the plan for your operation together. Costs and referrals for gender-affirming surgery are on the [Resources page](#/resources).",
-      "nav": "Around surgery"
+      "dont": [
+        "Stop any medicine on your own before an operation"
+      ],
+      "more": [
+        {
+          "h": "Why you may hear different advice",
+          "flow": true,
+          "body": [
+            "The 2019 position statement says estradiol is usually stopped around surgery to avoid clots [12]. Australia's 2025 standards replaced that with a shared decision [11].",
+            "TransHub says some surgeons ask for oestrogen to be lowered for a time before vaginoplasty, and that people with estradiol implants may time surgery for when levels are low. See its [genital reconfiguration surgery page](https://www.transhub.org.au/medical/grs/)."
+          ]
+        },
+        {
+          "h": "Where to read about each operation",
+          "flow": true,
+          "body": [
+            "TransHub has plain-language pages on each [gender-affirming surgery](https://www.transhub.org.au/trans-folk/#surgeries): facial surgery, orchidectomy, genital reconfiguration, top surgery, breast implants, hysterectomy and vocal surgery.",
+            "The [Trans Health SA directory](https://transhealthsa.com/directory/) lists South Australian surgeons. Costs and referrals are on the [Resources page](#/resources)."
+          ]
+        }
+      ]
     }
   ],
   "references": [
@@ -70,38 +160,58 @@
     },
     {
       "n": 2,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), pages 53–54 (Penile pain and erectile dysfunction). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
-      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
-    },
-    {
-      "n": 3,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis, citing the ASHM Australian PrEP Guidelines). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
-      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
-    },
-    {
-      "n": 4,
-      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 59 (Surgery: hormone therapy and clot prevention around surgery). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
-      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
-    },
-    {
-      "n": 5,
-      "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
-      "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
-    },
-    {
-      "n": 6,
       "text": "Trans Health South Australia. Trans Health SA Directory (\"A community-informed list of GPs, specialists, allied health and support services\"). Adelaide: Trans Health SA. Accessed 29 November 2026.",
       "url": "https://transhealthsa.com/directory/"
     },
     {
+      "n": 3,
+      "text": "TransHub (ACON). Contraception (page updated 18 December 2026). Sydney: ACON. Accessed 24 December 2026.",
+      "url": "https://www.transhub.org.au/our-health/contraception/"
+    },
+    {
+      "n": 4,
+      "text": "ASHM. Gender-affirming hormone therapy and contraception: decision-making tool (November 2025). Sydney: ASHM. Accessed 24 December 2026.",
+      "url": "https://ashm.org.au/wp-content/uploads/2025/11/ASHM_Gender-Affirming-CDMT_A4_FA-2-web-1.pdf"
+    },
+    {
+      "n": 5,
+      "text": "healthdirect Australia. \"Morning after\" pill (emergency contraception pill). Accessed 24 December 2026.",
+      "url": "https://www.healthdirect.gov.au/morning-after-pill"
+    },
+    {
+      "n": 6,
+      "text": "Sexual Health Quarters. Emergency contraception (fact sheet, May 2026). Perth: SHQ. Accessed 24 December 2026.",
+      "url": "https://shq.org.au/wp-content/uploads/2026/05/Emergency-Contraception-May-2026-P0043.pdf"
+    },
+    {
       "n": 7,
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), pages 53–54 (Penile pain and erectile dysfunction). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+    },
+    {
+      "n": 8,
       "text": "Viagra (sildenafil) tablets, Australian Product Information, section 4.3 Contraindications (nitrates, including amyl nitrite), and Consumer Medicine Information (date of revision 11 October 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/viagra"
     },
     {
-      "n": 8,
+      "n": 9,
       "text": "Cialis (tadalafil) tablets, Australian Consumer Medicine Information (nitrates, and \"poppers\" such as amyl nitrite), prepared June 2023. NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
       "url": "https://www.nps.org.au/medicine-finder/cialis-tablets"
+    },
+    {
+      "n": 10,
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis, citing the ASHM Australian PrEP Guidelines). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+    },
+    {
+      "n": 11,
+      "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 59 (Surgery: hormone therapy and clot prevention around surgery). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+      "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+    },
+    {
+      "n": 12,
+      "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
+      "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
     }
   ]
 }

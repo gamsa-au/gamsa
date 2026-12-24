@@ -274,6 +274,53 @@
    "how much",
    "price",
    "prices"
+  ],
+  "/documents": [
+   "change my name",
+   "change name",
+   "legal name",
+   "deed poll",
+   "gender marker",
+   "birth certificate",
+   "change gender on medicare",
+   "medicare name",
+   "passport gender",
+   "licence",
+   "driver licence",
+   "identity acknowledgement certificate",
+   "id documents"
+  ],
+  "/my-health-record": [
+   "my health record",
+   "mhr",
+   "digital health",
+   "health record",
+   "who can see my results",
+   "hide my results",
+   "record access code",
+   "outed"
+  ],
+  "/sport": [
+   "sport",
+   "sports",
+   "doping",
+   "anti doping",
+   "drug test",
+   "drug testing",
+   "tue",
+   "therapeutic use exemption",
+   "asada",
+   "wada",
+   "athlete",
+   "athletes",
+   "banned"
+  ],
+  "#/med/bicalutamide": [
+   "bica",
+   "cosudex",
+   "calutex",
+   "cosamide",
+   "bicalox"
   ]
  },
  "note": "Everyday words for the search box (v21.0). whole: only when the whole query is that word. words: one word swapped for the word the site uses. pages: phrases that put that page first in its group. Brand names come from content/medicines.json."

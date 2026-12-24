@@ -290,7 +290,7 @@
           "when": "Before starting, then at each review",
           "aim": "Within the range that fits your body on hormones (see Reading your results)",
           "talkIf": "Your prescriber flags a result. Kidney checks matter more if you take spironolactone or PrEP",
-          "clinician": "Use affirmed-gender ranges for Hb/Hct (haematocrit aligns after about 6 months on estradiol); eGFR uses the recorded sex, so read the trend. Liver: estradiol is poorly metabolised in liver impairment.",
+          "clinician": "Use affirmed-gender ranges for Hb/Hct (haematocrit aligns after about 6 months on estradiol); eGFR: AusPATH recommends the affirmed-gender range; note which sex the lab used and read the trend. Liver: estradiol is poorly metabolised in liver impairment.",
           "sources": [
             {
               "id": "AUS26",
@@ -397,7 +397,7 @@
             }
           ],
           "talkIf": "Potassium is flagged high, your kidney result drops, or you start a blood-pressure tablet (ACE inhibitor or ARB), an anti-inflammatory (NSAID), a potassium supplement or a salt substitute",
-          "clinician": "Hyperkalaemia contraindicates spironolactone. eGFR uses the recorded sex; read the trend. Upper GI bleeding signal, especially at 100 mg and age 55 to 75.",
+          "clinician": "Hyperkalaemia contraindicates spironolactone. eGFR: AusPATH recommends the affirmed-gender range; note which sex the lab used and read the trend. Upper GI bleeding signal, especially at 100 mg and age 55 to 75.",
           "sources": [
             {
               "id": "AUS26",
@@ -1061,7 +1061,7 @@
       "forms": [
         "all"
       ],
-      "pages": [],
+      "pages": ["bicalutamide"],
       "key": "Liver tests, most of all in the first 6 months. A new cough or breathlessness needs checking at once.",
       "file": "/guides/blood-test-guide-bicalutamide.pdf",
       "t": "Bicalutamide",

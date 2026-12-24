@@ -216,7 +216,7 @@
         6
       ],
       "flow": true,
-      "id": "no-medicare",
+      "id": "find-a-prescriber",
       "body": [
         "Most people start with a GP. It usually costs less, and the wait is shorter than for a specialist [1, p12]. These lists can help:"
       ],

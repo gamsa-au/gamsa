@@ -38,7 +38,8 @@ def layout(items, body, extra=""):
     return f'<div class="wrap page{" has-toc" if a else ""}">{a}<div class="prose">{b}{body}</div></div>'
 
 
-def meta_line(path, reviewed=True):
+def meta_line(path, reviewed=True, draft=False):
+    if draft: return f'<span>{icon("clock")}Draft, waiting for the pharmacist’s review</span>'
     o, up = "", CHANGED.get(path)
     if up and (datetime.date.today() - datetime.date.fromisoformat(up)).days <= 92: o += f'<span>{icon("clock")}<a href="/changes">Updated {day(up)}</a></span>'
     if reviewed: o += f'<span>{icon("ok")}Written and reviewed by a registered pharmacist</span>'
@@ -69,6 +70,12 @@ TOOLBAR = (f'<div class="tools no-print"><button type="button" class="btn ghost 
 
 
 def reviewed(txt): return f'<div class="rev">{icon("ok")}<p>{esc(txt)}</p></div>'
+
+
+# "draft": true on a medicine or a page: new clinical wording the pharmacist has not signed off. The page says so, and build.py will not make the live site while any is left.
+DRAFTS = []
+DRAFT_TXT = "New page, waiting for the pharmacist’s review. Check anything here with your prescriber or pharmacist."
+def draft_box(): return f'<div class="rev draft">{icon("clock")}<p><b>Draft.</b> {DRAFT_TXT}</p></div>'
 
 
 ASK = '<p class="ask no-print">Something wrong, unclear or missing? <a href="/feedback">Tell us</a>. Every message is read.</p>'
@@ -135,24 +142,23 @@ def guide(path):
     if parent == "/monitoring": secs = once(secs, "form" if path != "/monitoring/other-medicines" else "medicine")
     body, items, need = "".join(f"<p>{P(x)}</p>" for x in intro[1:]), [], []
     for i, s in enumerate(secs):
-        idx = s.get("idx", i); need = need + [n for n in ("tools.js",) if s.get("tool")]; old = [f"sec-{vid[2:]}-{n}" for n in s.get("old", [idx])] + [a for n in s.get("old", [idx]) for a in NAMED.get((vid, n), [])]
+        idx = s.get("idx", i); need = need + [n for n in ("tools.js",) if s.get("tool")]; old = [f"sec-{vid[2:]}-{n}" for n in s.get("old", [idx])]
         body += section(s, P, vid, i, old=old)
         items.append((s.get("id") or slug(s.get("nav") or s["h"]), s.get("nav") or s["h"]))
     if c.get("references"): body += references(c["references"], body)
     rl = C["reviewlines"].get(vid[2:])
-    if rl: body += reviewed(rl)
+    if c.get("draft"): DRAFTS.append(path); body += draft_box()
+    elif rl: body += reviewed(rl)
     body += ASK if path not in ("/privacy", "/disclaimer") else ""
     kids = D.SPL[parent]["kids"] if parent else []
     if parent:
         i = [q[0] for q in kids].index(path)
         body += keep([page_card(q[0]) for q in (kids[i + 1:] + kids[:i])[:2]] + [page_card(r) for r in RELATED_KID.get(path, [])[:2]])
     else: body += keep([page_card(r) for r in S["related"].get(path, [])])
-    h = head(trail, title, intro[0], P, area, meta_line(path, bool(rl)), (TOOLBAR if area not in ("about",) else "") + tabs)
+    h = head(trail, title, intro[0], P, area, meta_line(path, bool(rl), c.get("draft")), (TOOLBAR if area not in ("about",) else "") + tabs)
     write(path, title, desc or plain(" ".join(intro)), h + layout(items, body), vid, area, trail=trail, full=reg.get("full") if not parent else None, reviewed_iso=D.REVIEW_ISO.get(path), scripts=tuple(dict.fromkeys(need)))
 
 
-# names other pages use for places on the clinician guide
-NAMED = {("v-clinician-guide", i): [n] for i, n in {0: "injection-training", 3: "monitoring-schedule", 4: "safety-warnings", 5: "authority-card", 7: "prescribing-references", 8: "data-kept-current"}.items()}
 RELATED_KID = {"/using/patches": ["/medicines/estradiol-patches", "/easy/patches-gel"], "/using/gel": ["/medicines/estradiol-gel", "/medicines/testosterone-gel"],
                "/using/clinic-injection": ["/medicines/testosterone-undecanoate", "/easy/injections"], "/using/injecting-at-home": ["/medicines/testosterone-esters", "/easy/injections"],
                "/using/tablets-and-implants": ["/medicines/estradiol-tablets", "/easy/tablets"],
@@ -239,7 +245,7 @@ def medicine(m):
              f'<button type="button" class="btn ghost sm" data-listen>{icon("listen")}Read aloud</button><button type="button" class="btn ghost sm" data-print>{icon("print")}Print or save as PDF</button></div>')
     title = esc(m["name"]).replace("Medroxyprogesterone", "Medroxy&shy;progesterone")
     h = (f'<div class="ph a-meds"><div class="wrap">{crumbs(trail)}<div class="mh"><div><h1 tabindex="-1">{title}</h1>{sold}<p class="lede">{P(m["summary"], auto=False)}</p>'
-         f'<div class="ph-m">{meta_line(path)}</div>{tools}</div>{supply_card(m)}</div></div></div>')
+         f'<div class="ph-m">{meta_line(path, draft=m.get("draft"))}</div>{tools}</div>{supply_card(m)}</div></div></div>')
     body, items = "", []
     # at a glance, and the signs to act on
     g = m.get("glance") or []
@@ -270,13 +276,14 @@ def medicine(m):
         li = "".join(f'<li><a class="ext" href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["label"])}<span class="sr"> (opens in a new tab)</span></a></li>' for l in m["links"])
         body += f'<span class="anchor" id="sec-med-links"></span>' + fold("Official leaflets and records", "<p>The Consumer Medicine Information is the leaflet that comes with the medicine. The ARTG entry is its Australian registration. The PBS page shows how it is subsidised.</p><ul>" + li + "</ul>", "links", "h2")
     body += references(m.get("references"), body)
-    body += reviewed(f"Written and reviewed by Theodore South, BPharm (Hons), registered pharmacist. Last reviewed {m.get('reviewed') or L.REVIEWED}.") + ASK
+    if m.get("draft"): DRAFTS.append(path)
+    body += (draft_box() if m.get("draft") else reviewed(f"Written and reviewed by Theodore South, BPharm (Hons), registered pharmacist. Last reviewed {m.get('reviewed') or L.REVIEWED}.")) + ASK
     cards = [use_page(m)] + CLASS_PAGES.get(m["category"], [])
     cards += ["/easy/" + e for e in {"/using/patches": ["patches-gel"], "/using/gel": ["patches-gel"], "/using/clinic-injection": ["injections"], "/using/injecting-at-home": ["injections"], "/using/tablets-and-implants": ["tablets"]}.get(use_page(m) or "", [])]
     if m.get("related"): cards = m["related"] + [c for c in cards if c not in m["related"]]
     sib = [y for y in D.medinfo["medicines"] if y["category"] == m["category"] and y["id"] != m["id"] and combined(y) == combined(m)]
     body += keep([page_card(c) for c in cards if c][:4])
-    if sib and m["category"] != "adjunct": body += f'<nav class="no-print" aria-label="Other medicines of this kind" style="margin-top:1.5rem"><h2 class="eyebrow">Other {esc(CLASS_T[m["category"]].lower())} medicines</h2><ul class="chips">' + "".join(f'<li><a class="chip" href="/medicines/{y["id"]}">{esc(short(y))}</a></li>' for y in sib) + "</ul></nav>"
+    if sib and m["category"] != "adjunct": body += f'<nav class="no-print" aria-labelledby="sib-h" style="margin-top:1.5rem"><h2 class="eyebrow" id="sib-h">Others in the same group</h2><ul class="chips">' + "".join(f'<li><a class="chip" href="/medicines/{y["id"]}">{esc(short(y))}</a></li>' for y in sib) + "</ul></nav>"
     seo = D.SEO.get(m["id"], {}); desc = seo.get("description") or L.where_desc(sentence(m["summary"]))
     faq = []
     for name, q in (("How it is used", "How is {n} used?"), ("Side effects that need attention", "Which side effects of {n} need urgent attention?"), ("What is monitored", "What is monitored while taking {n}?"), ("Cost and PBS", "How much does {n} cost in Australia?"), ("Supply in Australia", "Is {n} in short supply in Australia?")):
@@ -545,6 +552,12 @@ def changes():
 
 
 # ---------- home ----------
+def mine_box():
+    """Empty until site.js finds saved medicines on this device; it then lists them with today's supply."""
+    now = {m["id"]: [STATUS.get(s, STATUS["unverified"])[0], w or STATUS.get(s, STATUS["unverified"])[1]] for m in D.medinfo["medicines"] for s, w in [X.med_label(m)]}
+    return f'<section id="mine" class="mine" aria-labelledby="mine-h" hidden data-now="{esc(json.dumps(now, ensure_ascii=False, separators=(",", ":")))}"><div class="mine-t"><h2 id="mine-h">Your medicines</h2><button type="button" class="linkish" data-unsave>Clear this list</button></div><ul></ul><p class="small muted">Saved on this device only. Supply checked {esc(CHECKED)}.</p></section>'
+
+
 def home():
     H = hits(); live = [r for r in H if r["status"] != "discontinued"]
     G, li = affected(live), ""
@@ -561,7 +574,7 @@ def home():
     six = '<div class="wrap lift"><h2 class="sr">What do you need?</h2><ul class="six" id="tasks">' + "".join(card(*x) for x in (
         ("/where-to-start", "I’m thinking of starting", "The first steps, the first visit and your first script.", "sprout"), ("/supply", "My medicine is out of stock", "What is short right now, and what your pharmacist can do.", "box"),
         ("/costs", "What will it cost?", "PBS prices, the Safety Net and ways to pay less.", "wallet"), ("/using", "How do I use it?", "Patches, gel, injections, tablets and implants.", "patch"),
-        ("/monitoring", "What do my blood tests mean?", "Which tests, when, and how to read the results.", "tube"), ("/pharmacy", "I need help at the pharmacy", "Running out, scripts, and the name on your label.", "store"))) + '</ul><div id="mine" hidden></div></div>'
+        ("/monitoring", "What do my blood tests mean?", "Which tests, when, and how to read the results.", "tube"), ("/pharmacy", "I need help at the pharmacy", "Running out, scripts, and the name on your label.", "store"))) + "</ul>" + mine_box() + "</div>"
     def rows(c): return "".join(f'<li><a href="/medicines/{m["id"]}">{dot(m)[0]}<span>{esc(short(m))}<span class="sr">: {esc(dot(m)[1])}</span></span></a></li>' for m in D.medinfo["medicines"] if m["category"] == c and not combined(m))
     kind = lambda ic, t, body, cls="": f'<div class="kind{cls}"><h3><span class="ic">{icon(ic)}</span>{esc(t)}</h3>{body}</div>'
     kinds = (kind("patch", "Oestrogen", f'<ul>{rows("oestrogen")}<li><a href="/medicines#combined"><span class="dot d-none"></span><span>Oestrogen with a progestogen</span></a></li></ul>')
@@ -575,7 +588,7 @@ def home():
            + who("family", "users", "Family, friends and carers", "How to help with the medicines side without taking over.", [("/ally-guide", "Helping an adult"), ("/parents", "Parents and carers of under-18s"), ("/terminology", "Words and terms"), ("/easy#for-helpers", "Easy Read for helpers")], ("/allies", "Start here"))
            + who("clin", "steth", "Prescribers, nurses and pharmacists", "References and tools for the consult, the treatment room and the counter.", [("/starting-hormones", "Starting hormones: a GP guide"), ("/clinician-guide", "Clinician reference"), ("/medicines/testosterone-undecanoate#injection-training", "Injection training package"), ("/pharmacy-reports", "Pharmacy stock reports")], ("/clinicians", "Start here")) + "</div></div></section>")
     tools = ('<section class="band"><div class="wrap"><div class="band-h"><div><h2>Handy tools</h2><p>They work on your device. Nothing you enter is sent anywhere.</p></div></div>' + X.grid3([
-        card("/costs/at-the-counter#calculator", "What will I pay?", "Work out the cost of a script, with or without a concession card.", "coins"), card("/using#planner", "When is my next dose?", "Plan patch changes and injection dates, and add discreet reminders.", "calplus"),
+        card("/costs/at-the-counter#calc", "What will I pay?", "Work out the cost of a script, with or without a concession card.", "coins"), card("/using#planner", "When is my next dose?", "Plan patch changes and injection dates, and add discreet reminders.", "calplus"),
         card("/alerts", "Shortage alerts", "A feed for all medicines, or only yours.", "rss"), card("/downloads", "Guides to print", "Checklists, logs and blood test guides.", "print"), card("/easy", "Easy Read", "Short guides with pictures.", "smile"),
         card("https://transhealthsa.com/directory/", "Find a prescriber", "The Trans Health SA directory (another website).", "mappin")]) + "</div></section>")
     x3 = ('<section class="band"><div class="wrap"><div class="x3d"><img src="/explore/thumb.webp" width="640" height="360" alt="" loading="lazy"><div><p class="eyebrow">Another way in</p><h2>Explore this site in 3D</h2><p class="muted">Seven little rooms, each one a part of this site. Tap things to find guides, or use the plain list.</p><p class="btns" style="margin-bottom:0"><a class="btn ghost" href="/explore">Open the 3D map</a></p></div></div></div></section>')

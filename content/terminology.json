@@ -1,25 +1,33 @@
 {
   "title": "Words and terms",
   "kicker": "For everyone",
-  "intro": "A plain-language guide to words about gender and trans people, for anyone who is new to them: family, friends, workmates, and people starting to explore their own gender. Language keeps changing, and people have the right to identify their gender and sexuality as they choose [4], so the best guide is always the word a person uses about themselves. Where Australian sources use different words for the same thing, this page says so.",
+  "intro": "Plain-language words about gender and trans people, for anyone new to them. Language keeps changing [4], and the best guide is always the word a person uses about themselves.",
   "sections": [
     {
       "h": "Where should I start?",
+      "flow": true,
       "nav": "Start here",
-      "list": [
-        "Use the name and pronouns a person gives you, and ask rather than assume [1, p18].",
-        "You cannot tell someone's gender or pronouns by looking at them, so do not assume from how they look [11] [18].",
+      "do": [
+        "Use the name and pronouns a person gives you, and ask rather than assume [1, p18]",
         "Before asking something personal, ask yourself: would I ask a cisgender (not trans) person this? [5]",
-        "Umbrella words such as \"trans\" help with clarity, but not everyone uses them, and some people find short forms such as TGD clinical or imposed [1, p10] [6].",
-        "Everyone gets a word wrong now and then. What matters is correcting yourself and carrying on [11].",
-        "More help for family and friends is on [Family and carers](#/allies) and [Parents and carers of under-18s](#/parents)."
+        "If you get a word wrong, correct yourself and carry on. Everyone does it now and then [11]"
+      ],
+      "dont": [
+        "Guess someone's gender or pronouns from how they look or sound [11] [18]",
+        "Assume an umbrella word suits everyone. Some people find short forms such as TGD clinical or imposed [1, p10] [6]"
+      ],
+      "after": [
+        "More for family and friends: [How to help](#/ally-guide) and [Parents and carers of under-18s](#/parents)."
       ]
     },
     {
-      "h": "Are sex, gender and sexual orientation the same thing?",
+      "h": "Sex, gender and sexual orientation: four different things",
+      "flow": true,
       "nav": "Four different things",
       "body": [
-        "No. Four ideas are often mixed up, but each is different: knowing one does not tell you the others [4] [7]. The table and the list below take them in the same order."
+        "Knowing one does not tell you the others [4] [7].",
+        "**Sex recorded at birth** is what was written down when a baby was born, based on their body [8]. You may also see \"birth-registered sex\" [1, p13], \"presumed at birth\" [2] [15], or AFAB and AMAB: assigned or presumed female or male at birth [7].",
+        "**Intersex** people are born with variations in sex characteristics that do not fit medical norms for female or male bodies [4]. It is not the same as trans: intersex people can have any gender identity [6], and most are cisgender [7]."
       ],
       "figure": {
         "id": "four-things",
@@ -77,30 +85,25 @@
           }
         ],
         "caption": "Sex characteristics, gender identity, gender expression and sexual orientation are different things. From the Australian Government Style Manual, the ABS 2020 standard and the Australian Institute of Family Studies glossary [4][8][7]."
-      },
-      "list": [
-        "**Sex characteristics:** the body, such as chromosomes, hormones and reproductive organs [8]. The **sex recorded at birth** is what was written down when a baby was born, based on their body [8]. AusPATH calls it \"birth-registered sex\" [1, p13]. The ABS (Australian Bureau of Statistics) standard and the Victorian Government say \"sex recorded at birth\" [8] [6]. TransHub prefers \"presumed at birth\" to \"assigned at birth\" [2], and NSW Health also says \"presumed for them at birth\" [15]. This page follows that wording in everyday sentences. You may also see AFAB and AMAB: assigned or presumed female or male at birth [7].",
-        "**Intersex:** people born with variations in sex characteristics that do not fit medical norms for female or male bodies [4]. Intersex is not the same as trans: intersex people can have any gender identity [6], and most are cisgender [7].",
-        "**Gender identity:** who a person knows themselves to be, such as a woman, a man or non-binary [4] [7]. It may be different from the sex recorded at birth and from what is on legal documents [8].",
-        "**Gender expression:** how a person shows their gender, for example through clothes, hair, voice or body language [4] [7].",
-        "**Sexual orientation:** who a person is attracted to, how they describe their sexuality and their behaviour. It can change over a lifetime [8]. Being trans is about gender, not orientation, so a trans person can be straight, gay, lesbian, bisexual, asexual or something else [7]."
-      ]
+      }
     },
     {
       "h": "Words about gender",
+      "flow": true,
       "nav": "Gender words",
       "list": [
-        "**Trans and gender diverse (TGD):** umbrella terms for people whose gender is different from the one presumed for them at birth [1, p10] [2].",
-        "**Trans:** short for transgender. It describes a person (a trans woman, a trans man, a trans person); it is not a noun, so not \"a trans\" or \"the transgender\" [5]. Not everyone who is trans uses the word [6].",
-        "**Non-binary:** a gender that is not only man or woman. A non-binary person may describe a blend of genders, a different gender or no gender, and this can change over time [1, p13]. Some people say genderqueer [4].",
-        "**Agender:** not having a gender, or feeling neutral about gender [7]. **Gender-fluid:** not having a fixed gender [4].",
-        "**Cisgender (cis):** a person whose gender matches the one presumed for them at birth. \"Cis\" is Latin for \"on the same side\" [2].",
-        "**Gender affirmation:** the social, medical or legal steps a person chooses so they can live as their gender, such as a new name, clothes, hormones or changing documents [7]. Someone who has not taken medical or legal steps is no less their gender [2, 5].",
-        "**Gender incongruence and gender dysphoria:** incongruence is a mismatch between gender identity and birth-registered sex; dysphoria is the distress that can come with it. A person can have incongruence without dysphoria [1, p13], and being trans is not a mental illness [2, 12]."
+        "**Trans and gender diverse (TGD):** umbrella terms for people whose gender is different from the one presumed for them at birth [1, p10] [2]",
+        "**Trans:** short for transgender. It describes a person (a trans woman, a trans man, a trans person). It is not a noun, so not \"a trans\" or \"the transgender\" [5]. Not everyone who is trans uses the word [6]",
+        "**Non-binary:** a gender that is not only man or woman. It may be a blend, a different gender or no gender, and can change over time [1, p13]. Some people say genderqueer [4]",
+        "**Agender:** not having a gender, or feeling neutral about gender [7]. **Gender-fluid:** not having a fixed gender [4]",
+        "**Cisgender (cis):** a person whose gender matches the one presumed for them at birth. \"Cis\" is Latin for \"on the same side\" [2]",
+        "**Gender affirmation:** the social, medical or legal steps a person chooses so they can live as their gender, such as a new name, clothes, hormones or documents [7]. Someone who has taken none of these is no less their gender [2, 5]",
+        "**Gender incongruence and gender dysphoria:** incongruence is a mismatch between gender identity and birth-registered sex. Dysphoria is the distress that can come with it. A person can have one without the other [1, p13], and being trans is not a mental illness [2, 12]"
       ]
     },
     {
       "h": "Pronouns, names and titles",
+      "flow": true,
       "nav": "Pronouns and names",
       "figure": {
         "id": "ask-pronouns",
@@ -148,48 +151,60 @@
         "caption": "How to ask about pronouns and use them, from TransHub, Minus18 and the Victorian Government [9][11][18]."
       },
       "list": [
-        "**Pronouns:** words used instead of a name, such as she, he or they. Some people use more than one set, and some change them over time [9].",
-        "**They for one person:** correct and gender-neutral [4], and used in English for centuries [9].",
-        "**Neopronouns:** newer pronouns such as xe/xem/xyr or ze/hir [9] [1, p13].",
-        "**\"Preferred pronoun\":** just say \"pronoun\". A pronoun is simply the one a person uses [9] [5].",
-        "**Mx:** a title (like Ms or Mr) for non-binary people and anyone who does not want a gendered title. Use it when a person asks for it [4].",
-        "**Names:** use the name a person uses now, even when talking about the past: \"When Hannah was a toddler...\" [9]. Avoid asking for someone's \"real name\" [5].",
-        "**Deadname:** a term some trans people use for a name they no longer use. Using it can hurt [2] [7].",
-        "**Misgendering:** using words that do not match a person's gender, such as the wrong pronoun or a family title like \"dad\" or \"sister\" [7] [2]."
+        "**Pronouns:** words used instead of a name, such as she, he or they. Some people use more than one set, and some change them over time [9]",
+        "**They for one person** is correct, gender-neutral [4], and has been used in English for centuries [9]",
+        "**Neopronouns:** newer pronouns such as xe/xem/xyr or ze/hir [9] [1, p13]",
+        "**\"Preferred pronoun\":** just say \"pronoun\". It is simply the one a person uses [9] [5]",
+        "**Mx:** a title, like Ms or Mr, for non-binary people and anyone who does not want a gendered one [4]",
+        "**Names:** use the name a person uses now, even about the past: \"When Hannah was a toddler...\" [9]. Do not ask for a \"real name\" [5]",
+        "**Deadname:** a word some trans people use for a name they no longer use. Using it can hurt [2] [7]",
+        "**Misgendering:** using words that do not match a person's gender, such as the wrong pronoun, or \"dad\" or \"sister\" [7] [2]"
       ]
     },
     {
       "h": "Do all cultures use the same words?",
+      "flow": true,
       "nav": "Cultures and languages",
       "body": [
-        "No. Ideas about gender, and what it means to live outside the gender presumed at birth, have differed across times and cultures [10]. So the English words on this page may not fit everyone. Words and meanings can differ by culture, community and place [10] [16] [17]."
+        "No. Ideas about gender have differed across times and cultures [10], so the English words here may not fit everyone."
       ],
       "list": [
-        "**Do not assume:** do not assume a person uses English or Western words for their gender, or that one culture's words fit another [3] [10] [1, p10]. Each culture has its own values and beliefs [17].",
-        "**Use the word the person uses:** ask respectfully how they would like to be described, and be led by how they talk about themselves, their family and their relationships [16] [18]. Ask them who it is safe to share this with [18].",
-        "**Many parts of who someone is:** culture, language, religion, migration and gender all shape a person's life and how they talk about it [18] [15] [1, p14].",
-        "**Aboriginal and Torres Strait Islander peoples:** there are hundreds of First Nations languages, and many Nations and cultures. So the right words depend on what each community finds respectful [16]. TransHub's Trans Mob page says First Nations cultures have always recognised many ways of understanding gender, and that the words some communities use differ from place to place [3]. Rather than learning these words from a list, learn from community-led sources such as [TransHub's Trans Mob page](https://www.transhub.org.au/social/trans-mob/) and [BlaQ](https://blaq.org.au/), a peak organisation for First Nations LGBTQSB+ people (BlaQ's own term) [3] [22].",
-        "**Aboriginal Community Controlled Health Organisations (ACCHOs):** health services led by local communities, in cities, regional towns and remote areas. Their care looks after social, emotional, physical and cultural wellbeing. NACCHO lists [ACCHO locations](https://www.naccho.org.au/locations/) [21] [27]. In South Australia, the [Aboriginal Health Council of South Australia](https://ahcsa.org.au/our-members/) lists its member services, including [Nunkuwarrin Yunti](https://nunku.org.au/our-services/physical/general-clinic/) in Adelaide [24] [25].",
-        "**Interpreters:** GPs and community pharmacies can get a free interpreter for people with limited English who are eligible for Medicare. This is TIS National's Free Interpreting Service, so you can ask for one [19]. Most TIS National interpreting is free for people who do not speak English, as the service being contacted usually pays. TIS National's phone line, 131 450, is open 24 hours a day [20].",
-        "**Multicultural and multifaith communities:** [AGMC](https://agmc.org.au/) is a community group for LGBTIQ people who are multicultural or multifaith. It works on how race, culture, religion and LGBTIQ identities meet [23]."
+        "**Ask, and be led by the person:** how they describe themselves, their family and their relationships [16] [18], and who it is safe to share this with [18]. One culture's words may not fit another [3] [10] [1, p10]",
+        "**Aboriginal and Torres Strait Islander peoples** belong to many Nations with hundreds of languages, so the right words depend on what each community finds respectful [16]. TransHub's Trans Mob page says First Nations cultures have always recognised many ways of understanding gender [3]. Learn from community-led sources: [Trans Mob](https://www.transhub.org.au/social/trans-mob/) and [BlaQ](https://blaq.org.au/), a peak organisation for First Nations LGBTQSB+ people (BlaQ's own term) [3] [22]",
+        "**Aboriginal Community Controlled Health Organisations** are led by local communities, and care for social, emotional, physical and cultural wellbeing. [NACCHO](https://www.naccho.org.au/locations/) and the [Aboriginal Health Council of South Australia](https://ahcsa.org.au/our-members/) list them, including [Nunkuwarrin Yunti](https://nunku.org.au/our-services/physical/general-clinic/) in Adelaide [21] [27] [24] [25]",
+        "**Multicultural and multifaith communities:** [AGMC](https://agmc.org.au/) is a community group for LGBTIQ people who are multicultural or multifaith [23]",
+        "**Interpreters:** GPs and community pharmacies can get a free one for people with limited English who are eligible for Medicare, so ask [19]. TIS National is on 131 450, 24 hours a day [20]"
+      ],
+      "more": [
+        {
+          "h": "Why it matters in health care",
+          "flow": true,
+          "body": [
+            "Culture, language, religion, migration and gender all shape a person's life and how they talk about it [18] [15] [1, p14]. Each culture has its own values and beliefs [17]."
+          ]
+        }
       ]
     },
     {
       "h": "Words about health care",
+      "flow": true,
       "nav": "Health care words",
       "list": [
-        "**GAHT (gender-affirming hormone therapy):** taking hormones, and sometimes blocking existing ones, to affirm a person's gender [2]. AusPATH uses GAHT [1]; many people call it HRT, hormone replacement therapy [2].",
-        "**Informed consent model:** an adult decides about starting hormones with their GP, after clear information about benefits, risks and side effects. They do not need a specialist or a mental health assessment unless there is a clinical reason. It does not mean \"hormones on demand\" [1, p12].",
-        "**Estradiol-based and testosterone-based care:** the words AusPATH now uses. Estradiol-based care uses estradiol, often with a testosterone blocker; testosterone-based care uses testosterone [1, p25] [1, p32]. They replace the older words \"feminising\" (now estradiol-based) and \"masculinising\" (now testosterone-based), to better reflect each person's own goals and to use affirming language [1, p10]. You will still see the older words. They refer to the same hormone care [1, p10].",
-        "More about the medicines is on [Your medicines: start here](#/trans).",
-        "Thinking about starting hormones? The first steps are on [Where to start with hormones](#/where-to-start)."
+        "**GAHT (gender-affirming hormone therapy):** taking hormones, and sometimes blocking existing ones, to affirm a person's gender [2]. Many people call it HRT, hormone replacement therapy [2]",
+        "**Informed consent model:** an adult decides about hormones with their GP, after clear information about benefits, risks and side effects. No specialist or mental health assessment is needed unless there is a clinical reason. It does not mean \"hormones on demand\" [1, p12]",
+        "**Estradiol-based and testosterone-based care:** the words AusPATH now uses in place of \"feminising\" and \"masculinising\", to better reflect each person's own goals [1, p10]. You will still see the older words, for the same care [1, p10] [1, p25] [1, p32]",
+        "**Estradiol and oestradiol:** the same hormone, spelled two ways. Estradiol is now the spelling for Australian medicines [28]. Blood test reports may still say oestradiol. Oestrogen is the family of hormones it belongs to"
+      ],
+      "after": [
+        "[Your medicines: start here](#/trans) has more on the medicines, and [Where to start](#/where-to-start) has the first steps."
       ]
     },
     {
       "h": "How have the words changed?",
+      "flow": true,
       "nav": "How words change",
       "body": [
-        "The people are not new, but many of the words are. People who lived outside the gender presumed for them at birth are found in almost every culture, from before records were written; the word \"trans\" is less than a century old [10]. Words for bodies, gender and sexuality keep changing [15] [2]."
+        "The people are not new, but many of the words are. People who lived outside the gender presumed for them at birth are found in almost every culture, from before records were written. The word \"trans\" is less than a century old [10] [15] [2]."
       ],
       "figure": {
         "id": "words-change",
@@ -197,7 +212,7 @@
         "form": "milestones",
         "title": "Official words keep changing",
         "sub": "Some Australian and world changes, drawn to scale",
-        "alt": "Timeline: official words about sex and gender changed in 2013, 2019, 2021 and 2026, and still change",
+        "alt": "Timeline: official words about sex and gender changed in 2013, 2019, 2021, 2025 and 2026, and still change",
         "long": "Drawn to scale from 2013 to 2026: a dot for each change, and a dotted line after 2026 because the words keep changing.",
         "axis": {
           "from": 2013,
@@ -220,6 +235,10 @@
             "tick": "2021"
           },
           {
+            "at": 2025,
+            "tick": "2025"
+          },
+          {
             "at": 2026,
             "tick": "2026"
           }
@@ -238,8 +257,12 @@
             "text": "the Australian Bureau of Statistics standard uses \"sex recorded at birth\" and asks about gender separately."
           },
           {
+            "lead": "2025:",
+            "text": "AusPATH's new standards of care say \"estradiol-based\" and \"testosterone-based\" instead of \"feminising\" and \"masculinising\"."
+          },
+          {
             "lead": "2026:",
-            "text": "AusPATH's new standards (version 2, first published in December 2025 and updated in April 2026) say \"estradiol-based\" and \"testosterone-based\" instead of \"feminising\" and \"masculinising\", and the 2026 Census has a new topic on sexual orientation and gender [26]."
+            "text": "the Census has a new topic on sexual orientation and gender [26]."
           }
         ],
         "legend": [
@@ -264,7 +287,7 @@
           },
           {
             "pic": "calendar",
-            "text": "This happened in 2013, 2019, 2021 and 2026."
+            "text": "This happened in 2013, 2019, 2021, 2025 and 2026."
           },
           {
             "pic": "cycle",
@@ -273,10 +296,7 @@
         ],
         "caption": "Some changes to the official words, from the Attorney-General's Department, the World Health Organization, the Australian Bureau of Statistics and AusPATH [14][12][13][8][1]."
       },
-      "list": [
-        "The newest word is not always the one a person uses. Some people still use older words such as \"transsexual\" about themselves, so follow their lead [2]."
-      ],
-      "note": "Language keeps changing. This guide follows Australian sources current in November 2026."
+      "note": "The newest word is not always the one a person uses. Some people still use older words such as \"transsexual\" about themselves, so follow their lead [2]."
     }
   ],
   "references": [
@@ -414,6 +434,11 @@
       "n": 27,
       "text": "NACCHO (National Aboriginal Community Controlled Health Organisation). Aboriginal Community Controlled Health Organisations (ACCHOs). Canberra: NACCHO. Accessed 11 December 2026.",
       "url": "https://www.naccho.org.au/aboriginal-community-controlled-health/"
+    },
+    {
+      "n": 28,
+      "text": "Therapeutic Goods Administration. Updating medicine ingredient names: list of affected ingredients (oestradiol is now estradiol). Canberra: TGA. Accessed 24 December 2026.",
+      "url": "https://www.tga.gov.au/products/medicines/labelling-and-advertising/medicines-and-biologicals-labelling-and-packaging/labelling-requirements-international-harmonisation-ingredient-names-project/updating-medicine-ingredient-names-list-affected-ingredients"
     }
   ]
 }

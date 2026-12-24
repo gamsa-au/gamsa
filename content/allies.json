@@ -1,68 +1,113 @@
 {
   "title": "Helping an adult with their medicines",
-  "intro": "If someone you care about is starting or continuing gender-affirming hormone therapy, you can make a real difference. This page explains what the medicines are. It covers the everyday problems that can come up at the pharmacy. It also shows how to help without taking over.",
+  "kicker": "For supporters",
+  "intro": "Is someone you care about starting or taking gender-affirming hormones? Here is what the medicines are, what tends to go wrong at the pharmacy, and how to help without taking over.",
   "sections": [
     {
+      "h": "How to help",
+      "old": [
+        2
+      ],
+      "flow": true,
+      "nav": "How to help",
+      "do": [
+        "Learn the name and brand of the medicine, and where the script is kept",
+        "Offer to ring around pharmacies in a shortage. The [supply page](#/supply) shows what is affected",
+        "Come to the long-acting injection appointment, if asked. [What happens there](#/using/clinic-injection)",
+        "Use the person's name and pronouns, including with pharmacy and clinic staff, and let them lead on what they share"
+      ],
+      "dont": [
+        "Change, hold or \"top up\" a dose. If something seems wrong, call the prescriber or pharmacist",
+        "Tell other people, or speak for them, unless they ask you to"
+      ],
+      "downloads": [
+        {
+          "t": "Pharmacy visit checklist",
+          "u": "/allies/pharmacy-visit-checklist.pdf",
+          "d": "What to take, what to ask at the counter, and what to do if it is out of stock. One page."
+        }
+      ],
+      "after": [
+        "The same steps are in the [Easy Read guide for helpers](#/easy/helping)."
+      ],
+      "note": "Someone just starting? [Where to start with hormones](#/where-to-start) has the first steps."
+    },
+    {
       "h": "What the medicines are",
-      "body": [
-        "Gender-affirming hormone therapy uses common medicines that have been used for a long time. They include oestrogen and testosterone, in the same forms used for menopause and low hormone levels. Other medicines lower or block hormones the person does not want. GPs and specialists prescribe them under Australian standards of care. Any pharmacy can fill the script. The [Medicines A–Z](#/medicines) has a plain-language page on each one. The [Easy Read guides](#/easy) say the same things in fewer words."
+      "old": [
+        0
       ],
-      "nav": "What the medicines are"
-    },
-    {
-      "h": "What actually goes wrong",
+      "flow": true,
+      "nav": "What the medicines are",
       "body": [
-        "Day to day, the problems are rarely medical. A patch brand may be out of stock. A script may have expired. A pharmacy may quote a private price when the PBS price applies. Or the name on a label may be wrong. The [supply page](#/supply), the [costs guide](#/costs) and the [pharmacy guide](#/pharmacy) are made for these moments. You can use them on someone's behalf.",
-        "Serious problems are uncommon. Routine checks prevent most of them, which is why the blood tests matter. Oestrogen slightly raises the risk of blood clots [1]. The risk is higher with smoking, obesity, older age and some older types of oestrogen [1, 2]. So clinicians use estradiol and check each person's risk [1, 2].",
-        "Testosterone can thicken the blood (a high haematocrit). The regular blood test picks this up. It is managed by changing the dose or form [1]. Spironolactone can raise potassium, and cyproterone can affect the liver. So both are checked on blood tests too [1, 2].",
-        "The long-acting testosterone injection has a rare risk in the minutes after the dose. Oil can reach the lungs, or an allergic reaction can happen. That is why the person is asked to wait at the clinic afterwards [1][3].",
-        "In every case, the way to prevent problems is the same. The person keeps their reviews and has blood tests when asked. They tell the prescriber or pharmacist about new medicines, smoking or symptoms."
-      ],
-      "nav": "What goes wrong"
-    },
-    {
-      "h": "How to help with their medicines",
-      "body": [
-        "These practical steps make the medicines side easier. For the wider picture of being an ally, see the links below.",
-        "If the person is just starting hormones, the first steps are on [Where to start with hormones](#/where-to-start)."
-      ],
-      "list": [
-        "Learn the name and brand of the medicine, and where the script is kept. It saves a lot of time when a pharmacy asks.",
-        "Offer to ring around pharmacies during a shortage. Use the supply page to see which products are affected.",
-        "Come to the long-acting injection appointment if asked. The [how-to guide](#/using/clinic-injection#sec-using-clinic-injection-1) explains what happens and why there is a wait afterwards.",
-        "Use the person's name and pronouns, including with pharmacy and clinic staff. Let them lead on what they share.",
-        "Do not change, hold or 'top up' doses. If something seems wrong, call the prescriber or pharmacist. In an emergency, call 000."
-      ],
-      "nav": "Helping with medicines"
-    },
-    {
-      "h": "Pharmacy visit checklist",
-      "nav": "Pharmacy visit checklist",
-      "body": [
-        "This one-page checklist is for going to the pharmacy with or for someone. It covers what to take, what to ask at the counter, and what to do if the medicine is out of stock. The same steps are in the [Easy Read guide for helpers](#/easy/helping). [Pharmacy visit checklist (PDF, 1 page)](/allies/pharmacy-visit-checklist.pdf)"
+        "Common medicines that have been used for a long time: oestrogen and testosterone, in the same forms used for menopause and low hormone levels, and others that lower or block hormones the person does not want. GPs and specialists prescribe them under Australian standards of care, and any pharmacy can fill the script.",
+        "[Medicines A–Z](#/medicines) has a page on each one. The [Easy Read guides](#/easy) say the same things in fewer words."
       ]
     },
     {
-      "h": "Being an ally more broadly",
+      "h": "What tends to go wrong",
+      "old": [
+        1
+      ],
+      "flow": true,
+      "nav": "What goes wrong",
       "body": [
-        "This site covers the medicines. These Australian resources help you support someone through transition, at home, at school or at work:"
+        "**Day to day, it is rarely medical.** You can use these pages on someone's behalf:"
       ],
       "list": [
-        "[TransHub: For Allies, for carers, families, partners, friends and professionals](https://www.transhub.org.au/allies)",
-        "[Words and terms](#/terminology): plain-language words about gender and trans people, on this site",
-        "[PFLAG+ Australia: peer support for parents, carers and friends](https://pflagaustralia.org.au/)",
-        "[Transcend Australia: support for families of trans and gender diverse children](https://transcend.org.au/)",
-        "[QLife: anonymous peer support for LGBTIQ+ people and those around them, 3pm to 9pm every day, 1800 184 527](https://qlife.org.au/)"
+        "**The brand is out of stock:** [supply and shortages](#/supply)",
+        "**The script has run out:** [what the pharmacist can do](#/pharmacy#if-you-run-out)",
+        "**The price seems too high:** [costs and the PBS](#/costs), in case it should be a PBS price",
+        "**The name on the label is wrong:** [at the pharmacy](#/pharmacy#your-name-on-the-label)"
       ],
-      "nav": "Local services"
+      "after": [
+        "**Serious problems are uncommon,** and routine checks prevent most of them. That is why the blood tests matter."
+      ],
+      "more": [
+        {
+          "h": "The risks that are checked for",
+          "flow": true,
+          "list": [
+            "**Oestrogen** slightly raises the risk of blood clots. It is higher with smoking, obesity, older age and some older types of oestrogen, so clinicians use estradiol and check each person's risk [1][2]",
+            "**Testosterone** can thicken the blood. The regular blood test picks this up, and it is managed by changing the dose or form [1]",
+            "**Spironolactone** can raise potassium, and **cyproterone** can affect the liver, so both are checked on blood tests [1][2]",
+            "**The long-acting testosterone injection** has a rare risk in the minutes after it is given: oil reaching the lungs, or an allergic reaction. That is why the person waits at the clinic [1][3]"
+          ],
+          "after": [
+            "What helps most is keeping reviews and blood tests, and telling the prescriber or pharmacist about new medicines, smoking or symptoms."
+          ]
+        }
+      ]
     },
     {
-      "h": "Local services",
+      "h": "When to get help straight away",
+      "old": [],
+      "flow": true,
+      "nav": "Help straight away",
+      "id": "help-now",
       "list": [
-        "[Trans Health South Australia: directory of affirming services](https://transhealthsa.com/directory/)",
-        "[SHINE SA](https://shinesa.org.au/)"
+        "{{S:support}}"
       ],
-      "nav": "Local services"
+      "after": [
+        "Each [medicine page](#/medicines) lists the signs that need an ambulance or a same-day call."
+      ]
+    },
+    {
+      "h": "More for allies, and local services",
+      "old": [
+        3,
+        4,
+        5
+      ],
+      "flow": true,
+      "nav": "More support",
+      "list": [
+        "**[TransHub: For Allies](https://www.transhub.org.au/allies):** for carers, families, partners, friends and professionals",
+        "**[PFLAG+ Australia](https://pflagaustralia.org.au/):** peer support for parents, carers and friends",
+        "**[Transcend Australia](https://transcend.org.au/):** for families of trans and gender diverse children",
+        "**[Trans Health SA](https://transhealthsa.com/directory/):** directory of affirming services, and **[SHINE SA](https://shinesa.org.au/)**",
+        "**[Parents and carers of under-18s](#/parents)** and **[Words and terms](#/terminology)** on this site"
+      ]
     }
   ],
   "references": [
@@ -81,6 +126,5 @@
       "text": "Reandron 1000 (testosterone undecanoate) injection, Australian Product Information, section 4.4 (date of revision 11 December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 6 December 2026.",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
     }
-  ],
-  "kicker": "For supporters"
+  ]
 }

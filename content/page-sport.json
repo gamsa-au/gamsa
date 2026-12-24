@@ -1,0 +1,132 @@
+{
+  "route": "/sport",
+  "draft": "yes",
+  "title": "Sport and drug testing",
+  "intro": "Testosterone and some blockers are banned in sport unless you have an exemption. What to check if you play, from a local club up.",
+  "sections": [
+    {
+      "h": "Does this apply to me?",
+      "old": [],
+      "flow": true,
+      "body": [
+        "**Yes, if you play organised sport.** Anti-doping rules cover every level, including junior, community and masters competitions [1].",
+        "It does not apply to going to the gym, or exercising on your own."
+      ],
+      "note": "Do not stop or skip your hormones because of a sports rule. Talk with your prescriber first."
+    },
+    {
+      "h": "Which hormones are a problem?",
+      "old": [],
+      "flow": true,
+      "nav": "Which medicines",
+      "table": {
+        "head": [
+          "Medicine",
+          "In sport"
+        ],
+        "rows": [
+          [
+            "Testosterone (gel, cream or injection)",
+            "Banned at all times without an exemption [3]"
+          ],
+          [
+            "Spironolactone",
+            "Banned without an exemption [3]"
+          ],
+          [
+            "Anything else you take",
+            "Check it yourself, each time [1]"
+          ]
+        ]
+      },
+      "after": [
+        "Look up each medicine by its Australian brand in the free [Sport Integrity App](https://www.sportintegrity.gov.au/for-you/view-all-resources/sport-integrity-app) [2]."
+      ]
+    },
+    {
+      "h": "Getting an exemption",
+      "old": [],
+      "flow": true,
+      "body": [
+        "It is called a Therapeutic Use Exemption, or TUE. A doctors' committee called ASDMAC decides [3]."
+      ],
+      "steps": [
+        {
+          "t": "Check when you need it",
+          "d": "Use the [exemption checker](https://www.sportintegrity.gov.au/what-we-do/therapeutic-use-exemption/advance-therapeutic-use-exemption). Players on national lists, and in the top levels of some sports, need it before they compete [4]."
+        },
+        {
+          "t": "Get your records together",
+          "d": "Everyone else keeps a medical file ready, in case they are tested and have to apply afterwards [4]. Ask your prescriber for a letter with your diagnosis, medicine and dose, and copies of your blood tests."
+        },
+        {
+          "t": "Look again each January",
+          "d": "The lists change every year [4]."
+        }
+      ],
+      "after": [
+        "Questions: [asdmac@sportintegrity.gov.au](mailto:asdmac@sportintegrity.gov.au) [4]."
+      ],
+      "more": [
+        {
+          "h": "Trans men and other people taking testosterone",
+          "flow": true,
+          "body": [
+            "You can apply, and it is assessed in the same way as for other men whose bodies make little or no testosterone [3].",
+            "An exemption for testosterone is **not** approved for competing in women's events [3]. If you are non-binary, or play in a women's team, talk with your club before you start testosterone."
+          ]
+        },
+        {
+          "h": "Trans women and other people taking blockers",
+          "flow": true,
+          "body": [
+            "You can apply for an exemption for spironolactone [3].",
+            "Whether you can play in the women's competition, and any testosterone limit, is set by each sport. It is separate from drug testing [3]."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Which team can I play in?",
+      "old": [],
+      "flow": true,
+      "body": [
+        "Each sport has its own policy, so ask your club or state body for it.",
+        "It is generally against the law to treat someone unfairly because of their gender identity. The law does allow a sport to treat people differently where strength, stamina or physique matter to the competition [5].",
+        "The Human Rights Commission has [guidelines for clubs](https://humanrights.gov.au/our-work/lgbtiq/publications/guidelines-including-transgender-and-gender-diverse-people-sport) that you can share [6]."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "n": 1,
+      "text": "Sport Integrity Australia. Athletes. Accessed 24 December 2026.",
+      "url": "https://www.sportintegrity.gov.au/audience/athletes"
+    },
+    {
+      "n": 2,
+      "text": "Sport Integrity Australia. Sport Integrity App. Accessed 24 December 2026.",
+      "url": "https://www.sportintegrity.gov.au/for-you/view-all-resources/sport-integrity-app"
+    },
+    {
+      "n": 3,
+      "text": "Australian Sports Drug Medical Advisory Committee. Gender diverse athlete information sheet. Sport Integrity Australia, updated 20 November 2026. Accessed 24 December 2026.",
+      "url": "https://www.sportintegrity.gov.au/for-you/view-all-resources/gender-diverse-athletes-tue-factsheet"
+    },
+    {
+      "n": 4,
+      "text": "Sport Integrity Australia. In-advance Therapeutic Use Exemption. Accessed 24 December 2026.",
+      "url": "https://www.sportintegrity.gov.au/what-we-do/therapeutic-use-exemption/advance-therapeutic-use-exemption"
+    },
+    {
+      "n": 5,
+      "text": "Australian Human Rights Commission. Legal protections for trans and gender diverse people. Accessed 24 December 2026.",
+      "url": "https://humanrights.gov.au/know-your-rights/rights-of-individuals/lgbtiq-rights/trans-and-gender-diverse-rights-in-australia/explainer-legal-protections-for-trans-and-gender-diverse-people"
+    },
+    {
+      "n": 6,
+      "text": "Australian Human Rights Commission. Guidelines for the inclusion of transgender and gender diverse people in sport. 2019. Accessed 24 December 2026.",
+      "url": "https://humanrights.gov.au/our-work/lgbtiq/publications/guidelines-including-transgender-and-gender-diverse-people-sport"
+    }
+  ]
+}
