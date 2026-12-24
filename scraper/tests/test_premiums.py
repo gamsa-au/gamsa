@@ -79,8 +79,30 @@ class ListingCodes(unittest.TestCase):
     def test_delisted_items_are_not_looked_up(self):
         self.assertNotIn("2114G", premiums.listing_codes())
 
-    def test_the_page_boxes_use_the_same_pattern(self):
-        self.assertIn(r"/\b\d{4,5}[A-Z]\b/g", (HERE.parent.parent / "template.html").read_text())
+    def test_the_boxes_on_medicine_pages_are_all_checked(self):
+        boxes = {c for m in premiums.shared.load(HERE.parent.parent)["medicines"] for c, _ in m.get("pbs") or []}
+        self.assertTrue(boxes)
+        self.assertLessEqual(boxes, set(premiums.listing_codes()))
+
+
+class ItemPages(unittest.TestCase):
+    """Dec 2026 (FR-9): one page that does not answer must not take its prices off the site."""
+
+    def test_timeouts_keep_the_old_details_and_only_a_real_404_is_missing(self):
+        class Page:
+            def __init__(self, status, text=""): self.status_code, self.text = status, text
+        asked = []
+
+        def get(url):
+            c = url.rsplit("/", 1)[1]; asked.append(c)
+            if c == "1111A": return Page(200, "<h1>ESTRADIOL</h1> 1111A")
+            if c == "2222B": raise OSError("timeout")
+            if c == "3333C": return Page(404)
+            if c == "4444D": return Page(200, "<h1>Page not found</h1>")
+            return Page(200, "<h1>ESTRADIOL</h1> 5555E") if asked.count(c) == 3 else Page(503)
+        items, missing, unread = premiums.check_listings(["1111A", "2222B", "3333C", "4444D", "5555E"], {"2222B": {"name": "OLD"}}, get, 0)
+        self.assertEqual((set(items), missing, unread), ({"1111A", "2222B", "5555E"}, ["3333C", "4444D"], ["2222B"]))
+        self.assertEqual(items["2222B"], {"name": "OLD"})
 
 
 if __name__ == "__main__":

@@ -5,16 +5,20 @@ Added 21 Dec 2026 (Ted: "yes" to a regular check of every cited source, beyond t
 weekly clinical-update watch). It works without AI: the robot does the dull part and a person does the reading.
 
 What the robot does (.github/workflows/ref-review.yml, about the 5th of January, April, July and October):
-  1. Collects every reference on every page from the built site (dist/js/t/<page>.js, the words each page
-     shows, with its references numbered as readers see them), and, for each source, the sentences that cite it.
+  1. Collects every reference on every built page (dist/, numbered as readers see them), and, for each source, the
+     sentences that cite it.
   2. Reads each source once (direct, or a fresh Internet Archive copy for the sites that block GitHub) and keeps a
      short fingerprint of its text: one hash per paragraph, so it can tell which paragraphs are new.
   3. Compares that with the fingerprint saved the last time a PERSON ticked the source off (data/refs-state.json),
      and sorts every source into: link gone, changed (the source's text or gamsa.au's wording citing it), due for
-     its yearly read, never checked, could not be read, or no change.
+     its yearly read, never checked, could not be read, or no change. A source nobody has ticked yet is not left out:
+     its first fingerprint is kept too, so a change shows from then on, and about a quarter of these sources are listed
+     each time (rather than all 300 in the first review).
   4. Writes the review sheet docs/reference-review/ (per source: link, what changed, every page and sentence that
      cites it) and one "refreview" issue with a tick box for each source that needs a person. Unchanged sources are
      only listed: a person confirmed them before and nothing has changed on either side since.
+     The leaflets for each medicine (product information and consumer medicine information) are read the same way. This
+     replaced the monthly "pi" check in Dec 2026, which could read 4 of 66 leaflets.
   5. At the next quarter's run, the boxes ticked in the last issue are saved as "checked by a person" (with the
      fingerprint shown in that issue), the old issue is closed, and unticked items come round again.
 
@@ -58,26 +62,65 @@ GROUPS = [  # status, heading in the issue and sheet, what to do
     ("due", "Due for its yearly read", "Nothing changed, but no one has read it for a year. Check the sentences still match."),
     ("new", "Not checked by a person yet", "Check that the source says what each sentence on gamsa.au says it does."),
     ("unread", "The robot could not read it: check by hand", "Open the link yourself and check the sentences still match."),
+    ("later", "Its first read comes in a later quarter", "Nothing to do now: a new source is listed when its turn comes, or as soon as it changes."),
     ("held", "The robot could not read it, but a person checked it this year", "Nothing to do now: gamsa.au's wording that cites it has not changed since a person checked it. It comes back for its yearly read."),
     ("same", "No change", "A person checked it and nothing has changed on either side since. Nothing to do."),
 ]
+QUIET = ("held", "same", "later")   # listed without a tick box: nothing to do this quarter
 TODAY = dt.date.today()
 
 
 # ---------- 1. What gamsa.au cites ----------
 
 def pages(dist=None):
-    """Each page's words as the site shows them: {"r": route, "c": {key: content}} or {"r": "/med/x", "m": [medicine]}."""
-    for f in sorted(((dist or D) / "js" / "t").glob("*.js")):
-        if f.name.startswith("all."):
+    """Each built page's words and references: {"r": address, "said": {reference number: [sentences that cite it]},
+    "refs": [{"n", "text", "url"}]}."""
+    from bs4 import BeautifulSoup
+    root = dist or D
+    for f in sorted(root.rglob("*.html")):
+        raw = f.read_text(encoding="utf-8")
+        if 'id="references"' not in raw:
             continue
-        m = re.search(r"JSON\.parse\('(.*)'\)\);?\s*$", f.read_text(encoding="utf-8"), re.S)
-        if m:
-            yield json.loads(re.sub(r"\\(.)", r"\1", m.group(1)))   # build.py's _jp() only escapes \ and '
+        main = BeautifulSoup(raw, "html.parser").find("main")
+        box = main and main.find(id="references")
+        if not box:
+            continue
+        refs = []
+        for li in box.find_all("li", id=re.compile(r"^ref-\d+$")):
+            for x in li.select(".sr"): x.decompose()
+            a = li.find("a", href=re.compile("^https?:"))
+            url = a["href"] if a else ""
+            if a: a.decompose()   # the link's own words are only the site's name
+            refs.append({"n": int(li["id"][4:]), "text": tidy_text(li.get_text(" ")), "url": url})
+        box.extract()
+        for x in main.select("svg, .sr"): x.decompose()
+        cites = main.select("sup.cite")
+        blocks = []
+        for c in cites:
+            b = c.find_parent(BLOCK)
+            if b is not None and not any(b is x for x in blocks): blocks.append(b)
+        for c in cites:
+            c.replace_with(" [" + ", ".join(re.findall(r"#ref-(\d+)", str(c))) + "]")
+        said = {}
+        for b in blocks:
+            text = tidy_text(b.get_text(" "))
+            row = b.find_parent("tr") if b.name == "td" else None
+            if row is not None and row.find(["th", "td"]) is not b:   # a table cell needs its row's name to make sense
+                text = tidy_text(row.find(["th", "td"]).get_text(" ")) + ": " + text
+            for n, found in citing(text).items():
+                for x in found:
+                    if x not in said.setdefault(n, []): said[n].append(x)
+        route = "/" + str(f.relative_to(root)).removesuffix(".html")
+        yield {"r": "/" if route == "/index" else route, "said": said, "refs": refs}
+
+
+def tidy_text(t):
+    t = re.sub(r"\s+", " ", t.replace("\u2060", "")).strip()
+    return re.sub(r"\s+([.,;:!?)])|(\()\s+", lambda m: m.group(1) or m.group(2), t)
 
 
 def site_url(route):
-    return SITE + (route.replace("/med/", "/medicines/", 1) if route.startswith("/med/") else route)
+    return SITE + route
 
 
 def plain(s):
@@ -105,25 +148,14 @@ def numbers(spec):
     return out
 
 
-def citing(doc):
-    """{reference number: [sentences that cite it]} for one page's words (its "references" list left out)."""
+def citing(text):
+    """{reference number: [sentences that cite it]} for one piece of text."""
     found = {}
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k != "references":
-                    walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-        elif isinstance(o, str) and CITE.search(o):
-            for s in sentences(plain(o)):
-                for m in CITE.finditer(s):
-                    for n in numbers(m.group(1)):
-                        if s not in found.setdefault(n, []):
-                            found[n].append(s)
-    walk(doc)
+    for x in sentences(text):
+        for m in CITE.finditer(x):
+            for n in numbers(m.group(1)):
+                if x not in found.setdefault(n, []):
+                    found[n].append(x)
     return found
 
 
@@ -144,16 +176,10 @@ def collect(dist=None):
     """{key: {"url", "title", "cites": [{"route", "n", "ref", "claims"}]}} for every source cited anywhere on the site."""
     src = {}
     for pg in pages(dist):
-        docs = list((pg.get("c") or {}).values()) + list(pg.get("m") or [])
-        for doc in docs:
-            if not isinstance(doc, dict) or not doc.get("references"):
-                continue
-            said = citing(doc)
-            for ref in doc["references"]:
-                url, text = norm_url(ref.get("url")), ref.get("text", "")
-                k = key_of(url, text)
-                s = src.setdefault(k, {"url": url, "title": "", "cites": []})
-                s["cites"].append({"route": pg["r"], "n": ref.get("n"), "ref": plain(text), "claims": said.get(ref.get("n"), [])})
+        for ref in pg["refs"]:
+            url = norm_url(ref["url"])
+            s = src.setdefault(key_of(url, ref["text"]), {"url": url, "title": "", "cites": []})
+            s["cites"].append({"route": pg["r"], "n": ref["n"], "ref": ref["text"], "claims": pg["said"].get(ref["n"], [])})
     for s in src.values():   # the source's name: the wording most pages use
         names = [short_title(c["ref"]) for c in s["cites"]]
         s["title"] = max(names, key=lambda t: (names.count(t), -len(t)))
@@ -437,7 +463,9 @@ def chunks(p):
 
 def classify(src, got, state):
     """Adds "status", "why", "new_paras" and "gone_count" to each source, from what was read and the saved state."""
-    done = state.setdefault("reviewed", {})
+    done, seen = state.setdefault("reviewed", {}), state.setdefault("seen", {})
+    for k in [k for k in seen if k not in src or k in done]:
+        del seen[k]
     for k, s in src.items():
         g, base = got.get(k, {"status": "unread", "why": "not read"}), done.get(k)
         s["claims_hash"], s["fp"] = claims_hash(s), g.get("fp")
@@ -451,11 +479,29 @@ def classify(src, got, state):
             s["status"], s["why"] = "held", (f"Checked by a person on {nice(base['date'])}; due again by {nice(due.isoformat())}. "
                                              f"The robot could not read it this time: {g.get('why', '')}.")
             continue
-        if g["status"] in ("gone", "unread"):
-            s["status"], s["why"] = g["status"], g.get("why", "")
+        if g["status"] == "gone":
+            s["status"], s["why"] = "gone", g.get("why", "")
             continue
-        if not base:
-            s["status"], s["why"] = "new", "No one has ticked this source off in a review yet."
+        if not base:   # nobody has ticked it off yet: watch it for changes, and list it when its turn comes
+            first = seen.setdefault(k, {"date": TODAY.isoformat(), "claims": s["claims_hash"]})
+            if g["status"] == "read" and not first.get("h"):
+                first.update(h=g["fp"]["h"], p=g["fp"]["p"])
+            moved = g["status"] == "read" and first["h"] != g["fp"]["h"]
+            if first.get("listed") or moved or turn(k):
+                first["listed"] = True   # and again every quarter until someone ticks it
+                if g["status"] == "unread":
+                    s["status"], s["why"] = "unread", g.get("why", "")
+                    continue
+                s["status"], s["why"] = "new", "No one has ticked this source off in a review yet."
+                if moved:
+                    s["status"], base = "changed", first
+                else:
+                    continue
+            else:
+                s["status"], s["why"] = "later", "No one has ticked this source off in a review yet; it has not changed since the robot first read it."
+                continue
+        elif g["status"] == "unread":
+            s["status"], s["why"] = "unread", g.get("why", "")
             continue
         reasons = []
         if base.get("h") and base["h"] != g["fp"]["h"]:
@@ -467,7 +513,7 @@ def classify(src, got, state):
         if base.get("claims") != s["claims_hash"]:
             reasons.append("gamsa.au's wording that cites it changed, or a page started citing it")
         if reasons:
-            s["status"], s["why"] = "changed", "Since a person checked it on " + nice(base["date"]) + ": " + "; ".join(reasons) + "."
+            s["status"], s["why"] = "changed", ("Since a person checked it on " if k in done else "Since the robot first read it on ") + nice(base["date"]) + ": " + "; ".join(reasons) + "."
         elif (TODAY - dt.date.fromisoformat(base["date"])).days >= FULL_EVERY_DAYS:
             s["status"], s["why"] = "due", f"No change, but last read by a person on {nice(base['date'])}."
         else:
@@ -475,6 +521,20 @@ def classify(src, got, state):
             if not base.get("h"):   # first time the robot could read it since a person checked it by hand
                 base.update(h=g["fp"]["h"], p=g["fp"]["p"])
     return src
+
+
+def turn(k):
+    """True in the one quarter of the year when an unticked source is first listed (spread evenly by its code)."""
+    return int(k[-6:], 16) % 4 == (TODAY.month - 1) // 3
+
+
+LEAFLET = re.compile(r"product information|consumer medicine|\bPI\b|\bCMI\b", re.I)
+
+
+def leaflets(src):
+    """(medicine leaflets cited, how many the robot could read this time)."""
+    ks = [s for s in src.values() if LEAFLET.search(s["title"])]
+    return len(ks), sum(1 for s in ks if s.get("how"))
 
 
 def nice(iso):
@@ -513,7 +573,7 @@ def source_block(k, s):
     L.append(f"Link: {s['url']}" if s["url"] else "Link: none (the reference has no web address)")
     how = (" Read through the Internet Archive copy of " + nice(s["copy"]) + ".") if s.get("how") == "archive" else ""
     L += ["", s["why"] + how, "", f"Cited on {len(routes)} page{'s' if len(routes) != 1 else ''}."]
-    if g in ("same", "held"):
+    if g in QUIET:
         L.append("Pages: " + ", ".join(f"[{r}]({site_url(r)})" for r in routes))
         return L
     if s["new_paras"]:
@@ -606,8 +666,7 @@ def item_line(repo, k, s, at):
 def write_issue(src, run, repo, at):
     """(title, body, [more comment bodies]). The body ends with a marker so the next run can find this issue."""
     keys = order(src)
-    quiet = ("held", "same")   # listed without a tick box: nothing to do this quarter
-    todo = [k for k in keys if src[k]["status"] not in quiet]
+    todo = [k for k in keys if src[k]["status"] not in QUIET]
     head = [f"The quarterly reference review for {quarter_name(dt.date.fromisoformat(run))}: {len(todo)} of {len(keys)} sources "
             "cited on gamsa.au need a person to check that they still say what the page says they do.", "",
             f"**How:** open the [review sheet]({sheet_link(repo)}). Each source has its link, "
@@ -615,8 +674,13 @@ def write_issue(src, run, repo, at):
             "(handover guide, job 13), then tick the source here. Close this issue when you are done. Anything not ticked "
             "comes round again next quarter. Steps: handover guide, job 21.", "",
             "Ticks are saved at the next quarterly run, so the next review only lists what changed since you checked."]
+    n, read = leaflets(src)
+    if n:
+        head += ["", f"**Medicine leaflets:** the robot could read {read} of the {n} product and consumer information leaflets. "
+                 + ("A new revision of one it can read shows under \"Changed\"." if read * 2 >= n else
+                    "That is fewer than half, so a revised leaflet could be missed: please open the ones listed as \"could not read\".")]
     parts, cur = [], "\n".join(head)
-    for g, h, todo_text in [x for x in GROUPS if x[0] not in quiet]:
+    for g, h, todo_text in [x for x in GROUPS if x[0] not in QUIET]:
         ks = [k for k in todo if src[k]["status"] == g]
         if not ks:
             continue
@@ -626,7 +690,7 @@ def write_issue(src, run, repo, at):
                 parts.append(cur + block.rstrip()); cur, block = "(continued)", f"\n\n### {h}, continued\n\n"
             block += line + "\n"
         cur += block.rstrip()
-    for g, h, _ in [x for x in GROUPS if x[0] in quiet]:
+    for g, h, _ in [x for x in GROUPS if x[0] in QUIET]:
         ks = [k for k in keys if src[k]["status"] == g]
         if not ks:
             continue
@@ -768,7 +832,7 @@ def main(argv=None):
     files, at = write_sheet(src, run)
     title, body, more = write_issue(src, run, repo, at)
     (OUT / "issue.json").write_text(json.dumps({"title": title, "body": body, "more": more,
-                                                "todo": sum(1 for s in src.values() if s["status"] not in ("held", "same"))}))
+                                                "todo": sum(1 for s in src.values() if s["status"] not in QUIET)}))
     summary = "| Group | Sources |\n| --- | --- |\n" + "\n".join(f"| {h} | {counts[g]} |" for g, h, _ in GROUPS)
     byhost = {}
     for s in src.values():

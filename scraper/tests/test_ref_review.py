@@ -14,27 +14,28 @@ PAGE_HTML = ("<html><body><nav>Menu Home About Contact us today</nav><main><h1>O
              + "</main><footer>Copyright 2026 and other footer words here</footer></body></html>")
 
 
-def js(obj):
-    """A page file the way build.py's _jp() writes it."""
-    j = json.dumps(obj, separators=(",", ":"))
-    return "(self.GTX=self.GTX||[]).push(JSON.parse('" + j.replace("\\", "\\\\").replace("'", "\\'") + "'));"
+def cite(*ns):
+    """A reference mark the way sitegen/text.py writes it."""
+    return '<sup class="cite">\u2060' + '<span aria-hidden="true">,</span>'.join(f'<a data-p="p{n}" href="#ref-{n}" aria-label="Reference {n}">{n}</a>' for n in ns) + "</sup>"
+
+
+def built(body, *refs):
+    items = "".join(f'<li id="ref-{n}" tabindex="-1">{text}' + (f' <a href="{url}" class="ext">site<span class="sr"> (opens in a new tab)</span></a>' if url else "") + "</li>" for n, text, url in refs)
+    return f'<html><body><nav><p>Menu {cite(1)}</p></nav><main>{body}<details class="refs" id="references"><summary>References</summary><ol>{items}</ol></details></main></body></html>'
 
 
 class Collect(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.dist = pathlib.Path(self.tmp.name)
-        t = self.dist / "js" / "t"
-        t.mkdir(parents=True)
-        (t / "doses.abc.js").write_text(js({"r": "/doses", "c": {"dosing": {
-            "title": "Doses", "intro": "Patches are changed twice a week [1]. See [the guide](#/using) for more.",
-            "sections": [{"h": "Tablets", "body": "Tablets are taken daily [2]. Some people's [3] doses differ; it's fine [1, 3]."}],
-            "references": [{"n": 1, "text": "Maker A. Patch PI. Accessed 1 May 2026.", "url": "https://a.example/pi#page=3"},
-                           {"n": 2, "text": "Maker B. Tablet PI.", "url": "https://b.example/pi"},
-                           {"n": 3, "text": "A book with no link."}]}}}))
-        (t / "med-x.def.js").write_text(js({"r": "/med/x", "m": [{"id": "x", "summary": "Patches work [4].",
-            "references": [{"n": 4, "text": "Maker A. Patch PI. Accessed 2 June 2026.", "url": "https://a.example/pi"}]}]}))
-        (t / "all.123.js").write_text(js({"r": "all", "c": {}}))
+        (self.dist / "medicines").mkdir()
+        (self.dist / "doses.html").write_text(built(
+            f'<p>Patches are changed twice a week{cite(1)}. See <a href="/using">the guide</a> for more.</p>'
+            f"<p>Tablets are taken daily{cite(2)}. Some people's{cite(3)} doses differ; it's fine{cite(1, 3)}.</p>"
+            f"<table><tr><th>Form</th><th>Dose</th></tr><tr><th>Gel</th><td>One sachet{cite(2)}</td></tr></table>",
+            (1, "Maker A. Patch PI. Accessed 1 May 2026.", "https://a.example/pi#page=3"), (2, "Maker B. Tablet PI.", "https://b.example/pi"), (3, "A book with no link.", "")))
+        (self.dist / "medicines/x.html").write_text(built(f"<ul><li>Patches work{cite(4)}.</li></ul>", (4, "Maker A. Patch PI. Accessed 2 June 2026.", "https://a.example/pi")))
+        (self.dist / "about.html").write_text("<html><body><main><p>No references here.</p></main></body></html>")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -43,10 +44,12 @@ class Collect(unittest.TestCase):
         src = rr.collect(self.dist)
         self.assertEqual(len(src), 3)
         a = src[rr.key_of("https://a.example/pi", "")]
-        self.assertEqual(sorted(c["route"] for c in a["cites"]), ["/doses", "/med/x"])
+        self.assertEqual(sorted(c["route"] for c in a["cites"]), ["/doses", "/medicines/x"])
         doses = next(c for c in a["cites"] if c["route"] == "/doses")
         self.assertEqual(doses["claims"], ["Patches are changed twice a week [1].", "Some people's [3] doses differ; it's fine [1, 3]."])
-        self.assertEqual(rr.site_url("/med/x"), "https://gamsa.au/medicines/x")
+        self.assertEqual(doses["ref"], "Maker A. Patch PI. Accessed 1 May 2026.")
+        self.assertEqual(rr.site_url("/medicines/x"), "https://gamsa.au/medicines/x")
+        self.assertIn("Gel: One sachet [2]", src[rr.key_of("https://b.example/pi", "")]["cites"][0]["claims"])
         book = src[rr.key_of("", "A book with no link.")]
         self.assertEqual(book["url"], "")
         self.assertEqual(len(book["cites"][0]["claims"]), 1)
@@ -77,12 +80,14 @@ class Review(unittest.TestCase):
         paras, fp = rr.fingerprint(html.encode())
         return {"status": "read", "how": "direct", "fp": fp, "paras": paras}
 
+    KEY = "src-aaaaa8"   # its turn is the first quarter of the year
+
     def run_once(self, state, got, src=None, today=dt.date(2027, 1, 5)):
         rr.TODAY = today
-        src = {"src-aaaaaa": src or self.source()}
-        rr.classify(src, {"src-aaaaaa": got}, state)
-        s = src["src-aaaaaa"]
-        state["pending"] = {"run": today.isoformat(), "items": {"src-aaaaaa": {"h": (s["fp"] or {}).get("h"), "p": (s["fp"] or {}).get("p", ""), "claims": s["claims_hash"]}}}
+        src = {self.KEY: src or self.source()}
+        rr.classify(src, {self.KEY: got}, state)
+        s = src[self.KEY]
+        state["pending"] = {"run": today.isoformat(), "items": {self.KEY: {"h": (s["fp"] or {}).get("h"), "p": (s["fp"] or {}).get("p", ""), "claims": s["claims_hash"]}}}
         return s
 
     def tearDown(self):
@@ -98,8 +103,8 @@ class Review(unittest.TestCase):
         state = {}
         s = self.run_once(state, self.read(PAGE_HTML))
         self.assertEqual(s["status"], "new")
-        self.assertEqual(rr.record(state, {"src-aaaaaa"}), 1)
-        self.assertEqual(state["reviewed"]["src-aaaaaa"]["date"], "2027-01-05")
+        self.assertEqual(rr.record(state, {"src-aaaaa8"}), 1)
+        self.assertEqual(state["reviewed"]["src-aaaaa8"]["date"], "2027-01-05")
 
         s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))
         self.assertEqual(s["status"], "same")
@@ -121,15 +126,36 @@ class Review(unittest.TestCase):
         s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2028, 1, 6))
         self.assertEqual(s["status"], "due")
 
+    def test_a_source_nobody_has_ticked_waits_its_turn_but_a_change_shows_at_once(self):
+        state = {}
+        s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))
+        self.assertEqual(s["status"], "later")
+        files, at = rr.write_sheet({self.KEY: s}, "2027-04-05")
+        self.assertNotIn("- [ ]", rr.write_issue({self.KEY: s}, "2027-04-05", "gamsa-au/gamsa", at)[1])
+        changed = PAGE_HTML.replace("Paragraph 3: patches are changed twice", "Paragraph 3: patches are now changed once")
+        s = self.run_once(state, self.read(changed), today=dt.date(2027, 7, 5))
+        self.assertEqual(s["status"], "changed")
+        self.assertIn("first read it on 5 Apr 2027", s["why"])
+        s = self.run_once({}, self.read(PAGE_HTML), today=dt.date(2027, 1, 5))   # its turn
+        self.assertEqual(s["status"], "new")
+
+    def test_once_listed_it_stays_listed_until_ticked(self):
+        state = {}
+        self.assertEqual(self.run_once(state, self.read(PAGE_HTML))["status"], "new")
+        self.assertEqual(self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))["status"], "new")
+        rr.record(state, {self.KEY})
+        self.assertEqual(self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 7, 5))["status"], "same")
+        self.assertEqual(state["seen"], {})
+
     def test_gone_and_unread(self):
-        state = {"reviewed": {"src-aaaaaa": {"date": "2027-01-05", "h": "x", "p": "", "claims": "y"}}}
+        state = {"reviewed": {"src-aaaaa8": {"date": "2027-01-05", "h": "x", "p": "", "claims": "y"}}}
         self.assertEqual(self.run_once(state, {"status": "gone", "why": "the link answers HTTP 404"})["status"], "gone")
         self.assertEqual(self.run_once(state, {"status": "unread", "why": "blocked"})["status"], "unread")
 
     def test_unreadable_source_waits_for_its_yearly_read(self):
         state = {}
         self.run_once(state, self.read(PAGE_HTML))
-        rr.record(state, {"src-aaaaaa"})
+        rr.record(state, {"src-aaaaa8"})
         blocked = {"status": "unread", "why": "the site turned GitHub away (HTTP 403)"}
         s = self.run_once(state, blocked, today=dt.date(2027, 4, 5))
         self.assertEqual(s["status"], "held")
@@ -138,18 +164,18 @@ class Review(unittest.TestCase):
         self.assertEqual(s["status"], "unread")   # gamsa.au's wording changed: a person must look
         s = self.run_once(state, blocked, today=dt.date(2028, 1, 6))
         self.assertEqual(s["status"], "unread")   # a year on: a person must look again
-        files, at = rr.write_sheet({"src-aaaaaa": s}, "2028-01-06")
-        title, body, more = rr.write_issue({"src-aaaaaa": dict(s, status="held")}, "2028-01-06", "gamsa-au/gamsa", at)
+        files, at = rr.write_sheet({"src-aaaaa8": s}, "2028-01-06")
+        title, body, more = rr.write_issue({"src-aaaaa8": dict(s, status="held")}, "2028-01-06", "gamsa-au/gamsa", at)
         self.assertNotIn("- [ ]", body)
 
     def test_checked_by_hand_then_read_later_sets_the_baseline(self):
         state = {}
         self.run_once(state, {"status": "unread", "why": "blocked"})
-        rr.record(state, {"src-aaaaaa"})
-        self.assertIsNone(state["reviewed"]["src-aaaaaa"]["h"])
+        rr.record(state, {"src-aaaaa8"})
+        self.assertIsNone(state["reviewed"]["src-aaaaa8"]["h"])
         s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))
         self.assertEqual(s["status"], "same")
-        self.assertTrue(state["reviewed"]["src-aaaaaa"]["h"])
+        self.assertTrue(state["reviewed"]["src-aaaaa8"]["h"])
 
 
 class Issue(unittest.TestCase):
