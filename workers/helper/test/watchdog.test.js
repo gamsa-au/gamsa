@@ -108,3 +108,8 @@ test("email headers cannot be broken by odd text", () => {
   const raw = watchEmail("site", false, "x\r\nBcc: evil@example.com", "g@example.com\r\nBcc: x", NOW);
   assert.equal((raw.match(/^Bcc:/gm) || []).length, 0);
 });
+
+test("GitHub having trouble answering is not the same as its robots stopping", async () => {
+  for (const status of [500, 502, 503, 429]) assert.equal(await checkGithub(async () => new Response("", { status }), { GITHUB_TOKEN: "t", REPO: "r" }, NOW), null);
+  assert.equal((await checkGithub(async () => new Response("", { status: 401 }), { GITHUB_TOKEN: "t", REPO: "r" }, NOW)).ok, false);   // the token ran out
+});

@@ -173,7 +173,7 @@
     {
       "h": "Pharmacist stock register",
       "body": [
-        "Registered pharmacists can post what is on their shelves. Each registration number is checked once against the AHPRA register; after that, reports publish immediately and show on the supply page and on each medicine page for 14 days. [Post a report](#/pharmacy-reports)."
+        "Registered pharmacists can post what is on their shelves. Each registration number is checked once against the Ahpra register; after that, reports publish immediately and show on the supply page and on each medicine page for 14 days. [Post a report](#/pharmacy-reports)."
       ],
       "nav": "Stock register"
     },

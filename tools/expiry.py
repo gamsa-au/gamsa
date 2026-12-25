@@ -19,7 +19,7 @@ It reads each date from the source itself where it can, so a renewal is noticed 
     closes, a TGA approval that ends): it is due from warn_days before its date until someone deletes or moves it.
 Writes /tmp/expiry.md (the issue text) and a table for the run summary, and prints RENEW_DUE when something is due
 within its warning time. The workflow keeps one "renewal" issue open while anything is due and closes it by itself
-once every date has moved on. Never prints a token. Always exits 0.
+once every date has moved on (RENEW_OK). A crash prints neither and exits 1. Never prints a token.
 """
 import datetime as dt, json, os, pathlib, socket, ssl, sys
 import requests
@@ -131,8 +131,16 @@ def helper_token():
 
 
 def main():
-    manual = json.loads(MANUAL.read_text()) if MANUAL.exists() else []
-    rows, due = [], []
+    rows, due, manual = [], [], []
+    try:
+        manual = json.loads(MANUAL.read_text()) if MANUAL.exists() else []
+        if not (isinstance(manual, list) and all(isinstance(m, dict) and m.get("name") for m in manual)):
+            raise ValueError("every entry needs a name")
+    except ValueError as e:   # a slip while editing by hand: say so, instead of losing every hand-kept reminder
+        manual = []
+        due.append(("The list of dates, tools/renewals.json", NOW, 0, f"The file can't be read ({str(e)[:120]}), so its reminders are off. On GitHub, open the "
+                    "file's History, compare the last change (often a missing comma or quote mark) and fix it."))
+        rows.append(("tools/renewals.json", "can't be read", str(e)[:120]))
     for name, warn, how, read in checks():
         when, note = None, ""
         try:
@@ -159,10 +167,12 @@ def main():
             continue
         when = parse(m.get("expires"))
         if not when:
+            rows.append((m["name"], "no date", "its date in tools/renewals.json can't be read"))
+            due.append((m["name"], NOW, 0, "Its date in tools/renewals.json can't be read. Write it as year-month-day, for example 2027-07-01."))
             continue
         if m.get("every") == "yearly":   # a yearly check, not an expiry: due from warn_days before until 30 days
             while (when - NOW).days < -30:   # after, then it moves itself on a year (nobody edits the file)
-                when = when.replace(year=when.year + 1)
+                when = when.replace(year=when.year + 1, day=min(when.day, 28) if when.month == 2 else when.day)
         days = (when - NOW).days
         rows.append((m["name"], when.strftime("%d %b %Y"), f"{days} days left (from tools/renewals.json)"))
         if days <= int(m.get("warn_days", 31)):
@@ -188,6 +198,8 @@ def main():
         lines += ["", "All dates:", "", *table]
         pathlib.Path("/tmp/expiry.md").write_text("\n".join(lines) + "\n")
         print("RENEW_DUE")
+    else:
+        print("RENEW_OK")
 
 
 if __name__ == "__main__":
@@ -195,4 +207,4 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         print("renewal check failed:", type(e).__name__, str(e)[:200])
-    sys.exit(0)
+        sys.exit(1)

@@ -65,6 +65,54 @@ class TgaRows(unittest.TestCase):
         self.assertEqual([r["id"] for r in refresh.drop_removed(rows_, manual)], ["androcur"])
         self.assertEqual([r["id"] for r in refresh.drop_removed(manual, manual)], ["androcur"])
 
+    # ---- FR-1 (Dec 2026): a missing row is not good news until it has been missing for a week ----
+    CUR = {"patch": {"id": "patch", "brand": "Estradot 100", "brands": ["Estradot 100"], "ingredient": "estradiol", "status": "limited", "statusLabel": "Limited availability"},
+           "pill": {"id": "pill", "brand": "Progynova", "brands": ["Progynova"], "ingredient": "estradiol-valerate", "status": "in_supply", "statusLabel": "x"},
+           "old": {"id": "old", "brand": "Cyprostat", "ingredient": "cyproterone-acetate", "status": "discontinued", "statusLabel": "Discontinued"}}
+
+    def row(self, name, status="limited"):
+        return {"brand": name, "genericName": "Estradiol", "status": status, "statusLabel": status, "lastVerified": "2026-12-24"}
+
+    def test_a_vanished_shortage_is_held_then_cleared_after_a_week(self):
+        for code in (200, 500):   # 500 is what the TGA answers for "no notices", and also for a real error
+            checked = {"estradiol": code, "estradiol-valerate": 200, "cyproterone-acetate": 200}
+            by, held = refresh.merge(self.CUR, [], checked, "2026-12-24")
+            self.assertEqual((by["patch"]["status"], by["patch"]["heldSince"]), ("limited", "2026-12-24"))
+            self.assertEqual([e["id"] for e, _ in held], ["patch"])
+            self.assertEqual(by["pill"]["statusLabel"], "No shortage reported to the TGA")
+            self.assertEqual(by["old"]["status"], "discontinued")
+            by, held = refresh.merge(by, [], checked, "2026-12-30")
+            self.assertEqual(by["patch"]["status"], "limited")
+            by, held = refresh.merge(by, [], checked, "2026-12-31")
+            self.assertEqual((by["patch"]["status"], held), ("in_supply", []))
+            self.assertNotIn("heldSince", by["patch"])
+
+    def test_a_renamed_product_is_held_until_a_person_looks(self):
+        by, held = refresh.merge(self.CUR, [self.row("ESTRADOT patch 100")], {"estradiol": 200}, "2026-12-24")
+        by, held = refresh.merge(by, [self.row("ESTRADOT patch 100")], {"estradiol": 200}, "2027-03-01")
+        self.assertEqual(by["patch"]["status"], "limited")
+        self.assertIn("another name", held[0][1])
+
+    def test_a_row_that_comes_back_ends_the_hold(self):
+        by, _ = refresh.merge(self.CUR, [], {"estradiol": 200}, "2026-12-24")
+        by, held = refresh.merge(by, [self.row("ESTRADOT 100 estradiol", "in_supply")], {"estradiol": 200}, "2026-12-25")
+        self.assertEqual((by["patch"]["status"], held), ("in_supply", []))
+        self.assertNotIn("heldSince", by["patch"])
+
+    def test_an_unanswered_page_changes_nothing(self):
+        by, held = refresh.merge(self.CUR, [], {"estradiol": 503}, "2026-12-24")
+        self.assertEqual(by["patch"], self.CUR["patch"])
+        self.assertEqual(refresh.merge(self.CUR, [], {"estradiol": 500}, "2026-12-24")[0]["patch"], self.CUR["patch"])   # every page failed
+
+    def test_manual_starting_status_does_not_replace_a_checked_one(self):
+        manual = [{"id": "patch", "brand": "Estradot 100 mcg", "ingredient": "estradiol", "status": "unverified", "statusLabel": "Not yet checked", "mechanism": ""},
+                  {"id": "new", "brand": "New", "ingredient": "estradiol", "status": "unverified", "statusLabel": "Not yet checked"},
+                  {"id": "pill", "brand": "Progynova", "ingredient": "estradiol-valerate", "status": "shortage", "pin": True}, {"id": "nowhere", "mechanism": ""}]
+        by = refresh.layer(list(self.CUR.values()), manual)
+        self.assertEqual((by["patch"]["status"], by["patch"]["brand"]), ("limited", "Estradot 100 mcg"))
+        self.assertEqual((by["new"]["status"], by["pill"]["status"]), ("unverified", "shortage"))
+        self.assertNotIn("nowhere", by)
+
 
 if __name__ == "__main__":
     unittest.main()

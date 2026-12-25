@@ -4,14 +4,14 @@
 Reads /api/admin with ADMIN_TOKEN sent in the Authorization header (v19: never in a URL), compares with
 data/inbox-state.json,
 writes an issue body to /tmp/inbox.md when there is anything new, and updates the
-state file. Prints INBOX_NEW when an issue should be opened. Exits 0 always; with no
-token it does nothing.
+state file. Prints INBOX_NEW when an issue should be opened. With no token it does nothing.
+Exits 1 when the site could not be read (FAIL_DAYS days in a row also opens the issue), so the run shows it.
 
 Privacy: the repository is public, so the issue body, the title, the log and the committed state file hold
 counts and row ids only: never a message, email, name, AHPRA number, pharmacy, suburb or note. The links in the
 issue open the admin page (https://gamsa.au/admin?feedback=ID …) with ids only; Ted signs in there with his email
-address (Cloudflare Access, Dec 2026; before that, the admin key once per tab) and acts on each item with a button. Pending pharmacists have no id, so the state file keeps a
-keyed hash of the AHPRA number (HMAC with ADMIN_TOKEN), which cannot be turned back into the number.
+address (Cloudflare Access) and acts on each item with a button. Pending pharmacists have no id, so the state file keeps a
+keyed hash of the registration number (HMAC with ADMIN_TOKEN), which cannot be turned back into the number.
 
 B-08 (v19.4): with TIDY=run (the monthly run on the 1st) it also calls the 12-month clean-up (/api/admin action
 "tidy"): a dry-run count first, then the clean-up; TIDY=dry (manual runs) only counts. Counts only in the log.
@@ -27,10 +27,14 @@ import requests
 
 STATE = pathlib.Path(__file__).resolve().parents[1] / "data" / "inbox-state.json"
 SITE = "https://gamsa.au"
+OUT = pathlib.Path("/tmp/inbox.md")
+TITLE = pathlib.Path("/tmp/inbox-title.txt")
+ACK = pathlib.Path("/tmp/inbox-ack.json")
+FAIL_DAYS = 2   # this many failed days in a row open the inbox issue
 
 
 def tag(ahpra, key):
-    """Keyed hash of an AHPRA number for the public state file (cannot be reversed without ADMIN_TOKEN)."""
+    """Keyed hash of a registration number for the public state file (cannot be reversed without ADMIN_TOKEN)."""
     return hmac.new(key.encode(), str(ahpra).strip().upper().encode(), hashlib.sha256).hexdigest()[:16]
 
 
@@ -75,7 +79,7 @@ def body(new_fb, new_pd, new_si=(), new_hd=()):
     """Issue body for the public repository: counts and row ids only, plus admin-page links with ids only.
     Never a message, email, name, AHPRA number, pharmacy, suburb or note (see the module docstring)."""
     out = ["Counts only: the details stay in the site's database. Each link opens the admin page; sign in with your "
-           "email address (or paste the admin key if the page asks for it), then follow the steps on screen.\n"]
+           "email address, then follow the steps on screen.\n"]
     safe = [f for f in new_fb if f.get("topic") == "safety"]   # Dec 2026 audit: the form's "safety concern" choice
     if safe:
         out.append(f"- **Safety concern about medicine information: {len(safe)}** (ids {ids(safe)}). Read these first: "
@@ -83,7 +87,7 @@ def body(new_fb, new_pd, new_si=(), new_hd=()):
     if new_fb:
         out.append(f"- **New feedback: {len(new_fb)}** (ids {ids(new_fb)}). Read or delete: {link(feedback=ids(new_fb).replace(', ', ','))}")
     if new_pd:
-        out.append(f"- **Pharmacist registrations waiting: {len(new_pd)}**. Check on AHPRA, then approve or block: {link(show='pharmacists')}")
+        out.append(f"- **Pharmacist registrations waiting: {len(new_pd)}**. Check on the Ahpra register, then approve or block: {link(show='pharmacists')}")
     if new_hd:
         out.append(f"- **Pharmacist reports held (report key missing or wrong): {len(new_hd)}** (ids {ids(new_hd)}). "
                    f"Publish, send a key, or leave: {link(report=int(new_hd[0]['id'])) if len(new_hd) == 1 else link(show='pharmacists')}")
@@ -136,13 +140,47 @@ def main():
         # Dec 2026: the every-2-hours re-check (recheck.yml) only asks whether anything is still waiting, so the inbox
         # issue closes soon after the last item is dealt with. Reads counts only; changes nothing.
         clear(auth); return 0
+    if "--ack" in sys.argv[1:]:   # refresh.yml runs this once the issue really exists, so nothing is marked reported and then lost
+        return ack(auth)
     rc = inbox(token, auth)
     tidy(auth, os.environ.get("TIDY", "").strip().lower())   # set by refresh.yml: "run" on the 1st, "dry" on a manual run
     return rc
 
 
+def failed(state, why):
+    """The admin inbox could not be read. A single bad day is only noted (the next run tries again); FAIL_DAYS in a row
+    open the issue, once, so new feedback can't pile up unseen."""
+    n = int(state.get("failedDays", 0)) + 1
+    state["failedDays"] = n
+    STATE.write_text(json.dumps(state, indent=1) + "\n")
+    print(f"inbox: could not be read, day {n} ({why})", file=sys.stderr)
+    if n == FAIL_DAYS:
+        OUT.write_text(f"The daily robot has not been able to read the admin inbox for {n} days ({why}). New feedback, pharmacist "
+                       f"registrations and sightings are still saved. Until this is fixed, look at {SITE}/admin yourself every day or two.\n")
+        TITLE.write_text("The admin inbox can't be read")
+        print("INBOX_NEW")
+    return 1
+
+
+def ack(auth):
+    """Tell the site which feedback and emails have been reported (ids only)."""
+    if not ACK.exists():
+        return 0
+    rc = 0
+    for action, rows in json.loads(ACK.read_text()).items():
+        if not rows:
+            continue
+        try:
+            requests.post(f"{SITE}/api/admin", json={"action": action, "ids": rows}, headers=auth, timeout=30).raise_for_status()
+        except Exception as exc:
+            print(f"inbox: could not mark as reported ({action}: {safe(exc)})", file=sys.stderr); rc = 1
+    return rc
+
+
 def inbox(token, auth):
     out = {}
+    ACK.unlink(missing_ok=True)
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
     try:
         for key, lst, extra in (("feedback", "feedback", {"new": "1"}), ("pending", "pharmacists", {}), ("sightings", "sightings", {})):
             r = requests.get(f"{SITE}/api/admin", params={"list": lst, **extra}, headers=auth, timeout=30)
@@ -153,18 +191,17 @@ def inbox(token, auth):
                        "registrations and sightings cannot be read. Make the GitHub secret (Settings → Secrets → Actions → ADMIN_TOKEN) "
                        "exactly match the Cloudflare Pages variable ADMIN_TOKEN, then Run workflow. Close this issue once the next run says nothing new.")
                 print(f"inbox: {msg}")
-                pathlib.Path("/tmp/inbox.md").write_text(msg + "\n")
-                pathlib.Path("/tmp/inbox-title.txt").write_text("Inbox cannot be read: admin token mismatch")
-                print("INBOX_NEW"); return 0   # opens/comments the "inbox" issue, which GitHub emails to Ted
+                OUT.write_text(msg + "\n")
+                TITLE.write_text("Inbox cannot be read: admin token mismatch")
+                print("INBOX_NEW"); return 1   # opens/comments the "inbox" issue, which GitHub emails on
             r.raise_for_status()   # e.g. 429 after too many wrong tokens: report it, do not treat it as "nothing new"
             j = r.json()
             out[key] = j.get(key, [])
             if key == "pending": out["held"] = j.get("held", [])
     except Exception as exc:
-        print(f"inbox: could not read admin endpoints ({safe(exc)})", file=sys.stderr); return 0
+        return failed(state, safe(exc))
     fb, pd, si = out["feedback"], out["pending"], out["sightings"]
     new_ml = new_mail(auth)
-    state = json.loads(STATE.read_text()) if STATE.exists() else {}
     new_fb, new_pd, new_state = diff(fb, pd, state, token)
     new_si, new_state["lastSightingId"] = new_sightings(si, state)
     new_hd, new_state["lastHeldId"] = new_held(out.get("held", []), state)
@@ -177,20 +214,15 @@ def inbox(token, auth):
     if new_ml:
         text += (f"- **New emails to enquiries@gamsa.au: {len(new_ml)}** (ids {ids(new_ml)}). They are in your email inbox too. "
                  f"Answer them in Gmail; nothing to mark here (they are also listed at {link(show='mail')}).\n")
-    pathlib.Path("/tmp/inbox.md").write_text(text)
+    OUT.write_text(text)
     spam = len(new_si) >= 10 or len(new_pd) >= 5 or len(new_fb) >= 15   # far above normal daily volume: possible spam or a bot
     safety = any(f.get("topic") == "safety" for f in new_fb)
-    pathlib.Path("/tmp/inbox-title.txt").write_text(("SAFETY CONCERN — read first: " if safety else "") +
+    TITLE.write_text(("SAFETY CONCERN — read first: " if safety else "") +
         ("UNUSUAL VOLUME — check for spam: " if spam else "") +
         " / ".join(x for x in [f"New feedback ({len(new_fb)})" if new_fb else "", f"pending pharmacist ({len(new_pd)})" if new_pd else "",
                             f"held pharmacist reports ({len(new_hd)})" if new_hd else "",
                             f"New sightings ({len(new_si)})" if new_si else "", f"New emails ({len(new_ml)})" if new_ml else ""] if x))
-    if new_fb:   # mark as reported so tomorrow's run (or a restored state file) never repeats them
-        try: requests.post(f"{SITE}/api/admin", json={"action": "ack", "ids": [int(f["id"]) for f in new_fb]}, headers=auth, timeout=30)
-        except Exception as exc: print(f"inbox: could not ack ({safe(exc)})", file=sys.stderr)
-    if new_ml:   # the same for emails
-        try: requests.post(f"{SITE}/api/admin", json={"action": "mailack", "ids": [int(m["id"]) for m in new_ml]}, headers=auth, timeout=30)
-        except Exception as exc: print(f"inbox: could not ack emails ({safe(exc)})", file=sys.stderr)
+    ACK.write_text(json.dumps({"ack": [int(f["id"]) for f in new_fb], "mailack": [int(m["id"]) for m in new_ml]}))
     print("INBOX_NEW"); return 0
 
 

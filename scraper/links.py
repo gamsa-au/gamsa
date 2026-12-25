@@ -15,7 +15,7 @@ checked}}}). build.py hands that list to the pages, which add "This link isn't w
 `python scraper/links.py --recheck` (daily) asks only those links again and drops the ones that answer, so the
 note goes away by itself within a day of the other site coming back.
 """
-import re, pathlib, sys, time, json, datetime, concurrent.futures as cf
+import re, html as H, pathlib, sys, time, json, datetime, concurrent.futures as cf
 import requests, urllib3
 urllib3.disable_warnings()
 
@@ -28,6 +28,10 @@ def pages():
     for f in D.rglob("*.html"):
         rel = "/" + str(f.relative_to(D)).removesuffix(".html").replace("index", "")
         yield rel, f.read_text(errors="ignore")
+
+def urls_in(html):
+    """Every outside address on a page, as a browser would open it (&amp; in the code is & in the address)."""
+    return {H.unescape(u) for u in re.findall(r'href="(https://(?!gamsa\.au[/"])[^"]+)"', html)}
 
 SOFT = ("CertChain", "ReadTimeout", "ConnectTimeout", "Timeout", "ConnectionError", "ChunkedEncodingError")
 
@@ -64,8 +68,7 @@ def by_host(urls):
 def main():
     where = {}
     for page, html in pages():
-        for u in re.findall(r'https://(?!gamsa\.au)[^\s"\'<>)\\]+', html):
-            u = u.rstrip(".,;")
+        for u in urls_in(html):
             if not SKIP.search(u):
                 where.setdefault(u, set()).add(page)
     hosts = {}
@@ -108,8 +111,7 @@ def on_site():
     """Every outside link on the built pages now (same scan as main)."""
     found = set()
     for _, html in pages():
-        for u in re.findall(r'https://(?!gamsa\.au)[^\s"\'<>)\\]+', html):
-            found.add(u.rstrip(".,;"))
+        found |= urls_in(html)
     return found
 
 def recheck():

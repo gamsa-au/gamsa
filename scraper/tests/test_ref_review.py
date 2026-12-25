@@ -77,12 +77,14 @@ class Review(unittest.TestCase):
         paras, fp = rr.fingerprint(html.encode())
         return {"status": "read", "how": "direct", "fp": fp, "paras": paras}
 
+    KEY = "src-aaaaa8"   # its turn is the first quarter of the year
+
     def run_once(self, state, got, src=None, today=dt.date(2027, 1, 5)):
         rr.TODAY = today
-        src = {"src-aaaaaa": src or self.source()}
-        rr.classify(src, {"src-aaaaaa": got}, state)
-        s = src["src-aaaaaa"]
-        state["pending"] = {"run": today.isoformat(), "items": {"src-aaaaaa": {"h": (s["fp"] or {}).get("h"), "p": (s["fp"] or {}).get("p", ""), "claims": s["claims_hash"]}}}
+        src = {self.KEY: src or self.source()}
+        rr.classify(src, {self.KEY: got}, state)
+        s = src[self.KEY]
+        state["pending"] = {"run": today.isoformat(), "items": {self.KEY: {"h": (s["fp"] or {}).get("h"), "p": (s["fp"] or {}).get("p", ""), "claims": s["claims_hash"]}}}
         return s
 
     def tearDown(self):
@@ -98,8 +100,8 @@ class Review(unittest.TestCase):
         state = {}
         s = self.run_once(state, self.read(PAGE_HTML))
         self.assertEqual(s["status"], "new")
-        self.assertEqual(rr.record(state, {"src-aaaaaa"}), 1)
-        self.assertEqual(state["reviewed"]["src-aaaaaa"]["date"], "2027-01-05")
+        self.assertEqual(rr.record(state, {"src-aaaaa8"}), 1)
+        self.assertEqual(state["reviewed"]["src-aaaaa8"]["date"], "2027-01-05")
 
         s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))
         self.assertEqual(s["status"], "same")
@@ -121,15 +123,36 @@ class Review(unittest.TestCase):
         s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2028, 1, 6))
         self.assertEqual(s["status"], "due")
 
+    def test_a_source_nobody_has_ticked_waits_its_turn_but_a_change_shows_at_once(self):
+        state = {}
+        s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))
+        self.assertEqual(s["status"], "later")
+        files, at = rr.write_sheet({self.KEY: s}, "2027-04-05")
+        self.assertNotIn("- [ ]", rr.write_issue({self.KEY: s}, "2027-04-05", "gamsa-au/gamsa", at)[1])
+        changed = PAGE_HTML.replace("Paragraph 3: patches are changed twice", "Paragraph 3: patches are now changed once")
+        s = self.run_once(state, self.read(changed), today=dt.date(2027, 7, 5))
+        self.assertEqual(s["status"], "changed")
+        self.assertIn("first read it on 5 Apr 2027", s["why"])
+        s = self.run_once({}, self.read(PAGE_HTML), today=dt.date(2027, 1, 5))   # its turn
+        self.assertEqual(s["status"], "new")
+
+    def test_once_listed_it_stays_listed_until_ticked(self):
+        state = {}
+        self.assertEqual(self.run_once(state, self.read(PAGE_HTML))["status"], "new")
+        self.assertEqual(self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))["status"], "new")
+        rr.record(state, {self.KEY})
+        self.assertEqual(self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 7, 5))["status"], "same")
+        self.assertEqual(state["seen"], {})
+
     def test_gone_and_unread(self):
-        state = {"reviewed": {"src-aaaaaa": {"date": "2027-01-05", "h": "x", "p": "", "claims": "y"}}}
+        state = {"reviewed": {"src-aaaaa8": {"date": "2027-01-05", "h": "x", "p": "", "claims": "y"}}}
         self.assertEqual(self.run_once(state, {"status": "gone", "why": "the link answers HTTP 404"})["status"], "gone")
         self.assertEqual(self.run_once(state, {"status": "unread", "why": "blocked"})["status"], "unread")
 
     def test_unreadable_source_waits_for_its_yearly_read(self):
         state = {}
         self.run_once(state, self.read(PAGE_HTML))
-        rr.record(state, {"src-aaaaaa"})
+        rr.record(state, {"src-aaaaa8"})
         blocked = {"status": "unread", "why": "the site turned GitHub away (HTTP 403)"}
         s = self.run_once(state, blocked, today=dt.date(2027, 4, 5))
         self.assertEqual(s["status"], "held")
@@ -138,18 +161,18 @@ class Review(unittest.TestCase):
         self.assertEqual(s["status"], "unread")   # gamsa.au's wording changed: a person must look
         s = self.run_once(state, blocked, today=dt.date(2028, 1, 6))
         self.assertEqual(s["status"], "unread")   # a year on: a person must look again
-        files, at = rr.write_sheet({"src-aaaaaa": s}, "2028-01-06")
-        title, body, more = rr.write_issue({"src-aaaaaa": dict(s, status="held")}, "2028-01-06", "gamsa-au/gamsa", at)
+        files, at = rr.write_sheet({"src-aaaaa8": s}, "2028-01-06")
+        title, body, more = rr.write_issue({"src-aaaaa8": dict(s, status="held")}, "2028-01-06", "gamsa-au/gamsa", at)
         self.assertNotIn("- [ ]", body)
 
     def test_checked_by_hand_then_read_later_sets_the_baseline(self):
         state = {}
         self.run_once(state, {"status": "unread", "why": "blocked"})
-        rr.record(state, {"src-aaaaaa"})
-        self.assertIsNone(state["reviewed"]["src-aaaaaa"]["h"])
+        rr.record(state, {"src-aaaaa8"})
+        self.assertIsNone(state["reviewed"]["src-aaaaa8"]["h"])
         s = self.run_once(state, self.read(PAGE_HTML), today=dt.date(2027, 4, 5))
         self.assertEqual(s["status"], "same")
-        self.assertTrue(state["reviewed"]["src-aaaaaa"]["h"])
+        self.assertTrue(state["reviewed"]["src-aaaaa8"]["h"])
 
 
 class Issue(unittest.TestCase):

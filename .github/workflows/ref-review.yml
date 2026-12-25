@@ -24,6 +24,11 @@ permissions: {contents: write, issues: write}
 
 concurrency: {group: ref-review, cancel-in-progress: false}
 
+# Every script step stops at the first error, also inside a pipe (python ... | tee ...), so a crash can't look like a pass.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   review:
     runs-on: ubuntu-24.04
@@ -32,7 +37,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install requests beautifulsoup4 rjsmin rcssmin pymupdf
+      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin pymupdf
 
       - name: Build the site (each page's words and references, numbered as readers see them)
         run: python build.py > /tmp/build.log 2>&1 || { tail -40 /tmp/build.log; exit 1; }
