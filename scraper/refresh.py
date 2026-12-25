@@ -2,7 +2,7 @@
 """Refresh official HRT shortage data from the TGA.
 
 Pulls the TGA medicine-shortage detail page for each tracked ingredient, parses the
-product rows, and merges the result with docs/data/manual.json (entries that have no
+product rows, and merges the result with data/manual.json (entries that have no
 machine-readable TGA record and are maintained by hand).
 
 Fails loudly. If the TGA changes its page structure the parse yields nothing, the
@@ -249,6 +249,123 @@ def drop_removed(rows, manual):
     return [m for m in rows if m["id"] not in gone]
 
 
+LIVE = ("status", "statusLabel", "since", "expectedReturn", "mechanism",
+        "note", "sourceUrl", "sourceLabel", "lastVerified")
+TROUBLE = ("shortage", "limited")   # a product in one of these never turns into "no shortage" just because its row has gone
+HOLD_DAYS = 7
+
+
+def layer(existing, manual):
+    """What the site shows now, with data/manual.json on top. The names, brands and wording a person wrote win. Statuses do not:
+    a daily-checked product keeps the last status the TGA gave (unless it is pinned), so a day when one TGA page does not
+    answer never sends it back to the "Not yet checked" it started with."""
+    by_id = {m["id"]: m for m in existing}
+    for m in manual:
+        old = by_id.get(m["id"])
+        if old is None and "brand" not in m:   # a patch (e.g. clearing a stale mechanism) for a row that is not there
+            print(f"  (manual patch for {m['id']} skipped: no such row)")
+            continue
+        if old and m.get("ingredient") and not keeps_own_status(m):
+            m = {k: v for k, v in m.items() if k not in LIVE or k == "mechanism"}
+        by_id[m["id"]] = {**(old or {}), **m}
+    return by_id
+
+
+def match(row, curated):
+    """The id of the curated product a TGA row is about: the longest of its names found in the row's text, or None."""
+    text = " ".join([row.get("brand", ""), row.get("genericName", "")]).lower()
+    best = None
+    for m in curated:
+        # "tgaMatch" (data/manual.json): extra text that picks out one TGA product row, e.g. one strength of a generic
+        for n in [m.get("brand", "")] + list(m.get("brands", [])) + list(m.get("tgaMatch", [])):
+            n = (n or "").strip().lower()
+            if len(n) > 3 and n in text and (best is None or len(n) > best[1]):
+                best = (m["id"], len(n))
+    return best[0] if best else None
+
+
+def merge(by_id, scraped, checked, today=None):
+    """Put today's TGA rows onto the curated products. Returns (products by id, held), where held lists the products whose
+    shortage row has gone without a "Resolved" row: they keep their last status and a person is asked to look.
+
+    Before Dec 2026 a missing row meant "No shortage reported to the TGA" straight away, so a product the TGA renamed, or one
+    TGA page answering with an error, turned real shortages green. Now that takes HOLD_DAYS days of the page answering
+    without the row and nothing that looks like the same product under a new name."""
+    today = today or date.today().isoformat()
+    by_id, curated, matched, strays = dict(by_id), list(by_id.values()), set(), []
+    for row in scraped:
+        mid = match(row, curated)
+        if not mid:
+            strays.append(row["brand"])
+            print(f"  (unmatched TGA row, not shown: {row['brand'][:60]})")
+            continue
+        entry = dict(by_id[mid])
+        entry.pop("heldSince", None)
+        # a pinned curated entry, or one marked "delisting" (a PBS funding change the TGA does not record,
+        # e.g. Zoladex leaving the PBS), keeps its own status and wording until its pinUntil date; only the check date is refreshed
+        keep = keeps_own_status(entry, today)
+        for k in LIVE:
+            if row.get(k) and (not keep or k == "lastVerified"):
+                entry[k] = row[k]
+        by_id[mid] = entry
+        matched.add(mid)
+
+    # Curated entries with no TGA row: if their ingredient page was checked today and
+    # listed nothing for them, that is the TGA saying no shortage has been reported.
+    # A 500 from the TGA page means "no notices for this ingredient" — but only trust it
+    # when other ingredient pages answered normally in the same run.
+    msi_ok = any(code == 200 for code in checked.values())
+    held = []
+    for mid, entry in list(by_id.items()):
+        if mid in matched or pinned(entry, today):
+            continue
+        ing = entry.get("ingredient")
+        code = checked.get(ing) if ing else None
+        if not (code == 200 or (code == 500 and msi_ok)):
+            if entry.get("heldSince"): held.append((entry, "its TGA page did not answer today"))
+            continue
+        if entry.get("status") == "discontinued":
+            continue   # a product taken off the market does not come back because its notice has aged off the list
+        if entry.get("status") in TROUBLE:
+            since = entry.get("heldSince") or today
+            first = (entry.get("brand") or "").split()[0].lower()
+            alike = [n for n in strays if len(first) > 3 and first in n.lower()]
+            days = (date.fromisoformat(today) - date.fromisoformat(since)).days
+            if alike or days < HOLD_DAYS:
+                by_id[mid] = {**entry, "heldSince": since}
+                held.append((by_id[mid], "the TGA now lists something that looks like it under another name: " + "; ".join(a[:80] for a in alike[:3])
+                             if alike else "its row is missing from the TGA's page, with no \"Resolved\" row"))
+                continue
+        entry = {k: v for k, v in entry.items() if k != "heldSince"}
+        by_id[mid] = {**entry,
+            "status": "in_supply",
+            "statusLabel": "No shortage reported to the TGA",
+            "since": "\u2014", "expectedReturn": "\u2014",
+            "note": "No shortage or discontinuation notice is listed for this product on the TGA's medicine shortages database. Sponsors must report shortages, so this is a good sign, but it is not a guarantee that your pharmacy has it on the shelf.",
+            "sourceUrl": "https://apps.tga.gov.au/prod/msi/Search/Details/" + ing if code == 200 else "https://apps.tga.gov.au/prod/msi/search",
+            "sourceLabel": "TGA shortage database (no notice)",
+            "lastVerified": today}
+    return by_id, held
+
+
+def report_held(held, before):
+    """Tell the workflow which shortages were kept (refresh.yml opens one "supply" issue, and closes it when none is left)."""
+    if not held:
+        print("REFRESH_NONE_HELD")
+        return
+    lines = ["The TGA's list no longer shows these products as short, but it did not mark them \"Resolved\" either. GAMSA still shows the "
+             "last known status, so nobody is told a medicine is back when it may not be.", ""]
+    for e, why in held:
+        lines.append(f"- **{e['brand']}** (still shown as \"{e.get('statusLabel')}\", held since {e['heldSince']}): {why}. [TGA page]({e.get('sourceUrl')})")
+    lines += ["", "**What to do:** open the TGA page. If the product is there under a new name, ask for that name to be added as `tgaMatch` in "
+              f"`data/manual.json`. If it is simply gone, nothing: after {HOLD_DAYS} days the site changes it to \"No shortage reported to the TGA\" by itself, "
+              "and this issue closes."]
+    pathlib.Path("/tmp/refresh-held.md").write_text("\n".join(lines) + "\n")
+    print("REFRESH_HELD")
+    if any(e["id"] not in before for e, _ in held):
+        print("REFRESH_HELD_NEW")
+
+
 def main():
     scraped = []
     # issue #44 (10 Dec 2026): every TGA page timed out; from 11 Dec apps.tga.gov.au refused all connections, from
@@ -307,69 +424,8 @@ def main():
     except Exception:
         pass
     existing = [m for m in existing if m["id"] in keep_ids or m.get("sourceLabel") != "TGA shortage record" or m.get("ingredient")]
-    by_id = {m["id"]: m for m in existing}
-    for m in manual:
-        if m["id"] not in by_id and "brand" not in m:   # a patch (e.g. clearing a stale mechanism) for a row that is not there
-            print(f"  (manual patch for {m['id']} skipped: no such row)")
-            continue
-        by_id[m["id"]] = {**by_id.get(m["id"], {}), **m}
-    curated = list(by_id.values())
-
-    # Match each scraped row onto a curated entry where we can, so the ids the site
-    # links to (content/medicines.json supplyIds) stay stable. Scraped status wins;
-    # the curated name, brands and strength stay, because they are written for patients.
-    def curated_match(row):
-        text = " ".join([row.get("brand", ""), row.get("genericName", "")]).lower()
-        best = None
-        for m in curated:
-            # "tgaMatch" (data/manual.json): extra text that picks out one TGA product row, e.g. one strength of a generic
-            names = [m.get("brand", "")] + list(m.get("brands", [])) + list(m.get("tgaMatch", []))
-            for n in names:
-                n = (n or "").strip().lower()
-                if len(n) > 3 and n in text:
-                    if best is None or len(n) > best[1]:
-                        best = (m["id"], len(n))
-        return best[0] if best else None
-
-    LIVE = ("status", "statusLabel", "since", "expectedReturn", "mechanism",
-            "note", "sourceUrl", "sourceLabel", "lastVerified")
-    matched = set()
-    for row in scraped:
-        mid = curated_match(row)
-        if mid:
-            entry = dict(by_id[mid])
-            # a pinned curated entry, or one marked "delisting" (a PBS funding change the TGA does not record,
-            # e.g. Zoladex leaving the PBS), keeps its own status and wording until its pinUntil date; only the check date is refreshed
-            keep = keeps_own_status(entry)
-            for k in LIVE:
-                if row.get(k) and (not keep or k == "lastVerified"):
-                    entry[k] = row[k]
-            by_id[mid] = entry
-            matched.add(mid)
-        else:
-            print(f"  (unmatched TGA row, not shown: {row['brand'][:60]})")
-
-    # Curated entries with no TGA row: if their ingredient page was checked today and
-    # listed nothing for them, that is the TGA saying no shortage has been reported.
-    # A 500 from the TGA page means "no notices for this ingredient" — but only trust it
-    # when other ingredient pages answered normally in the same run.
-    msi_ok = any(code == 200 for code in CHECKED.values())
-    for mid, entry in list(by_id.items()):
-        if mid in matched or pinned(entry):
-            continue
-        ing = entry.get("ingredient")
-        if not ing or ing not in CHECKED:
-            continue
-        code = CHECKED[ing]
-        if code == 200 or (code == 500 and msi_ok):
-            by_id[mid] = {**entry,
-                "status": "in_supply",
-                "statusLabel": "No shortage reported to the TGA",
-                "since": "\u2014", "expectedReturn": "\u2014",
-                "note": "No shortage or discontinuation notice is listed for this product on the TGA's medicine shortages database. Sponsors must report shortages, so this is a good sign, but it is not a guarantee that your pharmacy has it on the shelf.",
-                "sourceUrl": "https://apps.tga.gov.au/prod/msi/Search/Details/" + ing if code == 200 else "https://apps.tga.gov.au/prod/msi/search",
-                "sourceLabel": "TGA shortage database (no notice)",
-                "lastVerified": date.today().isoformat()}
+    before = {m["id"] for m in existing if m.get("heldSince")}
+    by_id, held = merge(layer(existing, manual), scraped, CHECKED)
 
     payload = {
         "generatedAt": date.today().strftime("%-d %b %Y"),
@@ -379,6 +435,7 @@ def main():
     }
     OUT.write_text(json.dumps(payload, indent=1))
     print(f"Wrote {OUT} with {len(payload['medicines'])} products ({len(scraped)} scraped).")
+    report_held(held, before)
     return 0
 
 

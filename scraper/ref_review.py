@@ -11,10 +11,14 @@ What the robot does (.github/workflows/ref-review.yml, about the 5th of January,
      short fingerprint of its text: one hash per paragraph, so it can tell which paragraphs are new.
   3. Compares that with the fingerprint saved the last time a PERSON ticked the source off (data/refs-state.json),
      and sorts every source into: link gone, changed (the source's text or gamsa.au's wording citing it), due for
-     its yearly read, never checked, could not be read, or no change.
+     its yearly read, never checked, could not be read, or no change. A source nobody has ticked yet is not left out:
+     its first fingerprint is kept too, so a change shows from then on, and about a quarter of these sources are listed
+     each time (rather than all 300 in the first review).
   4. Writes the review sheet docs/reference-review/ (per source: link, what changed, every page and sentence that
      cites it) and one "refreview" issue with a tick box for each source that needs a person. Unchanged sources are
      only listed: a person confirmed them before and nothing has changed on either side since.
+     The leaflets for each medicine (product information and consumer medicine information) are read the same way. This
+     replaced the monthly "pi" check in Dec 2026, which could read 4 of 66 leaflets.
   5. At the next quarter's run, the boxes ticked in the last issue are saved as "checked by a person" (with the
      fingerprint shown in that issue), the old issue is closed, and unticked items come round again.
 
@@ -58,9 +62,11 @@ GROUPS = [  # status, heading in the issue and sheet, what to do
     ("due", "Due for its yearly read", "Nothing changed, but no one has read it for a year. Check the sentences still match."),
     ("new", "Not checked by a person yet", "Check that the source says what each sentence on gamsa.au says it does."),
     ("unread", "The robot could not read it: check by hand", "Open the link yourself and check the sentences still match."),
+    ("later", "Its first read comes in a later quarter", "Nothing to do now: a new source is listed when its turn comes, or as soon as it changes."),
     ("held", "The robot could not read it, but a person checked it this year", "Nothing to do now: gamsa.au's wording that cites it has not changed since a person checked it. It comes back for its yearly read."),
     ("same", "No change", "A person checked it and nothing has changed on either side since. Nothing to do."),
 ]
+QUIET = ("held", "same", "later")   # listed without a tick box: nothing to do this quarter
 TODAY = dt.date.today()
 
 
@@ -437,7 +443,9 @@ def chunks(p):
 
 def classify(src, got, state):
     """Adds "status", "why", "new_paras" and "gone_count" to each source, from what was read and the saved state."""
-    done = state.setdefault("reviewed", {})
+    done, seen = state.setdefault("reviewed", {}), state.setdefault("seen", {})
+    for k in [k for k in seen if k not in src or k in done]:
+        del seen[k]
     for k, s in src.items():
         g, base = got.get(k, {"status": "unread", "why": "not read"}), done.get(k)
         s["claims_hash"], s["fp"] = claims_hash(s), g.get("fp")
@@ -451,11 +459,29 @@ def classify(src, got, state):
             s["status"], s["why"] = "held", (f"Checked by a person on {nice(base['date'])}; due again by {nice(due.isoformat())}. "
                                              f"The robot could not read it this time: {g.get('why', '')}.")
             continue
-        if g["status"] in ("gone", "unread"):
-            s["status"], s["why"] = g["status"], g.get("why", "")
+        if g["status"] == "gone":
+            s["status"], s["why"] = "gone", g.get("why", "")
             continue
-        if not base:
-            s["status"], s["why"] = "new", "No one has ticked this source off in a review yet."
+        if not base:   # nobody has ticked it off yet: watch it for changes, and list it when its turn comes
+            first = seen.setdefault(k, {"date": TODAY.isoformat(), "claims": s["claims_hash"]})
+            if g["status"] == "read" and not first.get("h"):
+                first.update(h=g["fp"]["h"], p=g["fp"]["p"])
+            moved = g["status"] == "read" and first["h"] != g["fp"]["h"]
+            if first.get("listed") or moved or turn(k):
+                first["listed"] = True   # and again every quarter until someone ticks it
+                if g["status"] == "unread":
+                    s["status"], s["why"] = "unread", g.get("why", "")
+                    continue
+                s["status"], s["why"] = "new", "No one has ticked this source off in a review yet."
+                if moved:
+                    s["status"], base = "changed", first
+                else:
+                    continue
+            else:
+                s["status"], s["why"] = "later", "No one has ticked this source off in a review yet; it has not changed since the robot first read it."
+                continue
+        elif g["status"] == "unread":
+            s["status"], s["why"] = "unread", g.get("why", "")
             continue
         reasons = []
         if base.get("h") and base["h"] != g["fp"]["h"]:
@@ -467,7 +493,7 @@ def classify(src, got, state):
         if base.get("claims") != s["claims_hash"]:
             reasons.append("gamsa.au's wording that cites it changed, or a page started citing it")
         if reasons:
-            s["status"], s["why"] = "changed", "Since a person checked it on " + nice(base["date"]) + ": " + "; ".join(reasons) + "."
+            s["status"], s["why"] = "changed", ("Since a person checked it on " if k in done else "Since the robot first read it on ") + nice(base["date"]) + ": " + "; ".join(reasons) + "."
         elif (TODAY - dt.date.fromisoformat(base["date"])).days >= FULL_EVERY_DAYS:
             s["status"], s["why"] = "due", f"No change, but last read by a person on {nice(base['date'])}."
         else:
@@ -475,6 +501,20 @@ def classify(src, got, state):
             if not base.get("h"):   # first time the robot could read it since a person checked it by hand
                 base.update(h=g["fp"]["h"], p=g["fp"]["p"])
     return src
+
+
+def turn(k):
+    """True in the one quarter of the year when an unticked source is first listed (spread evenly by its code)."""
+    return int(k[-6:], 16) % 4 == (TODAY.month - 1) // 3
+
+
+LEAFLET = re.compile(r"product information|consumer medicine|\bPI\b|\bCMI\b", re.I)
+
+
+def leaflets(src):
+    """(medicine leaflets cited, how many the robot could read this time)."""
+    ks = [s for s in src.values() if LEAFLET.search(s["title"])]
+    return len(ks), sum(1 for s in ks if s.get("how"))
 
 
 def nice(iso):
@@ -513,7 +553,7 @@ def source_block(k, s):
     L.append(f"Link: {s['url']}" if s["url"] else "Link: none (the reference has no web address)")
     how = (" Read through the Internet Archive copy of " + nice(s["copy"]) + ".") if s.get("how") == "archive" else ""
     L += ["", s["why"] + how, "", f"Cited on {len(routes)} page{'s' if len(routes) != 1 else ''}."]
-    if g in ("same", "held"):
+    if g in QUIET:
         L.append("Pages: " + ", ".join(f"[{r}]({site_url(r)})" for r in routes))
         return L
     if s["new_paras"]:
@@ -606,8 +646,7 @@ def item_line(repo, k, s, at):
 def write_issue(src, run, repo, at):
     """(title, body, [more comment bodies]). The body ends with a marker so the next run can find this issue."""
     keys = order(src)
-    quiet = ("held", "same")   # listed without a tick box: nothing to do this quarter
-    todo = [k for k in keys if src[k]["status"] not in quiet]
+    todo = [k for k in keys if src[k]["status"] not in QUIET]
     head = [f"The quarterly reference review for {quarter_name(dt.date.fromisoformat(run))}: {len(todo)} of {len(keys)} sources "
             "cited on gamsa.au need a person to check that they still say what the page says they do.", "",
             f"**How:** open the [review sheet]({sheet_link(repo)}). Each source has its link, "
@@ -615,8 +654,13 @@ def write_issue(src, run, repo, at):
             "(handover guide, job 13), then tick the source here. Close this issue when you are done. Anything not ticked "
             "comes round again next quarter. Steps: handover guide, job 21.", "",
             "Ticks are saved at the next quarterly run, so the next review only lists what changed since you checked."]
+    n, read = leaflets(src)
+    if n:
+        head += ["", f"**Medicine leaflets:** the robot could read {read} of the {n} product and consumer information leaflets. "
+                 + ("A new revision of one it can read shows under \"Changed\"." if read * 2 >= n else
+                    "That is fewer than half, so a revised leaflet could be missed: please open the ones listed as \"could not read\".")]
     parts, cur = [], "\n".join(head)
-    for g, h, todo_text in [x for x in GROUPS if x[0] not in quiet]:
+    for g, h, todo_text in [x for x in GROUPS if x[0] not in QUIET]:
         ks = [k for k in todo if src[k]["status"] == g]
         if not ks:
             continue
@@ -626,7 +670,7 @@ def write_issue(src, run, repo, at):
                 parts.append(cur + block.rstrip()); cur, block = "(continued)", f"\n\n### {h}, continued\n\n"
             block += line + "\n"
         cur += block.rstrip()
-    for g, h, _ in [x for x in GROUPS if x[0] in quiet]:
+    for g, h, _ in [x for x in GROUPS if x[0] in QUIET]:
         ks = [k for k in keys if src[k]["status"] == g]
         if not ks:
             continue
@@ -768,7 +812,7 @@ def main(argv=None):
     files, at = write_sheet(src, run)
     title, body, more = write_issue(src, run, repo, at)
     (OUT / "issue.json").write_text(json.dumps({"title": title, "body": body, "more": more,
-                                                "todo": sum(1 for s in src.values() if s["status"] not in ("held", "same"))}))
+                                                "todo": sum(1 for s in src.values() if s["status"] not in QUIET)}))
     summary = "| Group | Sources |\n| --- | --- |\n" + "\n".join(f"| {h} | {counts[g]} |" for g, h, _ in GROUPS)
     byhost = {}
     for s in src.values():

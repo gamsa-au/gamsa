@@ -8,7 +8,8 @@
    last month the script prints PREMIUMS_CHANGED so the workflow can open a note.
 2. Fetches every PBS item page cited in the content (item 10205D and so on), confirms
    it still exists, and records its schedule, authority level, price and brands with
-   the 'a' (brand substitution permitted) flag — shown on each medicine page. A missing item is printed and the script exits 1, so
+   the 'a' (brand substitution permitted) flag — shown on each medicine page. A page that does not answer keeps its last good
+   details (and is asked again next time); an item the PBS says is not there is printed and the script exits 1, so
    the workflow raises an issue — a delisting needs a human to update the wording.
 Fails loudly if the premium table cannot be parsed; the old data file is kept.
 """
@@ -32,7 +33,7 @@ def generics():
 
 # Rows that match a generic name on the site but are not medicines the site covers:
 # combined contraceptive pills (levonorgestrel + ethinylestradiol, e.g. Levlen ED) and
-# doxycycline 100 mg, which the PBS lists only for other infections (acne uses 50 mg).
+# doxycycline 100 mg: most of its PBS listings are for other infections, and the premium table does not say which listing a row is.
 EXCLUDE = ("ethinylestradiol", "doxycycline 100 mg")
 LETTERS = "abcdefghilmnopqrstuvwyz"   # fallback if the letter links cannot be read (checked 17 Oct 2026)
 
@@ -118,32 +119,47 @@ def parse_item(html, code):
         if a: item["brands"].append({"name": text(a), "sub": bool(tr.select_one('legend-item[code="a"]'))})
     return item
 
-def check_listings(codes):
-    items, missing = {}, []
+def check_listings(codes, old=None, get=None, pause=0.5):
+    """(items, missing, unread). missing: the PBS answered and the item is not there. unread: no proper answer after three
+    tries, so the last good details stay (until Dec 2026 one timeout took an item's prices off the site for a month)."""
+    get = get or (lambda url: requests.get(url, timeout=60, headers=H))
+    items, missing, unread = {}, [], []
     for c in codes:
-        try:
-            r = requests.get(f"https://www.pbs.gov.au/medicine/item/{c}", timeout=60, headers=H)
-            it = parse_item(r.text, c) if r.status_code == 200 else None
-        except Exception:
-            it = None
+        it = gone = None
+        for attempt in range(3):
+            try:
+                r = get(f"https://www.pbs.gov.au/medicine/item/{c}")
+                it = parse_item(r.text, c) if r.status_code == 200 else None
+                gone = r.status_code in (404, 410) or (r.status_code == 200 and "Page not found" in r.text)
+            except Exception:
+                it = gone = None
+            if it or gone: break
+            time.sleep(pause * 10 * (attempt + 1))
         if it: items[c] = it
-        else: missing.append(c)
-        time.sleep(0.5)
-    return items, missing
+        elif gone: missing.append(c)
+        else:
+            unread.append(c)
+            if (old or {}).get(c): items[c] = old[c]
+        time.sleep(pause)
+    return items, missing, unread
 
 def main():
     words = generics()
     rows = premium_rows(words)
     codes = listing_codes()
-    items, missing = check_listings(codes)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    items, missing, unread = check_listings(codes, old.get("items"))
+    if len(unread) * 2 > len(codes):
+        raise SystemExit(f"FAIL: {len(unread)} of {len(codes)} PBS item pages could not be read; the old file is kept")
     changed = old.get("rows") != rows or old.get("items") != items
     OUT.write_text(json.dumps({"checkedAt": time.strftime("%-d %b %Y"), "rows": rows, "items": items,
-                               "listings": {"checked": codes, "missing": missing}}, indent=1, ensure_ascii=False) + "\n")
+                               "listings": {"checked": codes, "missing": missing, "unread": unread}}, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(rows)} premium rows for the site's medicines; {len(codes)} PBS items checked")
     if changed:
         print("PREMIUMS_CHANGED")
         for r in rows: print("  ", r["brand"], "|", r["product"], "|", r["packs"], "pack(s) | $" + r["premium"])
+    if unread:
+        print("Could not be read this time (last good details kept): " + ", ".join(unread))
     if missing:
         print("LISTING_MISSING:", ", ".join(missing), file=sys.stderr)
         return 1

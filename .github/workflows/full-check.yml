@@ -24,6 +24,7 @@ on:
       - "explore/**"
       - "static/**"
       - "site-config.json"
+      - "requirements.txt"
       - "tools/**"
       # Dec 2026 (outside review): the robot, form and helper code also start this check, and the "code" job below
       # runs their own tests, which no pull request ran before

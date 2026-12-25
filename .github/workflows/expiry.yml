@@ -32,6 +32,11 @@ permissions:
   contents: read
   issues: write
 
+# Every script step stops at the first error, also inside a pipe (python ... | tee ...), so a crash can't look like a pass.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   gate:
     permissions: {actions: read, issues: write}
@@ -59,7 +64,8 @@ jobs:
           HELPER_TOKEN_EXPIRES: ${{ inputs.token_expires }}
         run: |
           python tools/expiry.py | tee /tmp/expiry.log
-          grep -q RENEW_DUE /tmp/expiry.log && echo "due=true" >> "$GITHUB_OUTPUT" || true
+          if grep -qx RENEW_DUE /tmp/expiry.log; then echo "due=true" >> "$GITHUB_OUTPUT"
+          elif ! grep -qx RENEW_OK /tmp/expiry.log; then echo "::error::The renewal check stopped half-way"; exit 1; fi   # never closes the issue on a crash
       - name: Open, update or close the renewal issue
         uses: actions/github-script@v9
         env:

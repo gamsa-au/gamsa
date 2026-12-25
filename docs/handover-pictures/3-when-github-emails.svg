@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 942" width="1200" height="942" role="img" aria-labelledby="t d">
 <title id="t">When GitHub emails you</title>
-<desc id="d">Do it now: down (site not loading; check, roll back, job 5), live (page broke after a change, job 7). This week: inbox (form entries, job 3), scraper (shortage data did not update, job 6), browsers (Safari or Firefox problem, job 7), backup (job 15), renewal (something runs out within a month; renew it and update tools/renewals.json, job 18). This month: pbs (job 8), links (job 9), pi (medicine leaflet changed, job 10), watchfail (a news source could not be read, job 12), ontime (the on-time helper stopped; not urgent). Just read: digest (job 2), Dependabot updates (merge when green, job 14), Preview ready (test links for a preview branch).</desc>
+<desc id="d">Do it now: down (site not loading; check, roll back, job 5), live (page broke after a change, job 7). This week: inbox (form entries, job 3), scraper (shortage data did not update, job 6), supply (a shortage vanished from the TGA's list, job 6), browsers (Safari or Firefox problem, job 7), backup (job 15), renewal (something runs out within a month; renew it and update tools/renewals.json, job 18). This month: pbs (job 8), links (job 9), watchfail (a news source could not be read, job 12), ontime (the on-time helper stopped; not urgent). Just read: digest (job 2), Dependabot updates (merge when green, job 14), Preview ready (test links for a preview branch).</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5966"/></marker></defs>
 <rect width="1200" height="942" fill="#FFFFFF"/>
 <text x="30" y="44.0" font-family="'Plus Jakarta Sans', 'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#10181F" text-anchor="start">When GitHub emails you</text>
@@ -77,11 +77,11 @@
 <text x="830" y="551.9" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">the link. Job 9</text>
 <rect x="30" y="604" width="365" height="150" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="2"/>
 <rect x="30" y="604" width="10" height="150" rx="5" fill="#0B5D7A"/>
-<rect x="56" y="620" width="38" height="28" rx="14.0" fill="#E6F1F6"/><text x="75.0" y="639.4" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0B5D7A" text-anchor="middle">pi</text>
-<text x="104" y="640.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B5D7A" text-anchor="start">This month</text>
-<text x="56" y="674.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#10181F" text-anchor="start">A medicine leaflet changed.</text>
-<text x="56" y="701.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">A pharmacist re-reads that</text>
-<text x="56" y="719.9" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">medicine page. Job 10</text>
+<rect x="56" y="620" width="78" height="28" rx="14.0" fill="#E6F1F6"/><text x="95.0" y="639.4" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0B5D7A" text-anchor="middle">supply</text>
+<text x="144" y="640.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B5D7A" text-anchor="start">This week</text>
+<text x="56" y="674.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#10181F" text-anchor="start">A shortage vanished.</text>
+<text x="56" y="701.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">Check it on the TGA’s list.</text>
+<text x="56" y="719.9" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">Settles in a week. Job 6</text>
 <rect x="417" y="604" width="365" height="150" rx="12" fill="#fff" stroke="#C9D3DA" stroke-width="2"/>
 <rect x="417" y="604" width="10" height="150" rx="5" fill="#0B5D7A"/>
 <rect x="443" y="620" width="103" height="28" rx="14.0" fill="#E6F1F6"/><text x="494.5" y="639.4" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0B5D7A" text-anchor="middle">watchfail</text>
