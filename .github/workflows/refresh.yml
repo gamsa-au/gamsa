@@ -49,6 +49,7 @@ jobs:
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest moves to Ubuntu 26 from 19 Oct 2026
     timeout-minutes: 75
     env:
+      TZ: Australia/Adelaide   # "checked on" dates are the Adelaide day (the morning run is still the day before in UTC)
       # daily | monthly | all (by hand). Monthly steps run for monthly and all; the weekly watch for daily (on the Sunday) and all.
       KIND: ${{ github.event.schedule == '30 19 1 * *' && 'monthly' || (github.event_name == 'schedule' && 'daily' || inputs.kind) }}
     steps:

@@ -126,7 +126,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 1. The daily check opens an "inbox" issue when there is new feedback, a pharmacist waiting, a held report or a new sighting. It shows counts only, never names.
 2. Open [gamsa.au/admin](https://gamsa.au/admin), sign in with an emailed one-time code (it stays signed in for 24 hours), and press the list you need.
-3. **New pharmacist:** press Open, then Open the AHPRA register. Check the registration number and name match. Press Approve (or Block). Then press Email the key, check the address and press Send.
+3. **New pharmacist:** press Open, then Open the Ahpra register. Check the registration number and name match. Press Approve (or Block). Then press Email the key, check the address and press Send.
 4. **Report or sighting held:** publish it if it looks genuine; otherwise delete it. A public sighting is held when it has a note, a medicine name the site does not know, or an odd pharmacy or suburb name.
 5. **Spam sighting or message:** press Open, then Delete.
 6. **Real feedback:** reply from the GAMSA mailbox if they left an email. If it points to a wrong fact, fix the page (job 13).
@@ -344,7 +344,7 @@ The successor needs a pharmacist's judgement more than technical skill. A web de
 - Plain-language writing, including Easy Read.
 - Comfort with websites: GitHub (issues, Actions, editing a file, merging a pull request), the Cloudflare dashboard (rollback, secrets, the database console for reading) and Gmail.
 - Care with text files: keeping every quote mark and comma in place when editing.
-- Privacy care: feedback emails, pharmacists' names and AHPRA numbers never go into a GitHub issue, because the repo is public.
+- Privacy care: feedback emails, pharmacists' names and Ahpra numbers never go into a GitHub issue, because the repo is public.
 - Security habits: GAMSA logins kept only in the GAMSA vault, and two-factor sign-in on every account.
 
 **Bring in when needed**

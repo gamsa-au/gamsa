@@ -405,7 +405,7 @@
             },
             {
               "id": "PI-SPI",
-              "loc": "CMI; PI s4.3-4.4"
+              "loc": "s4.3-4.4"
             }
           ],
           "printable": true
