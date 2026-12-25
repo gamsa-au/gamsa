@@ -290,14 +290,15 @@ a{color:var(--focus)}
   function pendingItem(p) {
     route("show=pharmacists");
     screen("Check " + p.name, [
-      "Press Open the AHPRA register. It opens in a new tab.",
+      "Press Open the Ahpra register. It opens in a new tab.",
       "Search for " + p.ahpra + " or the name. Check it is a pharmacist, the registration is current, and the name matches " + p.name + ".",
+      "Ring the pharmacy on the number from its own website or Google listing, not one from this form. Ask if " + p.name + " works there and sent a report to GAMSA. Names and registration numbers are public, so the register alone does not prove who sent it.",
       "Come back to this tab. If everything matches, press Approve. If not, press Block.",
       "After Approve, the next screen gives you their report key to email to them."],
       [facts([["Name", p.name], ["Registration number", p.ahpra], ["Email", p.email || "none given"], ["First seen", when(p.created)]]),
        h("h2", null, "Their reports"),
        h("ul", { "class": "cards" }, p.reports.map(repCard)),
-       row(h("a", { "class": "button", href: REG, target: "_blank", rel: "noopener noreferrer" }, "Open the AHPRA register"),
+       row(h("a", { "class": "button", href: REG, target: "_blank", rel: "noopener noreferrer" }, "Open the Ahpra register"),
          btn("Approve", function () { decide("approve", p); }, "go"),
          btn("Block", function () { if (window.confirm("Block " + p.ahpra + "? Their reports will be hidden and new ones refused.")) decide("block", p); }, "danger"))]);
   }
@@ -314,7 +315,7 @@ a{color:var(--focus)}
     api("POST", "", { action: "newkey", ahpra: p.ahpra }).then(function (j) { keyShown(j, ""); }).catch(fail);
   }
   function letter(name, key) {
-    return "Hello " + name + ",\n\nThank you for posting pharmacy stock reports on gamsa.au. Your registration number has been checked on the AHPRA register.\n\n" +
+    return "Hello " + name + ",\n\nThank you for posting pharmacy stock reports on gamsa.au. Your registration number has been checked on the Ahpra register.\n\n" +
       "Your report key: " + key + "\n\nType it in the “Report key” box each time you post a stock report. Reports with the key appear straight away. " +
       "Reports without it wait for a manual check first.\n\nPlease keep the key private: anyone who has it can post reports under your registration number. " +
       "If you lose it, reply to this email and you will get a new one.\n\nThank you,\nGAMSA (gamsa.au)";
@@ -465,7 +466,7 @@ a{color:var(--focus)}
       "Then press Mark done. Delete removes this copy only."],
       [facts([["From", (m.from_name ? m.from_name + " <" + m.from_addr + ">" : m.from_addr)], ["To", m.to_addr], ["Received", when(m.received)],
          ["Attachments", m.attachments || "none"], ["Forwarded to your inbox", m.forwarded ? "yes" : "no: read it here"],
-         ["Sender checks", !m.auth ? "not recorded" : /dmarc=pass/.test(m.auth) ? "passed: it really came from that address"
+         ["Sender checks", !m.auth ? "not recorded" : /dmarc=pass/.test(m.auth) ? "passed: it was sent by that address's own mail service"
            : "did not all pass (" + m.auth + "): be careful with any links in it"], ["Done", m.done ? when(m.done) : "not yet"]]),
        h("blockquote", { "class": "msg" }, m.body || "(no text)"),
        row(m.kind === "alert" || !m.from_addr ? null : h("a", { "class": "button", href: mailto(m.from_addr, "Re: " + (m.subject || "your email to GAMSA"), "") }, "Reply"),

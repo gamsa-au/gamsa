@@ -24,8 +24,10 @@ export function kindFor(to) {
 }
 
 // Cloudflare's own SPF/DKIM/DMARC verdicts: the FIRST Authentication-Results header, from mx.cloudflare.net.
+// A sender can put a header of the same name in their email, and headers.get() joins them all with commas, so everything
+// from the second "server;" on is cut off: a verdict Cloudflare did not give reads "none", never the sender's own claim.
 export function authOf(headerValue) {
-  const h = String(headerValue || "");
+  const h = String(headerValue || "").split(/,\s*(?=[\w.-]+(?:\s+\d+)?\s*;)/)[0];
   if (!/^\s*mx\.cloudflare\.net\b/i.test(h)) return "";
   return ["spf", "dkim", "dmarc"].map((k) => { const m = h.match(new RegExp("\\b" + k + "=(\\w+)", "i")); return k + "=" + (m ? m[1].toLowerCase() : "none"); }).join(" ");
 }

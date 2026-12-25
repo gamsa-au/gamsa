@@ -10,6 +10,7 @@ import { DatabaseSync } from "node:sqlite";
 import * as reports from "../functions/api/reports.js";
 import * as feedback from "../functions/api/feedback.js";
 import * as pharmacy from "../functions/api/pharmacy.js";
+import * as csp from "../functions/api/csp-report.js";
 
 // ---------- a small D1 stand-in over SQLite ----------
 function d1() {
@@ -28,6 +29,7 @@ function d1() {
   return { prepare, raw: db };
 }
 const env = () => ({ DB: d1(), TURNSTILE_SECRET: "test-secret" });
+const count = (e, where) => e.DB.raw.prepare("SELECT COUNT(*) AS n FROM " + where).get().n;
 
 // Fake Turnstile: Cloudflare says yes only to the token "good", solved on gamsa.au.
 globalThis.fetch = async (url, opts) => {
@@ -61,11 +63,19 @@ test("sightings: a note, an unknown medicine or an odd place name is held for re
   for (const [change, held] of [[{ note: "Ordering more in for Thursday" }, "note"], [{ medicine: "my boss is a crook" }, "medicine"],
       [{ medicine: "patches" }, "medicine"], [{ medicine: "Estradot from Sam" }, "medicine"],
       [{ region: "ask for the tall one at the back" }, "place"], [{ pharmacy: "the staff here were very rude to me today" }, "place"],
-      [{ pharmacy: "Corner <b>" }, "place"]]) {
+      [{ pharmacy: "Corner <b>" }, "place"], [{ pharmacy: "ring Sam on 0412 345 678" }, null], [{ pharmacy: "Sam 0412 345 678" }, null],
+      [{ pharmacy: "Smith Pharmacy staff are rude and transphobic" }, "place"], [{ region: "Norwood 0412 345 678" }, null],
+      [{ region: "5067 5068" }, "place"], [{ medicine: "estradiol 0412 345 678" }, null],
+      [{ pharmacy: "O\u2019Brien & Sons Pharmacy (Mt Barker)" }, "place"]]) {
     const e = env();
     const r = await reports.onRequestPost({ request: post("/api/reports", { ...sighting, ...change }), env: e });
+    if (!held) {   // a phone number: refused, or kept for a person, but never shown
+      if (r.status === 200) assert.equal((await r.json()).published, false, JSON.stringify(change));
+      assert.equal(count(e, "sightings WHERE published = 1"), 0, JSON.stringify(change));
+      continue;
+    }
     assert.equal(r.status, 200);
-    assert.deepEqual(await r.json(), { ok: true, published: false, verified: false, held });
+    assert.deepEqual(await r.json(), { ok: true, published: false, verified: false, held }, JSON.stringify(change));
     assert.equal(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM sightings WHERE published = 0").get().n, 1);
     assert.deepEqual((await (await reports.onRequestGet({ env: e })).json()).reports, []);
   }
@@ -74,7 +84,7 @@ test("sightings: usual ways of writing a medicine and a suburb show straight awa
   for (const change of [{ medicine: "Estradot 50" }, { medicine: "estradiol patches 100 mcg" }, { medicine: "Primolut N" }, { medicine: "Reandron 1000mg/4mL injection" },
       { medicine: "Men's Regaine Extra Strength" }, { medicine: "Femoston 2/10" }, { medicine: "Estalis Sequi" }, { medicine: "Diphereline" },
       { region: "Norwood 5067" }, { region: "Port Noarlunga South 5167" }, { region: "5000" }, { pharmacy: "" }, { pharmacy: "Chemist on Prospect Rd" },
-      { pharmacy: "O\u2019Brien & Sons Pharmacy (Mt Barker)" }]) {
+      { pharmacy: "Chemist Warehouse Mt Barker" }, { pharmacy: "TerryWhite Chemmart Norwood" }, { region: "Mount Gambier SA 5290" }]) {
     const r = await reports.onRequestPost({ request: post("/api/reports", { ...sighting, ...change }), env: env() });
     assert.deepEqual(await r.json(), { ok: true, published: true, verified: false }, JSON.stringify(change));
   }
@@ -85,8 +95,11 @@ test("sightings: every medicine and brand on the site is known to the check", as
   for (const m of medicines) for (const n of [m.name, ...(m.brands || [])]) assert.ok(knownMedicine(n), n);
 });
 test("sightings: only JSON is accepted", async () => {
-  const r = await reports.onRequestPost({ request: post("/api/reports", "medicine=x", { type: "application/x-www-form-urlencoded" }), env: env() });
-  assert.equal(r.status, 415);
+  // the second one is a type another website could send without the browser asking this site first
+  for (const type of ["application/x-www-form-urlencoded", "text/plain; x=application/json", "text/plain"]) {
+    const r = await reports.onRequestPost({ request: post("/api/reports", JSON.stringify(sighting), { type }), env: env() });
+    assert.equal(r.status, 415, type);
+  }
 });
 
 test("sightings: the honeypot stores nothing", async () => {
@@ -199,4 +212,17 @@ test("pharmacist: the public list never shows the registration number, name or e
   const text = await (await pharmacy.onRequestGet({ env: e })).text();
   assert.ok(!text.includes(pr.ahpra));
   assert.deepEqual(Object.keys(JSON.parse(text).reports[0]).sort(), ["created", "medicine", "note", "pharmacy", "status", "suburb"]);
+});
+
+// ---------- blocked-content reports ----------
+test("csp reports: one noisy day stops at its limit, and the next day still records", async () => {
+  const e = env(), send = (page) => csp.onRequestPost({ request: post("/api/csp-report", { "csp-report": { "blocked-uri": "https://x.example", "effective-directive": "img-src", "document-uri": "https://gamsa.au" + page + "?q=private" } }), env: e });
+  const add = e.DB.raw.prepare("INSERT INTO csp_reports (day, directive, blocked, page, mode, last) VALUES (?, 'd', 'b', ?, 'enforced', '')");
+  for (let i = 0; i < 200; i++) add.run(daysAgo(1).slice(0, 10), "/old" + i);
+  await send("/a");
+  assert.equal(count(e, "csp_reports WHERE page = '/a'"), 1);
+  for (let i = 0; i < 199; i++) add.run(new Date().toISOString().slice(0, 10), "/new" + i);
+  await send("/b"); await send("/a");
+  assert.equal(count(e, "csp_reports WHERE page = '/b'"), 0);
+  assert.equal(e.DB.raw.prepare("SELECT count FROM csp_reports WHERE page = '/a'").get().count, 2);
 });

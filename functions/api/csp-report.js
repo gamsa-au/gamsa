@@ -3,10 +3,11 @@
 //
 // Stored per day: the rule that fired, the blocked address reduced to its site (no path or query), the page path,
 // and a count. No IP address, user agent, cookie or query string is stored. Browser add-ons cause noise, so their
-// reports are ignored. The table is capped at 2000 rows: after that only existing rows are counted up.
+// reports are ignored. At most 200 different rows are kept a day: after that only existing rows are counted up, so one
+// noisy day can't fill the table for good (the monthly clean-up deletes rows older than 12 months).
 import { json, tooMany, ensureSchema } from "../_lib/util.js";
 
-const CAP = 2000, MAX_BODY = 32768;
+const CAP = 200, MAX_BODY = 32768;
 const NOISE = /^(chrome|moz|safari|safari-web|ms-browser)-extension:|^about:|^webkit-masked-url:/i;
 
 function site(u) {
@@ -46,7 +47,7 @@ export async function onRequestPost({ request, env }) {
   if (!list.length) return new Response(null, { status: 204 });
   await ensureSchema(env);
   const now = new Date().toISOString(), day = now.slice(0, 10);
-  const full = await env.DB.prepare("SELECT COUNT(*) AS n FROM csp_reports").first();
+  const full = await env.DB.prepare("SELECT COUNT(*) AS n FROM csp_reports WHERE day = ?1").bind(day).first();
   for (const v of list) {
     const sql = full && full.n >= CAP
       ? "UPDATE csp_reports SET count = count + 1, last = ?6 WHERE day = ?1 AND directive = ?2 AND blocked = ?3 AND page = ?4 AND mode = ?5"

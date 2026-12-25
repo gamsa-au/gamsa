@@ -91,6 +91,7 @@ export async function checkGithub(fetcher, env, now) {
     const res = await timed(fetcher, `https://api.github.com/repos/${env.REPO}/actions/workflows/uptime.yml/runs?per_page=20`, {
       headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "gamsa-helper" },
     });
+    if (res.status >= 500 || res.status === 429) return null;   // GitHub is having trouble answering: ask again next time
     if (!res.ok) return { ok: false, detail: `GitHub answered HTTP ${res.status} when asked for the uptime check's runs` };
     const run = ((await res.json()).workflow_runs || []).find((r) => r.conclusion === "success");
     const at = run && Date.parse(run.updated_at || run.created_at);
