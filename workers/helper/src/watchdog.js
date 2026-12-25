@@ -82,17 +82,20 @@ export async function checkSite(fetcher, now) {
   }
 }
 
+// It asks for GitHub's plain list of the newest runs and looks for a good one itself. Do not add a filter such as
+// status=success to the address: GitHub treats a filtered list as a search, and on 24 and 25 Dec 2026 its answer was
+// days old five times, which sent five false "checks have stopped" emails. 20 runs go back about 4 hours.
 export async function checkGithub(fetcher, env, now) {
   if (!env.GITHUB_TOKEN) return null;
   try {
-    const res = await timed(fetcher, `https://api.github.com/repos/${env.REPO}/actions/workflows/uptime.yml/runs?status=success&per_page=1`, {
+    const res = await timed(fetcher, `https://api.github.com/repos/${env.REPO}/actions/workflows/uptime.yml/runs?per_page=20`, {
       headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "gamsa-helper" },
     });
     if (res.status >= 500 || res.status === 429) return null;   // GitHub is having trouble answering: ask again next time
     if (!res.ok) return { ok: false, detail: `GitHub answered HTTP ${res.status} when asked for the uptime check's runs` };
-    const run = ((await res.json()).workflow_runs || [])[0];
+    const run = ((await res.json()).workflow_runs || []).find((r) => r.conclusion === "success");
     const at = run && Date.parse(run.updated_at || run.created_at);
-    if (!at) return { ok: false, detail: "no finished uptime check found" };
+    if (!at) return { ok: false, detail: "none of the last 20 uptime checks finished well" };
     const h = (now.getTime() - at) / 3.6e6;
     return { ok: h < GITHUB_HOURS, detail: `last good uptime check ${h.toFixed(1)} hours ago` };
   } catch (e) {
