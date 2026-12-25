@@ -14,7 +14,7 @@ A small program that runs on Cloudflare, next to the website. It does four jobs,
    switch: `SIGNIN_ALERTS_UNTIL` in `wrangler.toml`).
 4. **Watches GitHub from outside (since 21 Dec 2026).** Every 15 minutes it checks that gamsa.au loads, that
    GitHub's uptime check ran in the last 2 hours, and that the daily data refresh finished in the last 36 hours.
-   It emails "Needs a look: ..." once when one goes wrong (the site only after two failed checks in a row) and
+   It emails "Needs a look: ..." once when one goes wrong (the site and GitHub only after two failed checks in a row) and
    "Fixed: ..." once when it comes right (`src/watchdog.js`; its memory is the D1 table `helper_watch`).
 
 The timetable is in `src/timetable.js` (Adelaide times follow daylight saving). The email part is in `src/mail.js`.

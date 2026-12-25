@@ -6,7 +6,7 @@
 //   refresh  the daily data refresh finished in the last 36 hours (data/status.json)
 //
 // When one goes wrong it emails the GAMSA Gmail straight from Cloudflare (no GitHub involved), and once more when it
-// is fine again. "site" waits for two failed checks in a row (15 minutes apart) so a blip sends nothing.
+// is fine again. "site" and "github" wait for two failed checks in a row (15 minutes apart) so a blip sends nothing.
 // What it last saw is kept in the site's database (table helper_watch), so each problem sends one email, not one
 // every 15 minutes. Since UptimeRobot was closed (Dec 2026), this is the check that does not depend on GitHub.
 // It cannot email if all of Cloudflare is down at once: see https://www.cloudflarestatus.com.
@@ -82,16 +82,19 @@ export async function checkSite(fetcher, now) {
   }
 }
 
+// It asks for GitHub's plain list of the newest runs and looks for a good one itself. Do not add a filter such as
+// status=success to the address: GitHub treats a filtered list as a search, and on 24 and 25 Dec 2026 its answer was
+// days old five times, which sent five false "checks have stopped" emails. 20 runs go back about 4 hours.
 export async function checkGithub(fetcher, env, now) {
   if (!env.GITHUB_TOKEN) return null;
   try {
-    const res = await timed(fetcher, `https://api.github.com/repos/${env.REPO}/actions/workflows/uptime.yml/runs?status=success&per_page=1`, {
+    const res = await timed(fetcher, `https://api.github.com/repos/${env.REPO}/actions/workflows/uptime.yml/runs?per_page=20`, {
       headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "gamsa-helper" },
     });
     if (!res.ok) return { ok: false, detail: `GitHub answered HTTP ${res.status} when asked for the uptime check's runs` };
-    const run = ((await res.json()).workflow_runs || [])[0];
+    const run = ((await res.json()).workflow_runs || []).find((r) => r.conclusion === "success");
     const at = run && Date.parse(run.updated_at || run.created_at);
-    if (!at) return { ok: false, detail: "no finished uptime check found" };
+    if (!at) return { ok: false, detail: "none of the last 20 uptime checks finished well" };
     const h = (now.getTime() - at) / 3.6e6;
     return { ok: h < GITHUB_HOURS, detail: `last good uptime check ${h.toFixed(1)} hours ago` };
   } catch (e) {
@@ -129,7 +132,7 @@ export async function watchdog(env, now, EmailMessage, fetcher = fetch) {
     const was = state[name] || { fails: 0, alerted: 0 };
     const fails = r.ok ? 0 : was.fails + 1;
     let alerted = was.alerted;
-    const needed = name === "site" ? 2 : 1;
+    const needed = name === "refresh" ? 1 : 2;
     let send = null;
     if (!r.ok && !was.alerted && fails >= needed) { send = false; alerted = 1; }
     if (r.ok && was.alerted) { send = true; alerted = 0; }
