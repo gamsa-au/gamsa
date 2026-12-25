@@ -171,7 +171,8 @@
             },
             {
               "id": "ES17",
-              "loc": "Table 15"
+              "loc": "Table 15",
+              "aim": false
             }
           ],
           "printable": true,
@@ -373,8 +374,7 @@
               "loc": "Table 8 p37"
             },
             {
-              "id": "FIN",
-              "loc": "PI"
+              "id": "FIN"
             }
           ],
           "box": false
@@ -405,7 +405,7 @@
             },
             {
               "id": "PI-SPI",
-              "loc": "CMI; PI s4.3-4.4"
+              "loc": "s4.3-4.4"
             }
           ],
           "printable": true

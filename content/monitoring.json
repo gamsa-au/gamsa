@@ -1,6 +1,6 @@
 {
   "title": "Blood tests and monitoring",
-  "intro": "This page is about the blood tests and reviews that go with gender-affirming hormone therapy. It covers what is checked for each medicine, when the sample is taken, and what it usually aims for. It also explains how to read your results. It is background reading, not a prescription. Fertility, sexual function, PrEP and surgery are on the [Fertility, PrEP and surgery](#/related-care) page. The forms each medicine comes in and the dose ranges are on the [Medicines, doses and formulations](#/doses) page. If you are about to start hormones, the first steps, including the first blood tests, are on [Where to start with hormones](#/where-to-start). If you take a lower dose by choice, [Low-dose and non-binary goals](#/low-dose) explains how reviews and blood tests work for you.",
+  "intro": "This page is about the blood tests and reviews that go with gender-affirming hormone therapy. It covers what is checked for each medicine, when the sample is taken, and what it usually aims for. It also explains how to read your results. It is background reading, not a prescription. Fertility, sexual function, PrEP and surgery are on the [Fertility, PrEP and surgery](#/related-care) page. The forms each medicine comes in and the dose ranges are on the [Doses and formulations](#/doses) page. If you are about to start hormones, the first steps, including the first blood tests, are on [Where to start with hormones](#/where-to-start). If you take a lower dose by choice, [Low-dose and non-binary goals](#/low-dose) explains how reviews and blood tests work for you.",
   "sections": [
     {
       "h": "Blood tests and reviews",
@@ -231,7 +231,7 @@
       "group": "Blood tests for each medicine",
       "body": [],
       "levels": "gnrh",
-      "note": "Young people follow the Royal Children's Hospital standards {{SRC:RCH23}}. Adults follow AusPATH [17]. Bone [2][6]. Mood is discussed at each review, because mood changes are reported with GnRH agonists [14]."
+      "note": "Young people follow the Royal Children's Hospital standards {{SRC:RCH23}}. Adults follow the AusPATH standards [17]. Mood is discussed at each review, because mood changes are reported with GnRH agonists [14]."
     },
     {
       "h": "Tests for medicines used alongside",

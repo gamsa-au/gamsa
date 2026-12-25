@@ -132,10 +132,10 @@
         "content/about.json#How GAMSA stays current"
       ],
       "synced": {
-        "date": "2026-12-14",
+        "date": "2026-12-25",
         "fp": {
           "content/about.json#Who made this site and why": "87e5f8597553",
-          "content/about.json#How GAMSA stays current": "3c549e5635fe"
+          "content/about.json#How GAMSA stays current": "132200d7666e"
         }
       }
     },
@@ -745,11 +745,11 @@
         "template.html#renderMeds"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-25",
         "fp": {
           "content/dosing.json#If your medicine is hard to get": "f335fa3c58fa",
           "content/pharmacy.json#If you run out and have no script": "1d12160c4886",
-          "template.html#renderMeds": "fce1e5c2cfa5"
+          "template.html#renderMeds": "df13f43a34cd"
         }
       }
     },
@@ -1924,11 +1924,11 @@
         "template.html#renderMeds"
       ],
       "synced": {
-        "date": "2026-12-07",
+        "date": "2026-12-25",
         "fp": {
           "content/allies.json#How to help with their medicines": "e143123bde9b",
           "content/allies.json#Pharmacy visit checklist": "bb98e423b64d",
-          "template.html#renderMeds": "fce1e5c2cfa5"
+          "template.html#renderMeds": "df13f43a34cd"
         }
       }
     },

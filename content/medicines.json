@@ -380,7 +380,7 @@
             "Progynova has had supply problems. A shortage of the 2 mg tablet ran from July to August 2026 [6]. During an earlier shortage, in 2021, the TGA made a substitution instrument for estradiol valerate tablets so pharmacists could supply an alternative without a new prescription. That instrument is no longer in force [10].",
             "If supply falters again, your pharmacist can see any current substitution approval, and the medicine's listing on the supply page of this site is refreshed daily from TGA records.",
             "The supply line at the top of this page and [Supply today](#/supply) show the current TGA shortage record.",
-            "If your patch or gel is hard to get, ask your prescriber about other options rather than going without oestrogen."
+            "If your tablets are hard to get, ask your prescriber about other options rather than going without oestrogen."
           ]
         },
         {
@@ -2098,9 +2098,9 @@
           "body": [
             "Cream works like gel: applied daily, with a dose that can be moved in small steps. It is measured in millilitres using an applicator rather than in pump presses. Testosterone works by binding to androgen receptors in muscle, skin, hair follicles, the voice box and the brain, driving the changes of testosterone-based therapy over months to years [1]. The cream can pass to other people through skin-to-skin contact, so keep the area covered with clothing and wash your hands after applying it [2][3].",
             "AndroForte 5 contains \"50 mg testosterone per 1 mL of cream\", supplied in Australia by Lawley Pharmaceuticals [2].",
-            "AndroFeme 1 is a much weaker cream: \"10 mg testosterone per 1 mL of cream\" [3]. It is registered in Australia for treating hypoactive sexual desire dysfunction after menopause, not for gender-affirming hormone therapy [3]. It is included here because people do encounter it, and because the tenfold difference in strength matters.",
+            "AndroFeme 1 is a much weaker cream: \"10 mg testosterone per 1 mL of cream\" [3]. It is registered in Australia for treating hypoactive sexual desire dysfunction after menopause, not for gender-affirming hormone therapy [3]. It is included here because people do encounter it, and because the difference in strength matters.",
             "AndroForte 5 is registered for testosterone replacement in male hypogonadism (when the body makes too little testosterone), and its product information says it \"should not be used by women or children\" (sections 4.1 and 4.4) [13]. That is a statement about the registered use only [8]. It does not rule out gender-affirming care [8]. Gender-affirming hormone therapy uses testosterone outside its registered use (off-label) [8]. Australia's 2025 standards of care set out how GPs prescribe it for trans and gender diverse people under informed consent [8]. Both creams' product information says testosterone should not be used during pregnancy or while breastfeeding (AndroForte 5 section 4.6; AndroFeme 1 section 4.3) [13].",
-            "Never assume a millilitre of one is a millilitre of the other. They differ by a factor of ten.",
+            "Never assume a millilitre of one is a millilitre of the other. AndroForte 5 is five times as strong as AndroFeme 1 [2][3].",
             "AndroForte 5's leaflet notes that large doses of testosterone can suppress sperm production by reducing pituitary FSH [2]. For people with ovaries, ovulation usually returns after stopping testosterone, but a return of fertility is not guaranteed [1][8]. If that matters to you, egg (oocyte) or embryo storage is worth discussing with a prescriber before starting [1][8]."
           ]
         },
@@ -2651,7 +2651,7 @@
           "h": "Doses used in Australia",
           "body": [
             "For acne specifically, 50 mg once daily is the dose described in the Australian leaflet, run for a defined course rather than continued indefinitely [2].",
-            "Higher doses (up to 200 mg daily) are used for the other infections doxycycline treats, but that is not the acne dose, and not what most people on testosterone are prescribed it for [2]."
+            "Some people are given 100 mg tablets, which the PBS also covers for severe acne [5]. Doses up to 200 mg daily are used for other infections, not for acne [2]. Follow the label on yours."
           ],
           "list": [
             "Acne: 50 mg once daily, typically for around 12 weeks [2]",
@@ -3940,7 +3940,7 @@
         "finasteride-gh-1",
         "propecia"
       ],
-      "summary": "A tablet that blocks testosterone being changed into dihydrotestosterone (DHT) in the scalp. It is an emerging option for pattern (androgenic) hair loss in people on testosterone. It is also commonly used in estradiol-based care.",
+      "summary": "A tablet that blocks testosterone being changed into dihydrotestosterone (DHT) in the scalp. It is an emerging option for pattern (androgenic) hair loss in people on testosterone.",
       "sections": [
         {
           "h": "What it is",
@@ -4005,7 +4005,7 @@
         {
           "h": "What is monitored",
           "body": [
-            "There's no blood test specific to finasteride for hair loss. If you also have a prostate, it's worth knowing that finasteride lowers prostate-specific antigen (PSA) levels (by about half in studies of older men; less in younger men) [2]. This applies to anyone with a prostate. A PSA test is a blood test used in prostate screening. Having a prostate is relevant mainly in estradiol-based care, where finasteride is commonly used alongside other anti-androgens. This lower PSA can throw off how prostate screening results are read, if that's ever relevant to you [2]. Mention you're taking it to whoever orders that test [2]."
+            "There's no blood test specific to finasteride for hair loss. If you also have a prostate, it's worth knowing that finasteride lowers prostate-specific antigen (PSA) levels (by about half in studies of older men; less in younger men) [2]. This applies to anyone with a prostate. A PSA test is a blood test used in prostate screening. This lower PSA can throw off how prostate screening results are read, if that's ever relevant to you [2]. Mention you're taking it to whoever orders that test [2]."
           ],
           "list": [
             "Hair loss progress, tracked by photos or clinical review over months [1]",
@@ -4127,12 +4127,12 @@
           "h": "How it is used",
           "body": [
             "Applied directly to a dry scalp, \"up to half a capful\" (for the foam) massaged gently into the area of hair loss, twice a day, morning and night [2].",
-            "Wash your hands after applying. The product information says the medicine needs to stay in contact with the scalp for several hours (up to 4 hours), so do not wash it off straight away [2]."
+            "Wash your hands after applying. The product information says the medicine needs to stay on the scalp for about 4 hours, so do not wash your hair before then [2]."
           ],
           "list": [
             "Twice daily, morning and night, to a dry scalp [2]",
             "Up to half a capful of foam per application, massaged in [2]",
-            "Leave it on the scalp for several hours (up to 4 hours) before washing [2]",
+            "Leave it on the scalp for about 4 hours before washing your hair [2]",
             "Wash your hands after applying [2]"
           ],
           "note": "\"An increase in hair shedding may occur within the first 2-6 weeks\" of starting [2]. This is usually a normal part of the hair cycle resetting, not a sign it's failing [2]. It can be alarming if you don't expect it [2]."
@@ -4478,7 +4478,7 @@
           "h": "What it is",
           "body": [
             "Kliogest and Kliovance, both made by Novo Nordisk, are the same combination: estradiol, an oestrogen, plus norethisterone acetate, a progestogen (a synthetic hormone related to progesterone), at two different strengths, taken as one tablet a day with no break [2][3].",
-            "Like all the combined products on this page, they're registered for menopausal hormone therapy in someone who still has a uterus, where the progestogen's job is to stop the uterine lining (endometrium) building up on oestrogen alone. That protective role isn't relevant for most people on estradiol-based hormone therapy, who don't have a uterus [2][3].",
+            "Like the other combined tablets and patches on this site, they're registered for menopausal hormone therapy in someone who still has a uterus, where the progestogen's job is to stop the uterine lining (endometrium) building up on oestrogen alone. That protective role isn't relevant for most people on estradiol-based hormone therapy, who don't have a uterus [2][3].",
             "The product information says combined hormone therapy like this should not be used after a hysterectomy (an operation to remove the womb) [7]. The progestogen is not needed, and it may increase the risk of breast cancer [7].",
             "The Australian position statement on transgender and gender diverse hormone management is explicit that adding a progestogen isn't supported by evidence for the goals of estradiol-based therapy like breast growth, and that it adds risk [1]. It says \"despite anecdotal reports that progestins increase breast growth, no data support their use\" [1]. It adds that progestins \"can also increase risk of thrombosis, bloating, nausea and weight gain and are not recommended\" [1]. Australia's 2025 standards of care add that progestogens are no longer standard practice in estradiol-based hormone therapy [6]. If one is used, micronised progesterone is generally preferred over synthetic progestins such as the one in this product [6].",
             "One possible reason this product was chosen is that it is a familiar product from menopausal hormone therapy. Some people hope the progestogen will add to breast development, but the position statement says this is not backed by evidence [1]. It is reasonable to ask your prescriber why it was chosen, and whether an oestrogen-only tablet like Progynova would do the same job with one less hormone."
@@ -4495,7 +4495,7 @@
           "h": "Doses used in Australia",
           "body": [
             "Kliogest is the higher-strength version (estradiol 2 mg + norethisterone acetate 1 mg); Kliovance is a lower-strength version of the same combination (estradiol 1 mg + norethisterone acetate 0.5 mg) [2][3].",
-            "As with the other products on this page, there's no dosing guidance specific to estradiol-based hormone therapy for this combination: the Australian position statement and prescribing guides describe oestrogen-alone dosing, not a fixed combined product [1]. Whatever strength you're on will have been chosen against menopausal-therapy conventions, not a target range for estradiol-based hormone therapy."
+            "As with the other combined products on this site, there's no dosing guidance specific to estradiol-based hormone therapy for this combination: the Australian position statement and prescribing guides describe oestrogen-alone dosing, not a fixed combined product [1]. Whatever strength you're on will have been chosen against menopausal-therapy conventions, not a target range for estradiol-based hormone therapy."
           ]
         },
         {
@@ -4650,7 +4650,7 @@
             "It's registered for menopausal hormone therapy in someone who still has a uterus (womb), where the progestogen phase protects the uterine lining (endometrium) from building up on oestrogen alone. That protective role isn't relevant for most people on estradiol-based hormone therapy, who don't have a uterus [2].",
             "The product information says combined hormone therapy like this should not be used after a hysterectomy (an operation to remove the womb) [6]. The progestogen is not needed, and it may increase the risk of breast cancer [6].",
             "The Australian position statement on transgender and gender diverse hormone management doesn't support routinely adding a progestogen for the goals of estradiol-based therapy [1]. It says \"despite anecdotal reports that progestins increase breast growth, no data support their use\" [1]. It adds that progestins \"can also increase risk of thrombosis, bloating, nausea and weight gain and are not recommended\" [1]. Australia's 2025 standards of care add that progestogens are no longer standard practice in estradiol-based hormone therapy [5]. If one is used, micronised progesterone is generally preferred over synthetic progestins such as the one in this product [5].",
-            "Unlike the continuous combined products on this page (Kliogest, Femoston-Conti, Angeliq), Trisequens is specifically built to produce a scheduled monthly bleed. If you've been prescribed it, that's worth asking about directly. A bleed is the expected, designed-in effect of the progestogen phase here, not a side effect to worry about, but it's also a clear sign the product is doing something a plain oestrogen tablet wouldn't do."
+            "Unlike the continuous combined products on this site (Kliogest, Femoston-Conti, Angeliq), Trisequens is specifically built to produce a scheduled monthly bleed. If you've been prescribed it, that's worth asking about directly. A bleed is the expected, designed-in effect of the progestogen phase here, not a side effect to worry about, but it's also a clear sign the product is doing something a plain oestrogen tablet wouldn't do."
           ]
         },
         {
@@ -4665,7 +4665,7 @@
           "h": "Doses used in Australia",
           "body": [
             "Trisequens is registered in Australia in this single three-tablet configuration: there is no separate lower-dose version marketed here [2].",
-            "As with the other products on this page, there's no dosing target specific to estradiol-based hormone therapy for this combination: Australian position-statement and prescribing guidance describes oestrogen-alone dosing, not a triphasic combined product [1]."
+            "As with the other combined products on this site, there's no dosing target specific to estradiol-based hormone therapy for this combination: Australian position-statement and prescribing guidance describes oestrogen-alone dosing, not a triphasic combined product [1]."
           ]
         },
         {
@@ -4820,7 +4820,7 @@
           "h": "Doses used in Australia",
           "body": [
             "Femoston 1/10: estradiol 1 mg tablets, then estradiol 1 mg + dydrogesterone 10 mg tablets. Femoston 2/10: estradiol 2 mg tablets, then estradiol 2 mg + dydrogesterone 10 mg tablets. Femoston-Conti: estradiol 1 mg + dydrogesterone 5 mg continuously [2][3].",
-            "As with the other products on this page, there's no dosing target specific to estradiol-based hormone therapy for these combinations: Australian position-statement and prescribing guidance describes oestrogen-alone dosing [1]."
+            "As with the other combined products on this site, there's no dosing target specific to estradiol-based hormone therapy for these combinations: Australian position-statement and prescribing guidance describes oestrogen-alone dosing [1]."
           ]
         },
         {
@@ -5008,7 +5008,7 @@
           "h": "Doses used in Australia",
           "body": [
             "Angeliq is registered in Australia as a single strength [2]. It is labelled \"1/2\", for estradiol 1 mg and drospirenone 2 mg per tablet [2].",
-            "As with the other products on this page, there's no dosing target for this combination in estradiol-based hormone therapy [1]. Australian position-statement and prescribing guidance describes dosing for oestrogen alone [1]."
+            "As with the other combined products on this site, there's no dosing target for this combination in estradiol-based hormone therapy [1]. Australian position-statement and prescribing guidance describes dosing for oestrogen alone [1]."
           ]
         },
         {
