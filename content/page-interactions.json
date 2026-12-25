@@ -22,7 +22,7 @@
     "stack": true,
     "caption": "Medicines that can clash with hormones and blockers",
     "find": {
-     "label": "Find a medicine, such as warfarin",
+     "label": "Find another medicine",
      "chipsLabel": "Show only what matters if I take:",
      "none": "Nothing on this list matches. **That does not mean it is safe to mix.** Ask your pharmacist.",
      "chips": [
