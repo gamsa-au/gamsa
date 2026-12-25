@@ -40,12 +40,14 @@ To look at it: `python3 tools/pages_gz.py`, then http://127.0.0.1:8767.
 
 A guide is a list of `sections`. Each has a heading `h` and any of: `sub`, `body`, `paras`, `list` (heading `listh`, pictures `listpics`), `steps` (heading `stepsh`),
 `table`, `fig` (a diagram), `do`, `dont`, `note`, `urgent`, `tool`, `tiles`, `downloads`, `after`.
-In a table, ` || ` inside a cell makes it a short list. `figFold` puts the diagram in a closed box with that title.
+In a table, ` || ` inside a cell makes it a short list. `find` on a table adds a box and buttons to narrow it; each row is then
+`{"k": [button keys], "w": "extra search words", "v": "never", "avoid" or "ok", "r": [cells]}` (see `content/page-interactions.json`). `figFold` puts the diagram in a closed box with that title.
 Blocks are drawn in a set order; with `"flow": true` they are drawn in the order they are written. `more` is a list of folds
 ("Read more"), `credit` adds the PBS source line, `id` names the section for links, and `old` lists the numbers the section had before, so
 old links still work. Words can use `**bold**`, `[words](#/page)` and `[1]` for a reference; in `content/medicines.json` references are named
 instead, `[@pi]`. `{{S:name}}` puts in a shared sentence from `content/shared.json`. A page file with its own `route` (`content/page-*.json`)
 needs nothing else to appear. `"draft": true` marks a page that is not ready: it shows on test copies only, and the build stops if it reaches `main`.
+Easy Read guides can be drafts too. `EASY_OF` in `sitegen/pages.py` says which guide goes with which page. Phone numbers become tap-to-call links by themselves.
 
 PBS amounts are never typed into pages: write `{{PBS:general_copay}}`, `{{PBS:conc_copay}}`, `{{PBS:sn_general}}`
 or `{{PBS:sn_conc}}`, and the year they are for as `{{PBS:year}}`, and the build fills them from `pbsFigures` in `content/costs.json`, which the monthly robot updates.
@@ -58,6 +60,8 @@ The build stops if any `{{...}}` placeholder is left in the output.
 | Home, Supply & shortages, Medicines A–Z, community sightings, alerts | `sitegen/pages.py` + `data/medicines.json` (robot) + `data/manual.json` (by hand) |
 | Sentences used on several pages (when to call 000, missed doses, ...) | `content/shared.json` |
 | My Health Record, Name and gender documents, Sport | `content/page-my-health-record.json`, `page-documents.json`, `page-sport.json` |
+| Other medicines and alcohol (the look-up), Side effects and warning signs | `content/page-interactions.json`, `page-warning-signs.json` |
+| Going to hospital, Surgery in SA, Without medicine, Common questions | `content/page-hospital.json`, `page-surgery.json`, `page-without-medicine.json`, `page-questions.json` |
 | Each medicine, /medicines/... | `content/medicines.json` (one entry per medicine) |
 | Doses, /doses/... | `content/dosing.json` |
 | How to use your medicine, /using/... | `content/administration.json` |

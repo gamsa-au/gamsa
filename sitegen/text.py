@@ -187,6 +187,25 @@ class Page:
                 "reproduced with permission of the Australian Government Department of Health, Disability and Ageing. The rest of this page is GAMSA’s own explanation.</p>")
 
 
+_PHONE = re.compile(r"(?<![\d(,.–-])(1[38]00 \d{3} \d{3}|1[38]00 \d\d \d{4}|13 \d\d \d\d|13 \d{4}|131 \d{3}|\(0[2-8]\) \d{4} \d{4}|000)(?![\d,–-]|\.\d)")
+
+
+def phone_links(h):
+    """Every phone number in the words of a page opens the dialler when tapped (not inside links, buttons, headings, form fields or the reference list)."""
+    if '<details class="refs"' in h:
+        a, b = h.split('<details class="refs"', 1); r, c = b.split("</details>", 1)
+        return phone_links(a) + '<details class="refs"' + r + "</details>" + phone_links(c)
+    out, depth = [], 0
+    for p in re.split(r"(<[^>]+>)", h):
+        if p.startswith("<"):
+            m = re.match(r"<(/?)(a|button|h[1-6]|summary|script|style|option|textarea|svg|label|legend|code)\b", p)
+            if m and not p.endswith("/>"): depth += -1 if m[1] else 1
+        elif not depth and p:
+            p = _PHONE.sub(lambda m: f'<a href="tel:{re.sub(r"[^0-9]", "", m[0])}">{m[0]}</a>', p)
+        out.append(p)
+    return "".join(out)
+
+
 def references(refs, body="", title="References"):
     """The list at the end of a page. `body` is the page so far: the pages it cites in a long source are listed with that source."""
     if not refs: return ""

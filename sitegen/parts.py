@@ -124,16 +124,30 @@ def note(html, kind="", ic="info"):
     return f'<div class="note{" " + kind if kind else ""}">{icon(ic)}<div>{html}</div></div>'
 
 
+FLAG = {"never": ("red", "ban", "Never together"), "avoid": ("red", "ban", "Do not use"), "ok": ("green", "ok", "Fine together")}      # a row's "v" key: the answer, as a label before the words
+
+
 def table(t, P, cls="", caption="", num=()):
     head = t["head"]      # " || " inside a cell makes it a short list
     stack = t.get("stack", len(head) > 2)
     h = "".join(f'<th scope="col"{" class=num" if i in num else ""}>{P(x, auto=False)}</th>' if x else "<td></td>" for i, x in enumerate(head))
-    b = ""
+    b, find = "", t.get("find")
     for r in t["rows"]:
-        b += "<tr>" + "".join((f'<th scope="row">{P(c)}</th>' if not i else f'<td{" class=num" if i in num else ""} data-l="{esc(plain(head[i]))}">{ul(c.split(" || "), P, "cell") if " || " in str(c) else P(c)}</td>') for i, c in enumerate(r)) + "</tr>"
+        at = flag = ""
+        if isinstance(r, dict):
+            if r.get("v"): flag = '<span class="st st-{}">{}{}</span> '.format(FLAG[r["v"]][0], icon(FLAG[r["v"]][1]), FLAG[r["v"]][2])
+            at = f' data-k="{" ".join(r["k"])}" data-s="{esc((plain(r["r"][0]) + " " + r.get("w", "")).lower())}"'; r = r["r"]
+        b += f"<tr{at}>" + "".join((f'<th scope="row">{P(c)}</th>' if not i else f'<td{" class=num" if i in num else ""} data-l="{esc(plain(head[i]))}">{flag if i == len(head) - 1 else ""}{ul(c.split(" || "), P, "cell") if " || " in str(c) else P(c)}</td>') for i, c in enumerate(r)) + "</tr>"
     if len(head) == 4 and not num: cls = (cls + " n4").strip()
-    return (f'<div class="tblw" role="region" tabindex="0" aria-label="{esc(caption) if caption else "%TABLE%"}"><table class="tbl{" stk" if stack else ""}{" " + cls if cls else ""}">'
+    return (finder(find, len(t["rows"]), P) if find else "") + (f'<div class="tblw" role="region" tabindex="0" aria-label="{esc(caption) if caption else "%TABLE%"}"><table class="tbl{" stk" if stack else ""}{" " + cls if cls else ""}">'
             + (f"<caption>{esc(caption)}</caption>" if caption and t.get("caption", True) else "") + f"<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>")
+
+
+def finder(f, n, P):
+    """The search box and buttons that narrow the table under them (src/js/list.js). Without JavaScript the whole table shows."""
+    chips = "".join(f'<li><button type="button" class="chip" id="take-{k}" data-f="{k}" aria-pressed="false">{esc(t)}</button></li>' for k, t in f["chips"])
+    return (f'<div class="tool finder no-print" data-finder data-n="{n}" hidden><div class="fl"><label class="sr" for="fi-q">{esc(f["label"])}</label>{icon("search")}<input id="fi-q" type="search" placeholder="{esc(f["label"])}" autocomplete="off"></div>'
+            f'<p class="lab" id="fi-l">{esc(f["chipsLabel"])}</p><ul class="chips" aria-labelledby="fi-l">{chips}</ul><div class="say" data-none hidden>{P(f["none"], auto=False)}</div><p class="fi-n"><span class="muted" data-count role="status"></span><button type="button" class="btn ghost sm" data-all hidden>Show all {n}</button></p></div>')
 
 
 def figure(f, uid, cap=None):

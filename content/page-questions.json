@@ -1,0 +1,309 @@
+{
+ "route": "/questions",
+ "draft": "yes",
+ "title": "Common questions",
+ "intro": "Short answers to what people ask most, each with a link to the full page.",
+ "sections": [
+  {
+   "h": "Starting",
+   "old": [],
+   "flow": true,
+   "moreIds": true,
+   "more": [
+    {
+     "h": "Can my GP prescribe hormones, or do I need a specialist?",
+     "flow": true,
+     "body": [
+      "Many GPs prescribe them for adults. Estradiol and blockers need no specialist. For PBS testosterone, your GP must first talk with one of the named specialists, or refer you to one. [Where to start](#/where-to-start)."
+     ]
+    },
+    {
+     "h": "How long until I notice changes?",
+     "flow": true,
+     "body": [
+      "Most changes begin within a few months. The full effect can take two to three years [1]. [What changes, and when](#/where-to-start)."
+     ]
+    },
+    {
+     "h": "Which changes stay if I stop?",
+     "flow": true,
+     "body": [
+      "On testosterone, a deeper voice, facial and body hair and genital growth stay [2, p24]. On estradiol, breast growth stays [2, pp23-24]. [Stopping or pausing](#/stopping)."
+     ]
+    },
+    {
+     "h": "Can I take a lower dose for smaller changes?",
+     "flow": true,
+     "body": [
+      "Yes, a lower dose is a valid goal. You cannot pick which changes happen, though [2, p32]. [Low-dose and non-binary goals](#/low-dose)."
+     ]
+    },
+    {
+     "h": "Will hormones affect my fertility?",
+     "flow": true,
+     "body": [
+      "They can, and it may not come back. If you may want genetically related children, ask about storing sperm, eggs or embryos before you start [1]. [Fertility](#/related-care)."
+     ]
+    },
+    {
+     "h": "Are hormones contraception?",
+     "flow": true,
+     "body": [
+      "No. You can still get pregnant, or get someone pregnant, on hormones [2, p22]. [Contraception](#/related-care)."
+     ]
+    },
+    {
+     "h": "I am under 18. Where do I start?",
+     "flow": true,
+     "body": [
+      "Care for under-18s is different. [Parents and carers of under-18s](#/parents) covers the Women’s and Children’s Hospital service, consent and support."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Getting it and paying",
+   "nav": "Getting it",
+   "old": [],
+   "flow": true,
+   "moreIds": true,
+   "more": [
+    {
+     "h": "What will it cost me?",
+     "flow": true,
+     "body": [
+      "For a PBS script, up to ${{PBS:general_copay}}, or ${{PBS:conc_copay}} with a concession card, in {{PBS:year}}. Some brands add a little more. The [cost calculator](#/costs) works it out for a year."
+     ]
+    },
+    {
+     "h": "My pharmacy has none. What now?",
+     "flow": true,
+     "body": [
+      "Ask if another brand or strength is in stock, and ring other pharmacies before your last dose. [Supply today](#/supply) shows what is short across Australia, and [at the pharmacy](#/pharmacy) has the steps."
+     ]
+    },
+    {
+     "h": "Can the pharmacist give me a different brand?",
+     "flow": true,
+     "body": [
+      "Often, yes. A pharmacist can swap brands the PBS marks as equal. For some patches in short supply, they can swap strengths too without a new script. [Estradiol patches](#/medicines/estradiol-patches) has the current rule."
+     ]
+    },
+    {
+     "h": "My name on the label is wrong",
+     "flow": true,
+     "body": [
+      "Ask the pharmacy to add the name you use to their system. For it to change everywhere, update Medicare. [Name and gender on documents](#/documents)."
+     ]
+    },
+    {
+     "h": "Can I get my hormones by telehealth?",
+     "flow": true,
+     "body": [
+      "Often. Some clinics prescribe by phone or video, and your script comes to your phone. [Finding a prescriber](#/resources)."
+     ]
+    },
+    {
+     "h": "Can I have two months at once?",
+     "flow": true,
+     "body": [
+      "If your dose is stable, ask for a 60-day script. You pay once for two months. [Paying less](#/costs/paying-less)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Using it",
+   "old": [],
+   "flow": true,
+   "moreIds": true,
+   "more": [
+    {
+     "h": "I missed a dose. What do I do?",
+     "flow": true,
+     "body": [
+      "It depends on the medicine. Each [medicine page](#/medicines) says. Do not double up."
+     ]
+    },
+    {
+     "h": "My patch keeps falling off",
+     "flow": true,
+     "body": [
+      "Put it on clean, dry skin with no cream, and press it for the full time. [Patches, step by step](#/using/patches)."
+     ]
+    },
+    {
+     "h": "Can my gel or cream rub off on other people?",
+     "flow": true,
+     "body": [
+      "Yes. Wash your hands, let it dry, and cover the area before you touch anyone. [Gel and cream](#/using/gel)."
+     ]
+    },
+    {
+     "h": "When should I have my blood test?",
+     "flow": true,
+     "body": [
+      "The timing matters, and it is different for each form. [Timing your blood test](#/monitoring/timing)."
+     ]
+    },
+    {
+     "h": "My result looks different from one I saw online",
+     "flow": true,
+     "body": [
+      "It may be in overseas units. The [results page](#/monitoring/results) has a converter."
+     ]
+    },
+    {
+     "h": "What should not be mixed with my hormones?",
+     "flow": true,
+     "body": [
+      "Look it up on [other medicines, alcohol and smoking](#/interactions)."
+     ]
+    },
+    {
+     "h": "Can I drink alcohol?",
+     "flow": true,
+     "body": [
+      "Ask your prescriber how much is safe for you. It matters most with cyproterone, progesterone and anything that affects your liver. [Alcohol](#/interactions#alcohol)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Staying well",
+   "old": [],
+   "flow": true,
+   "moreIds": true,
+   "more": [
+    {
+     "h": "Which side effects are serious?",
+     "flow": true,
+     "body": [
+      "Trouble breathing, chest pain, a swollen leg, face drooping or sudden vision loss mean call 000. [Warning signs](#/warning-signs)."
+     ]
+    },
+    {
+     "h": "Do I still need cervical, breast or prostate checks?",
+     "flow": true,
+     "body": [
+      "Screening follows the organs you have, not your gender [1]. [Health checks](#/health-checks) works out which ones fit you."
+     ]
+    },
+    {
+     "h": "Do I need to stop hormones for an operation?",
+     "flow": true,
+     "body": [
+      "Not always. Decide with your surgeon and prescriber well ahead. [Hormones around surgery](#/related-care#surgery)."
+     ]
+    },
+    {
+     "h": "Can I take PrEP?",
+     "flow": true,
+     "body": [
+      "Yes. It does not interact with hormones [3]. [PrEP and hormones](#/related-care#prep)."
+     ]
+    },
+    {
+     "h": "Can I give blood?",
+     "flow": true,
+     "body": [
+      "People on gender-affirming hormones can give blood if they meet the other rules [4]. Tell the staff about every medicine, because hormones can change some of the levels they check [4]. Since April 2026 everyone is asked the same questions about sex, whatever their gender [5].",
+      "**You cannot donate** while you take isotretinoin, finasteride or dutasteride, or for a while after. Call Lifeblood on 13 14 95 to find out how long [6]."
+     ]
+    },
+    {
+     "h": "Does testosterone show up on a sports drug test?",
+     "flow": true,
+     "body": [
+      "Yes, and it is banned in organised sport unless you have an exemption. [Sport and drug testing](#/sport)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Privacy, travel and records",
+   "nav": "Privacy and travel",
+   "old": [],
+   "flow": true,
+   "moreIds": true,
+   "more": [
+    {
+     "h": "Who can see that I take hormones?",
+     "flow": true,
+     "body": [
+      "People who treat you can, through My Health Record and pharmacy records. You can hide items and set a code. [My Health Record](#/my-health-record)."
+     ]
+    },
+    {
+     "h": "Can I fly with needles or gel?",
+     "flow": true,
+     "body": [
+      "Yes. Keep them in the pharmacy packet with a letter from your prescriber. [Travelling with hormones](#/travel)."
+     ]
+    },
+    {
+     "h": "What if I am put in hospital?",
+     "flow": true,
+     "body": [
+      "Take your medicines and a list, and tell staff your name and pronouns. [Going to hospital, and your rights](#/hospital)."
+     ]
+    },
+    {
+     "h": "I was treated badly because I am trans",
+     "flow": true,
+     "body": [
+      "You can complain, and it must not affect your care. [How to complain](#/hospital#making-a-complaint)."
+     ]
+    },
+    {
+     "h": "Does GAMSA keep anything about me?",
+     "flow": true,
+     "body": [
+      "No accounts, no cookies that track you, and what you type in the tools stays on your device. [Privacy](#/privacy)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Not answered here?",
+   "nav": "Ask us",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Your pharmacist can answer most medicine questions on the spot, for free. A nurse is on 1800MEDICARE, 1800 633 422, any time. If this site is missing something, [tell us](#/feedback)."
+   ]
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
+   "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
+  },
+  {
+   "n": 2,
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  {
+   "n": 3,
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis, citing the ASHM Australian PrEP Guidelines). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  {
+   "n": 4,
+   "text": "Australian Red Cross Lifeblood. Can I donate if I am trans or gender diverse? Eligibility: gender, sexuality and sexual activity. Accessed 25 December 2026.",
+   "url": "https://www.lifeblood.com.au/faq/eligibility/gender-sexuality-and-sexual-activity/gender"
+  },
+  {
+   "n": 5,
+   "text": "Australian Red Cross Lifeblood. New blood donation rules expand eligibility (media release, 2026). Accessed 25 December 2026.",
+   "url": "https://www.lifeblood.com.au/news-and-stories/media-centre/media-releases/change-life-new-blood-donation-rules-expand-eligibility-gay-and"
+  },
+  {
+   "n": 6,
+   "text": "Australian Red Cross Lifeblood. Prescribed medication (acne, hair loss and prostate medicines). Accessed 25 December 2026.",
+   "url": "https://www.lifeblood.com.au/faq/eligibility/medication-and-medical-devices/prescribed-medication"
+  }
+ ]
+}

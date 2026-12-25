@@ -60,3 +60,5 @@ figure.gf{max-width:calc(var(--measure) + 2rem)}
 .fbg{display:grid;gap:1rem 1.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))} .fbg fieldset{border:0;margin:0;padding:0;min-width:0} .fbg legend{font-weight:700;padding:0;margin-bottom:.25rem}
 .fbg label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;line-height:1.35;cursor:pointer} .fbg input{flex:none;width:1.15rem;height:1.15rem;margin:.05rem 0 0;accent-color:var(--brand)}
 .srout{min-height:100vh}
+/* a table you can narrow: what not to mix with hormones */
+.finder{max-width:none;padding:1.25rem 1.4rem} .finder .lab{margin:1.1rem 0 0;font-weight:700} .finder .chips{margin-top:.6rem} .finder .say{margin-top:1.1rem;font-weight:400;color:var(--ink)} .fi-n{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:1rem 0 0!important;font-size:.9375rem} .tbl td>.st{margin:0 .25rem .3rem 0}

@@ -1,0 +1,456 @@
+{
+ "route": "/warning-signs",
+ "draft": "yes",
+ "title": "Side effects and warning signs",
+ "intro": "What to act on now, what to see a doctor about soon, and what usually settles, for hormones, blockers and the medicines used with them.",
+ "sections": [
+  {
+   "h": "Get help now",
+   "nav": "Get help now",
+   "old": [],
+   "flow": true,
+   "body": [
+    "These apply to **any** hormone or blocker. Serious problems are rare. Knowing the signs means you can act fast."
+   ],
+   "urgent": {
+    "lead": "Do not wait to see if these pass.",
+    "now": [
+     "Sudden shortness of breath, chest pain, coughing up blood or fainting: possible blood clot in the lung [1][2]",
+     "Face drooping, arm weakness or slurred speech: signs of a stroke [3]. Also sudden loss of vision [3]",
+     "Swelling of the face, lips, mouth or throat, or trouble breathing: possible severe allergic reaction [1][2]",
+     "Pain, heat or swelling in one leg or arm: possible blood clot [1][2]",
+     "A spreading rash with blisters or peeling skin, or sores in your mouth or eyes [4][5]",
+     "Thoughts of ending your life, or not feeling safe. You can also call Lifeline on 13 11 14, any time [6]"
+    ],
+    "soon": [
+     "Yellow skin or eyes, dark urine or pale poo: possible liver trouble [7][1]",
+     "A new migraine-type headache, or headaches that keep getting worse [1][7]",
+     "Low mood, anxiety or a big change in how you feel [8][9]",
+     "You find out you are pregnant [1]"
+    ]
+   },
+   "after": [
+    "**What to say:** “I take hormone medicine,” then the name of each one, the dose, and when you had the last one. Staff need this to work out what is wrong."
+   ]
+  },
+  {
+   "h": "Where you might feel it",
+   "nav": "On the body",
+   "old": [],
+   "flow": true,
+   "figure": {
+    "id": "warning-body",
+    "type": "body-map",
+    "title": "Where the warning signs show up",
+    "sub": "Any of these: call 000 or go to an emergency department.",
+    "alt": "Front body map: numbered spots on the head, face, chest, upper belly, and an arm and a leg",
+    "long": "Spot 1 is on the head, 2 on the face and throat, 3 on the chest, 4 on the upper belly, and 5 is on one lower leg and one arm.",
+    "views": [
+     {
+      "side": "front",
+      "label": "Front"
+     }
+    ],
+    "geom": {
+     "spots": [
+      {
+       "n": "1",
+       "x": 0,
+       "y": 13
+      },
+      {
+       "n": "2",
+       "x": 0,
+       "y": 34
+      },
+      {
+       "n": "3",
+       "x": 0,
+       "y": 74
+      },
+      {
+       "n": "4",
+       "x": 0,
+       "y": 98
+      },
+      {
+       "n": "5",
+       "x": -38,
+       "y": 110
+      },
+      {
+       "n": "5",
+       "x": 21,
+       "y": 226
+      }
+     ]
+    },
+    "key": [
+     {
+      "n": "1",
+      "lead": "Head:",
+      "text": "a sudden, severe headache, sudden loss of vision, or a seizure."
+     },
+     {
+      "n": "2",
+      "lead": "Face and throat:",
+      "text": "face drooping, slurred speech, or swelling of the lips, mouth or throat."
+     },
+     {
+      "n": "3",
+      "lead": "Chest:",
+      "text": "sudden shortness of breath, chest pain, or coughing up blood."
+     },
+     {
+      "n": "4",
+      "lead": "Belly:",
+      "text": "severe pain, vomiting blood, or black or bloody poo."
+     },
+     {
+      "n": "5",
+      "lead": "One arm or one leg:",
+      "text": "pain, heat, swelling or sudden weakness on one side."
+     }
+    ],
+    "note": [
+     "Skin, anywhere: a spreading rash with blisters or peeling."
+    ],
+    "easyTitle": "Where the warning signs are",
+    "easy": [
+     {
+      "pic": "front:head",
+      "text": "Your head: a very bad headache that starts fast, or you cannot see."
+     },
+     {
+      "pic": "front:chest",
+      "text": "Your chest: it hurts, or it is hard to breathe."
+     },
+     {
+      "pic": "front:tummy",
+      "text": "Your belly: very bad pain."
+     },
+     {
+      "pic": "legs:calf",
+      "text": "One leg or one arm: it is sore, hot, swollen or weak."
+     }
+    ],
+    "caption": "Where the warning signs show up. Based on the patient leaflets for estradiol patches, testosterone and cyproterone, and Stroke Foundation advice [1][2][7][3]."
+   }
+  },
+  {
+   "h": "Extra signs for each medicine",
+   "nav": "By medicine",
+   "old": [],
+   "flow": true,
+   "body": [
+    "As well as the signs above. Open the medicine’s own page for the full list."
+   ],
+   "table": {
+    "head": [
+     "Medicine",
+     "Get help now",
+     "See a doctor the same day"
+    ],
+    "stack": true,
+    "caption": "Extra warning signs for each medicine",
+    "rows": [
+     [
+      "[Cyproterone](#/medicines/cyproterone-acetate)",
+      "Sudden severe headache, or loss of coordination || Severe pain high in the belly, vomiting blood, or black or bloody poo || A seizure [7]",
+      "Changes in your vision, hearing, smell or memory: possible meningioma || New weakness in your arms or legs [7]"
+     ],
+     [
+      "[Spironolactone](#/medicines/spironolactone)",
+      "A pounding, irregular or slow heartbeat, or feeling faint: possible high potassium [10][11] || Severe confusion [11]",
+      "Muscle weakness, numbness or tingling [11] || Fever, chills, sore throat or mouth ulcers [10][11]"
+     ],
+     [
+      "[Bicalutamide](#/medicines/bicalutamide)",
+      "Breathlessness, with or without a cough or fever [12][13] || Yellow skin or eyes, or dark or bloody urine [12]",
+      "A new cough, or getting puffed more easily [13] || Being very thirsty, or passing a lot of urine [12]"
+     ],
+     [
+      "[GnRH analogues](#/medicines/gnrh-analogues)",
+      "Severe headache with loss of vision [14][15] || A seizure [9] || Bleeding where the implant went in, or severe pain in the belly [14]",
+      "Low mood that is new or getting worse [9]"
+     ],
+     [
+      "Testosterone",
+      "After an [injection](#/medicines/testosterone-undecanoate): coughing, trouble breathing, chest pain, sweating or dizziness. Oil may have reached your lungs [2][16] || Severe stomach pain [2] || An erection that is painful or does not go away, if you have erections [2][17]",
+      "Low mood, anxiety or a big change in how you feel [2]"
+     ],
+     [
+      "[Isotretinoin](#/medicines/isotretinoin)",
+      "Severe pain in the belly || Severe rash, or blistering skin [18]",
+      "A headache that does not go away, with changes in your vision [18] || Blood in your poo [18] || Low mood [18]"
+     ],
+     [
+      "[Finasteride](#/medicines/finasteride)",
+      "Thoughts of suicide or self-harm [8]",
+      "Low mood or anxiety, while you take it or after you stop [8] || A lump, pain or discharge in your breast or chest [19]"
+     ],
+     [
+      "[Norethisterone](#/medicines/norethisterone)",
+      "A sudden, severe or unusual headache, or changes in your vision [20]",
+      "Low mood [21]"
+     ],
+     [
+      "[Minoxidil](#/medicines/minoxidil-topical)",
+      "Chest, arm or shoulder pain [22]",
+      "A fast heartbeat, feeling faint, or swelling of the hands, feet or face [22]"
+     ],
+     [
+      "[Doxycycline](#/medicines/doxycycline)",
+      "Pain or trouble swallowing after a dose [23]",
+      "A headache that does not go away, with changes in your vision || Severe, watery or bloody diarrhoea, even weeks later [23]"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Side effects that usually settle",
+   "nav": "What usually settles",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Many people get some of these in the first weeks. Mention them at your next review, or sooner if they bother you."
+   ],
+   "table": {
+    "head": [
+     "Medicine",
+     "Common side effects"
+    ],
+    "stack": true,
+    "caption": "Common side effects",
+    "rows": [
+     [
+      "Estradiol",
+      "Breast or chest tenderness, headache, nausea, swollen ankles. Patches can leave the skin red or itchy [1]"
+     ],
+     [
+      "Testosterone",
+      "Acne, more appetite or weight gain, mood changes. Injections can leave the spot sore. Gel and cream can irritate the skin [2][24][17]"
+     ],
+     [
+      "Progesterone capsules",
+      "Feeling sleepy or dizzy, headache, tender breasts or chest [25]"
+     ],
+     [
+      "Cyproterone",
+      "Tiredness, headache, weight changes, low mood [7]"
+     ],
+     [
+      "Spironolactone",
+      "Passing more urine, feeling thirsty, cramps, nausea [26][10]"
+     ],
+     [
+      "Bicalutamide",
+      "Hot flushes, tiredness, stomach upset, tender breasts or chest [12]"
+     ],
+     [
+      "GnRH analogues",
+      "Hot flushes, headache, tiredness, soreness where it went in [14][27][15]"
+     ]
+    ]
+   },
+   "after": [
+    "**Do not stop on your own** because of a side effect, unless one of the lists above tells you to get help now. A different form or dose often fixes it, so talk to your prescriber first."
+   ]
+  },
+  {
+   "h": "Taken too much, or the wrong one?",
+   "nav": "Too much",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Call the **Poisons Information Centre on 13 11 26**, any time. Have the packet with you. If someone cannot be woken, is having a seizure or cannot breathe properly, call 000.",
+    "Missed a dose? Each [medicine page](#/medicines) says what to do. The usual answer is to skip it if the next one is close, and never to double up."
+   ]
+  },
+  {
+   "h": "Side effect or something else?",
+   "nav": "Something else?",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Not every new symptom comes from your hormones. Ask your doctor to check it the way they would for anyone.",
+    "If you feel your worry is being brushed off because you are trans, you can ask: “What would you check if I did not take hormones?” [Going to hospital, and your rights](#/hospital) explains how to raise a problem."
+   ]
+  },
+  {
+   "h": "Report a side effect",
+   "nav": "Report it",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Reports help the Therapeutic Goods Administration (TGA) spot problems early. Anyone can make one [28]."
+   ],
+   "steps": [
+    {
+     "t": "Tell your pharmacist or doctor",
+     "d": "They can send the report for you [28]."
+    },
+    {
+     "t": "Or do it yourself",
+     "d": "Use the TGA’s [reporting page](https://www.tga.gov.au/safety/reporting-problems) [29]. You will need the medicine’s name, and the batch number and expiry date if you have the packet [28]."
+    }
+   ]
+  },
+  {
+   "h": "Someone to talk to",
+   "nav": "Support",
+   "old": [],
+   "flow": true,
+   "list": [
+    "{{S:support}}"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "text": "Estradot (estradiol) transdermal patch, Australian Product Information (date of revision 8 July 2024; section 4.2 has how to put a patch on) and Consumer Medicine Information (December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot?bid=f58a3ab8-d387-4773-941e-a53300fdc01f"
+  },
+  {
+   "n": 2,
+   "text": "Reandron 1000 (testosterone undecanoate 1000 mg/4 mL) injection, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?cid=24404ec7-7a10-4450-9fc8-a53300feff91"
+  },
+  {
+   "n": 3,
+   "text": "Stroke Foundation. Signs of stroke. Melbourne: Stroke Foundation. Accessed 24 December 2026.",
+   "url": "https://strokefoundation.org.au/About-Stroke/Learn/signs-of-stroke"
+  },
+  {
+   "n": 4,
+   "text": "Aldactone (date of revision 18 June 2025) and Spiractin (28 July 2025) (spironolactone) tablets, Australian Product Information, section 4.8 Adverse effects (Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/aldactone?bid=823cb014-8838-4adc-81d7-a53300fd61f9"
+  },
+  {
+   "n": 5,
+   "text": "Diphereline (triptorelin), Australian Product Information, section 4.2 (3.75 mg \"once a month as a single intramuscular injection\") and section 4.4, severe cutaneous adverse reactions (date of revision 23 October 2026); the Eligard (22 December 2025) and Lucrin Depot (21 February 2025) product information, section 4.4, report the same reactions with leuprorelin. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026 (Diphereline 4 December 2026).",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/diphereline?bid=fcd098c0-8338-4e6e-8c58-a53300fdd955"
+  },
+  {
+   "n": 6,
+   "text": "Lifeline Australia. Crisis support: phone, text and online chat. Accessed 24 December 2026.",
+   "url": "https://www.lifeline.org.au/crisis-support/"
+  },
+  {
+   "n": 7,
+   "text": "Androcur (cyproterone acetate) tablets, Australian Product Information and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/androcur?bid=382f617c-ba3b-4c71-b611-a53300fd619f"
+  },
+  {
+   "n": 8,
+   "text": "Therapeutic Goods Administration. Safety warning for people taking finasteride or dutasteride. Safety alert, 1 December 2026; repeated in the TGA Health Professional Update, 18 December 2026. Accessed 6 December 2026; checked again 19 December 2026.",
+   "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/safety-warning-people-taking-finasteride-or-dutasteride"
+  },
+  {
+   "n": 9,
+   "text": "Diphereline (triptorelin; date of revision 23 October 2026), Lucrin Depot (leuprorelin; 21 February 2025) and Eligard (leuprorelin; 22 December 2025), Australian Product Information, section 4.4 Special warnings and precautions (depression and mood changes; convulsions) and Eligard section 4.8; the Zoladex 3.6 mg Consumer Medicine Information (no longer on the Medicine Finder; search goserelin on the TGA Product Information and Consumer Medicine Information search) lists mood changes and depression as serious side effects. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026 (Diphereline 4 December 2026).",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/diphereline?bid=fcd098c0-8338-4e6e-8c58-a53300fdd955"
+  },
+  {
+   "n": 10,
+   "text": "Spiractin (spironolactone) 25 mg and 100 mg tablets, Australian Consumer Medicine Information. ACSQHC Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/spiractin?cid=63ff1ef9-9fd8-478d-bc4f-a53300feddb2"
+  },
+  {
+   "n": 11,
+   "text": "Aldactone (spironolactone) 25 mg and 100 mg tablets, Australian Product Information (sections 4.3, contraindications including eplerenone, and 4.5, digoxin and lithium; date of revision 18 June 2025) and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/aldactone?bid=823cb014-8838-4adc-81d7-a53300fd61f9"
+  },
+  {
+   "n": 12,
+   "text": "Cosudex (bicalutamide) 50 mg tablets, Australian Consumer Medicine Information (prepared July 2026). AstraZeneca Pty Ltd. Accessed 24 December 2026.",
+   "url": "https://www.medsinfo.com.au/consumer-information/document/Cosudex_CMI"
+  },
+  {
+   "n": 13,
+   "text": "AstraZeneca Pty Ltd. Cosudex (bicalutamide) Australian Product Information, sections 4.4 Special warnings and precautions for use (liver; interstitial lung disease; QT interval; warfarin), 4.5 Interactions and 4.8 Adverse effects (photosensitivity). Date of revision 9 July 2026. Accessed 7 November 2026.",
+   "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=bicalutamide"
+  },
+  {
+   "n": 14,
+   "text": "Zoladex 3.6 mg implant SafeSystem (goserelin acetate), Australian Product Information (sections 4.4, 4.6 and 5.1; date of revision 6 March 2026) and Consumer Medicine Information. Therapeutic Goods Administration Product Information and Consumer Medicine Information search (goserelin). Accessed 6 November 2026.",
+   "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=goserelin"
+  },
+  {
+   "n": 15,
+   "text": "Eligard (leuprorelin acetate) injection, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/eligard?cid=51bc673d-b178-4280-b873-a53300ff2ce3"
+  },
+  {
+   "n": 16,
+   "text": "Reandron 1000 (testosterone undecanoate 1000 mg/4 mL) injection, Australian Product Information, sections 4.2 Dose and method of administration, 4.4 Special warnings and precautions, 4.8 Adverse effects and 4.9 Overdose (date of revision 11 December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
+  },
+  {
+   "n": 17,
+   "text": "Testogel (testosterone 1%) gel, Australian Product Information and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/testogel?bid=ee0c37ef-7a10-4790-b0ab-a53300fdc3f6"
+  },
+  {
+   "n": 18,
+   "text": "Oratane (isotretinoin) capsules, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane?cid=e518a204-8eb5-45d1-8ecd-a53300ff3cf2"
+  },
+  {
+   "n": 19,
+   "text": "Finasteride GH 1 (finasteride 1 mg) tablets, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/finasteride-gh-1?cid=f38ef489-8d61-46bd-9500-a7ac00f279bb"
+  },
+  {
+   "n": 20,
+   "text": "Primolut N (norethisterone) 5 mg tablets, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n?cid=9024c6e7-a061-4676-8d2d-a53300fefeb3"
+  },
+  {
+   "n": 21,
+   "text": "Primolut N (norethisterone) 5 mg tablets, Australian Product Information, section 4.4 Special warnings and precautions (depression; glucose tolerance and diabetes) (date of revision 7 January 2019). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n?bid=56bee0ad-25a2-4a34-ae48-a53300fd5fc2"
+  },
+  {
+   "n": 22,
+   "text": "Regaine (minoxidil) solutions and foams, including Men's Regaine Extra Strength Foam (minoxidil 5%): Australian Product Information (date of revision 30 June 2025) and Consumer Medicine Information. ACSQHC Medicine Finder. Accessed 12 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/regaine?bid=65b07d7b-2116-4a13-b2aa-a53300fd7655"
+  },
+  {
+   "n": 23,
+   "text": "Doxsig (doxycycline) 50 mg and 100 mg tablets, Australian Consumer Medicine Information (prepared October 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 6 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/doxsig?cid=bda77f55-7678-45af-8c23-a53300febf4a"
+  },
+  {
+   "n": 24,
+   "text": "Primoteston Depot (testosterone enantate 250 mg/1 mL) injection, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/primoteston-depot?cid=8eb0a9f9-2759-49d9-bba7-a53300ff8a31"
+  },
+  {
+   "n": 25,
+   "text": "Prometrium (progesterone 100 mg and 200 mg) capsules, Australian Product Information (date of revision 1 February 2022) and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/prometrium?bid=f3bdc6fb-22a3-46ab-b923-a68a00bc0cf6"
+  },
+  {
+   "n": 26,
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  {
+   "n": 27,
+   "text": "Lucrin Depot and Lucrin Depot Paediatric (leuprorelin acetate) powder for injection, Australian Product Information and Consumer Medicine Information. Therapeutic Goods Administration Product Information and Consumer Medicine Information search (lucrin). Accessed September 2026; listing checked 20 November 2026.",
+   "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=lucrin"
+  },
+  {
+   "n": 28,
+   "text": "healthdirect Australia. Reporting a problem with a medicine. Last reviewed November 2024. Accessed 25 December 2026.",
+   "url": "https://www.healthdirect.gov.au/reporting-a-problem-with-a-medicine"
+  },
+  {
+   "n": 29,
+   "text": "Therapeutic Goods Administration. Reporting problems with medicines and medical devices. Canberra: TGA. Accessed 25 December 2026.",
+   "url": "https://www.tga.gov.au/safety/reporting-problems"
+  }
+ ]
+}

@@ -510,12 +510,12 @@
         }
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "fp": {
           "content/wheretostart.json#The steps at a glance": "728b7b729085",
           "content/wheretostart.json#Do I need a letter from a psychiatrist?": "a9270e8e7a99",
           "content/wheretostart.json#Two main paths": "d3710c7fcf35",
-          "content/wheretostart.json#What changes to expect, and when": "7aa655ddab3e",
+          "content/wheretostart.json#What changes to expect, and when": "8fbef030c488",
           "content/wheretostart.json#1. Find a prescriber": "66ed3856f624",
           "content/wheretostart.json#2. Book a long appointment": "9f6460182b07",
           "content/wheretostart.json#3. Your first visit": "2bfcd430c3db",
@@ -635,11 +635,11 @@
         "content/pharmacy.json#What to tell the pharmacist"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "fp": {
           "content/pharmacy.json#If you live outside Adelaide": "38d5e52f80e5",
           "content/pharmacy.json#Getting your name right on the label": "51733efca5b4",
-          "content/pharmacy.json#What to tell the pharmacist": "d4f2f3bc92c6"
+          "content/pharmacy.json#What to tell the pharmacist": "b75f2e66141e"
         }
       }
     },
@@ -1294,6 +1294,777 @@
       }
     },
     {
+      "id": "warning-signs",
+      "title": "Warning signs",
+      "subtitle": "When to get help fast",
+      "draft": "yes",
+      "audience": "you",
+      "updated": "2026-12-26",
+      "sources": [
+        "content/page-warning-signs.json"
+      ],
+      "sections": [
+        {
+          "h": "Ring 000 for these signs",
+          "blocks": [
+            {
+              "icon": "warn",
+              "lines": [
+                "Serious problems from **hormone medicines** are rare.",
+                "It helps to know the signs."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring **000** or go to an emergency department if:",
+                "- it is suddenly hard to breathe",
+                "- your chest hurts",
+                "- you cough up blood",
+                "- you faint"
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring **000** if:",
+                "- one side of your face drops",
+                "- one arm is weak",
+                "- you cannot speak clearly",
+                "- you suddenly cannot see"
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring **000** if your face, lips or throat swell up."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Go to an emergency department if one leg or one arm is sore, hot or swollen.",
+                "It could be a blood clot."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Go to an emergency department if you have a rash with blisters, or your skin peels."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Where the signs are",
+          "figure": "warning-body",
+          "blocks": [
+            {
+              "icon": "person",
+              "lines": [
+                "This picture shows the places on your body."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "If you do not feel safe",
+          "blocks": [
+            {
+              "icon": "phone",
+              "lines": [
+                "Do you have thoughts of ending your life?",
+                "Ring **000**, or ring Lifeline on **13 11 14**.",
+                "You can ring at any time."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "See a doctor today",
+          "blocks": [
+            {
+              "icon": "calendar",
+              "lines": [
+                "See a doctor today if:",
+                "- your skin or eyes turn yellow",
+                "- your wee is very dark",
+                "- you have a new bad headache",
+                "- you feel very sad or worried",
+                "- you find out you are pregnant"
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Is your doctor closed?",
+                "Ring **1800MEDICARE** on **1800 633 422**.",
+                "It is free. You can talk to a nurse, day or night."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "What to say",
+          "blocks": [
+            {
+              "icon": "speak",
+              "lines": [
+                "Tell them you take **hormone medicines**.",
+                "Tell them the name of each medicine.",
+                "Tell them when you last had it."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "If you take too much",
+          "blocks": [
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring the Poisons Information Centre on **13 11 26**.",
+                "You can ring at any time.",
+                "Have the packet with you."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Ring **000** if the person will not wake up, is shaking, or cannot breathe well."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Small side effects",
+          "blocks": [
+            {
+              "icon": "clock",
+              "lines": [
+                "Some side effects are small.",
+                "They often go away in the first weeks.",
+                "Tell your doctor at your next visit, or sooner if they bother you."
+              ]
+            },
+            {
+              "icon": "pills",
+              "lines": [
+                "Do not stop your medicine by yourself.",
+                "Talk to your doctor first.",
+                "The only time to stop straight away is when you need help fast."
+              ]
+            }
+          ]
+        }
+      ],
+      "synced": {
+        "date": "2026-12-25",
+        "fp": {
+          "content/page-warning-signs.json": "1cda50efde55"
+        }
+      }
+    },
+    {
+      "id": "other-medicines",
+      "title": "Other medicines, alcohol and drugs",
+      "subtitle": "What to check before you mix",
+      "draft": "yes",
+      "audience": "you",
+      "updated": "2026-12-26",
+      "sources": [
+        "content/page-interactions.json"
+      ],
+      "sections": [
+        {
+          "h": "Tell people what you take",
+          "blocks": [
+            {
+              "icon": "pills",
+              "lines": [
+                "Some medicines do not mix well with **hormone medicines**."
+              ]
+            },
+            {
+              "icon": "speak",
+              "lines": [
+                "Before you start something new, tell your doctor or pharmacist everything you take.",
+                "This includes vitamins, herbal products and things you buy online."
+              ]
+            },
+            {
+              "icon": "doc",
+              "lines": [
+                "Keep a list of your medicines on your phone.",
+                "Show it to anyone who treats you."
+              ]
+            },
+            {
+              "icon": "pharmacy",
+              "lines": [
+                "Try to use one pharmacy.",
+                "Then one place knows all your medicines."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Mixes to watch for",
+          "blocks": [
+            {
+              "icon": "warn",
+              "lines": [
+                "Do you take spironolactone?",
+                "Ask your pharmacist before you buy pain tablets like ibuprofen.",
+                "Do not take potassium tablets or use salt substitutes with potassium."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do you take estradiol?",
+                "A herbal product called St John’s wort can stop it working well.",
+                "Some epilepsy medicines can too."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do you take lamotrigine for seizures?",
+                "Estradiol can make it work less well.",
+                "Tell the doctor who gives you lamotrigine before you start, change or stop estradiol."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do you use sildenafil or tadalafil for sex?",
+                "Never use them with poppers or heart sprays.",
+                "Your blood pressure can drop very low. This is dangerous."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Smoking",
+          "blocks": [
+            {
+              "icon": "warn",
+              "lines": [
+                "Smoking makes blood clots more likely if you take estradiol.",
+                "You can still have hormones. A patch or gel may be better for you than tablets."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Do you want to stop smoking?",
+                "Ring Quitline on **13 7848**."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Alcohol",
+          "blocks": [
+            {
+              "icon": "question",
+              "lines": [
+                "Alcohol can make you more sleepy if you take progesterone or cyproterone.",
+                "Ask your doctor how much alcohol is safe for you."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Other drugs",
+          "blocks": [
+            {
+              "icon": "question",
+              "lines": [
+                "We do not know much about party drugs and hormones together.",
+                "Nobody can promise that a mix is safe."
+              ]
+            },
+            {
+              "icon": "speak",
+              "lines": [
+                "If you feel sick, tell the nurse or doctor what you took.",
+                "They need to know so they can help you."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "In South Australia you can ring the Alcohol and Drug Information Service on **1300 131 340**.",
+                "It is private."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Ring **000** if someone will not wake up, is shaking, or cannot breathe well."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Do not stop by yourself",
+          "blocks": [
+            {
+              "icon": "pharmacy",
+              "lines": [
+                "Do not stop a medicine because of this guide.",
+                "Talk to your doctor or pharmacist first."
+              ]
+            }
+          ]
+        }
+      ],
+      "synced": {
+        "date": "2026-12-25",
+        "fp": {
+          "content/page-interactions.json": "b87851c20f77"
+        }
+      }
+    },
+    {
+      "id": "hospital",
+      "title": "Going to hospital",
+      "subtitle": "Your medicines and your rights",
+      "draft": "yes",
+      "audience": "you",
+      "updated": "2026-12-26",
+      "sources": [
+        "content/page-hospital.json"
+      ],
+      "sections": [
+        {
+          "h": "Before you go",
+          "blocks": [
+            {
+              "icon": "speak",
+              "lines": [
+                "Ask your doctor what to do with each medicine.",
+                "You do not always need to stop hormones."
+              ]
+            },
+            {
+              "icon": "pills",
+              "lines": [
+                "Bring all your medicines in their own boxes."
+              ]
+            },
+            {
+              "icon": "card",
+              "lines": [
+                "Bring your **Medicare card** and any **concession card**."
+              ]
+            },
+            {
+              "icon": "nametag",
+              "lines": [
+                "Tell the hospital the **name you use** and your pronouns.",
+                "They may still need your legal name."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "In an emergency",
+          "blocks": [
+            {
+              "icon": "speak",
+              "lines": [
+                "Tell staff which hormones you take.",
+                "Tell them when you last had them."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do you take estradiol, and is it hard to breathe or does your chest or leg hurt?",
+                "Say this first. They need to check for a blood clot."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do you take spironolactone?",
+                "Say this before they give you other medicines."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "In your room",
+          "blocks": [
+            {
+              "icon": "pills",
+              "lines": [
+                "Give your medicines to the nurse.",
+                "Do not take your own medicines without telling staff."
+              ]
+            },
+            {
+              "icon": "doc",
+              "lines": [
+                "Ask staff to write your hormones on your medicine chart.",
+                "Then you will not miss a **dose**."
+              ]
+            },
+            {
+              "icon": "question",
+              "lines": [
+                "Does a doctor want to stop your hormones?",
+                "You can ask why, and when you will start again."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Your rights",
+          "blocks": [
+            {
+              "icon": "shield",
+              "lines": [
+                "Staff should treat you with respect.",
+                "Staff should use your name and pronouns.",
+                "Staff should keep your information private."
+              ]
+            },
+            {
+              "icon": "person",
+              "lines": [
+                "You can say no if someone asks about your body and it is not about your care."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "If something goes wrong",
+          "blocks": [
+            {
+              "icon": "speak",
+              "lines": [
+                "Tell the nurse in charge.",
+                "You can ask someone to help you."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "You can also tell the Health and Community Services Complaints Commissioner.",
+                "Ring **(08) 8226 8666**, 9am to 5pm, Monday to Friday."
+              ]
+            },
+            {
+              "icon": "shield",
+              "lines": [
+                "Making a complaint must not change how staff treat you."
+              ]
+            }
+          ]
+        }
+      ],
+      "synced": {
+        "date": "2026-12-25",
+        "fp": {
+          "content/page-hospital.json": "be492d828220"
+        }
+      }
+    },
+    {
+      "id": "documents",
+      "title": "Changing your name and gender on documents",
+      "subtitle": "Medicare, licence, birth certificate and passport",
+      "draft": "yes",
+      "audience": "you",
+      "updated": "2026-12-26",
+      "sources": [
+        "content/page-documents.json"
+      ],
+      "sections": [
+        {
+          "h": "You choose",
+          "blocks": [
+            {
+              "icon": "nametag",
+              "lines": [
+                "You can use your name now.",
+                "You do not have to change your documents first."
+              ]
+            },
+            {
+              "icon": "speak",
+              "lines": [
+                "You can ask your doctor, pharmacy, school or work to use the **name you use**."
+              ]
+            },
+            {
+              "icon": "person",
+              "lines": [
+                "You can also change your documents if you want to.",
+                "This guide is for people who live in South Australia."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Step 1: your gender with Medicare",
+          "blocks": [
+            {
+              "icon": "card",
+              "lines": [
+                "Change your gender with Medicare first.",
+                "It is free. You do not need any papers."
+              ]
+            },
+            {
+              "icon": "web",
+              "lines": [
+                "You can do it online with myGov.",
+                "You can also ring Medicare or go to a service centre."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Medicare uses your gender to send letters about health checks.",
+                "You may stop getting some letters.",
+                "Ask your doctor which checks you still need."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Step 2: your legal name",
+          "blocks": [
+            {
+              "icon": "doc",
+              "lines": [
+                "You can change your legal name with Births, Deaths and Marriages.",
+                "It costs money."
+              ]
+            },
+            {
+              "icon": "help",
+              "lines": [
+                "You need to show papers that prove who you are.",
+                "You also sign a form in front of someone like a police officer."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring **131 882** to ask how."
+              ]
+            },
+            {
+              "icon": "people",
+              "lines": [
+                "Are you under 18?",
+                "Your parents or guardians ask for you. You must agree."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Step 3: your other documents",
+          "blocks": [
+            {
+              "icon": "doc",
+              "lines": [
+                "**Birth certificate**",
+                "You need a letter from a doctor or a psychologist.",
+                "You do not need surgery."
+              ]
+            },
+            {
+              "icon": "card",
+              "lines": [
+                "**Driver licence**",
+                "Go to a Service SA centre.",
+                "Take a letter from your doctor, or your new birth certificate, or your passport."
+              ]
+            },
+            {
+              "icon": "book",
+              "lines": [
+                "**Passport**",
+                "You need a new birth certificate, or a letter from your doctor on a special form.",
+                "You do not need hormones or surgery."
+              ]
+            },
+            {
+              "icon": "money",
+              "lines": [
+                "Tell your bank, your work and your phone company too."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Get help",
+          "blocks": [
+            {
+              "icon": "web",
+              "lines": [
+                "Justice Connect has free steps for each document.",
+                "Look for Justice Connect online, or ask someone to help you."
+              ]
+            }
+          ]
+        }
+      ],
+      "synced": {
+        "date": "2026-12-25",
+        "fp": {
+          "content/page-documents.json": "d5d5ae4cf46a"
+        }
+      }
+    },
+    {
+      "id": "my-health-record",
+      "title": "My Health Record",
+      "subtitle": "Who can see your health information",
+      "draft": "yes",
+      "audience": "you",
+      "updated": "2026-12-26",
+      "sources": [
+        "content/page-my-health-record.json"
+      ],
+      "sections": [
+        {
+          "h": "What it is",
+          "blocks": [
+            {
+              "icon": "web",
+              "lines": [
+                "My Health Record is a list of your health information.",
+                "It is online."
+              ]
+            },
+            {
+              "icon": "people",
+              "lines": [
+                "Doctors, hospitals and pharmacies can open it when they treat you."
+              ]
+            },
+            {
+              "icon": "pills",
+              "lines": [
+                "It can show your **hormone medicines** and your blood tests."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Good and bad things",
+          "blocks": [
+            {
+              "icon": "help",
+              "lines": [
+                "It can help staff look after you in an emergency."
+              ]
+            },
+            {
+              "icon": "shield",
+              "lines": [
+                "Some people do not want everyone to see their hormones.",
+                "That is OK. You can hide things."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "How to keep things private",
+          "blocks": [
+            {
+              "icon": "speak",
+              "lines": [
+                "Tell your doctor: please do not put this in My Health Record.",
+                "Say the same when you have a **blood test**.",
+                "They must do what you ask."
+              ]
+            },
+            {
+              "icon": "web",
+              "lines": [
+                "You can hide something that is already there.",
+                "You can also delete it."
+              ]
+            },
+            {
+              "icon": "shield",
+              "lines": [
+                "You can set a code.",
+                "A new doctor or pharmacy needs the code to open your record."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "In an emergency, staff can open your record without the code."
+              ]
+            },
+            {
+              "icon": "question",
+              "lines": [
+                "You can check who has looked at your record."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "If you are under 18",
+          "blocks": [
+            {
+              "icon": "person",
+              "lines": [
+                "Are you 14 or older?",
+                "You look after your own record.",
+                "Your parents cannot see it unless you let them."
+              ]
+            },
+            {
+              "icon": "people",
+              "lines": [
+                "Are you under 14?",
+                "Your parent or guardian can see your tests and medicines.",
+                "If this is not safe for you, tell your doctor first."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Get help",
+          "blocks": [
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring the help line on **1800 723 471**.",
+                "You can ring at any time, day or night."
+              ]
+            },
+            {
+              "icon": "nametag",
+              "lines": [
+                "Is your name or gender wrong in the record?",
+                "Change it with Medicare. The record will then change too."
+              ]
+            }
+          ]
+        }
+      ],
+      "synced": {
+        "date": "2026-12-25",
+        "fp": {
+          "content/page-my-health-record.json": "3e59e0f2e950"
+        }
+      }
+    },
+    {
       "id": "help",
       "title": "Where to get help",
       "subtitle": "People who can help",
@@ -1420,10 +2191,10 @@
         "content/resources.json#National information"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "fp": {
           "content/resources.json#If you need to talk to someone": "b48b6fc8b17a",
-          "content/resources.json#Getting care": "e5f623977d72",
+          "content/resources.json#Getting care": "9b073ab7b440",
           "content/resources.json#Care and support in South Australia": "93df8e665584",
           "content/resources.json#National information": "0c41b799cbb1"
         }
@@ -1636,9 +2407,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "fp": {
-          "content/diyhormones.json": "1dab66e084fd"
+          "content/diyhormones.json": "493d52ca5a29"
         }
       }
     },
@@ -2113,10 +2884,10 @@
         "content/monitoring.json#Blood tests and reviews"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "fp": {
           "content/allies.json#What tends to go wrong": "2e8dc428ec4f",
-          "content/allies.json#When to get help straight away": "72cd0c857b3c",
+          "content/allies.json#When to get help straight away": "764cc85bd73e",
           "content/monitoring.json#Blood tests and reviews": "51a6f2c06e93"
         }
       }

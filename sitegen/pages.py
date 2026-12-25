@@ -4,7 +4,7 @@ from . import data as D, layout as L, parts as X
 from .assets import easy_icon, icon
 from .layout import PAGES, S, crumb_ld, crumbs
 from .parts import CHECKED, HIT, MEDS, ROWS, STATUS, card, dl_card, dot, fold, grid, med_status, note, product, section, st, urgent, when
-from .text import Page, day, esc, file_meta, first, href, plain, references, sentence, slug
+from .text import Page, day, esc, file_meta, first, href, phone_links, plain, references, sentence, slug
 
 C = D.content
 OUT = {}      # address -> HTML
@@ -66,7 +66,15 @@ def page_card(r):
     raise SystemExit(f"pages.py: no card for {r}")
 
 
-TOOLBAR = (f'<div class="tools no-print"><button type="button" class="btn ghost sm" data-listen>{icon("listen")}Read aloud</button><button type="button" class="btn ghost sm" data-print>{icon("print")}Print or save as PDF</button></div>')
+# the Easy Read guide that covers the same ground as a page: a button under the page title, and a link back from the guide
+EASY_OF = {"/where-to-start": "where-to-start", "/pharmacy": "getting", "/supply": "shortage", "/costs": "cost", "/costs/paying-less": "cost", "/doses": "doses", "/diy-hormones": "diy-hormones",
+           "/using/patches": "patches-gel", "/using/gel": "patches-gel", "/using/clinic-injection": "injections", "/using/injecting-at-home": "injections", "/using/tablets-and-implants": "tablets",
+           "/warning-signs": "warning-signs", "/interactions": "other-medicines", "/hospital": "hospital", "/documents": "documents", "/my-health-record": "my-health-record", "/resources": "help", "/terminology": "words", "/ally-guide": "helping", "/parents": "parents"}
+
+
+def toolbar(path):
+    e = f'<a class="btn ghost sm" href="/easy/{EASY_OF[path]}">{icon("smile")}Easy Read</a>' if path in EASY_OF else ""
+    return (f'<div class="tools no-print">{e}<button type="button" class="btn ghost sm" data-listen>{icon("listen")}Read aloud</button><button type="button" class="btn ghost sm" data-print>{icon("print")}Print or save as PDF</button></div>')
 
 
 def reviewed(txt): return f'<div class="rev">{icon("ok")}<p>{esc(txt)}</p></div>'
@@ -85,7 +93,7 @@ def write(path, title, desc, body, view, area, *, noindex=False, full=None, trai
     desc = L.where_desc(desc)
     sc = schemas if schemas is not None else [L.schema(path, title, desc, reviewed_iso)]
     if trail: sc = list(sc) + [crumb_ld(trail)]
-    OUT[path] = L.page(path, title, desc, body, view=view, area=area, schemas=sc, noindex=noindex, full=full, **k)
+    OUT[path] = L.page(path, title, desc, body if path == "/changes" else phone_links(body), view=view, area=area, schemas=sc, noindex=noindex, full=full, **k)
     if index: URLS.append(path)
 
 
@@ -143,6 +151,7 @@ def guide(path):
     body, items, need = "".join(f"<p>{P(x)}</p>" for x in intro[1:]), [], []
     for i, s in enumerate(secs):
         idx = s.get("idx", i); need = need + [n for n in ("tools.js",) if s.get("tool")]; old = [f"sec-{vid[2:]}-{n}" for n in s.get("old", [idx])]
+        if (s.get("table") or {}).get("find"): need.append("list.js")
         body += section(s, P, vid, i, old=old)
         items.append((s.get("id") or slug(s.get("nav") or s["h"]), s.get("nav") or s["h"]))
     body += X.pbs_credit(P, body)
@@ -156,7 +165,7 @@ def guide(path):
         i = [q[0] for q in kids].index(path)
         body += keep([page_card(q[0]) for q in (kids[i + 1:] + kids[:i])[:2]] + [page_card(r) for r in RELATED_KID.get(path, [])[:2]])
     else: body += keep([page_card(r) for r in S["related"].get(path, [])])
-    h = head(trail, title, intro[0], P, area, meta_line(path, bool(rl), c.get("draft")), (TOOLBAR if area not in ("about",) else "") + tabs)
+    h = head(trail, title, intro[0], P, area, meta_line(path, bool(rl), c.get("draft")), (toolbar(path) if area not in ("about",) else "") + tabs)
     write(path, title, desc or plain(" ".join(intro)), h + layout(items, body), vid, area, trail=trail, full=reg.get("full") if not parent else None, reviewed_iso=D.REVIEW_ISO.get(path), scripts=tuple(dict.fromkeys(need)))
 
 
@@ -174,6 +183,11 @@ RELATED_KID = {"/using/patches": ["/medicines/estradiol-patches", "/easy/patches
 USE = [("clinic-injection", "deep intramuscular"), ("injecting-at-home", "intramuscular injection"), ("patches", "patch"), ("gel", "gel"), ("gel", "cream"), ("tablets-and-implants", "tablet"), ("tablets-and-implants", "capsule")]
 CLASS_PAGES = {"oestrogen": ["/doses/oestrogen", "/monitoring/estradiol"], "testosterone": ["/doses/testosterone", "/monitoring/testosterone"], "anti-androgen": ["/doses/androgen-blockers", "/monitoring/blockers-and-progesterone"],
                "progestogen": ["/doses/progestogens", "/monitoring/blockers-and-progesterone"], "gnrh-analogue": ["/doses/puberty-blockers", "/parents"], "adjunct": ["/add-on-therapies"]}
+
+
+# the medicine to pick for you in the look-up on /interactions, when you come from its page
+TAKE = {"testosterone": "t", "oestrogen": "e"}
+TAKE_ID = {"spironolactone": "s", "cyproterone-acetate": "c", "micronised-progesterone": "p", "bicalutamide": "b", "gnrh-analogues": "g", "norethisterone": "n", "isotretinoin": "i"}
 
 
 def use_page(m):
@@ -268,6 +282,9 @@ def medicine(m):
             credit = X.pbs_credit_line(P, D._prem["checkedAt"]) if t else ""
             inner = t + credit + inner
         if name == "Supply in Australia": inner = brand_list(m) + inner
+        if name == "Side effects that need attention":
+            k = TAKE_ID.get(m["id"]) or TAKE.get(m["category"])
+            if k: inner += f'<p class="no-print"><a class="more" href="/interactions#take-{k}">Check another medicine against {esc(short(m)[:1].lower() + short(m)[1:] if short(m)[:4] != "GnRH" else short(m))}{icon("arrow")}</a></p>'
         anchors = f'<span class="anchor" id="sec-med-{i}"></span>' + ('<span class="anchor" id="injection-training"></span>' if name.startswith("For health") else "")
         if name in ("Storage and disposal",) or name.startswith("For health"):
             body += anchors + fold(esc(s["h"]), inner + fig, sid, "h2", open_=False)
@@ -433,7 +450,7 @@ def feedback():
     P = Page(link=False); path = "/feedback"; p = PAGES[path]
     h = head([(path, p["nav"])], p["title"], "Spotted something wrong, out of date or missing? Tell us here. Every message is read, and mistakes are corrected as quickly as possible.", P, "about")
     pick = "".join(f'<label><input type="radio" name="topic" value="{v}"{" checked" if not i else ""}>{x}</label>' for i, (v, x) in enumerate((("wrong", "Something is wrong or out of date"), ("safety", "A safety concern about medicine information"), ("missing", "Something is missing"), ("access", "An accessibility problem"), ("other", "Something else"))))
-    f = (f'<form class="form" id="fbForm" data-form="feedback" novalidate><fieldset><legend>What is it about?</legend><div class="pick">{pick}</div></fieldset><div data-safe hidden>{note("<p>This form is not watched around the clock. In an emergency, call <a href=tel:000>000</a>. For other health worries, call healthdirect on <a href=tel:1800022222>1800 022 222</a>.</p>", "warn", "warn")}</div>'
+    f = (f'<form class="form" id="fbForm" data-form="feedback" novalidate><fieldset><legend>What is it about?</legend><div class="pick">{pick}</div></fieldset><div data-safe hidden>{note("<p>This form is not watched around the clock. In an emergency, call <a href=tel:000>000</a>. For other health worries, call 1800MEDICARE on <a href=tel:1800633422>1800 633 422</a>.</p>", "warn", "warn")}</div>'
          + field("fbMsg", "Your message", '<textarea id="fbMsg" name="message" rows="6" maxlength="4000" required aria-describedby="fbMsg-h"></textarea>', "Please leave out personal health details.") + field("fbEmail", "Email", '<input id="fbEmail" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="fbEmail-h">', "Only if you would like a reply.", True) + honeypot("fbSite") + TS
          + f'<div><button class="btn" type="submit">Send</button></div><p class="say" data-say role="status"></p><p class="small muted">Messages are stored privately and never shared. No tracking cookies are used. If you cannot use this form, email <a href="mailto:enquiries@gamsa.au">enquiries@gamsa.au</a>.</p>{NOJS}</form>')
     write(path, p["title"], p["desc"], h + f'<div class="wrap page"><div class="prose">{f}</div></div>', "v-feedback", "about", trail=[(path, p["nav"])], scripts=("forms.js",))
@@ -460,7 +477,7 @@ def alerts():
 
 
 # ---------- Easy Read ----------
-ER_ICON = {"start": "book", "where-to-start": "people", "diy-hormones": "shield", "getting": "pharmacy", "shortage": "warn", "cost": "money", "patches-gel": "patch", "injections": "doc", "tablets": "pills", "doses": "question", "help": "phone", "helping": "people", "ally-medicines": "pills", "ally-problems": "warn", "ally-support": "speak"}
+ER_ICON = {"start": "book", "where-to-start": "people", "diy-hormones": "shield", "getting": "pharmacy", "shortage": "warn", "cost": "money", "patches-gel": "patch", "injections": "doc", "tablets": "pills", "doses": "question", "help": "phone", "helping": "people", "ally-medicines": "pills", "ally-problems": "warn", "ally-support": "speak", "warning-signs": "warn", "other-medicines": "pills", "hospital": "help", "documents": "nametag", "my-health-record": "shield"}
 
 
 def er_text(t):
@@ -497,9 +514,11 @@ def easy_index():
 
 def easy_guide(g):
     E, path = C["easyread"], "/easy/" + g["id"]; d = g.get("checked") or g.get("updated")
-    act = (f'<div class="btns no-print"><button type="button" class="btn" data-listen>{icon("listen")}Listen to this guide</button><button type="button" class="btn ghost" data-print>{icon("print")}Print or save as PDF</button><a class="btn ghost" href="/easy">All Easy Read guides</a></div>')
-    o = (f'<div class="er-cover a-guides"><div class="wrap">{crumbs([("/easy", "Easy Read guides"), (path, g["title"])])}<h1 tabindex="-1">{esc(g["title"])}</h1><p class="er-sub">{esc(g["subtitle"])}</p>' + (f'<p class="er-upd">Last checked {day(d)}</p>' if d else "") + f"{act}</div></div>"
+    full = next((f'<a class="btn ghost" href="{k}">The full page</a>' for k, v in EASY_OF.items() if v == g["id"]), "")
+    act = (f'<div class="btns no-print"><button type="button" class="btn" data-listen>{icon("listen")}Listen to this guide</button><button type="button" class="btn ghost" data-print>{icon("print")}Print or save as PDF</button>{full}<a class="btn ghost" href="/easy">All Easy Read guides</a></div>')
+    o = (f'<div class="er-cover a-guides"><div class="wrap">{crumbs([("/easy", "Easy Read guides"), (path, g["title"])])}<h1 tabindex="-1">{esc(g["title"])}</h1><p class="er-sub">{esc(g["subtitle"])}</p>' + ('<p class="er-upd">Draft, waiting for the pharmacist’s review</p>' if g.get("draft") else f'<p class="er-upd">Last checked {day(d)}</p>' if d else "") + f"{act}</div></div>"
          '<div class="wrap er"><section class="er-sec no-print" aria-label="Help with this guide"><div class="er-row" style="background:var(--ac-s)">' + easy_icon("help") + '<div class="er-tx"><p>You can ask someone to help you read this guide.</p><p>You can press <b>Listen to this guide</b> to hear it read out.</p><p>If you need an interpreter, ring TIS National on <b>131 450</b>. It is free.</p></div></div></section>')
+    if g.get("draft"): DRAFTS.append(path); o += draft_box()
     for s in g["sections"]:
         f = D._FIGS.get(s["figure"]) if s.get("figure") else None
         o += f'<section class="er-sec"><h2>{esc(s["h"])}</h2>{er_rows(s["blocks"])}' + (f["er"].replace("gfU", "gfer" + re.sub(r"[^a-z]", "", g["id"])) if f else "") + "</section>"
@@ -592,12 +611,12 @@ def home():
             '<ul class="key"><li><span class="dot"></span>No problem reported</li><li><span class="dot d-amber"></span>Some brands or strengths affected</li><li><span class="dot d-red"></span>In short supply</li><li><span class="dot d-grey"></span>Ask your pharmacist</li></ul></div></section>')
     def who(area, ic, t, d, links, btn): return f'<div class="a-{area}"><span class="ic">{icon(ic)}</span><h3>{t}</h3><p>{d}</p><ul>' + "".join(f'<li><a href="{h}">{x}</a></li>' for h, x in links) + f'</ul><a class="btn" href="{btn[0]}">{btn[1]}</a></div>'
     aud = ('<section class="band tint"><div class="wrap"><div class="band-h"><div><h2>Made for you, and the people around you</h2></div></div><div class="who">'
-           + who("guides", "person", "Taking hormones, or thinking about it", "Plain-language guides from the first question to years down the track.", [("/doses", "Doses and forms"), ("/low-dose", "Low-dose and non-binary goals"), ("/travel", "Travelling with hormones"), ("/stopping", "Stopping or pausing")], ("/trans", "See all guides"))
+           + who("guides", "person", "Taking hormones, or thinking about it", "Plain-language guides from the first question to years down the track.", [("/doses", "Doses and forms"), ("/interactions", "Other medicines and alcohol"), ("/warning-signs", "Side effects and warning signs"), ("/questions", "Common questions")], ("/trans", "See all guides"))
            + who("family", "users", "Family, friends and carers", "How to help with the medicines side without taking over.", [("/ally-guide", "Helping an adult"), ("/parents", "Parents and carers of under-18s"), ("/terminology", "Words and terms"), ("/easy#for-helpers", "Easy Read for helpers")], ("/allies", "Start here"))
            + who("clin", "steth", "Prescribers, nurses and pharmacists", "References and tools for the consult, the treatment room and the counter.", [("/starting-hormones", "Starting hormones: a GP guide"), ("/clinician-guide", "Clinician reference"), ("/medicines/testosterone-undecanoate#injection-training", "Injection training package"), ("/pharmacy-reports", "Pharmacy stock reports")], ("/clinicians", "Start here")) + "</div></div></section>")
     tools = ('<section class="band"><div class="wrap"><div class="band-h"><div><h2>Handy tools</h2><p>They work on your device. Nothing you enter is sent anywhere.</p></div></div>' + X.grid3([
         card("/costs/at-the-counter#calc", "What will I pay?", "Work out the cost of a script, with or without a concession card.", "coins"), card("/using#planner", "When is my next dose?", "Plan patch changes and injection dates, and add discreet reminders.", "calplus"),
-        card("/alerts", "Shortage alerts", "A feed for all medicines, or only yours.", "rss"), card("/downloads", "Guides to print", "Checklists, logs and blood test guides.", "print"), card("/easy", "Easy Read", "Short guides with pictures.", "smile"),
+        card("/interactions#look-up", "Can I take these together?", "Look up another medicine, supplement or drug next to your hormones.", "blend"), card("/downloads", "Guides to print", "Checklists, logs and blood test guides.", "print"), card("/easy", "Easy Read", "Short guides with pictures.", "smile"),
         card("https://transhealthsa.com/directory/", "Find a prescriber", "The Trans Health SA directory (another website).", "mappin")]) + "</div></section>")
     x3 = ('<section class="band"><div class="wrap"><div class="x3d"><img src="/explore/thumb.webp" width="640" height="360" alt="" loading="lazy"><div><p class="eyebrow">Another way in</p><h2>Explore this site in 3D</h2><p class="muted">Seven little rooms, each one a part of this site. Tap things to find guides, or use the plain list.</p><p class="btns" style="margin-bottom:0"><a class="btn ghost" href="/explore">Open the 3D map</a></p></div></div></div></section>')
     trust = ('<section class="wrap rely" aria-labelledby="rely"><h2 class="sr" id="rely">Why you can rely on it</h2><ul class="trust">' + "".join(f'<li>{icon(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in (

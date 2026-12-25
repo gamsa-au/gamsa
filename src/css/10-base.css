@@ -69,6 +69,7 @@ ul,ol{margin:0 0 .9rem;padding-left:1.35rem} li{margin-bottom:.4rem} li:last-chi
 ul[role=list],ol[role=list]{list-style:none;padding:0} ul[role=list]>li,ol[role=list]>li{margin:0}
 a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 a:hover{text-decoration-thickness:2px;text-decoration-color:currentColor}
+a[href^="tel:"]{white-space:nowrap}
 html.ul a{text-decoration-line:underline!important;text-decoration-color:currentColor!important}
 img,svg{max-width:100%} svg.i{width:1.25em;height:1.25em;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button,input,select,textarea{font:inherit;color:inherit} button{cursor:pointer}

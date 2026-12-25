@@ -1,0 +1,698 @@
+{
+ "route": "/interactions",
+ "draft": "yes",
+ "title": "Other medicines, alcohol and smoking",
+ "intro": "What can clash with your hormones, from antibiotics to alcohol. Look up what you take, then check with your pharmacist.",
+ "sections": [
+  {
+   "h": "Look up another medicine",
+   "nav": "Look it up",
+   "id": "look-up",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Choose what you take for your hormones, or type the other medicine. Brand names work too."
+   ],
+   "table": {
+    "head": [
+     "Other medicine",
+     "If you take",
+     "What it means"
+    ],
+    "stack": true,
+    "caption": "Medicines that can clash with hormones and blockers",
+    "find": {
+     "label": "Find a medicine, such as warfarin",
+     "chipsLabel": "Show only what matters if I take:",
+     "none": "Nothing on this list matches. **That does not mean it is safe to mix.** Ask your pharmacist.",
+     "chips": [
+      [
+       "t",
+       "Testosterone"
+      ],
+      [
+       "e",
+       "Estradiol"
+      ],
+      [
+       "s",
+       "Spironolactone"
+      ],
+      [
+       "c",
+       "Cyproterone"
+      ],
+      [
+       "p",
+       "Progesterone"
+      ],
+      [
+       "b",
+       "Bicalutamide"
+      ],
+      [
+       "g",
+       "GnRH analogues"
+      ],
+      [
+       "n",
+       "Norethisterone"
+      ],
+      [
+       "i",
+       "Isotretinoin"
+      ],
+      [
+       "v",
+       "Sildenafil or tadalafil"
+      ]
+     ]
+    },
+    "rows": [
+     {
+      "k": [
+       "g",
+       "b"
+      ],
+      "w": "heart rhythm arrhythmia qt",
+      "r": [
+       "Amiodarone, sotalol and other heart rhythm medicines",
+       "GnRH analogues, bicalutamide",
+       "**GnRH analogues:** both can affect your heart rhythm. Tell the team before you start [1] || **Bicalutamide:** tell your prescriber, for the same reason [2]"
+      ]
+     },
+     {
+      "k": [
+       "c",
+       "n",
+       "p"
+      ],
+      "w": "thrush fungal nizoral sporanox canesten griseofulvin",
+      "r": [
+       "Antifungals: ketoconazole, itraconazole, clotrimazole",
+       "Cyproterone, norethisterone, progesterone",
+       "**Cyproterone:** these three can raise its level [3] || **Norethisterone:** some antifungals raise its level [4] || **Progesterone:** griseofulvin and some others can change its level [5]"
+      ]
+     },
+     {
+      "k": [
+       "g"
+      ],
+      "w": "schizophrenia bipolar quetiapine olanzapine risperidone",
+      "r": [
+       "Antipsychotics",
+       "GnRH analogues",
+       "Both can affect your heart rhythm. Tell the team before you start [1]."
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "hypertension ramipril perindopril irbesartan candesartan telmisartan ace inhibitor arb heart failure",
+      "r": [
+       "Blood pressure tablets with names ending in ‑pril or ‑sartan",
+       "Spironolactone",
+       "Together they can push your potassium too high. You need blood tests for potassium and kidney function [6]."
+      ]
+     },
+     {
+      "k": [
+       "t"
+      ],
+      "w": "zyban quit smoking depression antidepressant seizure",
+      "r": [
+       "Bupropion, to stop smoking",
+       "Testosterone gel and cream",
+       "The leaflets ask you to tell your prescriber first [7][8]. It can make seizures more likely [8]."
+      ]
+     },
+     {
+      "k": [
+       "b"
+      ],
+      "w": "cholesterol statin atorvastatin simvastatin amlodipine diltiazem verapamil calcium channel blocker",
+      "r": [
+       "Calcium channel blockers and statins",
+       "Bicalutamide",
+       "Bicalutamide can raise the level of some of these. Tell your prescriber [2]."
+      ]
+     },
+     {
+      "k": [
+       "t",
+       "p",
+       "n",
+       "b"
+      ],
+      "w": "transplant immune neoral",
+      "r": [
+       "Ciclosporin",
+       "Testosterone, progesterone, norethisterone, bicalutamide",
+       "The ciclosporin level can change [9][4][2]. With testosterone, the risk of kidney harm goes up too [10]. The team that prescribes it needs to know."
+      ]
+     },
+     {
+      "k": [
+       "n"
+      ],
+      "w": "antibiotic macrolide klacid",
+      "r": [
+       "Clarithromycin, erythromycin",
+       "Norethisterone",
+       "Can raise the norethisterone level [4]."
+      ]
+     },
+     {
+      "k": [
+       "t"
+      ],
+      "w": "prednisone steroid asthma arthritis dexamethasone",
+      "r": [
+       "Corticosteroid tablets, such as prednisolone",
+       "Testosterone",
+       "Together they can make you hold on to fluid [11]."
+      ]
+     },
+     {
+      "k": [
+       "t"
+      ],
+      "w": "diabetes insulin metformin gliclazide sugar",
+      "r": [
+       "Diabetes medicines, including insulin",
+       "Testosterone",
+       "You may need less, because testosterone can improve how your body handles sugar. Your doctor may ask you to check your levels more often [11]."
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "heart lanoxin",
+      "r": [
+       "Digoxin",
+       "Spironolactone",
+       "Digoxin can build up. Your doctor checks its level [6]."
+      ]
+     },
+     {
+      "k": [
+       "t"
+      ],
+      "w": "jardiance forxiga diabetes heart failure kidney sglt2 sglt-2",
+      "r": [
+       "Empagliflozin, dapagliflozin and other SGLT-2 inhibitors",
+       "Testosterone",
+       "Together they have been linked to too many red blood cells. Your blood count needs watching [12][13]."
+      ]
+     },
+     {
+      "k": [
+       "e",
+       "c",
+       "p",
+       "n"
+      ],
+      "w": "seizure epilepsy tegretol dilantin anticonvulsant primidone phenobarbital",
+      "r": [
+       "Epilepsy medicines: phenytoin, carbamazepine and some others",
+       "Estradiol, cyproterone, progesterone, norethisterone",
+       "**Estradiol and norethisterone:** they can work less well [14][4] || **Cyproterone:** phenytoin can lower its level [3] || **Progesterone:** some epilepsy medicines change its level [5]"
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "inspra heart",
+      "v": "never",
+      "r": [
+       "Eplerenone",
+       "Spironolactone",
+       "Potassium can rise to a dangerous level [6]."
+      ]
+     },
+     {
+      "k": [
+       "n"
+      ],
+      "w": "juice fruit food",
+      "r": [
+       "Grapefruit juice",
+       "Norethisterone",
+       "Can raise the norethisterone level [4]."
+      ]
+     },
+     {
+      "k": [
+       "n"
+      ],
+      "w": "viekira ombitasvir paritaprevir dasabuvir hep c",
+      "v": "never",
+      "r": [
+       "Hepatitis C medicines with ombitasvir, paritaprevir or dasabuvir",
+       "Norethisterone",
+       "They can harm your liver [4]."
+      ]
+     },
+     {
+      "k": [
+       "e",
+       "c",
+       "b"
+      ],
+      "w": "antiretroviral nevirapine efavirenz ritonavir art",
+      "r": [
+       "HIV treatment",
+       "Estradiol, cyproterone, bicalutamide",
+       "**Estradiol:** nevirapine and efavirenz can lower its level [14] || **Cyproterone:** ritonavir can raise its level [3] || **Bicalutamide:** tell your prescriber which HIV medicines you take [2] || Keep taking your HIV medicine while you sort it out"
+      ]
+     },
+     {
+      "k": [
+       "t",
+       "e",
+       "s",
+       "c",
+       "b",
+       "p",
+       "n",
+       "g"
+      ],
+      "w": "prep truvada descovy hiv prevention",
+      "v": "ok",
+      "r": [
+       "HIV prevention (PrEP)",
+       "Any hormone or blocker",
+       "PrEP does not interact with hormones. With spironolactone, keep up your kidney tests [15]."
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "nurofen voltaren naproxen diclofenac anti-inflammatory painkiller nsaid aspirin celecoxib",
+      "r": [
+       "Ibuprofen and other anti-inflammatory painkillers",
+       "Spironolactone",
+       "Can raise your potassium. Ask your pharmacist before you buy one [6]."
+      ]
+     },
+     {
+      "k": [
+       "e",
+       "n"
+      ],
+      "w": "lamictal bipolar epilepsy seizure",
+      "r": [
+       "Lamotrigine",
+       "Estradiol, norethisterone",
+       "**Estradiol:** it can lower your lamotrigine level, so seizures may be harder to control. Tell the doctor who prescribes it before you start, change or stop estradiol [16] || **Norethisterone:** it can change the lamotrigine level [4]"
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "bipolar lithicarb quilonum",
+      "r": [
+       "Lithium",
+       "Spironolactone",
+       "Your body clears less lithium, so it can build up. Your doctor checks its level [6]."
+      ]
+     },
+     {
+      "k": [
+       "g"
+      ],
+      "w": "opioid pain dependence",
+      "r": [
+       "Methadone",
+       "GnRH analogues",
+       "Both can affect your heart rhythm. Tell the team before you start [1]."
+      ]
+     },
+     {
+      "k": [
+       "b"
+      ],
+      "w": "sedation dentist procedure anaesthetic",
+      "r": [
+       "Midazolam, used for sedation",
+       "Bicalutamide",
+       "Bicalutamide can raise its level by up to 80%. Tell the team before a procedure [2]."
+      ]
+     },
+     {
+      "k": [
+       "i"
+      ],
+      "w": "contraception progestogen only pill mini-pill",
+      "r": [
+       "Minipill",
+       "Isotretinoin",
+       "Do not rely on the minipill to prevent pregnancy while you take isotretinoin [17]."
+      ]
+     },
+     {
+      "k": [
+       "v"
+      ],
+      "w": "gtn angina chest pain spray patch anginine isosorbide",
+      "v": "never",
+      "r": [
+       "Nitrates for chest pain, such as GTN spray",
+       "Sildenafil, tadalafil",
+       "Your blood pressure can drop dangerously low [18][19]."
+      ]
+     },
+     {
+      "k": [
+       "v"
+      ],
+      "w": "amyl nitrite rush party",
+      "v": "never",
+      "r": [
+       "Poppers (amyl nitrite)",
+       "Sildenafil, tadalafil",
+       "Your blood pressure can drop dangerously low [18][19]."
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "slow-k span-k lite salt nu-salt",
+      "v": "avoid",
+      "r": [
+       "Potassium tablets, and salt substitutes with potassium",
+       "Spironolactone",
+       "Your potassium can go too high [20][21]."
+      ]
+     },
+     {
+      "k": [
+       "e",
+       "c",
+       "p",
+       "n"
+      ],
+      "w": "tuberculosis tb antibiotic rifadin",
+      "r": [
+       "Rifampicin and rifabutin",
+       "Estradiol, cyproterone, progesterone, norethisterone",
+       "**Estradiol, cyproterone and norethisterone:** these antibiotics can lower the level [14][3][4] || **Progesterone:** rifampicin can change its level [5]"
+      ]
+     },
+     {
+      "k": [
+       "p",
+       "s"
+      ],
+      "w": "blocker spiractin aldactone",
+      "r": [
+       "Spironolactone",
+       "Progesterone",
+       "The progesterone leaflet lists it as a medicine to mention, because it can change how progesterone is broken down [5]."
+      ]
+     },
+     {
+      "k": [
+       "e",
+       "c",
+       "n"
+      ],
+      "w": "herbal hypericum depression mood supplement",
+      "r": [
+       "St John’s wort",
+       "Estradiol, cyproterone, norethisterone",
+       "Can lower the level of all three [14][3][4]. It is sold without a script, so check labels of herbal mood products."
+      ]
+     },
+     {
+      "k": [
+       "i"
+      ],
+      "w": "doxycycline minocycline acne antibiotic doxy",
+      "v": "never",
+      "r": [
+       "Tetracycline antibiotics, such as doxycycline",
+       "Isotretinoin",
+       "Pressure can build up around your brain [17]."
+      ]
+     },
+     {
+      "k": [
+       "s"
+      ],
+      "w": "uti bladder infection antibiotic bactrim alprim triprim septrin",
+      "r": [
+       "Trimethoprim and co-trimoxazole",
+       "Spironolactone",
+       "Can raise your potassium to a dangerous level. Tell anyone treating an infection that you take spironolactone. You may need another antibiotic, or a blood test [22]."
+      ]
+     },
+     {
+      "k": [
+       "i"
+      ],
+      "w": "retinol supplement multivitamin cod liver oil",
+      "v": "avoid",
+      "r": [
+       "Vitamin A supplements",
+       "Isotretinoin",
+       "The side effects add up [17]."
+      ]
+     },
+     {
+      "k": [
+       "t",
+       "b"
+      ],
+      "w": "coumadin marevan blood thinner anticoagulant inr",
+      "r": [
+       "Warfarin",
+       "Testosterone, bicalutamide",
+       "Both can make warfarin stronger. You need closer INR blood tests [11][2]."
+      ]
+     }
+    ]
+   },
+   "note": "This is not a full list. If your medicine is not here, that does not mean it is safe to mix. Your pharmacist can check everything you take, for free."
+  },
+  {
+   "h": "Before you start anything new",
+   "nav": "Before you start",
+   "old": [],
+   "flow": true,
+   "do": [
+    "Tell the prescriber or pharmacist every hormone, blocker and other medicine you take, including any you buy online",
+    "Mention vitamins, herbal products and anything you use now and then",
+    "Use one pharmacy if you can, so one place sees the whole list",
+    "Keep a list on your phone, and show it to anyone who treats you"
+   ],
+   "dont": [
+    "Stop a hormone or another medicine on your own because of something on this page",
+    "Assume a product is safe to mix because it is natural, or sold without a script"
+   ]
+  },
+  {
+   "h": "Vitamins, supplements and herbal products",
+   "nav": "Supplements",
+   "old": [],
+   "flow": true,
+   "list": [
+    "**St John’s wort** can lower estradiol, cyproterone and norethisterone [14][3][4]",
+    "**Potassium,** including some salt substitutes: avoid it with spironolactone [20][21]",
+    "**Vitamin A:** avoid it with isotretinoin [17]",
+    "**Biotin,** in some hair, skin and nail products, can make some oestradiol blood tests read falsely high. Tell the collection centre if you take it [23]"
+   ]
+  },
+  {
+   "h": "Smoking and vaping",
+   "nav": "Smoking",
+   "old": [],
+   "flow": true,
+   "list": [
+    "**With estradiol,** smoking adds to the risk of blood clots. Patches or gel may be preferred over tablets if you smoke [23, p26]",
+    "**With testosterone,** smoking is one of the things checked when your blood gets too thick [23, p35]",
+    "**With progesterone capsules,** smoking can lower how much gets into your blood [5]"
+   ],
+   "after": [
+    "Smoking does not rule out hormones, but it can change which form suits you best [23, p26]. Your prescriber can help you stop [23, p38].",
+    "**Vaping:** there is little research on vaping and hormones [24]. Tell your prescriber if you vape.",
+    "**Help to quit:** call [Quitline](https://www.quit.org.au/articles/about-sa-quitline-13-7848) on 13 7848. It is confidential [25]. Your GP or pharmacist can talk through nicotine replacement and other medicines."
+   ]
+  },
+  {
+   "h": "Alcohol",
+   "old": [],
+   "flow": true,
+   "list": [
+    "**Cyproterone:** alcohol may make it work less well, and can add to tiredness [3]",
+    "**Progesterone capsules:** alcohol can raise the level in your blood, and the capsules already make many people sleepy [5]",
+    "**Your liver:** alcohol, cyproterone and bicalutamide can all affect it [24][3][2]. Ask your prescriber how much is safe for you"
+   ],
+   "after": [
+    "Australia’s guideline for healthy adults is no more than 10 standard drinks a week, and no more than 4 on any one day [26]."
+   ]
+  },
+  {
+   "h": "Other drugs",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Very little research has looked at party drugs and hormones together, so nobody can promise a mix is safe [24]. This is what is known or likely."
+   ],
+   "list": [
+    "**Sleepiness adds up.** Progesterone and cyproterone can make you drowsy. So can alcohol, opioids, sleeping tablets, GHB and cannabis [24]",
+    "**Dry and overheated.** Spironolactone makes you pass more water, so hot rooms and stimulants can dry you out faster [24]",
+    "**Poppers** must never be mixed with sildenafil or tadalafil [18][19]",
+    "**Smoking** adds to the clot risk that comes with estradiol [24]"
+   ],
+   "after": [
+    "Tell a nurse, doctor or paramedic what you have taken, and which hormones you use. They need it to treat you safely.",
+    "[TouchBase](https://touchbase.org.au/drugs/drugs-and-hormones/) goes through each drug and what is known about it with hormones [24]. In South Australia, the [Alcohol and Drug Information Service](https://www.sahealth.sa.gov.au/dassa) is on 1300 131 340, 8:30 am to 10 pm every day, and it is confidential [27]."
+   ],
+   "note": "Someone cannot be woken, is having a seizure or is struggling to breathe? Call 000 straight away."
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "text": "Eligard (leuprorelin acetate) injection, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/eligard?cid=51bc673d-b178-4280-b873-a53300ff2ce3"
+  },
+  {
+   "n": 2,
+   "text": "AstraZeneca Pty Ltd. Cosudex (bicalutamide) Australian Product Information, section 4.4 Special warnings and precautions for use (liver; coumarin anticoagulants; interstitial lung disease; QT/QTc interval prolongation), section 4.5 Interactions (cytochrome P450; warfarin), section 4.8 Adverse effects (photosensitivity reaction) and Summary table of changes. Date of revision 9 July 2026. Accessed 31 October 2026.",
+   "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=bicalutamide"
+  },
+  {
+   "n": 3,
+   "text": "Androcur (cyproterone acetate) tablets, Australian Product Information, section 4.5 Interactions (date of revision 25 November 2024). NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.nps.org.au/medicine-finder/androcur-tablets"
+  },
+  {
+   "n": 4,
+   "text": "Primolut N (norethisterone) 5 mg tablets, Australian Product Information, sections 4.3 Contraindications and 4.5 Interactions (date of revision 7 January 2019). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n"
+  },
+  {
+   "n": 5,
+   "text": "Prometrium (progesterone 100 mg and 200 mg) capsules, Australian Product Information (date of revision 1 February 2022) and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/prometrium?bid=f3bdc6fb-22a3-46ab-b923-a68a00bc0cf6"
+  },
+  {
+   "n": 6,
+   "text": "Spiractin (spironolactone) tablets, Australian Product Information, sections 4.3 Contraindications (eplerenone), 4.4 and 4.5 (date of revision 28 July 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/spiractin"
+  },
+  {
+   "n": 7,
+   "text": "Testogel (testosterone 1%) gel, Australian Product Information and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/testogel?bid=ee0c37ef-7a10-4790-b0ab-a53300fdc3f6"
+  },
+  {
+   "n": 8,
+   "text": "AndroFeme 1 (testosterone 1% w/v, 10 mg/mL) cream, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/androfeme-1?cid=47d5a936-d106-46a4-9278-a53300ff76e5"
+  },
+  {
+   "n": 9,
+   "text": "Prometrium (progesterone) capsules, Australian Product Information, sections 4.4 Special warnings and precautions (conditions needing caution) and 4.5 Interactions (ciclosporin) (date of revision 1 February 2022). Therapeutic Goods Administration Product Information and Consumer Medicine Information search (prometrium). Accessed 18 October 2026; listing checked 20 November 2026.",
+   "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=prometrium"
+  },
+  {
+   "n": 10,
+   "text": "Testosterone product information, section 4.5 Interactions (ciclosporin): Reandron 1000 (date of revision 11 December 2025), Gonadron (25 February 2026), Rejunon 1000 (17 March 2026), Testosterone ADVZ 1000 (first approved 13 December 2023), Primoteston Depot (13 January 2026), Sustanon 250 (23 February 2026), Testogel (7 October 2025), Testavan (22 April 2026), AndroForte 5 (10 August 2023) and AndroFeme 1 (19 August 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
+  },
+  {
+   "n": 11,
+   "text": "Reandron 1000 (testosterone undecanoate) injection, Australian Product Information, section 4.5 Interactions (oral anticoagulants; insulin and other diabetes medicines; corticosteroids and ACTH) (date of revision 11 December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000"
+  },
+  {
+   "n": 12,
+   "text": "Reandron 1000 (testosterone undecanoate) injection, Australian Product Information, section 4.5 Interactions (date of revision 11 December 2025); the same wording is in the Gonadron (25 February 2026), Rejunon 1000 (17 March 2026) and Sustanon 250 (23 February 2026) product information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
+  },
+  {
+   "n": 13,
+   "text": "Testosterone product information without the SGLT-2 inhibitor warning in section 4.5 Interactions (checked 17 October 2026): Testosterone ADVZ 1000 (first approved 13 December 2023, not revised since), Primoteston Depot (date of revision 13 January 2026), Testogel (7 October 2025), Testavan (22 April 2026), AndroForte 5 (10 August 2023) and AndroFeme 1 (19 August 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/testosterone-advz-1000?bid=8fb1594b-bee0-4b11-aa77-b16500c6e951"
+  },
+  {
+   "n": 14,
+   "text": "Estradot (estradiol) transdermal patch, Australian Product Information, section 4.5 Interactions (enzyme inducers) (date of revision 8 July 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot"
+  },
+  {
+   "n": 15,
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 36 (Ongoing monitoring of GAHT: kidney function with spironolactone or PrEP) and page 58 (Pre-exposure prophylaxis, citing the ASHM Australian PrEP Guidelines). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  {
+   "n": 16,
+   "text": "Oestradiol product information, section 4.5 Interactions (lamotrigine): Estradot (date of revision 8 July 2024), Estraderm MX (20 November 2024), Zumenon (8 January 2026), Estrogel (18 December 2023), Sandrena (26 August 2026), Estalis Continuous and Estalis Sequi (14 April 2025), Kliogest, Kliovance and Trisequens (8 January 2024) and Femoston (2 April 2026). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot?bid=f58a3ab8-d387-4773-941e-a53300fdc01f"
+  },
+  {
+   "n": 17,
+   "text": "Oratane (isotretinoin) capsules, Australian Product Information, sections 4.3 Contraindications, 4.4 and 4.5 Interactions (date of revision 26 March 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/oratane"
+  },
+  {
+   "n": 18,
+   "text": "Viagra (sildenafil) tablets, Australian Product Information, section 4.3 Contraindications (nitrates, including amyl nitrite), and Consumer Medicine Information (date of revision 11 October 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/viagra"
+  },
+  {
+   "n": 19,
+   "text": "Cialis (tadalafil) tablets, Australian Consumer Medicine Information (nitrates, and \"poppers\" such as amyl nitrite), prepared June 2023. NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.nps.org.au/medicine-finder/cialis-tablets"
+  },
+  {
+   "n": 20,
+   "text": "Spiractin (spironolactone) 25 mg and 100 mg tablets, Australian Consumer Medicine Information. ACSQHC Medicine Finder. Accessed September 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/spiractin?cid=63ff1ef9-9fd8-478d-bc4f-a53300feddb2"
+  },
+  {
+   "n": 21,
+   "text": "Aldactone (spironolactone) 25 mg and 100 mg tablets, Australian Product Information (sections 4.3, contraindications including eplerenone, and 4.5, digoxin and lithium; date of revision 18 June 2025) and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/aldactone?bid=823cb014-8838-4adc-81d7-a53300fd61f9"
+  },
+  {
+   "n": 22,
+   "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+   "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
+  },
+  {
+   "n": 23,
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 17 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  {
+   "n": 24,
+   "text": "Thorne Harbour Health. Drugs and hormones. TouchBase. Accessed 25 December 2026.",
+   "url": "https://touchbase.org.au/drugs/drugs-and-hormones/"
+  },
+  {
+   "n": 25,
+   "text": "Quit. About SA Quitline 13 7848. Accessed 25 December 2026.",
+   "url": "https://www.quit.org.au/articles/about-sa-quitline-13-7848"
+  },
+  {
+   "n": 26,
+   "text": "National Health and Medical Research Council. Australian guidelines to reduce health risks from drinking alcohol. Canberra: NHMRC; 2020. Accessed 25 December 2026.",
+   "url": "https://www.nhmrc.gov.au/health-advice/alcohol"
+  },
+  {
+   "n": 27,
+   "text": "SA Health. Drug and Alcohol Services South Australia: Alcohol and Drug Information Service (ADIS). Accessed 25 December 2026.",
+   "url": "https://www.sahealth.sa.gov.au/dassa"
+  }
+ ]
+}

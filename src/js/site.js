@@ -149,11 +149,11 @@
 
   /* ---------- contents column: marks the section on screen ---------- */
   var links = $$(".toc a[href^='#']");
-  if (links.length && W.IntersectionObserver) {
-    var by = {}, vis = {}; links.forEach(function(a){ by[a.hash.slice(1)] = a; });
+  if (links.length) {
+    var by = {}, due = false; links.forEach(function(a){ by[a.hash.slice(1)] = a; });
     var secs = links.map(function(a){ return Dc.getElementById(a.hash.slice(1)); }).filter(Boolean);
     var mark = function(){ var on = secs.filter(function(s){ return s.getBoundingClientRect().top < innerHeight * .35; }).pop() || secs[0]; links.forEach(function(a){ a.classList.toggle("on", on && a === by[on.id]); if (a === by[on.id]) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
-    var io = new IntersectionObserver(mark, {rootMargin: "0px 0px -60% 0px", threshold: [0, .2, 1]}); secs.forEach(function(s){ io.observe(s); }); mark();
+    addEventListener("scroll", function(){ if (!due) { due = true; requestAnimationFrame(function(){ due = false; mark(); }); } }, {passive: true}); mark();
   }
   $$(".toc-m a").forEach(function(a){ a.addEventListener("click", function(){ a.closest("details").open = false; }); });
   var up = $("#up"), tick = 0; addEventListener("scroll", function(){ if (!tick) tick = requestAnimationFrame(function(){ tick = 0; up.classList.toggle("on", scrollY > innerHeight * 1.5); }); }, {passive:true});

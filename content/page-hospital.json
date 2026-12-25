@@ -1,0 +1,215 @@
+{
+ "route": "/hospital",
+ "draft": "yes",
+ "title": "Going to hospital, and your rights",
+ "intro": "How to keep your hormones going in hospital, what staff should do about your name and pronouns, and what to do if you are treated badly.",
+ "sections": [
+  {
+   "h": "Before a planned stay",
+   "nav": "Before you go",
+   "old": [],
+   "flow": true,
+   "steps": [
+    {
+     "t": "Ask what to do with each medicine",
+     "d": "Ask the surgeon and your prescriber well ahead, in writing if you can. You do not always need to stop hormones. [Hormones around surgery](#/related-care#surgery) explains why."
+    },
+    {
+     "t": "Make a medicines list",
+     "d": "Name, strength, how you take it, and when your next one is due. Include injections, implants and anything you bought without a script."
+    },
+    {
+     "t": "Pack them in their own boxes",
+     "d": "SA Health asks you to bring all your medicines in the original packets, with your Medicare and concession cards [1]."
+    },
+    {
+     "t": "Check your injection dates",
+     "d": "If a long-acting injection falls due while you are in, ask your clinic to give it early or plan it with the ward."
+    },
+    {
+     "t": "Tell admissions your name and pronouns",
+     "d": "Ask them to record your name and pronouns if they differ from Medicare. Your legal name may still be needed for billing."
+    }
+   ]
+  },
+  {
+   "h": "In an emergency",
+   "nav": "Emergency",
+   "old": [],
+   "flow": true,
+   "body": [
+    "You do not have to explain your whole history. These facts help staff treat you safely."
+   ],
+   "list": [
+    "Every hormone and blocker you take, and when you had the last one",
+    "**If you take estradiol and have chest pain, breathlessness or a swollen leg,** say so first, so they check for a clot",
+    "**If you take spironolactone,** tell them before you are given antibiotics or anti-inflammatory painkillers. [Why it matters](#/interactions)",
+    "Which organs you have, if the problem could involve them, such as belly pain or possible pregnancy",
+    "Any other medicines or drugs you have taken"
+   ],
+   "after": [
+    "No time to talk? Hand over your phone with the list open, or ask the person with you to do it. [Signs that need help now](#/warning-signs)."
+   ]
+  },
+  {
+   "h": "Your medicines on the ward",
+   "nav": "On the ward",
+   "old": [],
+   "flow": true,
+   "do": [
+    "Hand your medicines to the nurse, pharmacist or doctor, so they can check them [2]",
+    "Ask for your hormones to be written on your medicines chart, so doses are not missed",
+    "Ask to see the ward pharmacist if something is missing or out of stock",
+    "Ask for your own medicines back when you go home [2]"
+   ],
+   "dont": [
+    "Take your own supply without telling staff. They need to agree first [1][2]",
+    "Change your own patch, gel or injection day without letting them know"
+   ],
+   "after": [
+    "**Hormones not a priority?** Going without can do harm. Australia’s 2025 standards of care say there is not enough evidence to stop estradiol as a routine around surgery [3]. If a doctor wants to stop yours, ask why, for how long, and when it will restart."
+   ]
+  },
+  {
+   "h": "Your name, pronouns and privacy",
+   "nav": "Name and privacy",
+   "old": [],
+   "flow": true,
+   "body": [
+    "Everyone in Australia has the same healthcare rights, in public and private hospitals and in clinics. You have the right to be treated with dignity and respect, to have your identity respected, to be told about your care and agree to it, and to have your information kept private [4]."
+   ],
+   "listh": "What good care looks like",
+   "list": [
+    "Staff use your name and pronouns, and fix it if they slip [5]",
+    "You use the bathroom and ward that fit your gender, and staff ask where you would feel safest [5]",
+    "Staff help you with a binder, wig, breast forms or shaving if you need it [5]",
+    "Nobody asks about your body, surgery or hormones unless it matters to the reason you are there [5]",
+    "Staff ask before they tell visitors or family anything that could out you"
+   ],
+   "note": "This list comes from a guide written for a Melbourne hospital. South Australian hospitals set their own ward rules, so ask the nurse in charge."
+  },
+  {
+   "h": "If something goes wrong",
+   "nav": "Making a complaint",
+   "old": [],
+   "flow": true,
+   "body": [
+    "You can raise a problem and still get care. The Charter says a complaint must not affect how you are treated [4]."
+   ],
+   "steps": [
+    {
+     "t": "Tell someone on the ward or at the clinic",
+     "d": "Ask for the nurse in charge or the practice manager. Write down the date, who was there and what was said."
+    },
+    {
+     "t": "Contact the hospital’s consumer team",
+     "d": "Central Adelaide (08) 7074 1377, Southern Adelaide (08) 8204 5433, Northern Adelaide 1300 013 988, Women’s and Children’s (08) 8161 6710. [Every area’s contact](https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/contact+us/feedback+and+complaints) is on the SA Health site [6]."
+    },
+    {
+     "t": "Go to the health complaints commissioner",
+     "d": "The [Health and Community Services Complaints Commissioner](https://www.hcscc.sa.gov.au/making-a-complaint) is independent. Call (08) 8226 8666, 9 am to 5 pm on weekdays. Try the service first, and do it within two years [7]."
+    },
+    {
+     "t": "Report a health professional",
+     "d": "Worried about how a doctor, nurse, pharmacist or psychologist behaved? [Ahpra](https://www.ahpra.gov.au/Notifications.aspx) takes concerns about anyone registered."
+    }
+   ]
+  },
+  {
+   "h": "Discrimination",
+   "nav": "Discrimination",
+   "old": [],
+   "flow": true,
+   "body": [
+    "In South Australia it is against the law to treat someone unfairly because of their gender identity when they get goods and services, at work, at school or college, or when renting. Some religious bodies have exemptions [8]."
+   ],
+   "table": {
+    "head": [
+     "Who to complain to",
+     "Time limit",
+     "Good to know"
+    ],
+    "stack": true,
+    "caption": "Where to complain about discrimination",
+    "rows": [
+     [
+      "[Equal Opportunity SA](https://www.equalopportunity.sa.gov.au/)",
+      "12 months",
+      "Free. Put it in writing [9]"
+     ],
+     [
+      "[Australian Human Rights Commission](https://humanrights.gov.au/complaints)",
+      "Usually 24 months",
+      "Free. You can use one or the other, not both [9]"
+     ]
+    ]
+   },
+   "after": [
+    "Not sure which fits? [Justice Connect](https://justiceconnect.org.au/resources/how-to-deal-with-gender-discrimination-and-transphobia-sa/) explains the choice in plain language [9]."
+   ]
+  },
+  {
+   "h": "Conversion practices are against the law",
+   "nav": "Conversion practices",
+   "old": [],
+   "flow": true,
+   "body": [
+    "A conversion practice is any treatment, or any effort that happens more than once, to change or suppress your gender identity or sexuality [10]. A health professional who helps you explore your gender is not doing this. Nor is someone who only says a prayer or shares a religious belief [10].",
+    "You can complain to [Equal Opportunity SA](https://www.equalopportunity.sa.gov.au/discrimination/types-of-discrimination/conversion-practices) on (08) 7322 7070 or [equal@sa.gov.au](mailto:equal@sa.gov.au). If it was a registered health professional doing their job, go to Ahpra instead [10].",
+    "In danger now? Call 000. To talk it through, QLife is on 1800 184 527, 3 pm to 9 pm every day."
+   ]
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "text": "SA Health. Bringing your medicines into hospital. Adelaide: Government of South Australia; page updated 2 April 2022. Accessed 25 December 2026.",
+   "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/services/hospitals/going+to+hospital+what+to+know+and+expect/bringing+your+medicines+into+hospital"
+  },
+  {
+   "n": 2,
+   "text": "SA Health. Modbury Hospital: involvement in your care, medicines and pain management. Adelaide: Government of South Australia. Accessed 25 December 2026.",
+   "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/services/hospitals/modbury+hospital/patient+and+visitor+information/your+stay+or+visit/involvement+in+your+care+medicines+and+pain+management"
+  },
+  {
+   "n": 3,
+   "text": "AusPATH (Australian Professional Association for Trans Health). Australian Standards of Care for Informed Consent Gender-Affirming Hormone Therapy, version 2 (2025), page 59 (Surgery: hormone therapy and clot prevention around surgery). First published 1 December 2025; this PDF is dated 30 April 2026. Accessed 24 October 2026.",
+   "url": "https://auspath.org.au/wp-content/uploads/2026/05/Standards_of_Care_Digital_Final_30_April_2026.pdf"
+  },
+  {
+   "n": 4,
+   "text": "Australian Commission on Safety and Quality in Health Care. Australian Charter of Healthcare Rights (second edition). Sydney: ACSQHC; 2019. Accessed 25 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/australian-charter-healthcare-rights"
+  },
+  {
+   "n": 5,
+   "text": "The Royal Melbourne Hospital. Transgender and gender diverse inclusive-care guide for hospital-based health care professionals. Melbourne: RMH. Accessed 25 December 2026.",
+   "url": "https://www.thermh.org.au/files/documents/Corporate/transgender-gender-diverse-inclusive-care-guide-health-care-professionals.pdf"
+  },
+  {
+   "n": 6,
+   "text": "SA Health. Feedback and complaints. Adelaide: Government of South Australia. Accessed 25 December 2026.",
+   "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/contact+us/feedback+and+complaints"
+  },
+  {
+   "n": 7,
+   "text": "Health and Community Services Complaints Commissioner. Making a complaint. Adelaide: HCSCC. Accessed 25 December 2026.",
+   "url": "https://www.hcscc.sa.gov.au/making-a-complaint"
+  },
+  {
+   "n": 8,
+   "text": "South Australian Rainbow Advocacy Alliance. Your rights as an LGBTIQA+ South Australian (Equal Opportunity Act 1984 (SA), Part 3). Accessed 25 December 2026.",
+   "url": "https://www.saraa.org.au/community/lgbtiqa-rights/"
+  },
+  {
+   "n": 9,
+   "text": "Justice Connect. How to deal with gender discrimination and transphobia in South Australia. Accessed 25 December 2026.",
+   "url": "https://justiceconnect.org.au/resources/how-to-deal-with-gender-discrimination-and-transphobia-sa/"
+  },
+  {
+   "n": 10,
+   "text": "Equal Opportunity SA. Conversion practices. Adelaide: Government of South Australia. Accessed 25 December 2026.",
+   "url": "https://www.equalopportunity.sa.gov.au/discrimination/types-of-discrimination/conversion-practices"
+  }
+ ]
+}

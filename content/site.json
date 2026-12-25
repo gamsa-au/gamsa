@@ -111,6 +111,60 @@
    "icon": "trophy",
    "desc": "Testosterone and spironolactone in Australian sport: which medicines are banned, how to get a Therapeutic Use Exemption (TUE), and who decides team rules."
   },
+  "/interactions": {
+   "key": "page-interactions",
+   "title": "Other medicines, alcohol and smoking",
+   "nav": "Other medicines and alcohol",
+   "line": "Look up what can clash with your hormones: other medicines, supplements, alcohol, smoking and other drugs.",
+   "area": "guides",
+   "icon": "blend",
+   "desc": "What not to mix with estradiol, testosterone and blockers: look up other medicines, supplements, alcohol, smoking and other drugs, with Australian sources."
+  },
+  "/warning-signs": {
+   "key": "page-warning-signs",
+   "title": "Side effects and warning signs",
+   "nav": "Side effects, warning signs",
+   "line": "What to act on now, what to see a doctor about soon, and what usually settles.",
+   "area": "guides",
+   "icon": "warn",
+   "desc": "Warning signs on gender-affirming hormones and blockers: when to call 000, when to see a doctor the same day, and which side effects usually settle."
+  },
+  "/without-medicine": {
+   "key": "page-without-medicine",
+   "title": "Affirming your gender without medicine",
+   "nav": "Binding, voice and hair removal",
+   "line": "Binding, tucking, packing, voice and hair removal, done safely.",
+   "area": "guides",
+   "icon": "mic",
+   "desc": "Safe binding, tucking, packing, voice training and hair removal: what to do, what to avoid, and where to get help in South Australia."
+  },
+  "/surgery": {
+   "key": "page-surgery",
+   "title": "Gender-affirming surgery in South Australia",
+   "nav": "Surgery in South Australia",
+   "line": "What is done in Adelaide, what it costs, who helps pay, and the usual steps.",
+   "area": "guides",
+   "icon": "bandage",
+   "desc": "Gender-affirming surgery in South Australia: what is done in Adelaide, public hospitals, costs, Medicare, private insurance, super and the usual steps."
+  },
+  "/hospital": {
+   "key": "page-hospital",
+   "title": "Going to hospital, and your rights",
+   "nav": "Hospital and your rights",
+   "line": "Keeping your hormones going in hospital, your name and pronouns, and how to complain.",
+   "area": "guides",
+   "icon": "hospital",
+   "desc": "Going to hospital as a trans person in South Australia: your medicines, name and pronouns on the ward, your rights, and how to complain about bad treatment."
+  },
+  "/questions": {
+   "key": "page-questions",
+   "title": "Common questions",
+   "nav": "Common questions",
+   "line": "Short answers to what people ask most, each with a link to more.",
+   "area": "guides",
+   "icon": "help",
+   "desc": "Short answers to common questions about gender-affirming hormones in South Australia: starting, costs, missed doses, side effects, blood donation and privacy."
+  },
   "/using": {
    "key": "administration",
    "title": "How to use your medicine",
@@ -372,19 +426,23 @@
    "cols": [
     {
      "h": "Getting started",
-     "l": ["/where-to-start", "/doses", "/low-dose"]
+     "l": ["/where-to-start", "/doses", "/low-dose", "/questions"]
     },
     {
      "h": "Getting it and paying",
      "l": ["/costs", "/pharmacy"]
     },
     {
-     "h": "Using it well",
-     "l": ["/using", "/monitoring", "/health-checks", "/add-on-therapies"]
+     "h": "Using it safely",
+     "l": ["/using", "/interactions", "/warning-signs", "/diy-hormones"]
     },
     {
-     "h": "Changes and other care",
-     "l": ["/related-care", "/stopping", "/diy-hormones"]
+     "h": "Surgery and other steps",
+     "l": ["/without-medicine", "/surgery", "/hospital"]
+    },
+    {
+     "h": "Check-ups and other care",
+     "l": ["/monitoring", "/health-checks", "/add-on-therapies", "/related-care", "/stopping"]
     },
     {
      "h": "Records, travel and sport",
@@ -472,6 +530,12 @@
   "/low-dose": ["/where-to-start", "/doses", "/stopping"],
   "/pharmacy": ["/supply", "/costs", "/travel"],
   "/travel": ["/documents", "/pharmacy", "/using"],
+  "/interactions": ["/warning-signs", "/pharmacy", "/monitoring"],
+  "/warning-signs": ["/interactions", "/hospital", "/health-checks"],
+  "/without-medicine": ["/surgery", "/where-to-start", "/resources"],
+  "/surgery": ["/related-care", "/hospital", "/without-medicine"],
+  "/hospital": ["/surgery", "/documents", "/interactions"],
+  "/questions": ["/where-to-start", "/supply", "/easy"],
   "/health-checks": ["/monitoring", "/add-on-therapies", "/related-care"],
   "/add-on-therapies": ["/health-checks", "/monitoring", "/medicines"],
   "/related-care": ["/where-to-start", "/stopping", "/health-checks"],

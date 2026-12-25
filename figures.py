@@ -382,6 +382,15 @@ PICS = {
 }
 
 
+_ONE = {"head": (0, 20), "chest": (0, 74), "tummy": (0, 104)}
+
+
+def _legspic():
+    """the lower legs of the big figure, one calf marked (a clot in one leg)"""
+    return (f'<svg viewBox="-43 180 86 106" aria-hidden="true" focusable="false"><path class="k-p" d="{body_path(0)}"/>'
+            '<circle class="k-pf" cx="21" cy="224" r="8"/></svg>')
+
+
 def _bodypic(view, mode):
     """small body (head to mid-thigh) for Easy Read panels and step icons"""
     dot = lambda x, y, c="k-pf", r=3: f'<circle class="{c}" cx="{f(_pt(x, y)[0])}" cy="{f(_pt(x, y)[1])}" r="{r}"/>'
@@ -404,10 +413,13 @@ def _bodypic(view, mode):
         o += [dot(x, y) for x, y in ((-12, 105), (12, 105), (-13, 128), (13, 128))]
     elif mode == "thigh":
         o += [dot(x, 172) for x in (-19, 19)]
+    elif mode in _ONE:                      # one place on the body (warning signs)
+        o.append(dot(*_ONE[mode], r=6))
     return '<svg viewBox="0 0 64 70" aria-hidden="true" focusable="false">' + "".join(o) + "</svg>"
 
 
 def picto(name):
+    if name == "legs:calf": return _legspic()
     if ":" in name:
         view, mode = name.split(":")
         return _bodypic(view, mode)
