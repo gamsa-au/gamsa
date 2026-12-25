@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Render template.html + data + content into index.html."""
-import json, re, pathlib
+import json, os, re, pathlib, time
+# Every date the site works out is the date in Adelaide. Cloudflare builds in UTC, 9.5 or 10.5 hours behind. (The rule is spelled
+# out, daylight saving included, so it also works on a machine without a time zone list.)
+os.environ["TZ"] = "ACST-9:30ACDT,M10.1.0,M4.1.0/3"
+if hasattr(time, "tzset"): time.tzset()
+YEAR = time.strftime("%Y")
 R = pathlib.Path(__file__).parent
 KEEP = ("id","genericName","brand","brands","form","strengthLabel","category","status","statusLabel","expectedReturn","sourceUrl")
 meds = json.loads((R/"data/medicines.json").read_text())
@@ -129,12 +134,12 @@ try: content["about"] = json.loads((R/"content/about.json").read_text())
 except (FileNotFoundError, ValueError): pass
 # B-20 (24 Oct 2026): "Sources and copyright" on the Disclaimer page, added here unless the page already has that section.
 # Licence (Ted, 19 Dec 2026): GAMSA's own words, pictures and printables are CC BY-NC-SA 4.0. The footer line
-# "© 2026 GAMSA. Text and printables CC BY-NC-SA 4.0" links to this section ({{COPYRIGHT_SEC}}). The PDFs still print
+# "© <year> GAMSA. Text and printables CC BY-NC-SA 4.0" links to this section ({{COPYRIGHT_SEC}}). The PDFs still print
 # "All rights reserved" until each is next redone; the first paragraph below says the licence covers them too.
 _disc = content["disclaimer"]["sections"]
 if not any(s.get("h") == "Sources and copyright" for s in _disc):
     _disc.append({"h": "Sources and copyright", "body": [
-        "The words, pictures and printables on this site are © 2026 GAMSA, unless a page says otherwise. They are shared under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). This means you may copy, share and adapt them for non-commercial use, as long as you credit GAMSA (gamsa.au), say what you changed, and share your version under the same licence. This also covers printables that still say \"All rights reserved\".",
+        f"The words, pictures and printables on this site are © {YEAR} GAMSA, unless a page says otherwise. They are shared under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). This means you may copy, share and adapt them for non-commercial use, as long as you credit GAMSA (gamsa.au), say what you changed, and share your version under the same licence. This also covers printables that still say \"All rights reserved\".",
         "Clinics, pharmacies and community services may also print, hand out and adapt GAMSA's printables for the people they care for, even if they charge for that care, as long as they do not sell the printables themselves.",
         "The licence covers only GAMSA's own material. It does not cover the medicine companies' documents, TGA or PBS information, anything quoted from other organisations, the Aboriginal and Torres Strait Islander flags or the fonts. These belong to their owners, as set out below.",
         "The Product Information (PI) and Consumer Medicine Information (CMI) for each medicine belong to the company that supplies that medicine in Australia (the sponsor). This site does not copy them: it puts what they say into plain words, and each medicine page links to the full documents.",
@@ -557,7 +562,7 @@ TXH = {r: hashlib.sha256(s.encode()).hexdigest()[:10] for r, s in TXTJS.items()}
 TXURL = {r: f"/js/t/{_txslug(r)}.{TXH[r]}.js" for r in TXT}
 def _fill(c, mi, txh):
     return _tpl.replace("{{REVIEWED}}", _dates["{{REVIEWED}}"]).replace("__TURNSTILE_SITEKEY__", CFG.get("turnstileSiteKey", "")).replace("{{SITE_NOTICE}}", SITE_NOTICE) \
-        .replace("{{COPYRIGHT_SEC}}", COPYRIGHT_SEC).replace("__FILES__", _jp(FILES)).replace("__DOWNLINKS__", _jp(DOWNLINKS)) \
+        .replace("{{COPYRIGHT_SEC}}", COPYRIGHT_SEC).replace("{{YEAR}}", YEAR).replace("__FILES__", _jp(FILES)).replace("__DOWNLINKS__", _jp(DOWNLINKS)) \
         .replace("__MEDS__", _jp(payload)) \
         .replace("__TXH__", json.dumps(txh, separators=(",", ":"))) \
         .replace("__CONTENT__", _jp(c)) \
@@ -599,6 +604,12 @@ import re, hashlib, html as H, shutil, datetime, base64
 SITE = "https://gamsa.au"
 BASE_DESC = ("Independent, referenced information on gender-affirming medicines in South Australia: "
              "supply and shortages, PBS costs, doses and how to use each form.")
+def changed_iso(path, reviewed):   # Dec 2026: when the page last changed (the supply pages change with the daily check), never before its review date
+    ds = [c["date"] for c in content["changes"] if path in (c.get("pages") or [])] + [reviewed]
+    if path in ("/supply", "/alerts"):
+        try: ds.append(datetime.datetime.strptime(meds["generatedAt"], "%d %b %Y").date().isoformat())
+        except ValueError: pass
+    return max(ds)
 REVIEWED_ISO = datetime.datetime.strptime(medinfo.get("reviewed", "3 October 2026"), "%d %B %Y").date().isoformat()
 AUTHOR = {"@type": "Person", "name": "Theodore South", "jobTitle": "Registered pharmacist",
           "hasCredential": "BPharm (Hons)"}
@@ -678,16 +689,18 @@ def full_title(name):
         if len(t) <= 60: return t
     return name + " \u00b7 GAMSA"
 
-WHERE = "GAMSA (Gender-Affirming Medicines South Australia): "
-def where_desc(d, n=158):
-    if "gender-affirming" in d.lower() and "south australia" in d.lower(): return d
-    return WHERE + sentence(d, n - len(WHERE))
+def where_desc(d, n=158):   # Dec 2026: whole sentences where they fit (a 52-letter prefix used to push 61 of 102 descriptions past the cut)
+    d = re.sub(r"\s*\[\d+\]", "", re.sub(r"<[^>]+>", "", d)).strip()
+    if len(d) <= n: return d
+    e = max(d.rfind(x, 0, n) for x in (". ", "? "))
+    return d[:e + 1] if e >= 60 else sentence(d, n)
 
 VIEWDESC = {
  "/downloads": "Every free GAMSA guide, checklist, log and form to download and print: blood test guides, pharmacy checklists and clinic injection documents.",
  "/": BASE_DESC,
  "/costs": "What gender-affirming hormones cost at the pharmacy in South Australia: PBS co-payments, private prices, the Safety Net and PBS Authority scripts.",
  "/doses": "Gender-affirming hormone doses compared: estradiol patches, gel and tablets, testosterone gel and injections, and blockers, as used in South Australia.",
+ "/privacy": "What GAMSA collects, who can see it, how long it is kept and how to have it removed. Using the site needs no name, account or cookie.",
  "/supply": "Which gender-affirming hormone medicines are in short supply in Australia right now, checked daily against TGA records, and what to do about it.",
  "/medicines": "Every medicine used in gender-affirming hormone therapy in Australia, with a page for each: how it is used, cost, monitoring and current supply.",
  "/sightings": "Reports from the public of gender-affirming medicines seen in stock at South Australian pharmacies.",
@@ -876,6 +889,7 @@ def _hd_med(m):   # as renderMedPage() + availLine() in template.html
     ex = next((y for y in (exp(x) for x in rows) if y), "")
     if r:
         c, l = _STL.get(r.get("status"), _STL["unverified"]); some = r.get("status") in _HIT and any(x.get("status") not in _HIT for x in rows)
+        if some and r.get("status") in ("shortage", "limited"): c, l = "t-amber", "Some brands short" if r["status"] == "shortage" else "Some brands limited"   # as statusTag()
         sl = (f'<span class="tag {c}">{e(l)}</span><span class="sl-d">{"Not every brand or strength. " if some else ""}{f"<b>{e(ex)}</b> " if ex else ""}TGA records checked {GEN}.</span>'
               '<a href="/supply">See supply detail</a>')
     else: sl = f'<span class="sl-d">Not in the daily TGA check (last run {GEN}). Ask your pharmacist.</span><a href="/supply">Supply &amp; shortages</a>'
@@ -978,18 +992,27 @@ _ST = {"shortage": ("t-red", "Short supply", "In short supply across Australia. 
        "limited": ("t-amber", "Limited supply", "Supply of this one is limited. It is worth speaking with your pharmacist early so they can track down stock for you, rather than leaving it to the last day."),
        "delisting": ("t-amber", "Funding change", "Still made, but how it is subsidised is changing. Ask your prescriber what that means for what you pay."),
        "discontinued": ("t-stop", "Discontinued", "No longer supplied in Australia. You will need a different brand or medicine \u2014 speak with your prescriber.")}
+def _strength(m):   # "Goserelin" + "Goserelin monthly implant": the medicine's name is not said twice (as strengthOf() in template.html)
+    s, g = m.get("strengthLabel") or "", (m.get("genericName") or m.get("brand") or "")
+    return s[len(g):].strip() if g and s.lower().startswith(g.lower() + " ") else s
+def _return(m):   # as ret() in template.html: "08 Oct" is "8 Oct", and the TGA's estimate reads as part of the sentence
+    return re.sub(r"^TGA estimate (\d.*?\d{4});\s*(.+)$", "\\1 (the TGA\u2019s estimate; \\2)", re.sub(r"\b0(\d) ", r"\1 ", str(m["expectedReturn"])))
 def _ssr_supply():
     e = H.escape; GEN = str(meds.get("generatedAt", ""))
     hit = [m for m in meds["medicines"] if m.get("status") in _ST]
     def back(m): return m.get("status") in ("shortage", "limited") and m.get("expectedReturn") and m["expectedReturn"] != "\u2014"
     def due(m):
-        try: return datetime.datetime.strptime(m["expectedReturn"], "%d %B %Y").timestamp() if back(m) else float("inf")
+        try: return datetime.datetime.strptime(re.sub(r"^TGA estimate |;.*$", "", m["expectedReturn"]), "%d %b %Y").timestamp() if back(m) else float("inf")
         except Exception:
             try: return datetime.datetime.fromisoformat(m["expectedReturn"]).timestamp() if back(m) else float("inf")
             except Exception: return float("inf")
+    def kof(m): return "|".join([m.get("genericName") or m.get("brand") or "", m.get("strengthLabel") or "", m.get("form") or ""]).lower()
+    def fine(m):   # other brands of the same medicine, form and strength with no notice
+        n = list(dict.fromkeys((x.get("brands") or [x.get("brand")])[0] for x in meds["medicines"] if x.get("status") == "in_supply" and kof(x) == kof(m)))
+        return f'<p class="med-meta"><b>Not affected:</b> {e(", ".join(n))}.</p>' if n else ""
     groups, gi = [], {}
     for m in hit:
-        k = "|".join([m.get("genericName") or m.get("brand") or "", m.get("strengthLabel") or "", m.get("form") or ""]).lower()
+        k = kof(m)
         if k not in gi: gi[k] = len(groups); groups.append([])
         groups[gi[k]].append(m)
     rank = {"discontinued": 4, "shortage": 3, "limited": 2, "delisting": 2, "unverified": 1}
@@ -1003,20 +1026,21 @@ def _ssr_supply():
         mid = _S2M.get(g[0]["id"], ""); name = top.get("genericName") or top.get("brand")
         head = (f'<li class="med{" med-group" if len(g) > 1 else ""}"' + (f' data-href="#/med/{e(mid)}"' if mid else "") +
                 f'><div class="med-top"><div><div class="med-name">{link(g[0], e(name))}' +
-                (f' <span class="dose">{e(top["strengthLabel"])}</span>' if top.get("strengthLabel") else "") + "</div>")
+                (f' <span class="dose">{e(_strength(top))}</span>' if _strength(top) else "") + "</div>")
         if len(g) > 1:
             head += f'<p class="med-brands">{len(g)} brands affected</p></div><span class="tag {c}">{l}</span></div><p class="med-say">{e(say)}</p><ul class="med-bl">'
             for m in g:
                 n = (m.get("brands") or [m.get("brand")])[0]
-                head += f"<li><b>{e(n)}</b>" + (f", back around {e(m['expectedReturn'])}" if back(m) else "") + "</li>"
-            out.append(head + "</ul></li>")
+                head += f"<li><b>{e(n)}</b>" + (f", back around {e(_return(m))}" if back(m) else "") + "</li>"
+            out.append(head + "</ul>" + fine(top) + "</li>")
         else:
             m = g[0]; b = ", ".join(m.get("brands") or [])
             head += (f'<p class="med-brands">Sold as <b>{e(b)}</b></p>' if b else "") + f'</div><span class="tag {c}">{l}</span></div><p class="med-say">{e(say)}</p>'
-            if back(m): head += f'<p class="med-meta">Expected back in full supply around {e(m["expectedReturn"])}.</p>'
+            if back(m): head += f'<p class="med-meta">Expected back in full supply around {e(_return(m))}.</p>'
             if m.get("sourceUrl"): head += f'<p class="med-meta"><a href="{e(m["sourceUrl"])}" target="_blank" rel="noopener">Official record</a></p>'
-            out.append(head + "</li>")
-    seen = {_S2M.get(m["id"], m["id"]) for m in hit}; n, p = len(seen), len(hit)
+            out.append(head + fine(m) + "</li>")
+    low = [m for m in hit if m["status"] in ("shortage", "limited")]   # as renderStats(): a funding change or a brand that left the market is not a shortage
+    seen = {_S2M.get(m["id"], m["id"]) for m in low}; n, p = len(seen), len(low)
     strip = f'<span class="dot"></span><span><b>{n} medicine{"" if n == 1 else "s"}</b>' + (f" ({p} product{'' if p == 1 else 's'})" if p != n else "") + f" under a TGA shortage notice \u00b7 checked {e(GEN)} \u2192</span>"
     return "".join(out), f"Checked against TGA records on {e(GEN)}.", strip
 def _ssr(body):
@@ -1036,7 +1060,7 @@ def write(path, title, desc, view, schema, noindex=False, nojs=None, full=None, 
     grp = VIEWGRP.get({"v-med": "/med", "v-easy-guide": "/easy-guide"}.get(view, path)) if hd else None   # only with a built head (static /supply measured a 0.03 shift with it)
     cls = "view on" + (f" acc c-{grp}" if grp else "") + (" hubv" if view in ("v-trans", "v-clinicians", "v-allies") else "")
     body = page.replace("__TITLE__", H.escape(full), 1) \
-               .replace(f'<div class="view" id="{view}">', f'<div class="{cls}" id="{view}">' + (hd or "") + (f"<noscript>{_NJPRE if hd and _PREMARK in hd else _NONE}{_dl_sizes((re.sub(r'^<h1>.*?</h1>', '', nj, 1) if path == '/alerts' else _nj_trim(nj)) if hd else nj)}</noscript>" if nj else ""), 1)
+               .replace(f'<div class="view" id="{view}">', f'<div class="{cls}" id="{view}">' + (hd or "") + (f"<noscript>{_NJPRE if hd and _PREMARK in hd else _NONE}{_dl_sizes((re.sub(r'^<h1>.*?</h1>', '', nj, count=1) if path == '/alerts' else _nj_trim(nj)) if hd else nj)}</noscript>" if nj else ""), 1)
     if tx: body = body.replace(f'<script src="/{APP}">', f'<script src="{tx}"></script><script src="/{APP}">', 1)
     body = _upd_static(body, view, path, hd)   # v19.7: upd-s = hidden on phones until the script keeps it (the text under it arrives with the script)
     if view in ("v-supply", "v-home"): body = _ssr(body)
@@ -1062,7 +1086,7 @@ for path, title in TITLES.items():
                   "url": SITE + path, "description": desc, "inLanguage": "en-AU",
                   "author": AUTHOR, "publisher": ORG}
         _rd = REVIEW_ISO.get(path, REVIEWED_ISO)   # v19.7 B4; v21.1 1a
-        schema.update({"reviewedBy": AUTHOR, "lastReviewed": _rd, "dateModified": _rd})
+        schema.update({"reviewedBy": AUTHOR, "lastReviewed": _rd, "dateModified": changed_iso(path, _rd)})
     write(path, title, desc, VIEWID[path], schema, noindex=(path == "/search"), full=SEOT.get(path))
     if path != "/search": urls.append(path)   # /sightings and /feedback indexed too (v18.1.1, Ted 15 Oct); /search stays noindex
 
@@ -1094,7 +1118,7 @@ for m in medinfo["medicines"]:
         if txt: faq.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt}})
     for x in seo.get("faq", []):   # v19.5 R5b: questions people search for, answered from facts already on the page
         faq.append({"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}})
-    page_ld["dateModified"] = page_ld["lastReviewed"]   # v21.1 1a
+    page_ld["dateModified"] = changed_iso(path, page_ld["lastReviewed"])   # v21.1 1a
     schema = {"@context": "https://schema.org", "@graph": [page_ld] + ([{"@type": "FAQPage", "mainEntity": faq}] if faq else [])}
     _s0 = (m.get("sections") or [None])[0]
     _pr = "" if not _s0 or (_s0.get("h") == "What is monitored" and m.get("bloodTests")) else _pre("med", _s0, C=lambda t: _ct(t, "med-" + m["id"]))[0]
@@ -1107,7 +1131,7 @@ for g in content["easyread"]["guides"]:
     write(path, g["title"] + " (Easy Read)", desc, "v-easy-guide",
           {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": g["title"] + " (Easy Read)",
            "url": SITE + path, "description": desc, "inLanguage": "en-AU", "author": AUTHOR, "publisher": ORG,
-           "dateModified": REVIEWED_ISO, "lastReviewed": REVIEWED_ISO, "reviewedBy": AUTHOR}, nojs=_nj_easy(g),
+           "dateModified": changed_iso(path, REVIEWED_ISO), "lastReviewed": REVIEWED_ISO, "reviewedBy": AUTHOR}, nojs=_nj_easy(g),
           hd=_hd_easy(g, g.get("subtitle", ""), g.get("checked") or g.get("updated")))
     urls.append(path)
 
@@ -1151,22 +1175,22 @@ def _rss():
     items = []
     for r in meds["medicines"]:
         if r.get("status") in (None, "in_supply", "unverified"): continue
-        name = r.get("brand", "") + (" (" + r["strengthLabel"] + ")" if r.get("strengthLabel") else "")
+        _sl, _b = _strength(r), r.get("brand", "")
+        _dose = re.match(r"\d[\d.,]* ?(?:mg|mcg)", _sl)   # "Finapen 1 mg" + "1 mg tablet" is "Finapen 1 mg tablet"
+        name = _b + _sl[_dose.end():] if _dose and _b.endswith(" " + _dose.group(0)) else _b + (" (" + _sl + ")" if _sl else "")
         st = r.get("statusLabel") or str(r.get("status")).replace("_", " ").title()
         d = r.get("lastVerified") or meds.get("generatedAt", "")
         try: dt = datetime.datetime.fromisoformat(str(d)[:10]).replace(tzinfo=datetime.timezone.utc)
         except Exception: dt = datetime.datetime.now(datetime.timezone.utc)
         link = SITE + "/supply"
         slug = _S2M.get(r.get("id"), "")   # v19.7: each item names its medicine page, so /feed?m=... (functions/feed.js) can pick items
-        items.append("<item><title>" + H.escape(f"{st}: {name}") + "</title><link>" + link + "</link>" + (f'<category domain="{SITE}/medicines">{slug}</category>' if slug else "") + "<guid isPermaLink=\"false\">" + H.escape(f"gamsa-{r.get('id', name)}-{r.get('status')}") + "</guid><pubDate>" + email.utils.format_datetime(dt) + "</pubDate><description>" + H.escape((r.get("note") or st) + (" Not returning" if "not returning" in str(r.get("expectedReturn", "")).lower() else " Expected return: " + str(r.get("expectedReturn", "—"))) + ". TGA status as checked " + str(meds.get("generatedAt", "")) + ".") + "</description></item>")
+        items.append("<item><title>" + H.escape(f"{st}: {name}") + "</title><link>" + link + "</link>" + (f'<category domain="{SITE}/medicines">{slug}</category>' if slug else "") + "<guid isPermaLink=\"false\">" + H.escape(f"gamsa-{r.get('id', name)}-{r.get('status')}") + "</guid><pubDate>" + email.utils.format_datetime(dt) + "</pubDate><description>" + H.escape((r.get("note") or st) + (" Not returning" if "not returning" in str(r.get("expectedReturn", "")).lower() else " Expected return: " + (_return(r) if r.get("expectedReturn") else "—")) + ". TGA status as checked " + str(meds.get("generatedAt", "")) + ".") + "</description></item>")
     (D/"feed.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>GAMSA shortage alerts</title><link>' + SITE + '/supply</link><description>Gender-affirming medicines in Australia under a current TGA shortage notice. Rebuilt daily.</description><language>en-au</language>' + "".join(items) + "</channel></rss>\n")
 _rss()
 (D/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 if (R/"static").exists():
     shutil.copytree(R/"static", D, dirs_exist_ok=True)
     if not SAVED_COPY: (D/"sw.js").write_text(SW_OFF)
-if "/about" in TITLES and (D/"_redirects").exists():   # B-09: the About page takes over /about (static/_redirects sends it to /disclaimer otherwise)
-    (D/"_redirects").write_text("".join(l for l in (D/"_redirects").read_text().splitlines(True) if l.split()[:1] != ["/about"]))
 # v19.5: the download counter (functions/_lib/download.js) answers /guides|clinicians|allies/<file>, where _redirects may not
 # reach, so the old file names there are copied into a small module it reads.
 if (D/"_redirects").exists():
@@ -1261,6 +1285,7 @@ CSP_BASE = [
 ]
 CSP_REPORT = ["report-uri /api/csp-report"]   # report-uri: sent at once by Chrome, Safari and Firefox (report-to was not delivered in tests)
 csp = "; ".join(CSP_BASE + CSP_REPORT)
+(D/"version.txt").write_text((os.environ.get("CF_PAGES_COMMIT_SHA") or "local") + "\n")   # tools/live_check.py reads it: is the new version live yet?
 (D/"_headers").write_text("\n".join([
     "/*",
     "  Content-Security-Policy: " + csp,
