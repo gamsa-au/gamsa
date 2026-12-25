@@ -9,7 +9,9 @@
 
 Every page is a complete HTML file, readable with no script at all. dist/ is made fresh each time and is not kept in the repository.
 """
-import base64, datetime, hashlib, html as H, json, os, re, shutil
+import base64, datetime, hashlib, html as H, json, os, re, shutil, time
+os.environ["TZ"] = "ACST-9:30ACDT,M10.1.0,M4.1.0/3"   # dates on the pages are Adelaide dates (Cloudflare builds in UTC); written out so no time-zone files are needed
+if hasattr(time, "tzset"): time.tzset()
 from sitegen import assets, data as D, layout as L, outputs, pages, search, tools  # noqa: F401  (tools registers itself)
 
 R, OUT = D.R, D.R/"dist"

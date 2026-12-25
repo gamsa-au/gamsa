@@ -274,7 +274,7 @@
       "group": "Blood tests for each medicine",
       "body": [],
       "levels": "gnrh",
-      "note": "Young people follow the Royal Children's Hospital standards {{SRC:RCH23}}. Adults follow AusPATH [17]. Bone [2][6]. Mood is discussed at each review, because mood changes are reported with GnRH agonists [14]."
+      "note": "Young people follow the Royal Children's Hospital standards {{SRC:RCH23}}. Adults follow the AusPATH standards [17]. Mood is discussed at each review, because mood changes are reported with GnRH agonists [14]."
     },
     {
       "h": "Tests for medicines used alongside",

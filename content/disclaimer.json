@@ -76,7 +76,7 @@
           "h": "How they are checked",
           "flow": true,
           "list": [
-            "**Community sightings** are posted by the public. One with a note, or a medicine name the site does not know, is read by a person before it appears. Others appear straight away",
+            "**Community sightings** are posted by the public. One with a note, or a medicine, pharmacy or suburb name the site does not know, is read by a person before it appears. Others appear straight away",
             "**Pharmacist reports** are posted by people whose Ahpra registration has been checked once. The first is held until that check is done",
             "Neither is independently verified"
           ]
