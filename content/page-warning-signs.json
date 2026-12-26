@@ -292,7 +292,7 @@
     },
     {
      "t": "Or do it yourself",
-     "d": "Use the TGA’s [reporting page](https://www.tga.gov.au/safety/reporting-problems) [29]. You will need the medicine’s name, and the batch number and expiry date if you have the packet [28]."
+     "d": "Use the TGA’s [reporting page](https://www.tga.gov.au/safety/report-problem/report-adverse-event-or-safety-problem) [29]. You will need the medicine’s name, and the batch number and expiry date if you have the packet [28]."
     }
    ]
   },
@@ -450,7 +450,7 @@
   {
    "n": 29,
    "text": "Therapeutic Goods Administration. Reporting problems with medicines and medical devices. Canberra: TGA. Accessed 25 December 2026.",
-   "url": "https://www.tga.gov.au/safety/reporting-problems"
+   "url": "https://www.tga.gov.au/safety/report-problem/report-adverse-event-or-safety-problem"
   }
  ]
 }

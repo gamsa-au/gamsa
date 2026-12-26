@@ -21,7 +21,7 @@
         ]
       },
       "after": [
-        "**Taken too much?** Call the Poisons Information Centre on 13 11 26 [5]. **HIV risk** from a shared needle or anything else: treatment to prevent it (PEP) must start within 72 hours, and sooner is better. Ring the SA PEP Hotline on 1800 022 226, any time, or go to an emergency department [6][7]."
+        "**Taken too much?** Call the Poisons Information Centre on 13 11 26 [28]. **HIV risk** from a shared needle or anything else: treatment to prevent it (PEP) must start within 72 hours, and sooner is better. Ring the SA PEP Hotline on 1800 022 226, any time, or go to an emergency department [6][7]."
       ]
     },
     {
@@ -98,7 +98,7 @@
       "flow": true,
       "nav": "Clean needles",
       "body": [
-        "South Australia's Needle and Syringe Program gives out sterile needles, syringes and sharps containers [5]. People who inject for health reasons use it too [14]."
+        "South Australia's Needle and Syringe Program gives out sterile needles, syringes and sharps containers [5]. Used needles from any kind of injection can go back to a program site [14]."
       ],
       "list": [
         "**Program sites** across Adelaide and the country, including several Aboriginal Community Controlled Health Services: [SA Health site list](https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/dassa+nsp+list+by+region) [15]",
@@ -286,7 +286,7 @@
     },
     {
       "n": 23,
-      "text": "Therapeutic Goods Administration. Can I import a medicine for personal use? (updated 15 May 2025). Canberra: TGA. Accessed 24 November 2026.",
+      "text": "Therapeutic Goods Administration. Can I import a medicine for personal use? (published 12 April 2019). Canberra: TGA. Accessed 26 December 2026.",
       "url": "https://www.tga.gov.au/news/blog/can-i-import-medicine-personal-use"
     },
     {
@@ -308,6 +308,11 @@
       "n": 27,
       "text": "Fenway Health. Safer hormone injection guide. Boston: Fenway Health. Accessed 24 December 2026.",
       "url": "https://fenwayhealth.org/wp-content/uploads/2025/06/Hormone-Injection-Guide-V2024-FINAL_WEB.pdf"
+    },
+    {
+      "n": 28,
+      "text": "healthdirect. Accidental overdose of medicine (Poisons Information Centre 13 11 26). Accessed 26 December 2026.",
+      "url": "https://www.healthdirect.gov.au/medicines/accidental-overdose-of-medicines"
     }
   ]
 }

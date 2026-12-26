@@ -182,7 +182,7 @@
         "Testosterone lowers the oestrogen your ovaries make, so the tissue can get thin and dry. That can cause irritation, or pain with penetration [6]."
       ],
       "list": [
-        "**Moisturisers** need no script, and are not a hormone [2]",
+        "**A vaginal moisturiser** two or three times a week, and a water-based lubricant for sex. Neither is a hormone, and you can buy both without a script [21]",
         "**[Low-dose vaginal oestrogen](#/medicines/vaginal-oestrogen)** treats the tissue directly. It is used daily for two weeks, then twice a week [12]"
       ],
       "after": [
@@ -359,6 +359,11 @@
       "n": 20,
       "text": "Cialis (tadalafil) tablets, Australian Consumer Medicine Information (nitrates, and \"poppers\" such as amyl nitrite), prepared June 2023. NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
       "url": "https://www.nps.org.au/medicine-finder/cialis-tablets"
+    },
+    {
+      "n": 21,
+      "text": "healthdirect. Vaginal dryness (moisturisers and lubricants; last reviewed November 2025). Accessed 26 December 2026.",
+      "url": "https://www.healthdirect.gov.au/symptoms/vaginal-dryness"
     }
   ]
 }

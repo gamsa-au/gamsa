@@ -503,7 +503,7 @@
         "You can inject the short-acting testosterones yourself: Primoteston Depot or Sustanon 250. They come on a private script [14][10]. The long-acting injection is always given at a clinic [10]."
       ],
       "do": [
-        "Get taught in person, and show you can do it before you do it alone [14]",
+        "Get taught in person before you do it alone [14]",
         "Get your plan in writing: product, dose, where, how often, and who to call",
         "Ask them to choose your needle sizes, and write them down",
         "Get needles, syringes and a sharps container at the same time as your medicine"
@@ -641,7 +641,7 @@
         },
         {
           "t": "Push the plunger slowly",
-          "d": "About 10 seconds for each 1 mL [32][16]."
+          "d": "About 10 seconds for each 1 mL [32]."
         },
         {
           "t": "Take the needle out",
@@ -705,7 +705,7 @@
         "rows": [
           [
             "Estradiol tablets",
-            "Swallow whole, with or without food. Under the tongue only if you have been told to"
+            "Swallow whole with a glass of water. Under the tongue only if you have been told to"
           ],
           [
             "Micronised progesterone capsules",
@@ -731,11 +731,11 @@
       ],
       "list": [
         "**Estradiol pellets:** the procedure takes about fifteen minutes. They are replaced every 6 to 24 months, depending on how you respond [18]",
-        "**Testosterone pellets:** used by a small number of people, and made only by a compounding pharmacy [14]",
+        "**Testosterone pellets:** made only by a compounding pharmacy [14]",
         "**Puberty blockers:** goserelin (Zoladex) is a small implant, and leuprorelin is a long-acting injection. Each one's schedule is on the [GnRH analogues page](#/medicines/gnrh-analogues) [41][42]"
       ],
       "after": [
-        "Estradiol and testosterone pellets are not registered or on the PBS, so you pay for them privately [14][18].",
+        "Estradiol and testosterone pellets are not registered or on the PBS, so you pay for them privately [14][18][25].",
         "Ask before you leave how long to keep the dressing on and dry, what to avoid lifting, and who to call after hours. Clinics differ, so follow your own clinic's instructions. Keep an [implant log](/guides/log-implant.pdf)"
       ],
       "urgent": {
@@ -809,7 +809,7 @@
       "body": [
         "**Used needles** go straight into a sharps container, or a hard, puncture-proof container with a screw top. Never put them in a household bin. Soft drink bottles, jars and cans are not safe [20][21].",
         "**When it is full,** take it to a public sharps bin, or a pharmacy, medical centre or hospital that accepts them [20][21]. In South Australia, 1300 131 340 will tell you the nearest one [22].",
-        "**Leftover or expired medicine** goes back to any pharmacy. It is free, and you do not have to explain anything [23]. Do not put it in the bin or down the sink [24]."
+        "**Leftover or expired medicine** goes back to any pharmacy. It is free, and you do not have to explain anything [23]. Do not put it in the bin or flush it down the toilet [24]."
       ],
       "more": [
         {
@@ -1047,7 +1047,7 @@
           "A sudden cough, breathlessness, chest pain, or swelling of the face just after injecting [39][44][48][49]"
         ],
         "soon": [
-          "Redness spreading or streaking away from the spot [17]",
+          "Redness that is spreading, or skin that is getting hotter or more swollen [17]",
           "Pain getting worse, not better [17]",
           "Pus, new blisters or a fever [17]"
         ]
@@ -1103,7 +1103,7 @@
     },
     {
       "n": 5,
-      "text": "Therapeutic Goods Administration. About the shortage of transdermal HRT patches (last updated 11 November 2026). Canberra: TGA. Accessed 20 November 2026.",
+      "text": "Therapeutic Goods Administration. About the shortage of transdermal HRT patches (last updated 1 December 2026). Canberra: TGA. Accessed 26 December 2026.",
       "url": "https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages/major-or-ongoing-medicine-shortages/about-shortage-transdermal-hrt-patches"
     },
     {
@@ -1193,8 +1193,8 @@
     },
     {
       "n": 24,
-      "text": "Therapeutic Goods Administration. Safe disposal of unwanted medicines. Canberra: TGA. Accessed 24 September 2026.",
-      "url": "https://www.tga.gov.au/resources/consumer-information-and-resources/medicines-safety-and-general-information-consumers/safe-disposal-unwanted-medicines"
+      "text": "healthdirect. Out-of-date medicines (take them to a pharmacy; do not bin or flush them). Accessed 26 December 2026.",
+      "url": "https://www.healthdirect.gov.au/medicines/out-of-date-medicines"
     },
     {
       "n": 25,

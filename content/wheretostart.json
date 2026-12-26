@@ -126,7 +126,7 @@
         "lanes": [
           {
             "head": "Estradiol-based",
-            "bar": "Changes keep building for about 2 years",
+            "bar": "Changes keep building for 2 to 3 years",
             "stages": [
               {
                 "when": "First few months",
@@ -155,7 +155,7 @@
           },
           {
             "head": "Testosterone-based",
-            "bar": "Changes keep building for about 2 years",
+            "bar": "Changes keep building for 2 to 3 years",
             "stages": [
               {
                 "when": "First few months",
@@ -196,18 +196,18 @@
           },
           {
             "pic": "curve",
-            "text": "Changes keep building for about 2 years."
+            "text": "Changes keep building for 2 to 3 years."
           },
           {
             "pic": "people",
             "text": "Everyone is different."
           }
         ],
-        "caption": "A rough guide. Everyone is different [1, p22]."
+        "caption": "A rough guide. Everyone is different [1, p22][21]."
       },
       "body": [
-        "Everyone is different, and your blood level does not tell you how fast changes will come [1, p21]. Changes keep building for about two years [1, p22].",
-        "Hormones do not change your height, your bones, or the size of your hands and feet. Estradiol does not raise the voice, though speech therapy can help [1, pp23-24]. See [voice, binding and hair removal](#/without-medicine)."
+        "Everyone is different, and your blood level does not tell you how fast changes will come [1, p21]. Changes keep building for two to three years [1, p22][21].",
+        "Hormones do not change your height, your bone structure, or the size of your hands and feet. Estradiol does not raise the voice, though speech therapy can help [1, pp23-24]. See [voice, binding and hair removal](#/without-medicine)."
       ]
     },
     {
@@ -376,7 +376,7 @@
       "id": "consent",
       "body": [
         "You talk about which changes to expect, which are permanent, and the side effects. Your GP may ask you to sign a consent form [1, pp71-75]. Take your time: you can read more on [TransHub](https://www.transhub.org.au/) before you decide [1, p21].",
-        "Stopping is usually safe, and you can start again later. If your ovaries or testicles have been removed, your body needs some hormone, so talk to your GP before you stop [1, p21, p38]. [Stopping or pausing hormones](#/stopping) has more."
+        "Stopping is usually safe, and you can start again later. If your ovaries or testicles have been removed, your body needs some hormone, so talk to your GP before you stop [1, p38]. [Stopping or pausing hormones](#/stopping) has more."
       ]
     },
     {
@@ -601,7 +601,7 @@
     },
     {
       "n": 14,
-      "text": "Therapeutic Goods Administration. About the shortage of transdermal HRT patches (last updated 11 November 2026). Canberra: TGA. Accessed 20 November 2026.",
+      "text": "Therapeutic Goods Administration. About the shortage of transdermal HRT patches (last updated 1 December 2026). Canberra: TGA. Accessed 26 December 2026.",
       "url": "https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages/major-or-ongoing-medicine-shortages/about-shortage-transdermal-hrt-patches"
     },
     {
@@ -633,6 +633,11 @@
       "n": 20,
       "text": "Services Australia. Mental health care and Medicare. Accessed 24 December 2026.",
       "url": "https://www.servicesaustralia.gov.au/mental-health-care-and-medicare"
+    },
+    {
+      "n": 21,
+      "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 26 December 2026.",
+      "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
     }
   ]
 }

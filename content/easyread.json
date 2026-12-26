@@ -454,7 +454,7 @@
               "icon": "clock",
               "lines": [
                 "Some changes start in the first few months.",
-                "Other changes keep coming for about 2 years."
+                "Other changes keep coming for 2 to 3 years."
               ]
             },
             {
@@ -510,17 +510,17 @@
         }
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "fp": {
           "content/wheretostart.json#The steps at a glance": "728b7b729085",
           "content/wheretostart.json#Do I need a letter from a psychiatrist?": "a9270e8e7a99",
           "content/wheretostart.json#Two main paths": "d3710c7fcf35",
-          "content/wheretostart.json#What changes to expect, and when": "8fbef030c488",
+          "content/wheretostart.json#What changes to expect, and when": "0d303a6d26d1",
           "content/wheretostart.json#1. Find a prescriber": "66ed3856f624",
           "content/wheretostart.json#2. Book a long appointment": "9f6460182b07",
           "content/wheretostart.json#3. Your first visit": "2bfcd430c3db",
           "content/wheretostart.json#4. Blood tests before you start": "40f2091c8b45",
-          "content/wheretostart.json#5. Talk it through and give consent": "b8f28a9b153c",
+          "content/wheretostart.json#5. Talk it through and give consent": "5e3e9c3bf077",
           "content/wheretostart.json#6. Fertility and contraception": "526af7a039b7",
           "content/wheretostart.json#7. Your first script": "1927558d8154",
           "content/wheretostart.json#8. Your pharmacy": "dc98651e466c",
@@ -1090,17 +1090,17 @@
         "content/medicines.json#testosterone-undecanoate"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-26",
         "fp": {
           "content/administration.json#Finding the right spot": "282d20f854ca",
           "content/administration.json#At the appointment": "1977a990951d",
-          "content/administration.json#Before you inject at home": "70940cf4d038",
+          "content/administration.json#Before you inject at home": "82961bdd1a72",
           "content/administration.json#Needles and supplies": "938c7151efbf",
-          "content/administration.json#Doing the injection": "6529f0b43ac3",
-          "content/administration.json#Where to inject, and what to watch for": "5976c73ce2d9",
-          "content/administration.json#Needles and leftover medicine": "d0e3b1f2de65",
-          "content/medicines.json#gnrh-analogues": "0c93e3de0e70",
-          "content/medicines.json#testosterone-undecanoate": "ce707c33b10f"
+          "content/administration.json#Doing the injection": "6942f7570e6e",
+          "content/administration.json#Where to inject, and what to watch for": "267a01773f38",
+          "content/administration.json#Needles and leftover medicine": "3bb8494ed466",
+          "content/medicines.json#gnrh-analogues": "91726ee568d1",
+          "content/medicines.json#testosterone-undecanoate": "644a88bab495"
         }
       }
     },
@@ -1153,9 +1153,9 @@
         "content/administration.json#Storing medicine at home"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-26",
         "fp": {
-          "content/administration.json#Tablets and capsules": "b149cc3122e8",
+          "content/administration.json#Tablets and capsules": "37ffd18cb3f0",
           "content/administration.json#Estradiol under the tongue": "4502793d286d",
           "content/administration.json#When you miss a dose": "73135cf70498",
           "content/administration.json#Storing medicine at home": "6edd71769cd3"
@@ -1283,10 +1283,10 @@
         "content/administration.json#Dose and symptom logs to print"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-26",
         "fp": {
           "content/dosing.json#The dose is yours, and only your prescriber sets it": "8d144e084b51",
-          "content/monitoring.json#Blood tests and reviews": "51a6f2c06e93",
+          "content/monitoring.json#Blood tests and reviews": "7b309d693d65",
           "content/monitoring.json#Timing your blood test": "dd284df9b887",
           "content/monitoring.json#Reading your results": "cf35f7bb3a18",
           "content/administration.json#Dose and symptom logs to print": "342f20ce3253"
@@ -1459,9 +1459,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "fp": {
-          "content/page-warning-signs.json": "1cda50efde55"
+          "content/page-warning-signs.json": "362490ad05e8"
         }
       }
     },
@@ -1768,9 +1768,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "fp": {
-          "content/page-hospital.json": "be492d828220"
+          "content/page-hospital.json": "991cbff37924"
         }
       }
     },
@@ -2407,9 +2407,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "fp": {
-          "content/diyhormones.json": "493d52ca5a29"
+          "content/diyhormones.json": "5931756deef9"
         }
       }
     },
@@ -2884,11 +2884,11 @@
         "content/monitoring.json#Blood tests and reviews"
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "fp": {
           "content/allies.json#What tends to go wrong": "2e8dc428ec4f",
           "content/allies.json#When to get help straight away": "764cc85bd73e",
-          "content/monitoring.json#Blood tests and reviews": "51a6f2c06e93"
+          "content/monitoring.json#Blood tests and reviews": "7b309d693d65"
         }
       }
     },
