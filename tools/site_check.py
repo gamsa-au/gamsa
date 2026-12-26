@@ -4,7 +4,8 @@
   1. the data is sound (scraper/check.py) and the site builds
   2. files: links, page basics, sitemap, downloads, PDFs, PBS credit, wording, Easy Read in step, page weight,
      review dates, reading level (tools/static_checks.py)
-  3. code: the forms, admin and feed (tools/test_functions.mjs) and the robots (scraper/tests)
+  3. code: the forms, admin and feed (tools/test_functions.mjs), what the robots tell people (tools/test_robots.mjs) and the
+     robots themselves (scraper/tests)
   4. browser: every page for accessibility, screen sizes, windows and menus, diagrams, behaviour, search, forms, keyboard, print,
      scripts off, speed, Safari and Firefox (tools/browser_checks.py)
 Prints PASS, FAIL, SKIP and NOTE lines, then "N/N checks passed"; ends with an error if anything failed.
@@ -47,7 +48,7 @@ def main():
     simple("data", [PY, "scraper/check.py"])
     if not simple("build", [PY, "-W", "ignore", "build.py"], r"^Built .*"): return
     several("file checks", [PY, "tools/static_checks.py"] + [a for a in sys.argv[1:] if a == "--update-weights"], 12)
-    simple("form, admin and feed tests", ["node", "--test", "tools/test_functions.mjs"], r"pass \d+$")
+    simple("form, admin, feed and robot message tests", ["node", "--test", "tools/test_functions.mjs", "tools/test_robots.mjs"], r"pass \d+$")
     simple("robot tests", [PY, "-W", "ignore", "-m", "unittest", "discover", "-s", "scraper/tests"], r"^Ran \d+ tests.*")
     if "--quick" in sys.argv: return
     env = {**os.environ, "PORT": "8791"}; os.environ["BASE"] = "http://127.0.0.1:8791"

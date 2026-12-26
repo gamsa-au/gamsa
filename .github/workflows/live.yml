@@ -109,24 +109,21 @@ jobs:
           FAILED: ${{ steps.c.outputs.failed }}
         with:
           script: |
-            const log = require("fs").readFileSync("/tmp/live.log", "utf8"), o = context.repo.owner, r = context.repo.repo;
-            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
-            // so no extra comment or email; it only closes the issue once the check passes.
-            const recheck = process.env.BY === "recheck";
-            await github.rest.repos.createCommitStatus({owner: o, repo: r, sha: context.sha, context: "Live check",
-              state: process.env.FAILED === "true" ? "failure" : "success",
-              description: process.env.FAILED === "true" ? "gamsa.au had a problem after this release" : "gamsa.au passed the live check"}).catch(e => core.warning(e.message));
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "live"});
-            const fs = require("fs"), undo = fs.existsSync("/tmp/undo.txt") ? fs.readFileSync("/tmp/undo.txt", "utf8").trim() : "";
-            if (process.env.FAILED === "true") {
-              let body = "The after-release live check found a problem on gamsa.au:\n\n```\n" + log + "\n```";
-              if (undo) body = "**Automatic undo:** " + undo + "\n\n" + body +
-                "\n\nThe change that broke the pages is still in the history: ask Claude to fix it and release it again.";
-              else if (process.env.BY === "undo") body = "**The undo did not fix it.** Needs a person.\n\n" + body;
-              if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
-              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Live site problem after release", labels: ["live"], body});
-            } else for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Live check passes again. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
+            const fs = require("fs"), failed = process.env.FAILED === "true", undo = fs.existsSync("/tmp/undo.txt") ? fs.readFileSync("/tmp/undo.txt", "utf8").trim() : "";
+            await github.rest.repos.createCommitStatus({owner: context.repo.owner, repo: context.repo.repo, sha: context.sha, context: "Live check",
+              state: failed ? "failure" : "success", description: failed ? "gamsa.au had a problem after this release" : "gamsa.au passed the live check"}).catch(e => core.warning(e.message));
+            const issues = require("./.github/scripts/issues.cjs")({github, context});
+            if (!failed) return issues.fixed("live", "Live check passes again. Closing.");
+            let body = "The after-release live check found a problem on gamsa.au:\n\n```\n" + fs.readFileSync("/tmp/live.log", "utf8") + "\n```";
+            if (undo) body = "**Automatic undo:** " + undo + "\n\n" + body +
+              "\n\nThe change that broke the pages is still in the history. Someone who can change the site needs to fix it, then release it again (handover guide, job 7).";
+            else if (process.env.BY === "undo") body = "**The undo did not fix it.** Needs a person.\n\n" + body;
+            // a re-check (recheck.yml, while the issue is open) stays quiet while the problem lasts, so no extra email
+            await issues.found("live", "Needs a look: Live site problem after release", body, {quiet: process.env.BY === "recheck"});
+
+      # Bing and the other IndexNow search engines hear about each release and data update once it is live and passes
+      # (Google reads the sitemap by itself). Not on a re-check, a run by hand or an undo: nothing new to tell them.
+      - name: Tell search engines which pages changed
+        if: ${{ !cancelled() && steps.c.outputs.failed != 'true' && (github.event_name == 'push' || inputs.started_by == 'refresh') }}
+        continue-on-error: true
+        run: python scraper/indexnow.py

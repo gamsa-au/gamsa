@@ -131,7 +131,7 @@ pull request that changes the site, or by hand from Actions > Full site check (`
 | Cloudflare Pages `gamsa` | `TURNSTILE_SECRET`, `ADMIN_TOKEN` | Form spam check; the robots' key (must match GitHub's copy) |
 | Cloudflare Pages `gamsa` | `ACCESS_TEAM`, `ACCESS_AUD` (optional) | Override the Access team and app id written in `functions/_lib/access.js` |
 | Cloudflare Worker `gamsa-helper` | `GITHUB_TOKEN`, `FORWARD_TO` | Starts the robots; where enquiries are forwarded |
-| GitHub Actions secrets | `ADMIN_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (D1 Edit), `CLOUDFLARE_ANALYTICS_TOKEN`, `BACKUP_PASSPHRASE`, `BACKUP_REPO_TOKEN` (saves the locked backup in the private gamsa-backups project), `HEALTHCHECKS_URL` (optional, unused) | Inbox check, backups, visitor totals |
+| GitHub Actions secrets | `ADMIN_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (D1 Edit), `CLOUDFLARE_ANALYTICS_TOKEN`, `BACKUP_PASSPHRASE`, `BACKUP_REPO_TOKEN` (saves the locked backup in the private gamsa-backups project) | Inbox check, backups, visitor totals |
 | GitHub Actions variable | `CLOUDFLARE_ANALYTICS_SITE_TAG` | Which Web Analytics site to read |
 | `site-config.json` (public) | `turnstileSiteKey` | The Turnstile site key |
 
@@ -148,7 +148,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `refresh.yml` | daily 19:00; monthly part on the 1st at 19:30 | TGA supply data, inbox check, data check, rebuild, commit, `data/status.json`, weekly clinical-update watch (Sundays). Monthly: PBS costs and premiums, outside links, 12-month form clean-up. A shortage that vanishes from the TGA's list is kept for up to 7 days. Issues: `scraper`, `supply`, `inbox`, `pbs`, `links`, `watch`, `watchfail`, `watchhand` |
 | `uptime.yml` | every 15 minutes | Loads `/`, `/supply`, `/medicines`; opens or closes a `down` issue |
 | `recheck.yml` | after each uptime check | Re-runs the check behind each open problem issue and closes the fixed ones |
-| `live.yml` | each push that changes the site | Waits for Cloudflare, then checks the live site (`tools/live_check.py`); `live` issue |
+| `live.yml` | each push that changes the site; after each data update | Waits for Cloudflare, then checks the live site (`tools/live_check.py`), undoes a release that broke pages, and tells Bing which pages changed (`scraper/indexnow.py`); `live` issue |
 | `browsers.yml` | each push that changes the site; 3rd of the month | Safari (WebKit) and Firefox check; `browsers` issue |
 | `weekly-digest.yml` | Monday about 09:00 Adelaide | One summary issue of the week's failed runs and open problems (none in a quiet week) |
 | `analytics.yml` | Monday | Weekly visitor totals into `data/analytics.json` |
@@ -158,7 +158,11 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `preview.yml` | push to a `preview-` branch | Posts the test copy's link |
 | `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, about 15 minutes) on a GitHub machine |
 
-GitHub emails the people watching the repo about every new issue.
+GitHub emails the people watching the repo about every new issue. None of the robots uses AI (`tools/test_robots.mjs` checks this).
+
+`.github/scripts/` holds what the robots share: `issues.cjs` (open, update or close a problem issue), `refresh.cjs` (every message the
+data refresh can send, and `data/status.json`) and `failures.cjs` (which failed robots still need a look). Tests: `tools/test_robots.mjs`
+and `scraper/tests/test_workflows.py`.
 
 ## Data rules
 

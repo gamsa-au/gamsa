@@ -397,7 +397,7 @@ a{color:var(--focus)}
         "These are things a visitor’s browser blocked on gamsa.au because of the site’s safety rules.",
         "A few are normal: browser add-ons and old browsers cause them.",
         "“trial only” lines are a test of stricter rules and did not block anything.",
-        "If the same page and rule appear many times a day, or a page looks broken, tell Claude and copy this list."],
+        "If the same page and rule appear many times a day, or a page looks broken, copy this list to whoever looks after the site's code (handover guide, section 7)."],
         j.csp.length ? h("div", { "class": "tablewrap" }, t) : h("p", null, "Nothing has been blocked."));
     }).catch(fail);
   }

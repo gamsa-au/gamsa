@@ -64,17 +64,8 @@ jobs:
           FAILED: ${{ steps.e.outputs.failed }}
         with:
           script: |
-            const log = require("fs").readFileSync("/tmp/engines.log", "utf8"), o = context.repo.owner, r = context.repo.repo;
-            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
-            // so no extra comment or email; it only closes the issue once the check passes.
-            const recheck = process.env.BY === "recheck";
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "browsers"});
-            if (process.env.FAILED === "true") {
-              const body = "Safari (WebKit) or Firefox problem found:\n\n```\n" + log + "\n```";
-              if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
-              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Page problem in Safari or Firefox", labels: ["browsers"], body});
-            } else for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Safari and Firefox checks pass again. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
+            const issues = require("./.github/scripts/issues.cjs")({github, context});
+            // a re-check (recheck.yml, while the issue is open) stays quiet while the problem lasts, so no extra email
+            if (process.env.FAILED === "true") await issues.found("browsers", "Needs a look: Page problem in Safari or Firefox",
+              "Safari (WebKit) or Firefox problem found:\n\n```\n" + require("fs").readFileSync("/tmp/engines.log", "utf8") + "\n```", {quiet: process.env.BY === "recheck"});
+            else await issues.fixed("browsers", "Safari and Firefox checks pass again. Closing.");

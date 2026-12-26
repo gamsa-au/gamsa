@@ -3605,7 +3605,7 @@
             "Testosterone makes skin oilier, so acne is common in the first year or two [@pos]. This gel has two medicines. Adapalene unblocks pores and calms redness. Benzoyl peroxide kills bacteria and reduces oil [1]."
           ],
           "bullets": [
-            "**Epiduo** has 0.1% adapalene [1]",
+            "**Epiduo** has 0.1% adapalene [1]. Adapax is another brand of the same strength, on the same PBS items [4]",
             "**Epiduo Forte** has 0.3% adapalene, three times as much [1][2]"
           ],
           "after": [
@@ -3692,7 +3692,7 @@
         {
           "h": "Cost and PBS",
           "body": [
-            "Epiduo is on the PBS for severe acne only, so for mild or moderate acne it is a private script [4]. Epiduo Forte is not on the PBS at all [4]. Prices differ between pharmacies, so it is worth calling a few.",
+            "Epiduo and Adapax are on the PBS for severe acne only, so for mild or moderate acne they are a private script [4]. Epiduo Forte is not on the PBS at all [4]. Prices differ between pharmacies, so it is worth calling a few.",
             "{{S:copay}}"
           ]
         },
@@ -3763,7 +3763,7 @@
         },
         {
           "n": 4,
-          "text": "Pharmaceutical Benefits Scheme. Adapalene 0.1% + benzoyl peroxide 2.5% gel, 30 g, Epiduo — PBS items 8954G (acute treatment, with an oral antibiotic) and 8955H (maintenance), Restricted Benefit, severe acne vulgaris; Epiduo Forte (0.3%) is not listed. Accessed 17 October 2026.",
+          "text": "Pharmaceutical Benefits Scheme. Adapalene 0.1% + benzoyl peroxide 2.5% gel, 30 g, Epiduo and Adapax — PBS items 8954G (acute treatment, with an oral antibiotic) and 8955H (maintenance), Restricted Benefit, severe acne vulgaris; Epiduo Forte (0.3%) is not listed. Accessed 26 December 2026.",
           "url": "https://www.pbs.gov.au/medicine/item/8954G"
         }
       ]

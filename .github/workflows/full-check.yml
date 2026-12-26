@@ -32,7 +32,7 @@ on:
       - "scraper/**"
       - "functions/**"
       - "workers/**"
-      - ".github/workflows/full-check.yml"
+      - ".github/**"
 
 permissions:
   contents: read
@@ -55,8 +55,8 @@ jobs:
       - run: pip install -q -c requirements-robots.txt -r requirements.txt requests beautifulsoup4 pyyaml
       - name: Robot tests (scraper)
         run: python -m unittest discover -s scraper/tests
-      - name: Form tests (functions/api, with a stand-in database)
-        run: node --test tools/test_functions.mjs
+      - name: Form tests (functions/api, with a stand-in database), and what the robots tell people (.github)
+        run: node --test tools/test_functions.mjs tools/test_robots.mjs
       - name: Helper Worker tests (workers/helper)
         working-directory: workers/helper
         run: npm ci --omit=dev --no-audit --no-fund && npm test

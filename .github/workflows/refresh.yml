@@ -175,259 +175,42 @@ jobs:
           grep -qx WATCH_HAND /tmp/watch.log && echo "hand=true" >> "$GITHUB_OUTPUT" || true
           grep -qx WATCH_HANDCLEAR /tmp/watch.log && echo "handclear=true" >> "$GITHUB_OUTPUT" || true
 
-      # One "scraper" issue for the parts that keep the figures current. It names the parts that failed, and closes only when
-      # each of those parts has worked again: a monthly part (costs, premiums) is not "fixed" by a daily run that skipped it.
-      - name: Open, update or close the refresh issue
+      # Everything a person should hear about: opens, updates or closes the scraper, supply, pbs, links, watch, watchfail,
+      # watchhand and inbox issues. All the rules and wording are in .github/scripts/refresh.cjs (tests: tools/test_robots.mjs).
+      - name: Tell people what needs a look
+        id: tell
         if: ${{ !cancelled() }}
         uses: actions/github-script@v9
         env:
-          OUTCOMES: '{"supply": "${{ steps.supply.outcome }}", "costs": "${{ steps.costs.outcome }}", "premiums": "${{ steps.premiums.outcome }}", "check": "${{ steps.check.outcome }}", "build": "${{ steps.build.outcome }}"}'
+          STEPS: ${{ toJSON(steps) }}
           JOB: ${{ job.status }}
         with:
           script: |
-            const fs = require("fs"), o = context.repo.owner, r = context.repo.repo, out = JSON.parse(process.env.OUTCOMES);
-            const failed = Object.keys(out).filter((k) => out[k] === "failure"), fine = Object.keys(out).filter((k) => out[k] === "success");
-            if (process.env.JOB === "failure" && !failed.length) failed.push("other");
-            if (process.env.JOB === "success") fine.push("other");
-            const names = {supply: "medicine supply (TGA)", costs: "PBS amounts", premiums: "PBS brand premiums and listings", check: "the data check", build: "building the site", other: "another step"};
-            const mark = (l) => `<!-- steps: ${l.join(", ")} -->`;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "scraper"});
-            if (!open.length) {
-              if (!failed.length) return;
-              // Dec 2026: the supply step writes why it failed (TGA down, or its page layout changed) to /tmp/refresh-why.txt
-              let why = "";
-              try { why = fs.readFileSync("/tmp/refresh-why.txt", "utf8").trim(); } catch (e) { /* no note */ }
-              await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Data refresh failed - site figures are going stale", labels: ["scraper"],
-                body: `A scheduled refresh failed (${failed.map((k) => names[k]).join(", ")}), so the site is serving its last good data. ` +
-                  (why ? "Medicine supply: " + why : "Usual causes: the TGA or PBS site is down, or changed its page layout.") +
-                  " The site degrades rather than breaking - nothing is overwritten with bad data. The failed part is tried again every day, and this issue closes itself once it has worked." +
-                  `\n\n${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}\n\n${mark(failed)}`});
-              return;
-            }
-            for (const i of open) {
-              const was = ((i.body || "").match(/<!-- steps: ([a-z, ]*) -->/) || [null, "supply"])[1].split(", ").filter(Boolean);
-              const left = [...new Set([...was.filter((k) => !fine.includes(k)), ...failed])];
-              if (!left.length) {
-                await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Data refreshed successfully again. Closing."});
-                await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-              } else if (left.join() !== was.join()) {   // a silent edit: no extra email
-                const body = (i.body || "").replace(/\n*<!-- steps: [a-z, ]* -->/, "") + `\n\nStill failing: ${left.map((k) => names[k]).join(", ")}.\n\n${mark(left)}`;
-                await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, body});
-              }
-            }
+            await require("./.github/scripts/refresh.cjs").tell({github, context, core, steps: JSON.parse(process.env.STEPS), job: process.env.JOB});
 
-      # Dec 2026 (second review): a shortage that vanishes from the TGA's list is not shown as fixed straight away (the product may
-      # only have been renamed there). It stays on the site for up to 7 days, and this issue says which ones to look at.
-      - name: Shortages that vanished from the TGA's list
-        if: ${{ !cancelled() && (steps.supply.outputs.held == 'true' || steps.supply.outputs.noneheld == 'true') }}
-        uses: actions/github-script@v9
-        env:
-          HELD: ${{ steps.supply.outputs.held }}
-          FRESH: ${{ steps.supply.outputs.heldnew }}
-        with:
-          script: |
-            const o = context.repo.owner, r = context.repo.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "supply"});
-            if (process.env.HELD === "true") {
-              const body = require("fs").readFileSync("/tmp/refresh-held.md", "utf8");
-              if (!open.length) await github.rest.issues.create({owner: o, repo: r, labels: ["supply"], title: "Needs a look: A shortage vanished from the TGA's list", body});
-              else if (process.env.FRESH === "true") await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-            } else for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Settled: every one is either back on the TGA's list or has been gone for a week, and the site shows that. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
-
-      - name: Note when brand premiums or listings changed
-        if: ${{ !cancelled() && steps.premiums.outputs.changed == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const log = require("fs").readFileSync("/tmp/premiums.log", "utf8");
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
-            if (open.length) { core.info("pbs issue already open — not opening another"); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "Needs a look: PBS brand premiums or listings changed — check the costs wording", labels: ["pbs"],
-              body: "The monthly PBS check found changes. The figures on the site have updated automatically; read the costs page prose and the affected medicine pages in case the wording needs a human touch.\n\n```\n" + log + "\n```"});
-
-      # Dec 2026: the web pages take these amounts from content/costs.json ({{PBS:...}}), and since the full review (M1) no
-      # printable shows the Safety Net amounts, so the January change needs nobody. Only the co-payment itself is typed in
-      # one printable. It is frozen until the end of the decade; if it ever changes, a person is asked to redo that file.
-      - name: Note when the PBS co-payment changed
-        if: ${{ !cancelled() && steps.costs.outputs.changed == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const log = require("fs").readFileSync("/tmp/costs.log", "utf8").split("\n").filter(l => l.startsWith("Updated:")).join("\n");
-            if (!/_copay:/.test(log)) { core.info("Only the Safety Net amounts changed: nothing to do by hand. " + log); return; }
-            const body = "The PBS co-payment changed this month. **The website has already updated itself** " +
-              "(gamsa.au/costs and every page that shows it).\n\n" + "```\n" + log + "\n```\n\n" +
-              "**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the co-payment typed in " +
-              "(\"A PBS script costs up to ...\"). See job 16 in the handover guide. Then close this issue.";
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
-            if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
-              title: "Needs a look: New PBS co-payment: update the pharmacy visit checklist", labels: ["pbs"], body});
-
-      - name: Report broken outside links
-        if: ${{ !cancelled() && steps.links.outputs.broken == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const body = require("fs").readFileSync("/tmp/links.md", "utf8");
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "links"});
-            if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: Some outside links on gamsa.au are broken", labels: ["links"], body});
-
-      - name: Close the links issue once links are fixed
-        if: ${{ !cancelled() && ((steps.links.outcome == 'success' && steps.links.outputs.broken != 'true') || steps.relinks.outputs.clear == 'true') }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "links"});
-            for (const i of open) {
-              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: "Every outside link that was broken works again (or has been changed). Closing."});
-              await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: "closed"});
-            }
-
-      # 19 Dec 2026 (Ted: "I can't tell when there are relevant clinical updates, make this more obvious"): each run that
-      # finds something clinical opens ONE NEW issue whose title starts "CLINICAL UPDATE:" and names the source and the
-      # GAMSA pages it may affect (watch.py writes the title and text). Routine finds do not open an issue. The alert
-      # emails it read are marked as reported only after the issue exists, so a failure here loses nothing.
-      - name: Report clinical updates
-        id: report
-        if: ${{ !cancelled() && steps.watch.outputs.new == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const fs = require("fs");
-            const body = fs.readFileSync("/tmp/watch.md", "utf8");
-            const title = "Needs a look: " + (fs.readFileSync("/tmp/watch-title.txt", "utf8").trim() || "CLINICAL UPDATE: new items to read");
-            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, labels: ["watch"], body});
-
-      - name: Mark the alert emails as reported
-        if: ${{ !cancelled() && steps.watch.outputs.ack == 'true' && (steps.watch.outputs.new != 'true' || steps.report.outcome == 'success') }}
+      # Alert emails and feedback count as reported only once their issue really exists, so a failure above loses nothing.
+      - name: Mark what was reported
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
-        run: python scraper/watch.py --ack
+          WATCH: ${{ steps.watch.outputs.ack == 'true' && (steps.watch.outputs.new != 'true' || steps.tell.outputs.watch == 'true') }}
+          INBOX: ${{ steps.inbox.outputs.new == 'true' && steps.tell.outputs.inbox == 'true' }}
+        run: |
+          rc=0
+          if [ "$WATCH" = true ]; then python scraper/watch.py --ack || rc=1; fi
+          if [ "$INBOX" = true ]; then python scraper/inbox.py --ack || rc=1; fi
+          exit $rc
 
-      - name: Report sites the update check could not read
-        if: ${{ !cancelled() && steps.watch.outputs.unread == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const body = require("fs").readFileSync("/tmp/watch-unread.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchfail"});
-            if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-            else await github.rest.issues.create({owner: o, repo: r, labels: ["watchfail"], title: "Needs a look: Weekly update check could not read some sites", body});
-
-      - name: Close the could-not-read issue once every site is read again
-        if: ${{ !cancelled() && steps.watch.outputs.ran == 'true' && steps.watch.outcome == 'success' && steps.watch.outputs.unread != 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const o = context.repo.owner, r = context.repo.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchfail"});
-            for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "The update check has now read every site. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
-
-      # 14 Dec 2026 (Ted: "if a source truly can't be read automatically, say so and remind a person to check it by hand").
-      # A source unreadable for 21 days opens ONE "watchhand" issue with its links; a comment repeats the ask about once
-      # a month while it stays unreadable (only when the issue has been quiet for 28 days: a person's "checked" comment
-      # starts the month again). The daily run closes it the day every source reads again.
-      - name: Ask a person to check unreadable sources by hand
-        if: ${{ !cancelled() && steps.watch.outputs.hand == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const body = require("fs").readFileSync("/tmp/watch-hand.md", "utf8"), o = context.repo.owner, r = context.repo.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchhand"});
-            if (!open.length) { await github.rest.issues.create({owner: o, repo: r, labels: ["watchhand"], title: "Needs a look: Check these clinical-update sources by hand", body}); return; }
-            const quietDays = (Date.now() - new Date(open[0].updated_at).getTime()) / 864e5;
-            if (quietDays >= 28) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body: "Monthly reminder.\n\n" + body});
-
-      - name: Close the check-by-hand reminder once every source reads again
-        if: ${{ !cancelled() && steps.watch.outputs.handclear == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const o = context.repo.owner, r = context.repo.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "watchhand"});
-            for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "The update check can read every source again. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
-
-      - name: Tell Ted about new feedback or registrations
-        id: tell
-        if: ${{ !cancelled() && steps.inbox.outputs.new == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const fs = require("fs");
-            const body = fs.readFileSync("/tmp/inbox.md", "utf8"), title = fs.readFileSync("/tmp/inbox-title.txt", "utf8").trim();
-            const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "inbox"});
-            if (open.length) {
-              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body: "**" + title + "**\n\n" + body});
-            } else {
-              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: "Needs a look: " + title, body, labels: ["inbox"]});
-            }
-
-      # Dec 2026 (second review): feedback and emails are marked as reported only once the issue really exists.
-      - name: Mark the feedback and emails as reported
-        if: ${{ !cancelled() && steps.inbox.outputs.new == 'true' && steps.tell.outcome == 'success' }}
-        continue-on-error: true
-        env:
-          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
-        run: python scraper/inbox.py --ack
-
-      # Dec 2026: the inbox issue closes itself once nothing in /admin is waiting for Ted (no pharmacist to check,
-      # nothing held, no feedback or email left unmarked). Checked only on days with nothing new.
-      - name: Close the inbox issue once nothing is waiting
-        if: ${{ !cancelled() && steps.inbox.outputs.clear == 'true' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const o = context.repo.owner, r = context.repo.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "inbox"});
-            for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Nothing is waiting in the admin inbox any more. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
-
-      # Run metadata for the external health check. Written and committed on every run,
-      # success or failure. Never a drift-guard input. Dec 2026: build.py reads only "supplyWhy" from it, so the
-      # automatic notice strip can say the TGA database isn't responding (rather than a plain "may be out of date").
+      # data/status.json: saved on every run, good or bad, for the notice strip, the hub and the Cloudflare watchdog
       - name: Write run status
         if: ${{ !cancelled() }}
         uses: actions/github-script@v9
+        env:
+          STEPS: ${{ toJSON(steps) }}
         with:
           script: |
-            const fs = require("fs");
-            const outcomes = {supply: "${{ steps.supply.outcome }}", costs: "${{ steps.costs.outcome }}", premiums: "${{ steps.premiums.outcome }}",
-              inbox: "${{ steps.inbox.outcome }}", check: "${{ steps.check.outcome }}", build: "${{ steps.build.outcome }}", links: "${{ steps.links.outcome }}", watch: "${{ steps.watch.outcome }}"};
-            const failed = Object.keys(outcomes).filter(k => outcomes[k] === "failure");
-            // a monthly part that failed before and was not tried in this run is still failed (see "did a monthly part fail last time?")
-            const kept = "${{ steps.again.outputs.failed }}".split(",").filter(k => k && !failed.includes(k) && outcomes[k] !== "success");
-            let issue = null;
-            try {
-              const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "scraper"});
-              if (open.length) issue = open[0].html_url;
-            } catch (e) { core.warning("could not list issues: " + e.message); }
-            // Why the supply step failed: "tga-down" when the TGA could not be reached at all, else "layout".
-            let supplyWhy = null;
-            if (outcomes.supply === "failure") {
-              let why = "";
-              try { why = fs.readFileSync("/tmp/refresh-why.txt", "utf8"); } catch (e) { /* no note */ }
-              supplyWhy = /could not be reached/.test(why) ? "tga-down" : "layout";
-            }
-            const status = {finishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"), ok: failed.length === 0, failedSteps: failed.concat(kept),
-              issue, monthlyCostsRun: outcomes.costs !== "skipped", linksBroken: "${{ steps.links.outputs.broken }}" === "true", supplyWhy};
-            fs.mkdirSync("data", {recursive: true});
-            fs.writeFileSync("data/status.json", JSON.stringify(status, null, 2) + "\n");
-            core.info(JSON.stringify(status));
+            await require("./.github/scripts/refresh.cjs").status({github, context, core, steps: JSON.parse(process.env.STEPS)});
 
       # One commit a run (until Dec 2026 there were two, so the site was built twice and the automatic undo in live.yml could
       # never fire: the second commit always landed on top). Only data files are saved, never anything the build made. If the
@@ -438,8 +221,8 @@ jobs:
         run: |
           git config user.name "site-bot"
           git config user.email "actions@github.com"
-          if [ "${{ steps.tell.outcome }}" = failure ]; then git checkout -q -- data/inbox-state.json; fi
-          if [ "${{ steps.report.outcome }}" = failure ]; then git checkout -q -- data/watch-state.json; fi
+          if [ "${{ steps.inbox.outputs.new == 'true' && steps.tell.outputs.inbox != 'true' }}" = true ]; then git checkout -q -- data/inbox-state.json; fi
+          if [ "${{ steps.watch.outputs.new == 'true' && steps.tell.outputs.watch != 'true' }}" = true ]; then git checkout -q -- data/watch-state.json; fi
           if [ "${{ steps.check.outcome }}" = success ] && [ "${{ steps.build.outcome }}" = success ]; then git add data content/costs.json; else git add data/status.json; fi
           git diff --cached --quiet && { echo "No change."; exit 0; }
           if git diff --cached --quiet -- . ':(exclude)data/status.json'; then what="Run status"; else what="Refresh data"; echo "changed=true" >> "$GITHUB_OUTPUT"; fi
@@ -448,39 +231,12 @@ jobs:
           # if something reached main during the run (an upload, a guide change), catch up and try again
           for try in 1 2 3; do if git pull --rebase -q origin main && git push; then break; fi; git rebase --abort 2>/dev/null || true; [ "$try" = 3 ] && exit 1; sleep 10; done
 
-      # Dec 2026 (outside review): a data-only commit never started the live check, because a push made with
-      # this workflow's own token does not start other workflows. Starting it by hand (workflow_dispatch) does.
-      # live.yml waits for Cloudflare to publish this commit, checks every page, and opens a "live" issue if not.
+      # A push made with this workflow's own token never starts other workflows, so the live check is started by hand.
+      # live.yml waits for Cloudflare to publish this commit, checks every page, opens a "live" issue if one is broken,
+      # and tells the search engines which pages changed.
       - name: Live check after a data update
         if: ${{ !cancelled() && steps.commit.outputs.changed == 'true' }}
         continue-on-error: true
-        uses: actions/github-script@v9
-        with:
-          script: |
-            await github.rest.actions.createWorkflowDispatch({owner: context.repo.owner, repo: context.repo.repo,
-              workflow_id: "live.yml", ref: "main", inputs: {started_by: "refresh"}});
-            core.info("Started the live check for this data update.");
-
-      - name: Tell search engines what changed (IndexNow)
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && (steps.commit.outputs.changed == 'true' || env.KIND == 'all') }}
-        continue-on-error: true
-        run: |
-          sleep 120   # give Cloudflare Pages time to publish the new build
-          python scraper/indexnow.py ${{ env.KIND == 'all' && 'all' || 'data' }}
-
-      # Hub item B-13 (v19). Healthchecks.io emails when a daily run is missed or fails (a run that never
-      # starts opens no issue). Secret HEALTHCHECKS_URL (the ping address); without it this step skips.
-      - name: Tell Healthchecks.io the run finished
-        if: always()
-        continue-on-error: true
         env:
-          HC_URL: ${{ secrets.HEALTHCHECKS_URL }}
-          JOB_STATUS: ${{ job.status }}
-          SUPPLY: ${{ steps.supply.outcome }}
-        run: |
-          [ -n "$HC_URL" ] || { echo "Secret HEALTHCHECKS_URL not set, skipping"; exit 0; }
-          if [ "$JOB_STATUS" = "success" ] && [ "$SUPPLY" != "failure" ]; then
-            curl -fsS -m 10 --retry 3 -o /dev/null "$HC_URL"
-          else
-            curl -fsS -m 10 --retry 3 -o /dev/null "$HC_URL/fail"
-          fi
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/live.yml/dispatches" -f ref=main -f "inputs[started_by]=refresh"
