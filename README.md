@@ -61,7 +61,7 @@ The build stops if any `{{...}}` placeholder is left in the output.
 | Sentences used on several pages (when to call 000, missed doses, ...) | `content/shared.json` |
 | My Health Record, Name and gender documents, Sport | `content/page-my-health-record.json`, `page-documents.json`, `page-sport.json` |
 | Other medicines and alcohol (the look-up), Side effects and warning signs | `content/page-interactions.json`, `page-warning-signs.json` |
-| Going to hospital, Surgery in SA, Without medicine, Common questions | `content/page-hospital.json`, `page-surgery.json`, `page-without-medicine.json`, `page-questions.json` |
+| Going to hospital, Without medicine, Common questions | `content/page-hospital.json`, `page-without-medicine.json`, `page-questions.json` |
 | Each medicine, /medicines/... | `content/medicines.json` (one entry per medicine) |
 | Doses, /doses/... | `content/dosing.json` |
 | How to use your medicine, /using/... | `content/administration.json` |

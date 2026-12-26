@@ -138,15 +138,6 @@
    "icon": "mic",
    "desc": "Safe binding, tucking, packing, voice training and hair removal: what to do, what to avoid, and where to get help in South Australia."
   },
-  "/surgery": {
-   "key": "page-surgery",
-   "title": "Gender-affirming surgery in South Australia",
-   "nav": "Surgery in South Australia",
-   "line": "What is done in Adelaide, what it costs, who helps pay, and the usual steps.",
-   "area": "guides",
-   "icon": "bandage",
-   "desc": "Gender-affirming surgery in South Australia: what is done in Adelaide, public hospitals, costs, Medicare, private insurance, super and the usual steps."
-  },
   "/hospital": {
    "key": "page-hospital",
    "title": "Going to hospital, and your rights",
@@ -426,7 +417,7 @@
    "cols": [
     {
      "h": "Getting started",
-     "l": ["/where-to-start", "/doses", "/low-dose", "/questions"]
+     "l": ["/where-to-start", "/doses", "/low-dose", "/without-medicine", "/questions"]
     },
     {
      "h": "Getting it and paying",
@@ -437,12 +428,8 @@
      "l": ["/using", "/interactions", "/warning-signs", "/diy-hormones"]
     },
     {
-     "h": "Surgery and other steps",
-     "l": ["/without-medicine", "/surgery", "/hospital"]
-    },
-    {
      "h": "Check-ups and other care",
-     "l": ["/monitoring", "/health-checks", "/add-on-therapies", "/related-care", "/stopping"]
+     "l": ["/monitoring", "/health-checks", "/add-on-therapies", "/related-care", "/stopping", "/hospital"]
     },
     {
      "h": "Records, travel and sport",
@@ -532,9 +519,8 @@
   "/travel": ["/documents", "/pharmacy", "/using"],
   "/interactions": ["/warning-signs", "/pharmacy", "/monitoring"],
   "/warning-signs": ["/interactions", "/hospital", "/health-checks"],
-  "/without-medicine": ["/surgery", "/where-to-start", "/resources"],
-  "/surgery": ["/related-care", "/hospital", "/without-medicine"],
-  "/hospital": ["/surgery", "/documents", "/interactions"],
+  "/without-medicine": ["/where-to-start", "/low-dose", "/resources"],
+  "/hospital": ["/related-care", "/documents", "/interactions"],
   "/questions": ["/where-to-start", "/supply", "/easy"],
   "/health-checks": ["/monitoring", "/add-on-therapies", "/related-care"],
   "/add-on-therapies": ["/health-checks", "/monitoring", "/medicines"],

@@ -1,0 +1,42 @@
+{
+ "content/site.json, pages": {
+  "/surgery": {
+   "key": "page-surgery",
+   "title": "Gender-affirming surgery in South Australia",
+   "nav": "Surgery in South Australia",
+   "line": "What is done in Adelaide, what it costs, who helps pay, and the usual steps.",
+   "area": "guides",
+   "icon": "bandage",
+   "desc": "Gender-affirming surgery in South Australia: what is done in Adelaide, public hospitals, costs, Medicare, private insurance, super and the usual steps."
+  }
+ },
+ "content/site.json, related": {
+  "/surgery": [
+   "/related-care",
+   "/hospital",
+   "/without-medicine"
+  ]
+ },
+ "content/search-synonyms.json, pages": {
+  "/surgery": [
+   "surgery",
+   "top surgery",
+   "bottom surgery",
+   "mastectomy",
+   "breast augmentation",
+   "vaginoplasty",
+   "phalloplasty",
+   "metoidioplasty",
+   "orchidectomy",
+   "orchiectomy",
+   "hysterectomy",
+   "facial feminisation",
+   "ffs",
+   "tracheal shave",
+   "surgeon",
+   "surgeons",
+   "superannuation",
+   "super"
+  ]
+ }
+}

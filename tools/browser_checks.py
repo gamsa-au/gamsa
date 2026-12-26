@@ -299,7 +299,7 @@ CASES = {"patches": "patch", "Reandron": "testosterone undecanoate", "safety net
          "my health record": "my health record", "blood test": "blood test", "needles": "inject|needle", "shortage": "supply|shortage", "under 18": "parents", "wpath": "guide", "concession card": "pay|cost|less", "hair loss": "finasteride|minoxidil|add-on", "acne": "doxy|acne|isotret|retinoid|add",
          # the pages added in Dec 2026
          "can i drink alcohol": "/interactions", "drug interactions": "/interactions", "st john's wort": "/interactions", "smoking": "/interactions", "chest pain": "/warning-signs", "warning signs": "/warning-signs",
-         "blood clot": "/warning-signs|/travel", "top surgery": "/surgery", "vaginoplasty": "/surgery", "chest binder": "/without-medicine", "tucking": "/without-medicine", "voice training": "/without-medicine",
+         "blood clot": "/warning-signs|/travel", "top surgery": "/related-care|/resources", "vaginoplasty": "/related-care", "chest binder": "/without-medicine", "tucking": "/without-medicine", "voice training": "/without-medicine",
          "laser hair removal": "/without-medicine|/add-on", "going to hospital": "/hospital", "make a complaint": "/hospital", "conversion therapy": "/hospital", "can i give blood": "/questions"}
 
 

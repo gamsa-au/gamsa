@@ -2191,10 +2191,10 @@
         "content/resources.json#National information"
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "fp": {
           "content/resources.json#If you need to talk to someone": "b48b6fc8b17a",
-          "content/resources.json#Getting care": "9b073ab7b440",
+          "content/resources.json#Getting care": "d66015c3bc04",
           "content/resources.json#Care and support in South Australia": "93df8e665584",
           "content/resources.json#National information": "0c41b799cbb1"
         }
