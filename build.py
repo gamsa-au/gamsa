@@ -36,7 +36,7 @@ INDEX = f"/js/search-list.{stamp}.json"
 icons = json.dumps({k: assets.ICONS[k] for k in ("pill", "book", "smile", "box", "info", "steth")})
 lazy = {"search.js": script("search.js", ICONS=icons), "listen.js": script("listen.js"), "zoom.js": script("zoom.js"), "index": INDEX,
         "saved": D.SAVED_COPY, "site": D.CFG.get("turnstileSiteKey", "")}
-L.JS.update({n: script(n) for n in ("list.js", "forms.js", "tools.js")}, **{"search.js": lazy["search.js"], "site.js": script("site.js", FILES=json.dumps(lazy))})
+L.JS.update({n: script(n) for n in ("list.js", "forms.js", "tools.js", "home.js")}, **{"search.js": lazy["search.js"], "site.js": script("site.js", FILES=json.dumps(lazy))})
 
 pages.build()
 # A draft (content "draft": true) is clinical or legal wording nobody has checked yet. It shows on a test copy, never on gamsa.au.

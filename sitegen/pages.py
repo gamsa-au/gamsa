@@ -586,45 +586,50 @@ def mine_box():
 
 
 def home():
-    H = hits(); live = [r for r in H if r["status"] != "discontinued"]
-    G, li = affected(live), ""
+    """The front page: the drawing, the ribbon (src/js/home.js) and the guide cards of the first design, with the tasks, medicine list and tools set out as in the menus."""
+    live = [r for r in hits() if r["status"] != "discontinued"]; G = affected(live); li = ""
     for k, rs in G[:5]:
         m = MEDS.get(k); s, words = X.med_label(m) if m else (rs[0]["status"], STATUS[rs[0]["status"]][1])
         li += f'<li><a href="/medicines/{k}#supply"><span>{esc(short(m)) if m else esc(rs[0]["brand"])}</span>{st(s, words)}</a></li>'
     rest = len(G) - 5
-    today = (f'<section class="today" aria-labelledby="td"><h2 id="td">Supply today</h2>' + (f"<ul>{li}</ul>" if li else "<p>No shortage notices today.</p>")
-             + f'<p class="btns" style="margin:.2rem 0 .9rem"><a class="btn sm" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a></p><p class="ck">Everything else: no problem reported. Checked against TGA records on {esc(CHECKED)}.</p></section>')
-    hero = (f'<section class="hero"><div class="wrap hero-in"><div><p class="eyebrow">Gender-Affirming Medicines South Australia</p><h1 tabindex="-1">Your medicines, clearly explained.</h1>'
-            '<p class="lede">What is in stock, what it costs, how to use it and what to watch for. Written and checked by a <a href="/about">registered pharmacist in Adelaide</a>, with a source for every fact.</p>'
+    say = f'<strong>{len(G)} medicine{"s have" if len(G) != 1 else " has"}</strong> a brand or strength that is hard to get, or a funding change.' if G else "<strong>No shortage notices today.</strong>"
+    today = (f'<section class="today" aria-labelledby="td"><div class="today-h"><h2 id="td">Supply today</h2><p>{say} Checked against TGA records on {esc(CHECKED)}.</p></div>' + (f"<ul>{li}</ul>" if li else "")
+             + f'<a class="more" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a></section>')
+    hero = ('<section class="hero"><div class="hero-t"><h1 tabindex="-1">Gender-Affirming Medicines <span>South Australia</span></h1>'
+            '<p class="lede">Clear, referenced information on what is in stock, what it costs, how to use it and what to watch for. Written and checked by a <a href="/about">registered pharmacist in Adelaide</a>.</p>'
             f'<a class="hs" href="/search" data-open="search">{icon("search")}<span class="t">Medicine, brand or question</span><span class="go">Search</span></a>'
-            '<ul class="try"><li>Try</li>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in (("/medicines/estradiol-patches", "Estradiol patches"), ("/medicines/testosterone-undecanoate", "Reandron"), ("/costs", "PBS costs"), ("/monitoring", "Blood tests"))) + f"</ul></div>{today}</div></section>")
-    six = '<div class="wrap lift"><h2 class="sr">What do you need?</h2><ul class="six" id="tasks">' + "".join(card(*x) for x in (
-        ("/where-to-start", "I’m thinking of starting", "The first steps, the first visit and your first script.", "sprout"), ("/supply", "My medicine is out of stock", "What is short right now, and what your pharmacist can do.", "box"),
-        ("/costs", "What will it cost?", "PBS prices, the Safety Net and ways to pay less.", "wallet"), ("/using", "How do I use it?", "Patches, gel, injections, tablets and implants.", "patch"),
-        ("/monitoring", "What do my blood tests mean?", "Which tests, when, and how to read the results.", "tube"), ("/pharmacy", "I need help at the pharmacy", "Running out, scripts, and the name on your label.", "store"))) + "</ul>" + mine_box() + "</div>"
+            '<ul class="try"><li>Popular</li>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in (("/medicines/estradiol-patches", "Patches"), ("/medicines/testosterone-undecanoate", "Reandron"), ("/costs/paying-less#the-safety-net", "Safety Net"), ("/monitoring", "Blood tests"))) + "</ul></div>"
+            f'<div class="hero-a">{(D.R/"src/home-art.svg").read_text().strip()}</div></section>')
+    six = '<section class="hsec" aria-labelledby="need"><h2 id="need">What do you need today?</h2><ul class="six" id="tasks">' + "".join(card(*x[:4], cls="a-" + x[4]) for x in (
+        ("/where-to-start", "I want to start hormones", "The first steps, the first visit and your first script.", "sprout", "guides"), ("/supply", "My medicine is out of stock", "What is short right now, and what your pharmacist can do.", "box", "supply"),
+        ("/costs", "What will it cost?", "PBS prices, the Safety Net and ways to pay less.", "wallet", "meds"), ("/using", "How do I use it?", "Patches, gel, injections, tablets and implants.", "patch", "meds"),
+        ("/monitoring", "What do my blood tests mean?", "Which tests, when, and how to read the results.", "tube", "clin"), ("/pharmacy", "I need help at the pharmacy", "Running out, scripts, and the name on your label.", "store", "family"))) + "</ul>" + mine_box() + "</section>"
+    def path(area, ic, t, d, btn, links):
+        return (f'<div class="a-{area}"><span class="ic">{icon(ic)}</span><h3>{t}</h3><p>{d}</p><a class="more" href="{btn[0]}">{btn[1]}{icon("arrow")}</a><ul>'
+                + "".join(f'<li><a href="{h}"' + (" download" if h.endswith(".pdf") else "") + f">{x}</a></li>" for h, x in links) + "</ul></div>")
+    guides = ('<section class="hsec" aria-labelledby="guides-h"><h2 id="guides-h">Guides</h2><div class="paths">'
+              + path("meds", "pill", "Your medicines", "What they are, what they cost and how to use them.", ("/trans", "All guides"), [(r, PAGES[r]["nav"]) for r in ("/where-to-start", "/doses", "/interactions", "/warning-signs", "/costs", "/monitoring")] + [("/easy", "Easy Read guides")])
+              + path("supply", "box", "Supply", "What is short today, and where people have found stock.", ("/supply", "Shortages"), [("/sightings", "Stock seen by the community"), ("/pharmacy-reports", "Reported by pharmacists"), ("/pharmacy", "If you are running out"), ("/alerts", "Shortage alerts (feed)")])
+              + path("family", "users", "Family &amp; carers", "How to help with someone’s medicines without taking over.", ("/allies", "Start here"), [("/ally-guide", "Helping an adult"), ("/parents", "Parents and carers of under-18s"), ("/terminology", "Words and terms"), ("/easy#for-helpers", "Easy Read for helpers"), ("/allies/pharmacy-visit-checklist.pdf", "Pharmacy visit checklist (PDF)")])
+              + path("clin", "steth", "Clinicians", "For prescribers, nurses and pharmacists: references and training tools.", ("/clinicians", "Start here"), [("/starting-hormones", "Starting hormones: a GP guide"), ("/clinician-guide", "Clinician reference"), ("/clinician-guide#monitoring-schedule", "Monitoring schedule"), ("/medicines/testosterone-undecanoate#injection-training", "Injection training package"), ("/clinicians/pbs-authority-wording-card.pdf", "PBS Authority wording card (PDF)")])
+              + "</div></section>")
     def rows(c): return "".join(f'<li><a href="/medicines/{m["id"]}">{dot(m)[0]}<span>{esc(short(m))}<span class="sr">: {esc(dot(m)[1])}</span></span></a></li>' for m in D.medinfo["medicines"] if m["category"] == c and not combined(m))
     kind = lambda ic, t, body, cls="": f'<div class="kind{cls}"><h3><span class="ic">{icon(ic)}</span>{esc(t)}</h3>{body}</div>'
     kinds = (kind("patch", "Oestrogen", f'<ul>{rows("oestrogen")}<li><a href="/medicines#combined"><span class="dot d-none"></span><span>Oestrogen with a progestogen</span></a></li></ul>')
              + kind("bottle", "Testosterone", f'<ul>{rows("testosterone")}</ul>')
              + kind("shield", "Blockers and progesterone", f'<ul>{rows("anti-androgen")}{rows("gnrh-analogue")}{rows("progestogen")}</ul>') + kind("plus", "Used alongside", f'<ul>{rows("adjunct")}</ul>', " wide"))
-    meds = (f'<section class="band"><div class="wrap"><div class="band-h"><div><h2>Find your medicine</h2><p>Every medicine has its own page. The marker shows today’s supply.</p></div><a class="more" href="/medicines">Medicines A–Z{icon("arrow")}</a></div><div class="kinds">{kinds}</div>'
-            '<ul class="key"><li><span class="dot"></span>No problem reported</li><li><span class="dot d-amber"></span>Some brands or strengths affected</li><li><span class="dot d-red"></span>In short supply</li><li><span class="dot d-grey"></span>Ask your pharmacist</li></ul></div></section>')
-    def who(area, ic, t, d, links, btn): return f'<div class="a-{area}"><span class="ic">{icon(ic)}</span><h3>{t}</h3><p>{d}</p><ul>' + "".join(f'<li><a href="{h}">{x}</a></li>' for h, x in links) + f'</ul><a class="btn" href="{btn[0]}">{btn[1]}</a></div>'
-    aud = ('<section class="band tint"><div class="wrap"><div class="band-h"><div><h2>Made for you, and the people around you</h2></div></div><div class="who">'
-           + who("guides", "person", "Taking hormones, or thinking about it", "Plain-language guides from the first question to years down the track.", [("/doses", "Doses and forms"), ("/interactions", "Other medicines and alcohol"), ("/warning-signs", "Side effects and warning signs"), ("/questions", "Common questions")], ("/trans", "See all guides"))
-           + who("family", "users", "Family, friends and carers", "How to help with the medicines side without taking over.", [("/ally-guide", "Helping an adult"), ("/parents", "Parents and carers of under-18s"), ("/terminology", "Words and terms"), ("/easy#for-helpers", "Easy Read for helpers")], ("/allies", "Start here"))
-           + who("clin", "steth", "Prescribers, nurses and pharmacists", "References and tools for the consult, the treatment room and the counter.", [("/starting-hormones", "Starting hormones: a GP guide"), ("/clinician-guide", "Clinician reference"), ("/medicines/testosterone-undecanoate#injection-training", "Injection training package"), ("/pharmacy-reports", "Pharmacy stock reports")], ("/clinicians", "Start here")) + "</div></div></section>")
-    tools = ('<section class="band"><div class="wrap"><div class="band-h"><div><h2>Handy tools</h2><p>They work on your device. Nothing you enter is sent anywhere.</p></div></div>' + X.grid3([
+    meds = (f'<section class="hsec" aria-labelledby="find"><div class="band-h"><div><h2 id="find">Find your medicine</h2><p>Every medicine has its own page. The marker shows today’s supply.</p></div><a class="more" href="/medicines">Medicines A–Z{icon("arrow")}</a></div><div class="kinds">{kinds}</div>'
+            '<ul class="key"><li><span class="dot"></span>No problem reported</li><li><span class="dot d-amber"></span>Some brands or strengths affected</li><li><span class="dot d-red"></span>In short supply</li><li><span class="dot d-grey"></span>Ask your pharmacist</li></ul></section>')
+    tools = ('<section class="hsec" aria-labelledby="tools"><div class="band-h"><div><h2 id="tools">Handy tools</h2><p>They work on your device. Nothing you enter is sent anywhere.</p></div></div>' + X.grid3([
         card("/costs/at-the-counter#calc", "What will I pay?", "Work out the cost of a script, with or without a concession card.", "coins"), card("/using#planner", "When is my next dose?", "Plan patch changes and injection dates, and add discreet reminders.", "calplus"),
-        card("/interactions#look-up", "Can I take these together?", "Look up another medicine, supplement or drug next to your hormones.", "blend"), card("/downloads", "Guides to print", "Checklists, logs and blood test guides.", "print"), card("/easy", "Easy Read", "Short guides with pictures.", "smile"),
-        card("https://transhealthsa.com/directory/", "Find a prescriber", "The Trans Health SA directory (another website).", "mappin")]) + "</div></section>")
-    x3 = ('<section class="band"><div class="wrap"><div class="x3d"><img src="/explore/thumb.webp" width="640" height="360" alt="" loading="lazy"><div><p class="eyebrow">Another way in</p><h2>Explore this site in 3D</h2><p class="muted">Seven little rooms, each one a part of this site. Tap things to find guides, or use the plain list.</p><p class="btns" style="margin-bottom:0"><a class="btn ghost" href="/explore">Open the 3D map</a></p></div></div></div></section>')
-    trust = ('<section class="wrap rely" aria-labelledby="rely"><h2 class="sr" id="rely">Why you can rely on it</h2><ul class="trust">' + "".join(f'<li>{icon(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in (
+        card("/interactions#look-up", "Can I take these together?", "Look up another medicine, supplement or drug next to your hormones.", "blend"), card("/downloads", "Guides to print", "Checklists, logs and blood test guides.", "print"), card("/questions", "Common questions", "Short answers to what people ask most.", "help"),
+        card("https://transhealthsa.com/directory/", "Find a prescriber", "The Trans Health SA directory (another website).", "mappin")]) + "</section>")
+    x3 = ('<section class="hsec" aria-label="3D map"><a class="x3d" href="/explore"><img src="/explore/thumb.webp" width="640" height="360" alt="" loading="lazy"><span><b>Explore this site in 3D</b><span>A 3D map of this website, with every page set out in rooms. Cap the capsule shows you round.</span></span>' + icon("arrow") + "</a></section>")
+    trust = ('<section class="hsec rely" aria-labelledby="rely"><h2 class="sr" id="rely">Why you can rely on it</h2><ul class="trust">' + "".join(f'<li>{icon(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in (
         ("steth", "Written by a pharmacist", "Theodore South, BPharm (Hons), registered in South Australia. <a href=\"/about\">About GAMSA</a>"), ("book", "Sources on every page", "Australian product information, the AusPATH standards of care, the TGA and the PBS."), ("refresh", "Kept current", f"Supply checked {esc(CHECKED)}. PBS prices checked {esc(D._prem['checkedAt'])}. <a href=\"/changes\">What’s changed</a>"),
         ("shield", "Private and independent", "No ads, no account, no tracking cookies, no payment from medicine companies. <a href=\"/privacy\">Privacy</a>"))) + "</ul></section>")
     sc = [{"@context": "https://schema.org", "@graph": [dict(L.ORG, **{"@id": L.SITE + "/#org"}), {"@type": "WebSite", "name": L.ORG["name"], "url": L.SITE + "/", "inLanguage": "en-AU", "publisher": {"@id": L.SITE + "/#org"}}]}]
-    body = hero + six + trust + meds + aud + tools + x3
-    write("/", PAGES["/"]["title"], L.BASE_DESC, body, "v-home", "meds", schemas=sc)
+    write("/", PAGES["/"]["title"], L.BASE_DESC, '<div class="wrap">' + hero + today + six + guides + meds + tools + x3 + trust + "</div>", "v-home", "meds", schemas=sc, scripts=["home.js"], cls="home")
 
 
 def not_found():
