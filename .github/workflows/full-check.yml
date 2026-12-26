@@ -7,7 +7,7 @@ name: Full site check
 # It builds the site and runs every local check: data guard, build, links in the content, references, Easy Read
 # guides in step, behaviour tests, accessibility (axe) on every page in light and dark, phones and iPads, and the
 # extra checks (search, downloads, PDFs, wording, page weight, keyboard use, print, Safari and Firefox engines).
-# It only reads the repo: no secrets, nothing committed, no live-site calls. The PASS/FAIL list is on the run's
+# It only reads the repo and its issues: no secrets, nothing committed, no live-site calls. The PASS/FAIL list is on the run's
 # summary page; a failing check turns the run (and the pull request's check) red. About 25 minutes.
 on:
   workflow_dispatch:
@@ -36,6 +36,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  actions: read
 
 concurrency:
   group: full-check-${{ github.ref }}
@@ -57,6 +59,17 @@ jobs:
         run: python -m unittest discover -s scraper/tests
       - name: Form tests (functions/api, with a stand-in database), and what the robots tell people (.github)
         run: node --test tools/test_functions.mjs tools/test_robots.mjs
+      - name: The robots' shared scripts load and read issues on GitHub itself (reads only)
+        uses: actions/github-script@v9
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        with:
+          script: |
+            const issues = require("./.github/scripts/issues.cjs")({github, context}), {tell, status} = require("./.github/scripts/refresh.cjs");
+            const failures = require("./.github/scripts/failures.cjs"), steps = JSON.parse(process.env.STEPS);
+            if (!tell || !status || typeof steps !== "object") throw new Error("the refresh scripts did not load");
+            const {sure, still} = await failures({github, context, core}, new Date(Date.now() - 7 * 864e5), new Date());
+            core.info(`Open data issues: ${(await issues.open("scraper")).length}. Robots still failing: ${still.map(x => x.name).join(", ") || "none"}. Complete list: ${sure}.`);
       - name: Helper Worker tests (workers/helper)
         working-directory: workers/helper
         run: npm ci --omit=dev --no-audit --no-fund && npm test
