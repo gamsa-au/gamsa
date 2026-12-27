@@ -221,6 +221,7 @@ a{color:var(--focus)}
         h("h2", null, "More"),
         h("ul", { "class": "menu" }, [
           h("li", null, h("a", { "class": "button big", href: "/admin/hub" }, "The GAMSA hub: tasks, checks and how the site is doing")),
+          h("li", null, h("a", { "class": "button big", href: "/admin/traffic" }, "Visits and downloads: how many, which files and which days")),
           h("li", null, h("a", { "class": "button big", href: "/admin/guide" }, "The handover guide: how to run GAMSA by hand"))]),
         ACCESS ? h("p", { "class": "meta" }, "Signed in as " + WHO + ". ", h("a", { href: "/cdn-cgi/access/logout" }, "Sign out"))
           : h("p", null, btn("Forget the admin key on this tab", function () { setTok(""); keyScreen(""); say("The admin key has been forgotten on this tab."); }, "quiet"))], true);

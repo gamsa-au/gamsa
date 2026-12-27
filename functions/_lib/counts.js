@@ -5,12 +5,16 @@ const CREATE = "CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, kind TEXT 
   "n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, key))";
 let ready = null;
 
+// The day in Adelaide, YYYY-MM-DD (UTC days before 28 Dec 2026: a download at 9 am went under the day before).
+const DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Adelaide", year: "numeric", month: "2-digit", day: "2-digit" });
+export const adelaideDay = (t = Date.now()) => DAY.format(new Date(t));
+
 // Adds 1 to today's total for (kind, key). Past `cap` different keys of this kind today, only existing rows count up.
 export async function addCount(env, kind, key, cap = 300) {
   if (!env || !env.DB) return;
   if (!ready) ready = env.DB.prepare(CREATE).run().catch((e) => { ready = null; throw e; });
   await ready;
-  const day = new Date().toISOString().slice(0, 10);
+  const day = adelaideDay();
   const r = await env.DB.prepare("SELECT COUNT(*) AS c FROM counts WHERE day = ?1 AND kind = ?2").bind(day, kind).first();
   const sql = r && r.c >= cap
     ? "UPDATE counts SET n = n + 1 WHERE day = ?1 AND kind = ?2 AND key = ?3"

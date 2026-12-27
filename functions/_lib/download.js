@@ -10,6 +10,10 @@ import { FILE_REDIRECTS } from "./file_redirects.js";
 
 const FILE = /\.(pdf|zip)$/i;
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python|httpx|go-http|java\/|gamsa/i;  // gamsa: our own check tools (live check, after-release check)
+// Robots dressed up as Chrome (27 Dec 2026): Cloudflare's log showed the two PDFs on the pharmacy page fetched as a pair,
+// seconds apart, from several countries at once, with an ordinary Chrome name. Real Chrome and Edge have sent a
+// Sec-Fetch-Mode header with every https request since 2019; a script using their name usually has not got one.
+const fakeChrome = (h) => /Chrome\/(8\d|9\d|\d{3})\./.test(h.get("User-Agent") || "") && !h.get("Sec-Fetch-Mode");
 // The site's _headers rules may not reach Function replies, so the ones that matter for a file are added here if missing.
 const HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -36,7 +40,7 @@ export async function onRequest(context) {
   try {
     const range = request.headers.get("Range") || "";
     const whole = res.status === 200 || (res.status === 206 && /^bytes=0-/.test(range));
-    if (request.method === "GET" && whole && !url.searchParams.has("own") && !BOT.test(request.headers.get("User-Agent") || ""))
+    if (request.method === "GET" && whole && !url.searchParams.has("own") && !BOT.test(request.headers.get("User-Agent") || "") && !fakeChrome(request.headers))
       context.waitUntil(addCount(env, "file", path.slice(0, 120), 300).catch((e) => console.error("count failed:", String(e && e.message).slice(0, 200))));
   } catch { /* never block the download */ }
   return res;

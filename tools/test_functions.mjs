@@ -7,6 +7,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
+import { onRequest as download } from "../functions/_lib/download.js";
+import { adelaideDay } from "../functions/_lib/counts.js";
+import { dayBack } from "../functions/_lib/traffic.js";
+import * as traffic from "../functions/admin/api/traffic.js";
+import * as pulse from "../functions/api/pulse.js";
 import * as reports from "../functions/api/reports.js";
 import * as feedback from "../functions/api/feedback.js";
 import * as pharmacy from "../functions/api/pharmacy.js";
@@ -225,4 +230,49 @@ test("csp reports: one noisy day stops at its limit, and the next day still reco
   await send("/b"); await send("/a");
   assert.equal(count(e, "csp_reports WHERE page = '/b'"), 0);
   assert.equal(e.DB.raw.prepare("SELECT count FROM csp_reports WHERE page = '/a'").get().count, 2);
+});
+
+// ---------- visits and downloads (/admin/traffic and the phone widget) ----------
+async function get(e, ua, headers = {}, path = "/allies/pharmacy-visit-checklist.pdf") {
+  const wait = [];
+  const res = await download({ request: new Request("https://gamsa.au" + path, { headers: { "User-Agent": ua, ...headers } }), env: e,
+    next: async () => new Response("%PDF"), waitUntil: (p) => wait.push(p) });
+  await Promise.all(wait);
+  return res;
+}
+const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36";
+const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 16_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Mobile/15E148 Safari/604.1";
+
+test("downloads: people are counted, robots and scripts dressed up as Chrome are not", async () => {
+  const e = env(), n = () => (e.DB.raw.prepare("SELECT COALESCE(SUM(n),0) AS n FROM counts").get().n);
+  await get(e, CHROME, { "Sec-Fetch-Mode": "navigate" }); assert.equal(n(), 1);
+  await get(e, SAFARI); assert.equal(n(), 2);                       // older Safari sends no Sec-Fetch headers
+  const res = await get(e, CHROME); assert.equal(n(), 2);
+  assert.equal(await res.text(), "%PDF");                           // it still gets the file
+  await get(e, "Mozilla/5.0 (compatible; bingbot/2.0)"); assert.equal(n(), 2);
+  assert.equal(e.DB.raw.prepare("SELECT day FROM counts").get().day, adelaideDay());
+});
+
+test("days are Adelaide days", () => {
+  assert.equal(adelaideDay(Date.parse("2026-12-27T13:29:00Z")), "2026-12-27");
+  assert.equal(adelaideDay(Date.parse("2026-12-27T13:31:00Z")), "2026-12-28");
+  assert.equal(dayBack(1, Date.parse("2027-01-01T00:00:00Z")), "2026-12-31");
+});
+
+test("traffic: the admin page gets everything, the public widget address only daily totals and files", async () => {
+  const e = env(), day = adelaideDay(), put = e.DB.raw.prepare("INSERT INTO traffic VALUES (?, ?, ?, ?, ?, 0)");
+  put.run(day, "total", "", 9, 5); put.run(day, "page", "/doses", 4, 2); put.run(day, "from", "www.example.org", 5, 5);
+  put.run(dayBack(20), "total", "", 7, 7);
+  const c = e.DB.raw.prepare("INSERT INTO counts VALUES (?, ?, ?, ?)");
+  c.run(day, "file", "/guides/log-implant.pdf", 2); c.run(day, "ref", "secret-friend", 1);
+  const a = await (await traffic.onRequestGet({ env: e })).json();
+  assert.deepEqual(a.days, [[dayBack(20), 7, 7, 0], [day, 9, 5, 0]]);
+  assert.deepEqual(a.detail, [[day, "from", "www.example.org", 5, 5], [day, "page", "/doses", 4, 2]]);
+  assert.deepEqual(a.links, [[day, "secret-friend", 1]]);
+  const res = await pulse.onRequestGet({ env: e }), text = await res.text(), w = JSON.parse(text);
+  assert.equal(w.days.length, 14);
+  assert.deepEqual(w.days[13], { day, visits: 5, views: 9, downloads: 2 });
+  assert.equal(w.days[0].visits, null);                             // a day with no saved figures is not a zero
+  assert.deepEqual(w.files, [{ day, name: "Log implant", n: 2 }]);
+  assert.doesNotMatch(text, /secret-friend|example\.org|\/doses/);
 });

@@ -79,7 +79,7 @@ function page() {
   cached = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>GAMSA handover guide</title>
 <style nonce="{{nonce}}">${CSS}</style></head><body data-mode="{{mode}}">
-<header><div class="top"><p class="brand">GAMSA admin</p><a href="/admin/hub">Hub</a><a href="/admin">Review inbox</a>{{signout}}</div><div class="flag"></div></header>
+<header><div class="top"><p class="brand">GAMSA admin</p><a href="/admin/hub">Hub</a><a href="/admin">Review inbox</a><a href="/admin/traffic">Visits and downloads</a>{{signout}}</div><div class="flag"></div></header>
 <main class="in">${body}
 <p class="note">This page shows <code>docs/handover-guide.md</code> from the GitHub repository gamsa-au/gamsa. To change it, edit that file on GitHub; the page updates a few minutes later. The accounts section is the exception: it is kept in the site's database, so change it on this page.</p>
 </main><script nonce="{{nonce}}">${SCRIPT}</script></body></html>`;
