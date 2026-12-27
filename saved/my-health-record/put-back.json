@@ -1,0 +1,47 @@
+{
+ "route": "/my-health-record",
+ "saved": "2026-12-27",
+ "easy_read": "easy.json",
+ "site_pages": {
+  "key": "page-my-health-record",
+  "title": "My Health Record and your privacy",
+  "nav": "My Health Record",
+  "line": "What it shows about hormones, who can see it, and how to hide or limit it.",
+  "area": "guides",
+  "icon": "shield",
+  "desc": "What My Health Record shows about hormones, who can see it, how to hide a document or stop an upload, access codes, and rules for people aged 14 to 17."
+ },
+ "menu": [
+  {
+   "menu": "guides",
+   "column": "Travel and sport",
+   "place": 1
+  }
+ ],
+ "related": [
+  "/documents",
+  "/monitoring/results",
+  "/privacy"
+ ],
+ "related_on": {
+  "/documents": 0
+ },
+ "search_words": [
+  "my health record",
+  "mhr",
+  "digital health",
+  "health record",
+  "who can see my results",
+  "hide my results",
+  "record access code",
+  "outed"
+ ],
+ "sentences": [
+  {
+   "file": "content/page-questions.json",
+   "then": "People who treat you can, through My Health Record and pharmacy records. You can hide items and set a code. [My Health Record](#/my-health-record).",
+   "now": "People who treat you can, through My Health Record and pharmacy records. You can hide items and set a code in [My Health Record’s privacy settings](https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record/manage-your-record/privacy-and-access/restrict-access-to-your-record)."
+  }
+ ],
+ "easy_read_after": "documents"
+}

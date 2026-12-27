@@ -1,0 +1,150 @@
+{
+  "id": "documents",
+  "title": "Changing your name and gender on documents",
+  "subtitle": "Medicare, licence, birth certificate and passport",
+  "draft": "yes",
+  "audience": "you",
+  "updated": "2026-12-26",
+  "sources": [
+    "content/page-documents.json"
+  ],
+  "sections": [
+    {
+      "h": "You choose",
+      "blocks": [
+        {
+          "icon": "nametag",
+          "lines": [
+            "You can use your name now.",
+            "You do not have to change your documents first."
+          ]
+        },
+        {
+          "icon": "speak",
+          "lines": [
+            "You can ask your doctor, pharmacy, school or work to use the **name you use**."
+          ]
+        },
+        {
+          "icon": "person",
+          "lines": [
+            "You can also change your documents if you want to.",
+            "This guide is for people who live in South Australia."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Step 1: your gender with Medicare",
+      "blocks": [
+        {
+          "icon": "card",
+          "lines": [
+            "Change your gender with Medicare first.",
+            "It is free. You do not need any papers."
+          ]
+        },
+        {
+          "icon": "web",
+          "lines": [
+            "You can do it online with myGov.",
+            "You can also ring Medicare or go to a service centre."
+          ]
+        },
+        {
+          "icon": "warn",
+          "lines": [
+            "Medicare uses your gender to send letters about health checks.",
+            "You may stop getting some letters.",
+            "Ask your doctor which checks you still need."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Step 2: your legal name",
+      "blocks": [
+        {
+          "icon": "doc",
+          "lines": [
+            "You can change your legal name with Births, Deaths and Marriages.",
+            "It costs money."
+          ]
+        },
+        {
+          "icon": "help",
+          "lines": [
+            "You need to show papers that prove who you are.",
+            "You also sign a form in front of someone like a police officer."
+          ]
+        },
+        {
+          "icon": "phone",
+          "lines": [
+            "Ring **131 882** to ask how."
+          ]
+        },
+        {
+          "icon": "people",
+          "lines": [
+            "Are you under 18?",
+            "Your parents or guardians ask for you. You must agree."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Step 3: your other documents",
+      "blocks": [
+        {
+          "icon": "doc",
+          "lines": [
+            "**Birth certificate**",
+            "You need a letter from a doctor or a psychologist.",
+            "You do not need surgery."
+          ]
+        },
+        {
+          "icon": "card",
+          "lines": [
+            "**Driver licence**",
+            "Go to a Service SA centre.",
+            "Take a letter from your doctor, or your new birth certificate, or your passport."
+          ]
+        },
+        {
+          "icon": "book",
+          "lines": [
+            "**Passport**",
+            "You need a new birth certificate, or a letter from your doctor on a special form.",
+            "You do not need hormones or surgery."
+          ]
+        },
+        {
+          "icon": "money",
+          "lines": [
+            "Tell your bank, your work and your phone company too."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Get help",
+      "blocks": [
+        {
+          "icon": "web",
+          "lines": [
+            "Justice Connect has free steps for each document.",
+            "Look for Justice Connect online, or ask someone to help you."
+          ]
+        }
+      ]
+    }
+  ],
+  "synced": {
+    "date": "2026-12-25",
+    "fp": {
+      "content/page-documents.json": "d5d5ae4cf46a"
+    }
+  }
+}

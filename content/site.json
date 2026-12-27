@@ -84,24 +84,6 @@
    "icon": "plane",
    "desc": "How to travel with gender-affirming hormones: doctor's letters, needles and gels on planes, PBS medicine overseas, customs, time zones and storage."
   },
-  "/documents": {
-   "key": "page-documents",
-   "title": "Updating your name and gender",
-   "nav": "Name and gender on documents",
-   "line": "Medicare, your legal name, birth certificate, licence and passport, step by step.",
-   "area": "guides",
-   "icon": "file",
-   "desc": "How to change your name and gender marker in South Australia: Medicare, legal name, birth certificate, driver licence and passport, with costs and proof needed."
-  },
-  "/my-health-record": {
-   "key": "page-my-health-record",
-   "title": "My Health Record and your privacy",
-   "nav": "My Health Record",
-   "line": "What it shows about hormones, who can see it, and how to hide or limit it.",
-   "area": "guides",
-   "icon": "shield",
-   "desc": "What My Health Record shows about hormones, who can see it, how to hide a document or stop an upload, access codes, and rules for people aged 14 to 17."
-  },
   "/sport": {
    "key": "page-sport",
    "title": "Sport and drug testing",
@@ -128,15 +110,6 @@
    "area": "guides",
    "icon": "warn",
    "desc": "Warning signs on gender-affirming hormones and blockers: when to call 000, when to see a doctor the same day, and which side effects usually settle."
-  },
-  "/without-medicine": {
-   "key": "page-without-medicine",
-   "title": "Affirming your gender without medicine",
-   "nav": "Binding, voice and hair removal",
-   "line": "Binding, tucking, packing, voice and hair removal, done safely.",
-   "area": "guides",
-   "icon": "mic",
-   "desc": "Safe binding, tucking, packing, voice training and hair removal: what to do, what to avoid, and where to get help in South Australia."
   },
   "/hospital": {
    "key": "page-hospital",
@@ -417,7 +390,7 @@
    "cols": [
     {
      "h": "Getting started",
-     "l": ["/where-to-start", "/doses", "/low-dose", "/without-medicine", "/questions"]
+     "l": ["/where-to-start", "/doses", "/low-dose", "/questions"]
     },
     {
      "h": "Getting it and paying",
@@ -432,8 +405,8 @@
      "l": ["/monitoring", "/health-checks", "/add-on-therapies", "/related-care", "/stopping", "/hospital"]
     },
     {
-     "h": "Records, travel and sport",
-     "l": ["/documents", "/my-health-record", "/travel", "/sport"]
+     "h": "Travel and sport",
+     "l": ["/travel", "/sport"]
     },
     {
      "h": "Other formats",
@@ -516,11 +489,10 @@
   "/where-to-start": ["/costs", "/pharmacy", "/monitoring"],
   "/low-dose": ["/where-to-start", "/doses", "/stopping"],
   "/pharmacy": ["/supply", "/costs", "/travel"],
-  "/travel": ["/documents", "/pharmacy", "/using"],
+  "/travel": ["/pharmacy", "/using"],
   "/interactions": ["/warning-signs", "/pharmacy", "/monitoring"],
   "/warning-signs": ["/interactions", "/hospital", "/health-checks"],
-  "/without-medicine": ["/where-to-start", "/low-dose", "/resources"],
-  "/hospital": ["/related-care", "/documents", "/interactions"],
+  "/hospital": ["/related-care", "/interactions"],
   "/questions": ["/where-to-start", "/supply", "/easy"],
   "/health-checks": ["/monitoring", "/add-on-therapies", "/related-care"],
   "/add-on-therapies": ["/health-checks", "/monitoring", "/medicines"],
@@ -535,8 +507,6 @@
   "/clinician-guide": ["/starting-hormones", "/alerts", "/monitoring"],
   "/resources": ["/where-to-start", "/allies", "/feedback"],
   "/about": ["/changes", "/feedback", "/privacy"],
-  "/documents": ["/my-health-record", "/pharmacy", "/travel"],
-  "/my-health-record": ["/documents", "/monitoring/results", "/privacy"],
   "/sport": ["/doses/testosterone", "/doses/androgen-blockers", "/travel"]
  },
  "ack": "GAMSA acknowledges the Kaurna People, the Traditional Custodians of the Adelaide Plains where this site is made, and the Traditional Custodians of Country across South Australia and all of Australia. We pay our respects to Elders past, present and emerging, and to all Aboriginal and Torres Strait Islander peoples, and recognise that sovereignty was never ceded. GAMSA welcomes everyone, and stands with trans and gender diverse people of every background.",

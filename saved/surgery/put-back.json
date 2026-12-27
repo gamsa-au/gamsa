@@ -1,0 +1,60 @@
+{
+ "route": "/surgery",
+ "saved": "2026-12-26",
+ "easy_read": null,
+ "site_pages": {
+  "key": "page-surgery",
+  "title": "Gender-affirming surgery in South Australia",
+  "nav": "Surgery in South Australia",
+  "line": "What is done in Adelaide, what it costs, who helps pay, and the usual steps.",
+  "area": "guides",
+  "icon": "bandage",
+  "desc": "Gender-affirming surgery in South Australia: what is done in Adelaide, public hospitals, costs, Medicare, private insurance, super and the usual steps."
+ },
+ "menu": [
+  {
+   "menu": "guides",
+   "column": "Check-ups and other care",
+   "place": 5
+  }
+ ],
+ "related": [
+  "/related-care",
+  "/hospital"
+ ],
+ "related_on": {
+  "/hospital": 0
+ },
+ "search_words": [
+  "surgery",
+  "top surgery",
+  "bottom surgery",
+  "mastectomy",
+  "breast augmentation",
+  "vaginoplasty",
+  "phalloplasty",
+  "metoidioplasty",
+  "orchidectomy",
+  "orchiectomy",
+  "hysterectomy",
+  "facial feminisation",
+  "ffs",
+  "tracheal shave",
+  "surgeon",
+  "surgeons",
+  "superannuation",
+  "super"
+ ],
+ "sentences": [
+  {
+   "file": "content/related.json",
+   "then": "The [Trans Health SA directory](https://transhealthsa.com/directory/) lists South Australian surgeons. Our page on [surgery in South Australia](#/surgery) covers costs, referrals and what is done here.",
+   "now": "The [Trans Health SA directory](https://transhealthsa.com/directory/) lists South Australian surgeons. Costs and referrals are on the [Resources page](#/resources)."
+  },
+  {
+   "file": "content/resources.json",
+   "then": "On this site: [surgery in South Australia](#/surgery), and [hormones around surgery](#/related-care#surgery)",
+   "now": "On this site: [hormones around surgery](#/related-care#surgery)"
+  }
+ ]
+}

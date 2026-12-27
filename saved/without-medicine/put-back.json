@@ -1,0 +1,61 @@
+{
+ "route": "/without-medicine",
+ "saved": "2026-12-27",
+ "easy_read": null,
+ "site_pages": {
+  "key": "page-without-medicine",
+  "title": "Affirming your gender without medicine",
+  "nav": "Binding, voice and hair removal",
+  "line": "Binding, tucking, packing, voice and hair removal, done safely.",
+  "area": "guides",
+  "icon": "mic",
+  "desc": "Safe binding, tucking, packing, voice training and hair removal: what to do, what to avoid, and where to get help in South Australia."
+ },
+ "menu": [
+  {
+   "menu": "guides",
+   "column": "Getting started",
+   "place": 3
+  }
+ ],
+ "related": [
+  "/where-to-start",
+  "/low-dose",
+  "/resources"
+ ],
+ "related_on": {},
+ "search_words": [
+  "binding",
+  "binder",
+  "binders",
+  "bind",
+  "tucking",
+  "tuck",
+  "gaff",
+  "packing",
+  "packer",
+  "stp",
+  "breast forms",
+  "voice",
+  "voice training",
+  "speech pathologist",
+  "speech therapy",
+  "hair removal",
+  "laser",
+  "electrolysis",
+  "trans tape",
+  "social transition"
+ ],
+ "sentences": [
+  {
+   "file": "content/addons.json",
+   "then": "Hair grows more slowly on oestrogen and blockers. The biggest change comes after one to two years, and body hair slows more than facial hair [13][14]. Hormones cannot remove hair you already have, so many people also use [hair removal](#/without-medicine).",
+   "now": "Hair grows more slowly on oestrogen and blockers. The biggest change comes after one to two years, and body hair slows more than facial hair [13][14]. Hormones cannot remove hair you already have, so many people also use hair removal, such as laser or electrolysis."
+  },
+  {
+   "file": "content/wheretostart.json",
+   "then": "Hormones do not change your height, your bone structure, or the size of your hands and feet. Estradiol does not raise the voice, though speech therapy can help [1, pp23-24]. See [voice, binding and hair removal](#/without-medicine).",
+   "now": "Hormones do not change your height, your bone structure, or the size of your hands and feet. Estradiol does not raise the voice, though speech therapy can help [1, pp23-24]."
+  }
+ ]
+}

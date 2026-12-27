@@ -217,7 +217,7 @@
           "flow": true,
           "body": [
             "The PBS claim is matched to the Medicare record. It is warned or rejected when the Medicare number does not match the patient's first name and surname (reason codes 103, 104 and 105) [14].",
-            "AusPATH asks services to record the person's name accurately in their software when it differs from the legal or Medicare name, and to explain why the legal name is used for billing [1]. The person can [update their Medicare name, or their gender without documents](#/documents). Changing gender does not affect eligibility for PBS medicines [15]."
+            "AusPATH asks services to record the person's name accurately in their software when it differs from the legal or Medicare name, and to explain why the legal name is used for billing [1]. The person can update their Medicare name, or their gender without documents, through Services Australia. Changing gender does not affect eligibility for PBS medicines [15]."
           ]
         }
       ]

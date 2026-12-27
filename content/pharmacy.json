@@ -61,7 +61,7 @@
       ],
       "after": [
         "Your name must be on the label, and the national standard asks pharmacies to consider the name you use [5]. The script itself still has to carry the name Medicare has, for PBS claims [4]. Once your name is in the pharmacy's system, it is there next time [4].",
-        "Want to change it with Medicare as well? See [Updating your name and gender](#/documents)."
+        "**Want it changed on every script?** Change your name with Medicare. You need a change of name certificate or a reissued birth certificate. Changing your gender there needs no documents, and does not change your PBS medicines. [How to do both](https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare) [27]."
       ]
     },
     {
@@ -303,6 +303,11 @@
       "n": 26,
       "text": "Return Unwanted Medicines (National Return and Disposal of Unwanted Medicines Program). Accessed 24 September 2026.",
       "url": "https://returnmed.com.au/"
+    },
+    {
+      "n": 27,
+      "text": "Services Australia. Update your personal details for Medicare. Accessed 24 December 2026.",
+      "url": "https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare"
     }
   ]
 }

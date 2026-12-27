@@ -299,6 +299,21 @@ Each page's facts are backed by numbered references. This job checks that each s
 
 The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "Needs a look: the quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer (section 7).
 
+## Saved for later: finished pages that are not on the site
+
+Four finished pages were left out of the December 2026 redesign on purpose. Nothing was thrown away: the wording, references, Easy Read guides, menu places, search words and links are all in the repo's `saved` folder, one folder per page. Nothing in `saved` is built or published.
+
+| Page | Folder | What it covers |
+| --- | --- | --- |
+| Gender-affirming surgery in South Australia | `saved/surgery` | What is done in Adelaide, public hospitals, costs, Medicare, insurance, super, the usual steps |
+| Updating your name and gender | `saved/documents` | Medicare, legal name, birth certificate, driver licence, passport. Has an Easy Read guide |
+| My Health Record and your privacy | `saved/my-health-record` | What the record shows, keeping things out, who can see it, ages 14 to 17. Has an Easy Read guide |
+| Affirming your gender without medicine | `saved/without-medicine` | Binding, tucking, packing and padding, voice, hair removal, under 18 |
+
+**To put one back:** open `saved/README.md` in the repo. It has one command that does it all on a computer, and the same steps for the GitHub website. The page comes back as a draft, so it cannot go live until someone has checked every fact, price and link again (they date from December 2026) and taken the draft line out. The hub's Handover tab has the same list, with the whole wording of each page.
+
+**Also held:** the page for Aboriginal and Torres Strait Islander people, which waits for a First Nations reviewer (hub item FN-1). It is not in the repo.
+
 ## What depends on Claude today
 
 The website and its robots need no AI. What depends on Claude is the people work around them: making releases, drafting wording, reading alerts, and keeping the hub. Each has a by-hand replacement.

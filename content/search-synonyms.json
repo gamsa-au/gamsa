@@ -316,28 +316,6 @@
    "overdose",
    "too much"
   ],
-  "/without-medicine": [
-   "binding",
-   "binder",
-   "binders",
-   "bind",
-   "tucking",
-   "tuck",
-   "gaff",
-   "packing",
-   "packer",
-   "stp",
-   "breast forms",
-   "voice",
-   "voice training",
-   "speech pathologist",
-   "speech therapy",
-   "hair removal",
-   "laser",
-   "electrolysis",
-   "trans tape",
-   "social transition"
-  ],
   "/related-care": [
    "surgery",
    "top surgery",
@@ -377,32 +355,11 @@
    "give blood",
    "blood donation",
    "donate blood",
-   "lifeblood"
-  ],
-  "/documents": [
-   "change my name",
-   "change name",
-   "legal name",
-   "deed poll",
-   "gender marker",
-   "birth certificate",
-   "change gender on medicare",
-   "medicare name",
-   "passport gender",
-   "licence",
-   "driver licence",
-   "identity acknowledgement certificate",
-   "id documents"
-  ],
-  "/my-health-record": [
+   "lifeblood",
    "my health record",
    "mhr",
-   "digital health",
    "health record",
-   "who can see my results",
-   "hide my results",
-   "record access code",
-   "outed"
+   "who can see my results"
   ],
   "/sport": [
    "sport",
@@ -425,6 +382,30 @@
    "calutex",
    "cosamide",
    "bicalox"
+  ],
+  "/pharmacy": [
+   "change my name",
+   "change name",
+   "medicare name",
+   "change gender on medicare",
+   "gender marker"
+  ],
+  "/travel": [
+   "passport gender"
+  ],
+  "/add-on-therapies": [
+   "hair removal",
+   "laser",
+   "electrolysis"
+  ],
+  "/resources": [
+   "binding",
+   "binder",
+   "binders",
+   "tucking",
+   "voice training",
+   "speech pathologist",
+   "speech therapy"
   ]
  },
  "note": "Everyday words for the search box (v21.0). whole: only when the whole query is that word. words: one word swapped for the word the site uses. pages: phrases that put that page first in its group. Brand names come from content/medicines.json."

@@ -594,7 +594,7 @@ def home():
     rest = len(G) - 5
     today = ('<section class="today" aria-labelledby="td"><h2 id="td">Supply today</h2>' + (f"<ul>{li}</ul>" if li else "<p>No shortage notices today.</p>")
              + f'<div class="today-f"><a class="btn sm" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a><p>Checked against TGA records on {esc(CHECKED).replace(' ', chr(160))}.</p></div></section>')
-    hero = ('<section class="hero"><div class="wrap hero-in"><div class="hero-t"><h1 tabindex="-1"><span class="eyebrow">Gender-Affirming Medicines South Australia</span> Your medicines, clearly explained.</h1>'
+    hero = ('<section class="hero"><div class="wrap hero-in"><div class="hero-t"><h1 tabindex="-1">Your medicines, clearly explained.</h1>'
             '<p class="lede">What is in stock, what it costs, how to use it and what to watch for.</p>'
             '<p class="ours"><span>For our community, and the people who care, prescribe and dispense.</span></p>'
             f'<a class="hs" href="/search" data-open="search">{icon("search")}<span class="t">Medicine, brand or question</span><span class="go">Search</span></a>'

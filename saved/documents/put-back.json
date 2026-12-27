@@ -1,0 +1,85 @@
+{
+ "route": "/documents",
+ "saved": "2026-12-27",
+ "easy_read": "easy.json",
+ "site_pages": {
+  "key": "page-documents",
+  "title": "Updating your name and gender",
+  "nav": "Name and gender on documents",
+  "line": "Medicare, your legal name, birth certificate, licence and passport, step by step.",
+  "area": "guides",
+  "icon": "file",
+  "desc": "How to change your name and gender marker in South Australia: Medicare, legal name, birth certificate, driver licence and passport, with costs and proof needed."
+ },
+ "menu": [
+  {
+   "menu": "guides",
+   "column": "Travel and sport",
+   "place": 0
+  }
+ ],
+ "related": [
+  "/my-health-record",
+  "/pharmacy",
+  "/travel"
+ ],
+ "related_on": {
+  "/travel": 0,
+  "/hospital": 1,
+  "/my-health-record": 0
+ },
+ "search_words": [
+  "change my name",
+  "change name",
+  "legal name",
+  "deed poll",
+  "gender marker",
+  "birth certificate",
+  "change gender on medicare",
+  "medicare name",
+  "passport gender",
+  "licence",
+  "driver licence",
+  "identity acknowledgement certificate",
+  "id documents"
+ ],
+ "sentences": [
+  {
+   "file": "content/pharmacy.json",
+   "then": "Want to change it with Medicare as well? See [Updating your name and gender](#/documents).",
+   "now": "**Want it changed on every script?** Change your name with Medicare. You need a change of name certificate or a reissued birth certificate. Changing your gender there needs no documents, and does not change your PBS medicines. [How to do both](https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare) [27]."
+  },
+  {
+   "file": "content/healthchecks.json",
+   "then": "**Medicare details.** If they do not match your name or gender, your GP may need to use your Medicare name on the form so the test is covered [3]. [How to change them](#/documents#medicare) [16]",
+   "now": "**Medicare details.** If they do not match your name or gender, your GP may need to use your Medicare name on the form so the test is covered [3]. [How to change them](https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare) [16]"
+  },
+  {
+   "file": "content/clinicians.json",
+   "then": "AusPATH asks services to record the person's name accurately in their software when it differs from the legal or Medicare name, and to explain why the legal name is used for billing [1]. The person can [update their Medicare name, or their gender without documents](#/documents). Changing gender does not affect eligibility for PBS medicines [15].",
+   "now": "AusPATH asks services to record the person's name accurately in their software when it differs from the legal or Medicare name, and to explain why the legal name is used for billing [1]. The person can update their Medicare name, or their gender without documents, through Services Australia. Changing gender does not affect eligibility for PBS medicines [15]."
+  },
+  {
+   "file": "content/page-questions.json",
+   "then": "Ask the pharmacy to add the name you use to their system. For it to change everywhere, update Medicare. [Name and gender on documents](#/documents).",
+   "now": "Ask the pharmacy to add the name you use to their system. For it to change on every script, update Medicare too. [Your name on the label](#/pharmacy#your-name-on-the-label)."
+  },
+  {
+   "file": "content/resources.json",
+   "then": "**[Name and gender on your documents](#/documents):** Medicare, birth certificate, licence and passport",
+   "now": null,
+   "after": "**[Patient Assistance Transport Scheme](https://www.pats.sa.gov.au/):** help with travel for specialist care"
+  },
+  {
+   "file": "content/travel.json",
+   "then": "**Your passport.** You may have trouble at a border if your name or photo is different from how you look now. An X marker may not be accepted everywhere, so ask the embassy first [11]. See [Updating your passport](#/documents#passport).",
+   "now": "**Your passport.** You may have trouble at a border if your name or photo is different from how you look now. An X marker may not be accepted everywhere, so ask the embassy first [11]. The [Australian Passport Office](https://passports.gov.au/node/37) explains how to update it."
+  },
+  {
+   "file": "content/wheretostart.json",
+   "then": "**More on this site:** [this page in Easy Read](#/easy/where-to-start), [words and terms](#/terminology), and [updating your name and gender](#/documents).",
+   "now": "**More on this site:** [this page in Easy Read](#/easy/where-to-start) and [words and terms](#/terminology)."
+  }
+ ],
+ "easy_read_after": "hospital"
+}

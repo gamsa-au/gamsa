@@ -93,7 +93,7 @@
      "h": "My name on the label is wrong",
      "flow": true,
      "body": [
-      "Ask the pharmacy to add the name you use to their system. For it to change everywhere, update Medicare. [Name and gender on documents](#/documents)."
+      "Ask the pharmacy to add the name you use to their system. For it to change on every script, update Medicare too. [Your name on the label](#/pharmacy#your-name-on-the-label)."
      ]
     },
     {
@@ -231,7 +231,7 @@
      "h": "Who can see that I take hormones?",
      "flow": true,
      "body": [
-      "People who treat you can, through My Health Record and pharmacy records. You can hide items and set a code. [My Health Record](#/my-health-record)."
+      "People who treat you can, through My Health Record and pharmacy records. You can hide items and set a code in [My Health Record’s privacy settings](https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record/manage-your-record/privacy-and-access/restrict-access-to-your-record)."
      ]
     },
     {

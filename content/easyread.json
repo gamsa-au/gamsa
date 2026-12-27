@@ -510,12 +510,12 @@
         }
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "fp": {
           "content/wheretostart.json#The steps at a glance": "728b7b729085",
           "content/wheretostart.json#Do I need a letter from a psychiatrist?": "a9270e8e7a99",
           "content/wheretostart.json#Two main paths": "d3710c7fcf35",
-          "content/wheretostart.json#What changes to expect, and when": "0d303a6d26d1",
+          "content/wheretostart.json#What changes to expect, and when": "29521a8c75b7",
           "content/wheretostart.json#1. Find a prescriber": "66ed3856f624",
           "content/wheretostart.json#2. Book a long appointment": "9f6460182b07",
           "content/wheretostart.json#3. Your first visit": "2bfcd430c3db",
@@ -527,7 +527,7 @@
           "content/wheretostart.json#9. Check-ups in the first year": "f9b2448ac389",
           "content/wheretostart.json#What it costs": "0109bf96e782",
           "content/wheretostart.json#If you already take hormones": "b2c0cfbd997a",
-          "content/wheretostart.json#Support while you start": "ac0d8938de93"
+          "content/wheretostart.json#Support while you start": "52a49777bedc"
         }
       }
     },
@@ -635,10 +635,10 @@
         "content/pharmacy.json#What to tell the pharmacist"
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-27",
         "fp": {
           "content/pharmacy.json#If you live outside Adelaide": "38d5e52f80e5",
-          "content/pharmacy.json#Getting your name right on the label": "51733efca5b4",
+          "content/pharmacy.json#Getting your name right on the label": "4b956e75d986",
           "content/pharmacy.json#What to tell the pharmacist": "b75f2e66141e"
         }
       }
@@ -1775,296 +1775,6 @@
       }
     },
     {
-      "id": "documents",
-      "title": "Changing your name and gender on documents",
-      "subtitle": "Medicare, licence, birth certificate and passport",
-      "draft": "yes",
-      "audience": "you",
-      "updated": "2026-12-26",
-      "sources": [
-        "content/page-documents.json"
-      ],
-      "sections": [
-        {
-          "h": "You choose",
-          "blocks": [
-            {
-              "icon": "nametag",
-              "lines": [
-                "You can use your name now.",
-                "You do not have to change your documents first."
-              ]
-            },
-            {
-              "icon": "speak",
-              "lines": [
-                "You can ask your doctor, pharmacy, school or work to use the **name you use**."
-              ]
-            },
-            {
-              "icon": "person",
-              "lines": [
-                "You can also change your documents if you want to.",
-                "This guide is for people who live in South Australia."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "Step 1: your gender with Medicare",
-          "blocks": [
-            {
-              "icon": "card",
-              "lines": [
-                "Change your gender with Medicare first.",
-                "It is free. You do not need any papers."
-              ]
-            },
-            {
-              "icon": "web",
-              "lines": [
-                "You can do it online with myGov.",
-                "You can also ring Medicare or go to a service centre."
-              ]
-            },
-            {
-              "icon": "warn",
-              "lines": [
-                "Medicare uses your gender to send letters about health checks.",
-                "You may stop getting some letters.",
-                "Ask your doctor which checks you still need."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "Step 2: your legal name",
-          "blocks": [
-            {
-              "icon": "doc",
-              "lines": [
-                "You can change your legal name with Births, Deaths and Marriages.",
-                "It costs money."
-              ]
-            },
-            {
-              "icon": "help",
-              "lines": [
-                "You need to show papers that prove who you are.",
-                "You also sign a form in front of someone like a police officer."
-              ]
-            },
-            {
-              "icon": "phone",
-              "lines": [
-                "Ring **131 882** to ask how."
-              ]
-            },
-            {
-              "icon": "people",
-              "lines": [
-                "Are you under 18?",
-                "Your parents or guardians ask for you. You must agree."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "Step 3: your other documents",
-          "blocks": [
-            {
-              "icon": "doc",
-              "lines": [
-                "**Birth certificate**",
-                "You need a letter from a doctor or a psychologist.",
-                "You do not need surgery."
-              ]
-            },
-            {
-              "icon": "card",
-              "lines": [
-                "**Driver licence**",
-                "Go to a Service SA centre.",
-                "Take a letter from your doctor, or your new birth certificate, or your passport."
-              ]
-            },
-            {
-              "icon": "book",
-              "lines": [
-                "**Passport**",
-                "You need a new birth certificate, or a letter from your doctor on a special form.",
-                "You do not need hormones or surgery."
-              ]
-            },
-            {
-              "icon": "money",
-              "lines": [
-                "Tell your bank, your work and your phone company too."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "Get help",
-          "blocks": [
-            {
-              "icon": "web",
-              "lines": [
-                "Justice Connect has free steps for each document.",
-                "Look for Justice Connect online, or ask someone to help you."
-              ]
-            }
-          ]
-        }
-      ],
-      "synced": {
-        "date": "2026-12-25",
-        "fp": {
-          "content/page-documents.json": "d5d5ae4cf46a"
-        }
-      }
-    },
-    {
-      "id": "my-health-record",
-      "title": "My Health Record",
-      "subtitle": "Who can see your health information",
-      "draft": "yes",
-      "audience": "you",
-      "updated": "2026-12-26",
-      "sources": [
-        "content/page-my-health-record.json"
-      ],
-      "sections": [
-        {
-          "h": "What it is",
-          "blocks": [
-            {
-              "icon": "web",
-              "lines": [
-                "My Health Record is a list of your health information.",
-                "It is online."
-              ]
-            },
-            {
-              "icon": "people",
-              "lines": [
-                "Doctors, hospitals and pharmacies can open it when they treat you."
-              ]
-            },
-            {
-              "icon": "pills",
-              "lines": [
-                "It can show your **hormone medicines** and your blood tests."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "Good and bad things",
-          "blocks": [
-            {
-              "icon": "help",
-              "lines": [
-                "It can help staff look after you in an emergency."
-              ]
-            },
-            {
-              "icon": "shield",
-              "lines": [
-                "Some people do not want everyone to see their hormones.",
-                "That is OK. You can hide things."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "How to keep things private",
-          "blocks": [
-            {
-              "icon": "speak",
-              "lines": [
-                "Tell your doctor: please do not put this in My Health Record.",
-                "Say the same when you have a **blood test**.",
-                "They must do what you ask."
-              ]
-            },
-            {
-              "icon": "web",
-              "lines": [
-                "You can hide something that is already there.",
-                "You can also delete it."
-              ]
-            },
-            {
-              "icon": "shield",
-              "lines": [
-                "You can set a code.",
-                "A new doctor or pharmacy needs the code to open your record."
-              ]
-            },
-            {
-              "icon": "warn",
-              "lines": [
-                "In an emergency, staff can open your record without the code."
-              ]
-            },
-            {
-              "icon": "question",
-              "lines": [
-                "You can check who has looked at your record."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "If you are under 18",
-          "blocks": [
-            {
-              "icon": "person",
-              "lines": [
-                "Are you 14 or older?",
-                "You look after your own record.",
-                "Your parents cannot see it unless you let them."
-              ]
-            },
-            {
-              "icon": "people",
-              "lines": [
-                "Are you under 14?",
-                "Your parent or guardian can see your tests and medicines.",
-                "If this is not safe for you, tell your doctor first."
-              ]
-            }
-          ]
-        },
-        {
-          "h": "Get help",
-          "blocks": [
-            {
-              "icon": "phone",
-              "lines": [
-                "Ring the help line on **1800 723 471**.",
-                "You can ring at any time, day or night."
-              ]
-            },
-            {
-              "icon": "nametag",
-              "lines": [
-                "Is your name or gender wrong in the record?",
-                "Change it with Medicare. The record will then change too."
-              ]
-            }
-          ]
-        }
-      ],
-      "synced": {
-        "date": "2026-12-25",
-        "fp": {
-          "content/page-my-health-record.json": "3e59e0f2e950"
-        }
-      }
-    },
-    {
       "id": "help",
       "title": "Where to get help",
       "subtitle": "People who can help",
@@ -2191,11 +1901,11 @@
         "content/resources.json#National information"
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "fp": {
           "content/resources.json#If you need to talk to someone": "b48b6fc8b17a",
           "content/resources.json#Getting care": "d66015c3bc04",
-          "content/resources.json#Care and support in South Australia": "93df8e665584",
+          "content/resources.json#Care and support in South Australia": "7ea8c6789ae3",
           "content/resources.json#National information": "0c41b799cbb1"
         }
       }
