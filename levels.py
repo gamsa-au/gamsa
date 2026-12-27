@@ -3,7 +3,7 @@
 apply(monitoring, medinfo, levels) is called by build.py (and by tools/site_check.py before its reference check):
 - /monitoring: every section with "levels": "<group id>" gets a table (Test | When | Aim | Talk to your prescriber if),
   a "clin" list (shown under "For clinicians") and reference numbers. "{{SRC:ID}}" in any /monitoring text becomes "[n]".
-- each medicine page named in a group's "pages" gets m["bloodTests"] (the short "Blood tests" box drawn by template.html
+- each medicine page named in a group's "pages" gets m["bloodTests"] (the short "Blood tests" box drawn by sitegen/pages.py
   at the top of "What is monitored"); content/medicines.json itself is never written.
 A source marked "aim": false backs the clinician notes only, not the aim itself.
 Reference numbers are never typed: a source reuses a page reference with the same URL (and all of its "match" words, if

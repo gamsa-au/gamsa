@@ -1,24 +1,28 @@
-// /api/admin (v19) — everything that needs ADMIN_TOKEN, used by the admin page (/admin) and the daily inbox step.
-// The token goes in the header "Authorization: Bearer <token>" and is compared in constant time.
-// It is never accepted in a link (?token=), so it cannot leak through browser history, logs or a forwarded email.
+// /api/admin — the robots' entrance (GitHub's daily inbox step and weekly update check). It needs ADMIN_TOKEN in the header
+// "Authorization: Bearer <token>", compared in constant time and never accepted in a link.
 //
-// Dec 2026: the admin page itself now calls /admin/api/review (behind the email login, functions/admin/api/review.js),
-// which shares reviewGet/reviewPost below. This address stays for the robots (scraper/inbox.py) with ADMIN_TOKEN.
+// Dec 2026 (full review): this address used to show every message and could approve, publish and delete, so a leaked GitHub
+// secret would have opened the whole inbox. People use /admin instead, behind the email login, so the robots now get only
+// what they report: row numbers, dates, topics and states. No name, email, message, note or registration number.
 //
-// GET  /api/admin?list=summary | feedback[&new=1] | pharmacists | sightings | csp | mail[&kind=enquiry|alert][&new=1]
+// GET  /api/admin?list=summary | feedback[&new=1] | pharmacists | sightings | mail[&kind=enquiry|alert][&new=1]
+//      pharmacists: {tag} per pending person (a one-way code, so the robot can tell a new one from yesterday's)
+//      mail&kind=alert: government alert emails (public newsletters) keep their sender, subject and text, to be searched for GAMSA topics
 // POST /api/admin  JSON {action, ...}
-//   ack      {ids:[1,2]}                         feedback: mark as reported by the daily inbox step
-//   mailack  {ids:[1,2]}                         emails: mark as reported by the daily inbox or weekly update check
-//   done     {kind:"feedback"|"mail", id}        Dec 2026: dealt with (the daily inbox issue closes once nothing is left)
-//   delete   {kind:"feedback"|"sighting"|"mail", id}  remove one row (Ted presses Delete on /admin)
-//   approve  {ahpra}                             pharmacist checked on AHPRA: publish their reports, make a report key
-//   block    {ahpra}                             stop and hide all reports from that number
-//   newkey   {ahpra}                             replace a lost or leaked report key (approved pharmacists only)
-//   publish  {kind:"report"|"sighting", id}      publish one held report or sighting
-//   tidy     {dry:true|false}                    B-08 (v19.4): 12-month clean-up, run by the monthly refresh on the 1st.
-//            Deletes feedback, emails, sightings, stock reports and CSP reports older than 12 months, and pending or approved
-//            pharmacist registrations with no report for 12 months. A blocked number keeps only its AHPRA number and
-//            state (name and email emptied), so the block still works. dry:true only counts. Returns counts only.
+//   ack      {ids:[1,2]}        feedback: mark as reported by the daily inbox step
+//   mailack  {ids:[1,2]}        emails: mark as reported by the daily inbox or weekly update check
+//   tidy     {dry:true|false}   12-month clean-up, run by the monthly refresh on the 1st. Deletes feedback, emails, sightings, stock
+//            reports, CSP reports and sign-in rows older than 12 months, and pending or approved pharmacist registrations with no
+//            report for 12 months. A blocked number keeps only its number and state (name and email emptied), so the block still
+//            works. dry:true only counts. Returns counts only.
+//
+// The admin page (/admin/api/review) shares reviewGet and reviewPost below, which also have the buttons a person presses:
+//   done     {kind:"feedback"|"mail", id}             dealt with (the daily inbox issue closes once nothing is left)
+//   delete   {kind:"feedback"|"sighting"|"mail", id}  remove one row
+//   approve  {ahpra}                                  pharmacist checked: publish their reports, make a report key
+//   block    {ahpra}                                  stop and hide all reports from that number
+//   newkey   {ahpra}                                  replace a lost or leaked report key (approved pharmacists only)
+//   publish  {kind:"report"|"sighting", id}           publish one held report or sighting
 // A new report key is returned once, in the reply to approve/newkey; only its SHA-256 hash is stored.
 import { json, readJson, isAdmin, tooMany, ensureSchema, sha256hex, newReportKey } from "../_lib/util.js";
 import { CREATE as SIGNINS_TABLE } from "../_lib/signins.js";
@@ -44,7 +48,22 @@ async function gate(request, env) {
 export async function onRequestGet({ request, env }) {
   const stop = await gate(request, env);
   if (stop) return stop;
-  return reviewGet(request, env);
+  const res = await reviewGet(request, env);
+  return res.ok ? json(await slim(await res.json(), env)) : res;
+}
+
+// What a robot may see of each list. Only fields named here leave the site: a new column stays private unless it is added.
+const only = (rows, ...keys) => (rows || []).map((r) => Object.fromEntries(keys.map((k) => [k, r[k]])));
+async function slim(j, env) {
+  const o = { ok: true };
+  if (j.counts) o.counts = j.counts;
+  if (j.feedback) o.feedback = only(j.feedback, "id", "created", "topic", "notified", "done");
+  if (j.sightings) o.sightings = only(j.sightings, "id", "created", "published");
+  if (j.mail) o.mail = j.mail.map((m) => only([m], "id", "received", "kind", "notified", "status",
+    ...(m.kind === "alert" ? ["from_addr", "from_name", "subject", "body", "auth"] : []))[0]);
+  if (j.pending) o.pending = await Promise.all(j.pending.map(async (p) => ({ tag: (await sha256hex("pending:" + env.ADMIN_TOKEN + ":" + p.ahpra)).slice(0, 16), created: p.created })));
+  if (j.held) o.held = only(j.held, "id", "created");
+  return o;
 }
 
 // Shared with /admin/api/review (the same lists behind the email login; functions/admin/api/review.js).
@@ -120,11 +139,13 @@ async function issueKey(DB, ahpra) {
   return key;
 }
 
+const ROBOT_ACTIONS = new Set(["ack", "mailack", "tidy"]);
 export async function onRequestPost({ request, env }) {
   const stop = await gate(request, env);
   if (stop) return stop;
   const { b, res } = await readJson(request, 8192);
   if (res) return res;
+  if (!ROBOT_ACTIONS.has(String(b.action || ""))) return json({ ok: false, error: "action" }, 400);
   return reviewPost(env, b);
 }
 

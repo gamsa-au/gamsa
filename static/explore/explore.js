@@ -212,7 +212,7 @@ qi.addEventListener('keydown',e=>{if(e.key==='Escape'){qr.innerHTML='';qn.textCo
   try{gl=cv.getContext('webgl2',opt)||cv.getContext('webgl',opt)}catch(e){gl=null}
   if(!gl)fallback();
   else{cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
-    import('/explore/clinic3d.js').then(m=>{if(!GX.dead)GX.view=m.init(GX,world,cv,gl)}).catch(err=>{console.warn('3D clinic unavailable:',err&&err.message);fallback()})}}
+    import('/explore/clinic3d.js').then(async m=>{if(GX.dead)return;const v=await m.init(GX,world,cv,gl);if(!GX.dead)GX.view=v}).catch(err=>{console.warn('3D clinic unavailable:',err&&err.message);fallback()})}}
 
 /* Quick exit, as on every gamsa.au page: clear this site's saved settings and this tab's session data, replace the
    current address with the home page, then leave for the Bureau of Meteorology. Esc twice within a second does the same. */

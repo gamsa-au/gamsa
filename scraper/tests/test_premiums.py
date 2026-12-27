@@ -79,8 +79,10 @@ class ListingCodes(unittest.TestCase):
     def test_delisted_items_are_not_looked_up(self):
         self.assertNotIn("2114G", premiums.listing_codes())
 
-    def test_the_page_boxes_use_the_same_pattern(self):
-        self.assertIn(r"/\b\d{4,5}[A-Z]\b/g", (HERE.parent.parent / "template.html").read_text())
+    def test_the_boxes_on_medicine_pages_are_all_checked(self):
+        boxes = {c for m in premiums.shared.load(HERE.parent.parent)["medicines"] for c, _ in m.get("pbs") or []}
+        self.assertTrue(boxes)
+        self.assertLessEqual(boxes, set(premiums.listing_codes()))
 
 
 class ItemPages(unittest.TestCase):

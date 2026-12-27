@@ -15,7 +15,7 @@
 //
 // ACCESS_TEAM and ACCESS_AUD below are filled in once the Access application exists. They are not secrets: the
 // team address is public and the AUD tag is printed inside every login token. While ACCESS_TEAM is empty, the
-// admin pages keep the old lock instead: paste the admin key (ADMIN_TOKEN) once per tab.
+// admin area is shut.
 // Both can also be set as Cloudflare Pages variables of the same names, which win over the values here.
 
 // Moved 14 Dec 2026 to the GAMSA Cloudflare account: Zero Trust team "withered-dawn-87cb", Access application

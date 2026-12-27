@@ -1,4 +1,4 @@
-/* The visitor's saved settings, before the page is drawn: the same keys and classes as template.html's first script. */
+/* The visitor's saved settings, before the page is drawn: the same keys and classes as src/js/head.js. */
 (function(){try{var c=document.documentElement.classList,g=function(k){return localStorage.getItem("gamsa."+k)},v=g("theme"),t=g("ts");
 if(v==="dark"||(!v&&matchMedia("(prefers-color-scheme: dark)").matches))c.add("dark");
 if(g("hc")==="1")c.add("hc");

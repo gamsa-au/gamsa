@@ -1,30 +1,21 @@
 #!/usr/bin/env python3
 """Brand images: share images from the logo (static/logo.svg); favicon.ico and the home-screen icon from the tab icon masters.
 
-  python3 tools/og_images.py        # (usually via tools/brand.py) needs Pillow and Playwright's Chromium (CHROME=/path if not bundled)
-  python3 tools/og_images.py icons  # favicon.ico and apple-touch-icon.png only
-Writes static/og-image.png (site-wide share image), static/og/*.jpg (hubs, key pages, every medicine),
+  python3 tools/og_images.py        # the share images (run python3 build.py first); needs Pillow and Playwright's Chromium (CHROME=/path if not bundled)
+  python3 tools/og_images.py icons  # favicon.ico and apple-touch-icon.png
+Writes static/og-image.png (the home page's share image), static/og/*.jpg (every main page and medicine),
 static/favicon.ico and static/apple-touch-icon.png. Tab icon N8 "Adaptive 5b cross" (v18.1.1, 15 Oct 2026), no tile:
-  static/favicon-master.svg = the tab icon (template.html line 4 is this file as a data URI): teal keyline, bar teal in light
+  static/favicon-master.svg = the tab icon (sitegen/layout.py has this file as a data address): teal keyline, bar teal in light
     tabs (.L) and white in dark tabs (.D); favicon.ico (no media query there) takes the white-bar art (.D): 16 and 32 px from this 16 grid,
   static/apple-touch-icon-master.svg = the 64 master on the teal tile (iOS shows a transparent icon on black): apple-touch-icon.png (180),
     and its inner 64 art, without the tile, is favicon.ico's 48 px. static/mask-icon.svg is Safari's pinned-tab silhouette (hand-drawn).
 Icons are drawn at 4-16x and box-filtered down (same as the design round's ship.py, so the files come out byte-identical).
 Run after adding or renaming a medicine or hub, or after any logo, icon or palette change.
 """
-import io, json, os, pathlib, re, sys, textwrap
-from PIL import Image, ImageDraw, ImageFont
+import base64, html, io, os, pathlib, re, sys
+from PIL import Image
 R = pathlib.Path(__file__).resolve().parents[1]
 S = R / "static"; OUT = S / "og"
-TEAL, DEEP, BLUE, PINK = "#0B5D7A", "#08485E", "#7FD8FB", "#F7B6C3"
-HUB = {"trans": ("#2A6F92", BLUE), "clinicians": ("#2D6E62", "#8FD1C0"), "allies": ("#F7B6C3", "#8C4A86"), "resources": (BLUE, PINK)}
-FLAG = (BLUE, PINK)
-
-def font(bold, size):
-    for d in ("/usr/share/fonts/truetype/dejavu/", "/Library/Fonts/", "/System/Library/Fonts/Supplemental/"):
-        for n in (("DejaVuSans-Bold.ttf", "Arial Bold.ttf") if bold else ("DejaVuSans.ttf", "Arial.ttf")):
-            if (pathlib.Path(d) / n).exists(): return ImageFont.truetype(str(pathlib.Path(d) / n), size)
-    return ImageFont.load_default()
 
 def render(svg, px, transparent=True, ss=1):
     """svg at px x px; ss > 1 draws it ss times larger and box-filters it down (crisper small icons)"""
@@ -47,61 +38,46 @@ def icons():
     f48.save(S / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=[f16, f32])
     render(re.sub(r' width="64" height="64"', "", tile, count=1), 180, ss=4).convert("RGB").save(S / "apple-touch-icon.png")
 
-def hx(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+CARD = """<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:H;font-weight:200 800;src:url(data:font/woff2;base64,%HEAD%)} @font-face{font-family:B;font-weight:100 900;src:url(data:font/woff2;base64,%BODY%)}
+*{box-sizing:border-box;margin:0} body{width:1200px;height:630px;background:#07394C;color:#fff;font-family:B;position:relative;overflow:hidden;padding:64px 80px}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 92% -8%,rgba(127,216,251,.34),transparent 62%),radial-gradient(700px 460px at 104% 96%,rgba(247,182,195,.30),transparent 60%),radial-gradient(760px 520px at -10% 112%,rgba(11,93,122,.95),transparent 65%)}
+body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,#7FD8FB,#fff 50%,#F7B6C3)} body>:not(.u,.art){position:relative}
+.l{display:flex;align-items:center;gap:20px;font:800 40px H;letter-spacing:-.01em} .l svg{width:76px;height:76px} .art{position:absolute;right:-150px;top:150px;width:470px;height:470px;opacity:.13}
+.t{height:350px;margin-top:4px;display:flex;flex-direction:column;justify-content:center} h1{font:800 84px/1.06 H;letter-spacing:-.03em;max-width:960px;text-wrap:balance} p{font-size:32px;line-height:1.35;color:#CFE6EF;max-width:900px;margin-top:22px;text-wrap:balance} body>.u{position:absolute;left:80px;bottom:52px;font:700 28px B;color:#7FD8FB}
+</style><div class="l">%LOGO%<span>GAMSA</span></div><div class="art">%ART%</div><div class="t"><h1></h1><p></p></div><div class="u">gamsa.au</div>"""
 
-def background():
-    w, h = 1200, 630
-    g = Image.new("RGB", (w, h)); px = g.load(); a, b = hx(DEEP), hx("#136182")
-    for y in range(h):
-        for x in range(0, w, 4):
-            t = min(1, max(0, (x * .45 + y) / (w * .45 + h)))
-            c = tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
-            for k in range(4):
-                if x + k < w: px[x + k, y] = c
-    return g
+
+def cards():
+    """[(file, title, line)]: the home page, every main page and every medicine, read from the built pages. Pages one level down use their parent's picture."""
+    sys.path.insert(0, str(R)); from sitegen.layout import PAGES
+    txt = lambda h: html.unescape(re.sub(r"<[^>]+>", "", h)).strip(); o = [(S / "og-image.png", "Your medicines, clearly explained.", "Gender-affirming medicines in South Australia: supply, cost and how to use them")]
+    for f in sorted([*(R / "dist").glob("*.html"), *(R / "dist/medicines").glob("*.html")]):
+        path = "/" + str(f.relative_to(R / "dist"))[:-5]; h = f.read_text()
+        if path in ("/index", "/404", "/search", "/explore") or 'name="robots" content="noindex' in h: continue
+        med = path.startswith("/medicines/"); line = "What it does, how to use it, what it costs and whether it is in stock" if med else (PAGES.get(path) or {}).get("line") or ""
+        o.append((OUT / (path.strip("/").replace("/", "-") + ".jpg"), txt(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)[1]), line))
+    return o
+
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    logo = (S / "logo.svg").read_text()
-    big = render(logo, 112)
-    faint = render(logo.replace('<rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0B5D7A"/>', ""), 460)
-    faint.putalpha(faint.getchannel("A").point(lambda v: int(v * .13)))
-    bg = background(); bg.paste(faint, (760, 150), faint)
-    def make(path, title, sub, stops):
-        im = bg.copy(); d = ImageDraw.Draw(im); im.paste(big, (72, 66), big)
-        d.text((204, 92), "GAMSA", font=font(1, 40), fill="white")
-        d.text((204, 142), "Gender-Affirming Medicines South Australia", font=font(0, 23), fill="#CFE6EF")
-        a, b = map(hx, stops)
-        for x in range(380):
-            t = x / 379; d.line([(80 + x, 214), (80 + x, 222)], fill=tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)))
-        size = 72 if len(title) < 22 else 60 if len(title) < 34 else 50; y = 252
-        for line in textwrap.wrap(title, width=int(1450 / size))[:3]:
-            d.text((80, y), line, font=font(1, size), fill="white"); y += int(size * 1.18)
-        d.text((80, y + 18), sub, font=font(0, 28), fill="#DCEBF3")
-        d.text((80, 560), "gamsa.au", font=font(1, 26), fill="white")
-        im.save(path, **({"quality": 85, "optimize": True, "progressive": True} if str(path).endswith(".jpg") else {"optimize": True}))
-    make(S / "og-image.png", "Gender-affirming medicines in South Australia", "Supply, costs and how to use each medicine", FLAG)
-    pages = {"trans": ("Your medicines: start here", "Medicines, supply, costs and support in SA", HUB["trans"]),
-             "clinicians": ("For clinicians", "Prescribing, PBS Authority, monitoring and supply", HUB["clinicians"]),
-             "allies": ("For family, friends and allies", "How to help someone get and use their medicines", HUB["allies"]),
-             "resources": ("Other services and links", "Services, guides and downloads in South Australia", HUB["resources"]),
-             "parents": ("Parents and carers of under-18s", "First steps, care in South Australia, consent and support", HUB["allies"]),
-             "terminology": ("Words and terms", "Plain-language words about gender and trans people", HUB["allies"]),
-             "where-to-start": ("Where to start with hormones", "First steps for adults starting hormones", HUB["trans"]),
-             "health-checks": ("Health checks and screening", "Checks that apply to you on hormones", HUB["trans"]),
-             "travel": ("Travelling with hormones", "Planes, customs and scripts", HUB["trans"]),
-             "low-dose": ("Low-dose and non-binary goals", "What a lower dose can and cannot do", HUB["trans"]),
-             "stopping": ("Stopping or pausing hormones", "What goes back, what stays", HUB["trans"]),
-             "diy-hormones": ("Harm reduction for DIY hormones", "Safer use, clean needles and support in SA", HUB["trans"]),
-             "starting-hormones": ("Starting hormones: a GP guide", "Assessment, baseline tests, doses and monitoring", HUB["clinicians"]),
-             "supply": ("Medicine supply and shortages", "Checked every day against the TGA", FLAG),
-             "costs": ("PBS costs", "What each medicine costs and how to pay less", FLAG),
-             "medicines": ("Medicines A–Z", "Every gender-affirming medicine available in Australia", FLAG)}
-    for k, (t, s2, c) in pages.items(): make(OUT / f"{k}.jpg", t, s2, c)
-    meds = json.loads((R / "content/medicines.json").read_text())["medicines"]
-    for m in meds: make(OUT / f"medicines-{m['id']}.jpg", m["name"].split(" (")[0], "Doses, cost, supply and how to use it", FLAG)
-    icons()
-    print(f"og-image.png + {len(pages) + len(meds)} share images, favicon.ico, apple-touch-icon.png written")
+    """Draws the cards with the site's own typefaces and colours (run python3 build.py first)."""
+    from playwright.sync_api import sync_playwright
+    OUT.mkdir(exist_ok=True); logo = (S / "logo.svg").read_text(); b64 = lambda n: base64.b64encode((S / "fonts" / n).read_bytes()).decode()
+    page = CARD.replace("%HEAD%", b64("plus-jakarta-sans-latin-wght-normal.woff2")).replace("%BODY%", b64("public-sans-latin-wght-normal.woff2")).replace("%LOGO%", logo).replace("%ART%", re.sub(r'<rect x="1.5"[^>]*/>', "", logo).replace("<svg", '<svg width="470" height="470"', 1))
+    todo = cards()
+    with sync_playwright() as p:
+        b = p.chromium.launch(**({"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {})); pg = b.new_page(viewport={"width": 1200, "height": 630}); pg.set_content(page); pg.evaluate("document.fonts.ready")
+        for f, title, line in todo:
+            pg.evaluate("""([t, l]) => { const h = document.querySelector('h1'), p = document.querySelector('p'); h.textContent = t; p.textContent = l; p.hidden = !l; let z = 84; do h.style.fontSize = z + 'px'; while ((h.scrollWidth > 960 || h.offsetHeight + p.offsetHeight > 300) && (z -= 4) > 40); }""", [title, line])
+            im = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            im.save(f, **({"quality": 82, "progressive": True, "optimize": True} if f.suffix == ".jpg" else {"optimize": True}))
+        b.close()
+    keep = {f.name for f, *_ in todo}
+    for f in OUT.glob("*.jpg"):
+        if f.name not in keep: f.unlink()   # a page that no longer exists
+    print(f"{len(todo)} share images written")
+
 
 if __name__ == "__main__":
     if "icons" in sys.argv[1:]: icons(); print("favicon.ico, apple-touch-icon.png written")

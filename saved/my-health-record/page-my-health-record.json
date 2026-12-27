@@ -1,0 +1,115 @@
+{
+  "route": "/my-health-record",
+  "draft": "yes",
+  "title": "My Health Record and your privacy",
+  "intro": "What your record can show about hormones, who can see it, and how to hide or limit it.",
+  "sections": [
+    {
+      "h": "The short version",
+      "old": [],
+      "flow": true,
+      "body": [
+        "My Health Record is an online summary of your health that doctors, hospitals and pharmacies can open when they treat you."
+      ],
+      "list": [
+        "**It can show your hormones.** PBS medicines, Medicare claims, blood tests and letters can all be there [1]",
+        "**Blood tests now go in by default.** Since July 2026, labs must upload most results unless you ask them not to [2]",
+        "**You are in charge.** You can hide things, set a code, and see who has looked [3][4]"
+      ],
+      "note": "A full record can help in an emergency, or when you see someone new. A private one can feel safer. Both are fine, and you can change your mind."
+    },
+    {
+      "h": "Keep something out",
+      "old": [],
+      "flow": true,
+      "steps": [
+        {
+          "t": "Ask before it goes in",
+          "d": "Tell your doctor, or the person taking your blood, \"Please don't upload this to My Health Record.\" They must follow your request [1]."
+        },
+        {
+          "t": "Hide a document",
+          "d": "It stays listed, but no one can open it. You can bring it back later [4]."
+        },
+        {
+          "t": "Remove a document",
+          "d": "This deletes it for good [4]."
+        },
+        {
+          "t": "Restrict a document",
+          "d": "You choose which clinics can open it [4]."
+        }
+      ],
+      "id": "keep-something-out"
+    },
+    {
+      "h": "Choose who can see it",
+      "old": [],
+      "flow": true,
+      "body": [
+        "**Set a record access code.** It is 4 to 8 characters. A new clinic or pharmacy cannot open your record without it [3]."
+      ],
+      "list": [
+        "Places that already had access keep it until you remove them [3]",
+        "The code covers a whole clinic, not one person [3]",
+        "In an emergency, staff can open your record without the code, including restricted documents [3]"
+      ],
+      "after": [
+        "**See who has looked.** Your record keeps an access history [3]. You can also get a text or email when a new clinic opens it [1]."
+      ]
+    },
+    {
+      "h": "If you are 14 to 17",
+      "old": [],
+      "flow": true,
+      "body": [
+        "From 14, you manage your own record. Your parents cannot see it unless you add them [1].",
+        "Under 14, a parent or guardian manages it, and can see tests and prescriptions [1]. If that could make you unsafe, tell your doctor before a test or a script."
+      ]
+    },
+    {
+      "h": "See your test results",
+      "old": [],
+      "flow": true,
+      "body": [
+        "Most blood test results show as soon as they are uploaded. Some show after five days, whatever the result [2]. You may see a number before your prescriber has called you. [Reading your results](#/monitoring/results) explains the common ones."
+      ]
+    },
+    {
+      "h": "Get help with it",
+      "old": [],
+      "flow": true,
+      "body": [
+        "Open your record through [myGov](https://my.gov.au/). The settings are under Privacy and Access [3]. The help line is **1800 723 471**, any time, day or night [3].",
+        "Your record takes your name and gender from Medicare, so change them there [5]. See [Updating your name and gender](#/documents)."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "n": 1,
+      "text": "Office of the Australian Information Commissioner. Manage your My Health Record. Accessed 24 December 2026.",
+      "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/health-information/my-health-record/manage-your-my-health-record"
+    },
+    {
+      "n": 2,
+      "text": "Australian Digital Health Agency. Better and faster access to your health information. Accessed 24 December 2026.",
+      "url": "https://digitalhealth.gov.au/initiatives-and-programs/better-and-faster-access"
+    },
+    {
+      "n": 3,
+      "text": "Australian Digital Health Agency. Restrict access to your record. Accessed 24 December 2026.",
+      "url": "https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record/manage-your-record/privacy-and-access/restrict-access-to-your-record"
+    },
+    {
+      "n": 4,
+      "text": "Australian Digital Health Agency. Restrict access or remove documents in your record. Accessed 24 December 2026.",
+      "url": "https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record/privacy-and-access/restrict-access-or-remove-documents-in-your-record"
+    },
+    {
+      "n": 5,
+      "text": "Australian Digital Health Agency. View and update profile details. Accessed 24 December 2026.",
+      "url": "https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record/profile-and-settings/view-and-update-profile-details"
+    }
+  ]
+}

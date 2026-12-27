@@ -1,6 +1,6 @@
 /* GAMSA saved copies (Dec 2026, Ted's choice 21 Dec 2026: "if the site goes down, returning visitors see a saved copy").
    Pages still come from gamsa.au as usual. Each good page a visitor opens is also kept in their own browser (the last
-   30 pages, and the /js and /fonts files they use). If gamsa.au then can't be reached (no connection to it, a server
+   30 pages, and the style, script and font files they use). If gamsa.au then can't be reached (no connection to it, a server
    error, or no answer within 10 seconds), a page opened before is shown from that copy, with a strip at the top giving
    the date it was saved. A page never opened shows a short "can't be reached right now" page instead.
    Nothing here is sent anywhere. Forms, downloads, /api and /admin are never touched. Discreet browsing and Quick exit
@@ -8,11 +8,13 @@
    build.py then writes a sw.js that deletes the saved copies and removes itself.
    Change V when the way pages are saved changes, so old copies are dropped. */
 "use strict";
-const V = "gamsa-v1", PAGES = V + "-pages", FILES = V + "-files", MAXPAGES = 30, MAXFILES = 80, WAIT = 10000;
+const V = "gamsa-v2", PAGES = V + "-pages", FILES = V + "-files", MAXPAGES = 30, MAXFILES = 80, WAIT = 10000;
 let forgotten = false;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  // the browser asks for the page while this worker is still starting, so it never makes a page slower
+  if (self.registration.navigationPreload) await self.registration.navigationPreload.enable().catch(() => {});
   for (const k of await caches.keys()) if (k.startsWith("gamsa-") && !k.startsWith(V + "-")) await caches.delete(k);
   await self.clients.claim();
   // the page that started this worker loaded before it was running: keep a copy of it now
@@ -37,7 +39,7 @@ function isPage(u) {
   return u.origin === location.origin && !/^\/(api|admin|cdn-cgi)(\/|$)/.test(u.pathname) &&
     (!/\.[A-Za-z0-9]+$/.test(u.pathname) || /\.html$/.test(u.pathname));
 }
-const isFile = (u) => u.origin === location.origin && /^\/(js|fonts)\//.test(u.pathname);
+const isFile = (u) => u.origin === location.origin && /^\/(js|css|fonts)\//.test(u.pathname);
 const keyOf = (u) => u.origin + u.pathname;
 
 self.addEventListener("fetch", (e) => {
@@ -60,13 +62,13 @@ async function keep(key, res) {
   await c.put(key, res);
   await trim(c, MAXPAGES);
 }
-async function savePage(u) {   // fetch a page the visitor already has open and keep it, with the /js files it uses
+async function savePage(u) {   // fetch a page the visitor already has open and keep it, with the style and script files it uses
   const res = await fetch(keyOf(u), {credentials: "same-origin"});
   const html = (await good(res)) ? await res.clone().text() : "";
   if (!html) return;
   await keep(keyOf(u), res);
   const c = await caches.open(FILES);
-  for (const m of html.matchAll(/<script[^>]+src="(\/js\/[^"]+)"/g))
+  for (const m of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(\/(?:js|css)\/[^"]+)"/g))
     if (!(await c.match(m[1]))) await c.add(m[1]).catch(() => {});
 }
 async function trim(c, max) {   // oldest first: a page is put back at the end each time it is opened
@@ -77,7 +79,7 @@ async function trim(c, max) {   // oldest first: a page is put back at the end e
 async function page(e, u) {
   const key = keyOf(u);
   let timer;
-  const net = fetch(e.request).then((res) => { e.waitUntil(keep(key, res.clone()).catch(() => {})); return res; });
+  const net = Promise.resolve(e.preloadResponse).then((res) => res || fetch(e.request)).then((res) => { e.waitUntil(keep(key, res.clone()).catch(() => {})); return res; });
   net.catch(() => {});
   const slow = new Promise((ok) => { timer = setTimeout(ok, WAIT, "slow"); });
   try {
@@ -98,7 +100,7 @@ async function page(e, u) {
 
 async function file(e, u) {
   const c = await caches.open(FILES);
-  if (/^\/js\//.test(u.pathname)) {   // /js files have their contents' hash in their names: a kept copy is always right
+  if (/^\/(js|css)\//.test(u.pathname)) {   // these files have their contents' hash in their names: a kept copy is always right
     const hit = await c.match(e.request);
     if (hit) return hit;
   }
@@ -130,27 +132,19 @@ async function saved(key) {
   const c = await caches.open(PAGES), res = await c.match(key);
   if (!res) return null;
   const when = new Date(res.headers.get("date") || NaN), d = isNaN(when) ? "" : " on " + esc(day(when));
-  const note = '<div class="site-notice saved-copy" role="status"><strong>Saved copy.</strong> gamsa.au can\u2019t be reached ' +
+  const note = '<div class="bar-n saved-copy" role="status"><div class="wrap"><p><strong>Saved copy.</strong> gamsa.au can\u2019t be reached ' +
     "right now, so this is the copy of this page that your browser saved" + d + ". Some details may have changed since then. " +
-    '<a href="' + esc(new URL(key).pathname) + '">Try again</a></div>';
-  const html = (await res.text()).replace(/<main\b[^>]*>/, (m) => m + "\n" + note);
+    '<a href="' + esc(new URL(key).pathname) + '">Try again</a></p></div></div>';
+  const html = (await res.text()).replace(/<main\b[^>]*>/, (m) => note + "\n" + m);
   const h = new Headers(res.headers);
   ["content-length", "content-encoding", "etag", "last-modified"].forEach((n) => h.delete(n));
   h.set("cache-control", "no-store");
   return new Response(html, {status: 200, headers: h});
 }
 
-// No saved copy of this page: a short page of its own (no outside files, light and dark).
-async function offline(status) {
-  let list = "";
-  try {
-    const c = await caches.open(PAGES), keys = await c.keys(), items = [];
-    for (const k of keys.slice(-12).reverse()) {
-      const t = ((await (await c.match(k)).text()).match(/<title>([^<]*)<\/title>/) || [])[1] || new URL(k.url).pathname;
-      items.push('<li><a href="' + esc(new URL(k.url).pathname) + '">' + t.split(" \u00b7 ")[0] + "</a></li>");
-    }
-    if (items.length) list = "<p>Pages your browser saved from earlier visits:</p><ul>" + items.join("") + "</ul>";
-  } catch (err) { /* nothing saved */ }
+// No saved copy of this page: a short page of its own (no outside files, light and dark). It does not list the pages that
+// were saved: on a shared device that would show someone else what was read (Dec 2026).
+function offline(status) {
   const body = `<!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>gamsa.au can\u2019t be reached right now</title>
@@ -168,7 +162,6 @@ async function offline(status) {
 <div class="logo">Gender-Affirming Medicines<br>South Australia</div>
 <h1>gamsa.au can\u2019t be reached right now</h1>
 <p>This page isn\u2019t saved in your browser yet, and the site isn\u2019t answering. Please <a href="">try again</a> in a few minutes.</p>
-${list}
 <p>In the meantime:</p>
 <ul>
 <li>For questions about your medicines, talk to your pharmacist or prescriber.</li>

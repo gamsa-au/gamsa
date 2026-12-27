@@ -4,8 +4,9 @@
 //   automatic  — AHPRA number format (PHA + 10 digits), Turnstile (and the site it was solved on), honeypot,
 //                rate limits, 14-day expiry, and a block list
 //   once only  — the FIRST report from a registration number is held until the site owner checks the number
-//                on the public AHPRA register and approves it on /admin. Approving creates a private REPORT KEY,
-//                which the site owner emails to the pharmacist from /admin (one button opens a written email).
+//                on the public AHPRA register, rings the pharmacy on its listed number (names and numbers are public,
+//                so the register alone does not prove who sent the form), and approves it on /admin. Approving creates
+//                a private REPORT KEY, which the site owner sends to the pharmacist from /admin.
 //   every time — a later report publishes straight away only if it carries that pharmacist's report key.
 //                AHPRA numbers are public, so the number alone is no longer enough: without the key (or with a
 //                wrong one) the report is held for the site owner, who can publish it on /admin.
@@ -14,13 +15,15 @@
 //
 // Bindings: DB (D1), TURNSTILE_SECRET, ADMIN_TOKEN. Schema in schema.sql. Admin actions are in admin.js.
 import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, NAME_BAD, EMAIL_RE,
-         sha256hex, sameSecret, normKey, ensureSchema } from "../_lib/util.js";
+         sha256hex, sameSecret, normKey, ensureSchema, edgeCached } from "../_lib/util.js";
 
 const STATUSES = new Set(["in_stock", "low", "order", "none"]);
 const DAYS = 14;
 const since = () => new Date(Date.now() - DAYS * 864e5).toISOString();
 
-export async function onRequestGet({ env }) {
+export const onRequestGet = (context) => edgeCached(context, list);
+
+async function list({ env }) {
   if (!env.DB) return json({ ok: false, error: "not-configured" }, 503);
   // public: published reports from the last 14 days; registration number, name and email never exposed
   const { results } = await env.DB.prepare(

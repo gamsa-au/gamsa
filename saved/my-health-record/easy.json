@@ -1,0 +1,140 @@
+{
+  "id": "my-health-record",
+  "title": "My Health Record",
+  "subtitle": "Who can see your health information",
+  "draft": "yes",
+  "audience": "you",
+  "updated": "2026-12-26",
+  "sources": [
+    "content/page-my-health-record.json"
+  ],
+  "sections": [
+    {
+      "h": "What it is",
+      "blocks": [
+        {
+          "icon": "web",
+          "lines": [
+            "My Health Record is a list of your health information.",
+            "It is online."
+          ]
+        },
+        {
+          "icon": "people",
+          "lines": [
+            "Doctors, hospitals and pharmacies can open it when they treat you."
+          ]
+        },
+        {
+          "icon": "pills",
+          "lines": [
+            "It can show your **hormone medicines** and your blood tests."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Good and bad things",
+      "blocks": [
+        {
+          "icon": "help",
+          "lines": [
+            "It can help staff look after you in an emergency."
+          ]
+        },
+        {
+          "icon": "shield",
+          "lines": [
+            "Some people do not want everyone to see their hormones.",
+            "That is OK. You can hide things."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "How to keep things private",
+      "blocks": [
+        {
+          "icon": "speak",
+          "lines": [
+            "Tell your doctor: please do not put this in My Health Record.",
+            "Say the same when you have a **blood test**.",
+            "They must do what you ask."
+          ]
+        },
+        {
+          "icon": "web",
+          "lines": [
+            "You can hide something that is already there.",
+            "You can also delete it."
+          ]
+        },
+        {
+          "icon": "shield",
+          "lines": [
+            "You can set a code.",
+            "A new doctor or pharmacy needs the code to open your record."
+          ]
+        },
+        {
+          "icon": "warn",
+          "lines": [
+            "In an emergency, staff can open your record without the code."
+          ]
+        },
+        {
+          "icon": "question",
+          "lines": [
+            "You can check who has looked at your record."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "If you are under 18",
+      "blocks": [
+        {
+          "icon": "person",
+          "lines": [
+            "Are you 14 or older?",
+            "You look after your own record.",
+            "Your parents cannot see it unless you let them."
+          ]
+        },
+        {
+          "icon": "people",
+          "lines": [
+            "Are you under 14?",
+            "Your parent or guardian can see your tests and medicines.",
+            "If this is not safe for you, tell your doctor first."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Get help",
+      "blocks": [
+        {
+          "icon": "phone",
+          "lines": [
+            "Ring the help line on **1800 723 471**.",
+            "You can ring at any time, day or night."
+          ]
+        },
+        {
+          "icon": "nametag",
+          "lines": [
+            "Is your name or gender wrong in the record?",
+            "Change it with Medicare. The record will then change too."
+          ]
+        }
+      ]
+    }
+  ],
+  "synced": {
+    "date": "2026-12-25",
+    "fp": {
+      "content/page-my-health-record.json": "3e59e0f2e950"
+    }
+  }
+}

@@ -5,9 +5,9 @@
 // this check makes sure nothing reaches the admin area any other way (for example through gamsa.pages.dev, which is
 // sent to gamsa.au/admin instead).
 //
-// Before Access is set up, the old lock stays: the pages load as an empty shell that asks for the admin key, and
-// every /admin/api/* call needs "Authorization: Bearer <ADMIN_TOKEN>", with the same ten-wrong-keys limit as /api/admin.
-import { json, isAdmin, tooMany, SECURITY_HEADERS } from "../_lib/util.js";
+// There is no other way in: if the Access details were ever missing, the admin area stays shut (the older "paste the admin
+// key" lock was removed in Dec 2026, so a leaked key opens nothing a person can read).
+import { json, SECURITY_HEADERS } from "../_lib/util.js";
 import { accessConfig, accessUser, ADMIN_HOST } from "../_lib/access.js";
 import { noteSignIn } from "../_lib/signins.js";
 
@@ -20,28 +20,24 @@ export async function onRequest(context) {
   const { request, env } = context, url = new URL(request.url);
   const api = url.pathname.startsWith("/admin/api/");
   const cfg = accessConfig(env);
+  // A button on the admin page is always pressed on this site: a change sent from any other website is refused.
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    const from = request.headers.get("Origin"), how = request.headers.get("Sec-Fetch-Site");
+    if ((from && from !== url.origin) || (how && how !== "same-origin")) return json({ ok: false, error: "origin" }, 403);
+  }
   context.data = context.data || {};
 
-  if (cfg) {
-    if (url.hostname !== ADMIN_HOST) return Response.redirect("https://" + ADMIN_HOST + url.pathname + url.search, 302);
-    const who = await accessUser(request, cfg);
-    if (!who) {
-      if (api) return json({ ok: false, error: "signin" }, 401);
-      return new Response(SIGN_IN, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS } });
-    }
-    context.data.admin = { via: "access", email: who.email };
-    // One row per sign-in, for the sign-in emails (functions/_lib/signins.js). Never holds up the page.
-    context.waitUntil(noteSignIn(env, who, request).catch((e) => console.error("sign-in log:", String((e && e.message) || e).slice(0, 200))));
-  } else if (api) {
-    if (await tooMany(request, "adminbad", 10, 15 * 60e3, { peek: true })) return json({ ok: false, error: "busy" }, 429);
-    if (!(await isAdmin(request, env))) {
-      await tooMany(request, "adminbad", 10, 15 * 60e3);
-      return json({ ok: false, error: "auth" }, 401);
-    }
-    context.data.admin = { via: "key" };
-  } else {
-    context.data.admin = { via: "key" };   // a page shell: it asks for the admin key itself
+  if (!cfg) return api ? json({ ok: false, error: "not-configured" }, 503)
+    : new Response("The admin area has no email login set up (functions/_lib/access.js).", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS } });
+  if (url.hostname !== ADMIN_HOST) return Response.redirect("https://" + ADMIN_HOST + url.pathname + url.search, 302);
+  const who = await accessUser(request, cfg);
+  if (!who) {
+    if (api) return json({ ok: false, error: "signin" }, 401);
+    return new Response(SIGN_IN, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS } });
   }
+  context.data.admin = { via: "access", email: who.email };
+  // One row per sign-in, for the sign-in emails (functions/_lib/signins.js). Never holds up the page.
+  context.waitUntil(noteSignIn(env, who, request).catch((e) => console.error("sign-in log:", String((e && e.message) || e).slice(0, 200))));
 
   let res;
   try {

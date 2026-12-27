@@ -51,6 +51,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v7   # first: the last step needs .github/scripts even when a secret is wrong
+
       - name: Check the backup secrets are set
         id: secrets
         env:
@@ -73,8 +75,6 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
           # set but too short: a real mistake, so this fails and opens the backup issue
           if [ "${#BACKUP_PASSPHRASE}" -lt 20 ]; then echo "::error::BACKUP_PASSPHRASE must be at least 20 characters"; exit 1; fi
-
-      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
         if: steps.secrets.outputs.ready == 'true'
@@ -202,20 +202,9 @@ jobs:
           DB: ${{ steps.secrets.outputs.ready }}
         with:
           script: |
-            const o = context.repo.owner, r = context.repo.repo;
-            const run = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
-            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
-            // so no extra comment or email; it only closes the issue once the check passes.
-            const recheck = process.env.BY === "recheck";
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "backup"});
-            if (process.env.OK !== "true") {
-              const body = "The monthly backup failed, so there is no new database copy this month. Details: " + run;
-              if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
-              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["backup"], title: "Needs a look: Monthly backup failed", body});
-            } else if (process.env.DB !== "true") {
-              core.info("Database backup skipped (secrets not set); leaving any backup issue as it is.");
-            } else for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Backup worked again: " + run + ". Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
+            const issues = require("./.github/scripts/issues.cjs")({github, context});
+            // a re-check (recheck.yml, while the issue is open) stays quiet while the problem lasts, so no extra email
+            if (process.env.OK !== "true") await issues.found("backup", "Needs a look: Monthly backup failed",
+              "The monthly backup failed, so there is no new database copy this month. Details: " + issues.run, {quiet: process.env.BY === "recheck"});
+            else if (process.env.DB !== "true") core.info("Database backup skipped (secrets not set); leaving any backup issue as it is.");
+            else await issues.fixed("backup", "Backup worked again: " + issues.run + ". Closing.");

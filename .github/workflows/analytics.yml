@@ -87,22 +87,11 @@ jobs:
         uses: actions/github-script@v9
         with:
           script: |
-            const fs = require("fs");
-            const log = fs.existsSync("/tmp/analytics.log") ? fs.readFileSync("/tmp/analytics.log", "utf8") : "";
-            const slow = log.includes("SPEED_SLOW"), ok = log.includes("SPEED_OK");
-            const {owner: o, repo: r} = context.repo;
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "speed"});
-            const run = `${context.serverUrl}/${o}/${r}/actions/runs/${context.runId}`;
-            if (slow) {
-              const body = fs.readFileSync("/tmp/speed.md", "utf8") + `\n[This week's run](${run})`;
-              if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, labels: ["speed"], title: "Needs a look: gamsa.au was slow for visitors last week", body});
-            } else if (ok) {
-              for (const i of open) {
-                await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: `Last week was fine again, so this closes itself. [Run](${run})`});
-                await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed", state_reason: "completed"});
-              }
-            }
+            const fs = require("fs"), log = fs.readFileSync("/tmp/analytics.log", "utf8");
+            const issues = require("./.github/scripts/issues.cjs")({github, context});
+            if (log.includes("SPEED_SLOW")) await issues.found("speed", "Needs a look: gamsa.au was slow for visitors last week",
+              fs.readFileSync("/tmp/speed.md", "utf8") + `\n[This week's run](${issues.run})`);
+            else if (log.includes("SPEED_OK")) await issues.fixed("speed", `Last week was fine again, so this closes itself. [Run](${issues.run})`);
 
       - name: Commit if anything changed
         if: steps.secrets.outputs.ready == 'true'

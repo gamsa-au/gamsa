@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin pymupdf
+      - run: pip install -c requirements-robots.txt -r requirements.txt requests beautifulsoup4 pymupdf
 
       - name: Build the site (each page's words and references, numbered as readers see them)
         run: python build.py > /tmp/build.log 2>&1 || { tail -40 /tmp/build.log; exit 1; }

@@ -14,27 +14,28 @@ PAGE_HTML = ("<html><body><nav>Menu Home About Contact us today</nav><main><h1>O
              + "</main><footer>Copyright 2026 and other footer words here</footer></body></html>")
 
 
-def js(obj):
-    """A page file the way build.py's _jp() writes it."""
-    j = json.dumps(obj, separators=(",", ":"))
-    return "(self.GTX=self.GTX||[]).push(JSON.parse('" + j.replace("\\", "\\\\").replace("'", "\\'") + "'));"
+def cite(*ns):
+    """A reference mark the way sitegen/text.py writes it."""
+    return '<sup class="cite">\u2060' + '<span aria-hidden="true">,</span>'.join(f'<a data-p="p{n}" href="#ref-{n}" aria-label="Reference {n}">{n}</a>' for n in ns) + "</sup>"
+
+
+def built(body, *refs):
+    items = "".join(f'<li id="ref-{n}" tabindex="-1">{text}' + (f' <a href="{url}" class="ext">site<span class="sr"> (opens in a new tab)</span></a>' if url else "") + "</li>" for n, text, url in refs)
+    return f'<html><body><nav><p>Menu {cite(1)}</p></nav><main>{body}<details class="refs" id="references"><summary>References</summary><ol>{items}</ol></details></main></body></html>'
 
 
 class Collect(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.dist = pathlib.Path(self.tmp.name)
-        t = self.dist / "js" / "t"
-        t.mkdir(parents=True)
-        (t / "doses.abc.js").write_text(js({"r": "/doses", "c": {"dosing": {
-            "title": "Doses", "intro": "Patches are changed twice a week [1]. See [the guide](#/using) for more.",
-            "sections": [{"h": "Tablets", "body": "Tablets are taken daily [2]. Some people's [3] doses differ; it's fine [1, 3]."}],
-            "references": [{"n": 1, "text": "Maker A. Patch PI. Accessed 1 May 2026.", "url": "https://a.example/pi#page=3"},
-                           {"n": 2, "text": "Maker B. Tablet PI.", "url": "https://b.example/pi"},
-                           {"n": 3, "text": "A book with no link."}]}}}))
-        (t / "med-x.def.js").write_text(js({"r": "/med/x", "m": [{"id": "x", "summary": "Patches work [4].",
-            "references": [{"n": 4, "text": "Maker A. Patch PI. Accessed 2 June 2026.", "url": "https://a.example/pi"}]}]}))
-        (t / "all.123.js").write_text(js({"r": "all", "c": {}}))
+        (self.dist / "medicines").mkdir()
+        (self.dist / "doses.html").write_text(built(
+            f'<p>Patches are changed twice a week{cite(1)}. See <a href="/using">the guide</a> for more.</p>'
+            f"<p>Tablets are taken daily{cite(2)}. Some people's{cite(3)} doses differ; it's fine{cite(1, 3)}.</p>"
+            f"<table><tr><th>Form</th><th>Dose</th></tr><tr><th>Gel</th><td>One sachet{cite(2)}</td></tr></table>",
+            (1, "Maker A. Patch PI. Accessed 1 May 2026.", "https://a.example/pi#page=3"), (2, "Maker B. Tablet PI.", "https://b.example/pi"), (3, "A book with no link.", "")))
+        (self.dist / "medicines/x.html").write_text(built(f"<ul><li>Patches work{cite(4)}.</li></ul>", (4, "Maker A. Patch PI. Accessed 2 June 2026.", "https://a.example/pi")))
+        (self.dist / "about.html").write_text("<html><body><main><p>No references here.</p></main></body></html>")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -43,10 +44,12 @@ class Collect(unittest.TestCase):
         src = rr.collect(self.dist)
         self.assertEqual(len(src), 3)
         a = src[rr.key_of("https://a.example/pi", "")]
-        self.assertEqual(sorted(c["route"] for c in a["cites"]), ["/doses", "/med/x"])
+        self.assertEqual(sorted(c["route"] for c in a["cites"]), ["/doses", "/medicines/x"])
         doses = next(c for c in a["cites"] if c["route"] == "/doses")
         self.assertEqual(doses["claims"], ["Patches are changed twice a week [1].", "Some people's [3] doses differ; it's fine [1, 3]."])
-        self.assertEqual(rr.site_url("/med/x"), "https://gamsa.au/medicines/x")
+        self.assertEqual(doses["ref"], "Maker A. Patch PI. Accessed 1 May 2026.")
+        self.assertEqual(rr.site_url("/medicines/x"), "https://gamsa.au/medicines/x")
+        self.assertIn("Gel: One sachet [2]", src[rr.key_of("https://b.example/pi", "")]["cites"][0]["claims"])
         book = src[rr.key_of("", "A book with no link.")]
         self.assertEqual(book["url"], "")
         self.assertEqual(len(book["cites"][0]["claims"]), 1)

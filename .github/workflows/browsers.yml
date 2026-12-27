@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
     # everything a page is made from. Tests, robots, papers and workflow files don't change the site.
-    paths: ["build.py", "easy_sync.py", "explore_page.py", "figures.py", "levels.py", "site-config.json", "requirements.txt", "template.html", "content/**", "data/**", "static/**", "explore/**"]
+    paths: ["build.py", "easy_sync.py", "explore_page.py", "figures.py", "levels.py", "site-config.json", "requirements.txt", "sitegen/**", "src/**", "content/**", "data/**", "static/**", "explore/**"]
   schedule:
     - cron: '45 19 3 * *'
   workflow_dispatch:
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -c requirements.txt requests beautifulsoup4 rjsmin rcssmin playwright
+      - run: pip install -c requirements-robots.txt -r requirements.txt requests beautifulsoup4 playwright
       - run: python -m playwright install --with-deps webkit firefox
       - name: Build the site
         run: python build.py
@@ -54,7 +54,7 @@ jobs:
         id: e
         run: |
           (python tools/pages_gz.py >/dev/null 2>&1 &) ; sleep 3
-          rc=0; python tools/extra_checks.py --engines-only 2>&1 | tee /tmp/engines.log || rc=$?
+          rc=0; python tools/browser_checks.py engines 2>&1 | tee /tmp/engines.log || rc=$?
           # a pass needs PASS lines and a clean finish: a check that crashed is not a pass
           if [ "$rc" != 0 ] || grep -q "^FAIL" /tmp/engines.log || ! grep -q "^PASS" /tmp/engines.log; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
       - name: Open or close the browsers issue
@@ -64,17 +64,8 @@ jobs:
           FAILED: ${{ steps.e.outputs.failed }}
         with:
           script: |
-            const log = require("fs").readFileSync("/tmp/engines.log", "utf8"), o = context.repo.owner, r = context.repo.repo;
-            // Dec 2026: a re-check started by recheck.yml (an issue is still open) stays quiet while the problem lasts,
-            // so no extra comment or email; it only closes the issue once the check passes.
-            const recheck = process.env.BY === "recheck";
-            const {data: open} = await github.rest.issues.listForRepo({owner: o, repo: r, state: "open", labels: "browsers"});
-            if (process.env.FAILED === "true") {
-              const body = "Safari (WebKit) or Firefox problem found:\n\n```\n" + log + "\n```";
-              if (open.length && recheck) core.info("Still failing; issue already open, no new comment.");
-              else if (open.length) await github.rest.issues.createComment({owner: o, repo: r, issue_number: open[0].number, body});
-              else await github.rest.issues.create({owner: o, repo: r, title: "Needs a look: Page problem in Safari or Firefox", labels: ["browsers"], body});
-            } else for (const i of open) {
-              await github.rest.issues.createComment({owner: o, repo: r, issue_number: i.number, body: "Safari and Firefox checks pass again. Closing."});
-              await github.rest.issues.update({owner: o, repo: r, issue_number: i.number, state: "closed"});
-            }
+            const issues = require("./.github/scripts/issues.cjs")({github, context});
+            // a re-check (recheck.yml, while the issue is open) stays quiet while the problem lasts, so no extra email
+            if (process.env.FAILED === "true") await issues.found("browsers", "Needs a look: Page problem in Safari or Firefox",
+              "Safari (WebKit) or Firefox problem found:\n\n```\n" + require("fs").readFileSync("/tmp/engines.log", "utf8") + "\n```", {quiet: process.env.BY === "recheck"});
+            else await issues.fixed("browsers", "Safari and Firefox checks pass again. Closing.");

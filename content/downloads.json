@@ -12,7 +12,7 @@
         {
           "t": "Pharmacy visit checklist",
           "u": "/allies/pharmacy-visit-checklist.pdf",
-          "d": "What to take, what to ask, and what to do if your medicine is out of stock."
+          "d": "What to take, what to ask, and what to do if your medicine is out of stock. For yourself or for someone else."
         },
         {
           "t": "My medicines wallet card",
@@ -124,7 +124,7 @@
     {
       "h": "Clinicians",
       "body": [
-        "The injection documents are explained on the [long-acting testosterone page](/medicines/testosterone-undecanoate#sec-med-9)."
+        "The injection documents are explained on the [long-acting testosterone page](/medicines/testosterone-undecanoate#injection-training)."
       ],
       "downloads": [
         {
@@ -180,7 +180,7 @@
         {
           "t": "Pharmacy visit checklist",
           "u": "/allies/pharmacy-visit-checklist.pdf",
-          "d": "The same checklist, for anyone helping at the pharmacy."
+          "d": "The same checklist. It has a part for collecting medicine for someone else."
         }
       ]
     }

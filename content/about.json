@@ -39,7 +39,7 @@
         "**Guides:** [Where to start with hormones](#/where-to-start), [Costs and the PBS](#/costs), [Blood tests and monitoring](#/monitoring), [Health checks and screening](#/health-checks), [Travelling with hormones](#/travel), [Low-dose and non-binary hormone goals](#/low-dose), [Stopping or pausing hormones](#/stopping) and [Harm reduction for DIY hormones](#/diy-hormones).",
         "**Supply:** shortage status from the TGA, checked every morning, [pharmacy stock reports](#/pharmacy-reports) from pharmacists, and [stock seen by the community](#/sightings). Community reports are not checked, so ring the pharmacy before you go.",
         "**Family and carers:** a page for [parents and carers of under-18s](#/parents), a guide to [helping an adult with their medicines](#/ally-guide), and [Words and terms](#/terminology), a plain-language guide to words about gender.",
-        "**Clinicians:** [Starting hormones: a GP guide](#/starting-hormones), the [Clinician reference](#/clinician-guide), the [injection training package](#/med/testosterone-undecanoate#injection-training) and [shortage alerts](#/alerts) as a feed you can subscribe to.",
+        "**Clinicians:** [Starting hormones: a GP guide](#/starting-hormones), the [Clinician reference](#/clinician-guide), the [injection training package](#/medicines/testosterone-undecanoate#injection-training) and [shortage alerts](#/alerts) as a feed you can subscribe to.",
         "**Guides to print:** checklists, logs, forms and guides, free to download from [Guides to print](#/downloads).",
         "**Easy Read:** short guides in easy words, with pictures. See [Easy Read guides](#/easy)."
       ]
@@ -56,7 +56,7 @@
       "h": "How pages are made",
       "paras": [],
       "bullets": [
-        "Clinical pages are based on the AusPATH 2025 standards of care, the Australian Product Information for each medicine, the PBS, the TGA and published research. Each page lists its sources under References.",
+        "Clinical pages are based on the AusPATH 2025 standards of care, the Australian Product Information for each medicine, the PBS, the TGA and published research. Each page lists its sources under References.", "Australian sources come first. A statement without a source that can be checked is changed or taken out.",
         "Pages use plain words and short sentences.",
         "PBS Schedule information is reproduced with permission of the Australian Government Department of Health, Disability and Ageing. It is PBS information, not GAMSA's own, and it is shown with the date it was extracted from www.pbs.gov.au.",
         "**AI-assisted:** AI tools help draft wording and build the code for the website. The pharmacist checks every statement against its source before it goes on the site. Nothing is published without that check."
@@ -69,7 +69,8 @@
       ],
       "bullets": [
         "A page is reviewed again when AusPATH, a Product Information, the PBS or a TGA safety notice changes.",
-        "Each medicine page shows the date it was last reviewed.",
+        "Every three months, the sources cited on this site are compared with the last copy, and the pharmacist reads the ones that changed. Each page is read against its sources at least once a year.",
+        "Pages show the date they were last reviewed.",
         "Dated changes to the information on this site are listed on [What's changed](#/changes)."
       ],
       "figure": {
@@ -158,11 +159,11 @@
         "Full details are on the [Accessibility page](#/accessibility)."
       ],
       "bullets": [
-        "**Aim:** WCAG 2.1 Level AA for all pages at gamsa.au.",
+        "**Aim:** WCAG 2.2 Level AA for all pages at gamsa.au.",
         "**Status:** partly meets the aim. No independent audit has been done.",
-        "**Tools on every page:** the Accessibility button at the top of each page can read the page aloud, make text larger, add spacing and change colours.",
+        "**Tools on every page:** Accessibility options, at the top of each page, can read the page aloud, make text larger, add spacing and change colours.",
         "**Relies on:** HTML, CSS, JavaScript and WAI-ARIA.",
-        "**How it is checked:** every release is tested with automated tools (axe), in light and dark mode, with keyboard-only and zoom checks.",
+        "**How it is checked:** every release is tested with automated tools (axe), in light, dark and high contrast, with keyboard-only and zoom checks.",
         "**Known gaps:** the PDFs have tags for screen readers, but they have not been tested with one. The web pages have the same content and usually work better.",
         "**Spam check on forms:** the feedback and report forms use Cloudflare Turnstile to stop spam. It is outside our control. It may not work with some screen readers, voice control, switch access, older browsers or strict privacy settings. If it blocks you, email enquiries@gamsa.au instead."
       ]

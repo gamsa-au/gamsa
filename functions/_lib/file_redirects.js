@@ -1,4 +1,4 @@
-// Written by build.py from static/_redirects (v19.5). Do not edit by hand.
+// Written by build.py from static/_redirects. Do not edit by hand.
 export const FILE_REDIRECTS = {
  "/guides/blood-tests-bicalutamide.pdf": "/guides/blood-test-guide-bicalutamide.pdf",
  "/guides/blood-tests-cyproterone.pdf": "/guides/blood-test-guide-cyproterone.pdf",

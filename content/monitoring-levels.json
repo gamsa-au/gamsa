@@ -94,7 +94,7 @@
       "match": [
         "hyperkalaemia"
       ],
-      "text": "Spiractin (spironolactone) tablets, Australian Consumer Medicine Information (blood tests: weekly at the start, monthly for 3 months, every 3 months for a year, then every 6 months when the dose is increased) (July 2025); Aldactone Product Information sections 4.3 and 4.4 (hyperkalaemia) (date of revision 18 June 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 7 November 2026."
+      "text": "Spiractin (spironolactone) tablets, Australian Consumer Medicine Information (blood tests: about a week after starting or increasing, monthly for 3 months, every 3 months for a year, then every 6 months) (July 2025); Aldactone Product Information sections 4.3 and 4.4 (hyperkalaemia) (date of revision 18 June 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 7 November 2026."
     },
     "PI-BIC": {
       "name": "Cosudex PI",
@@ -217,7 +217,7 @@
               "text": "250 to 600 pmol/L"
             }
           ],
-          "talkIf": "It is much higher than expected: gel left on the skin where the blood was taken can make the result look far too high",
+          "talkIf": "It is below about 250 pmol/L, or much higher than expected: gel left on the skin where the blood was taken can make the result look far too high",
           "clinician": "Trough; steady state 3 to 5 days; venipuncture from the non-application arm (contamination from topical oestrogen at the collection site gives falsely high results); split dosing changes the level.",
           "sources": [
             {
@@ -291,7 +291,7 @@
           "when": "Before starting, then at each review",
           "aim": "Within the range that fits your body on hormones (see Reading your results)",
           "talkIf": "Your prescriber flags a result. Kidney checks matter more if you take spironolactone or PrEP",
-          "clinician": "Use affirmed-gender ranges for Hb/Hct (haematocrit aligns after about 6 months on estradiol); eGFR uses the recorded sex, so read the trend. Liver: estradiol is poorly metabolised in liver impairment.",
+          "clinician": "Use affirmed-gender ranges for Hb/Hct (haematocrit aligns after about 6 months on estradiol); eGFR: AusPATH recommends the affirmed-gender range; note which sex the lab used and read the trend. Liver: estradiol is poorly metabolised in liver impairment.",
           "sources": [
             {
               "id": "AUS26",
@@ -388,7 +388,7 @@
         {
           "id": "spiro-potassium",
           "test": "Potassium, sodium and kidney function (eGFR)",
-          "when": "Before starting, then at each review. The product leaflet suggests more often at first: weekly, then monthly for 3 months, then every 3 months for a year, and then every 6 months when the dose is increased",
+          "when": "Before starting, then at each review. The product information suggests more often at first, and again after a dose increase: about a week in, monthly for 3 months, every 3 months for a year, then every 6 months",
           "aim": "Within the lab's range",
           "other": [
             {
@@ -397,7 +397,7 @@
             }
           ],
           "talkIf": "Potassium is flagged high, your kidney result drops, or you start a blood-pressure tablet (ACE inhibitor or ARB), an anti-inflammatory (NSAID), a potassium supplement or a salt substitute",
-          "clinician": "Hyperkalaemia contraindicates spironolactone. eGFR uses the recorded sex; read the trend. Upper GI bleeding signal, especially at 100 mg and age 55 to 75.",
+          "clinician": "Hyperkalaemia contraindicates spironolactone. eGFR: AusPATH recommends the affirmed-gender range; note which sex the lab used and read the trend. Upper GI bleeding signal, especially at 100 mg and age 55 to 75.",
           "sources": [
             {
               "id": "AUS26",
@@ -1061,7 +1061,7 @@
       "forms": [
         "all"
       ],
-      "pages": [],
+      "pages": ["bicalutamide"],
       "key": "Liver tests, most of all in the first 6 months. A new cough or breathlessness needs checking at once.",
       "file": "/guides/blood-test-guide-bicalutamide.pdf",
       "t": "Bicalutamide",

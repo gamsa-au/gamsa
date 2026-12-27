@@ -10,8 +10,8 @@ Exits 1 when the site could not be read (FAIL_DAYS days in a row also opens the 
 Privacy: the repository is public, so the issue body, the title, the log and the committed state file hold
 counts and row ids only: never a message, email, name, AHPRA number, pharmacy, suburb or note. The links in the
 issue open the admin page (https://gamsa.au/admin?feedback=ID …) with ids only; Ted signs in there with his email
-address (Cloudflare Access) and acts on each item with a button. Pending pharmacists have no id, so the state file keeps a
-keyed hash of the registration number (HMAC with ADMIN_TOKEN), which cannot be turned back into the number.
+address (Cloudflare Access) and acts on each item with a button. Pending pharmacists have no id, so the site sends
+a keyed hash of the registration number instead (functions/api/admin.js): this robot never receives the number itself.
 
 B-08 (v19.4): with TIDY=run (the monthly run on the 1st) it also calls the 12-month clean-up (/api/admin action
 "tidy"): a dry-run count first, then the clean-up; TIDY=dry (manual runs) only counts. Counts only in the log.
@@ -22,7 +22,7 @@ open), so the workflow closes the inbox issue by itself. Emails are reported onc
 (21 Dec 2026): they already reach the GAMSA Gmail and are answered there, so marking them done here as well was a
 second job for nothing.
 """
-import hashlib, hmac, json, os, pathlib, re, sys
+import json, os, pathlib, re, sys
 import requests
 
 STATE = pathlib.Path(__file__).resolve().parents[1] / "data" / "inbox-state.json"
@@ -33,20 +33,15 @@ ACK = pathlib.Path("/tmp/inbox-ack.json")
 FAIL_DAYS = 2   # this many failed days in a row open the inbox issue
 
 
-def tag(ahpra, key):
-    """Keyed hash of a registration number for the public state file (cannot be reversed without ADMIN_TOKEN)."""
-    return hmac.new(key.encode(), str(ahpra).strip().upper().encode(), hashlib.sha256).hexdigest()[:16]
-
-
-def diff(feedback, pending, state, key=""):
+def diff(feedback, pending, state):
     """Return (new_feedback, new_pending, new_state)."""
     # feedback rows arrive already filtered to notified=0 by the API, so a reset state file can never re-report them
     last = int(state.get("lastFeedbackId", 0))
     seen = set(state.get("pendingSeen", []))
     new_fb = sorted([f for f in feedback if not f.get("notified")], key=lambda f: int(f["id"]))
-    new_pd = [p for p in pending if tag(p["ahpra"], key) not in seen]
+    new_pd = [p for p in pending if p["tag"] not in seen]
     new_state = {"lastFeedbackId": max([last] + [int(f["id"]) for f in feedback]),
-                 "pendingSeen": sorted({tag(p["ahpra"], key) for p in pending})}
+                 "pendingSeen": sorted({p["tag"] for p in pending})}
     return new_fb, new_pd, new_state
 
 
@@ -142,7 +137,7 @@ def main():
         clear(auth); return 0
     if "--ack" in sys.argv[1:]:   # refresh.yml runs this once the issue really exists, so nothing is marked reported and then lost
         return ack(auth)
-    rc = inbox(token, auth)
+    rc = inbox(auth)
     tidy(auth, os.environ.get("TIDY", "").strip().lower())   # set by refresh.yml: "run" on the 1st, "dry" on a manual run
     return rc
 
@@ -177,7 +172,7 @@ def ack(auth):
     return rc
 
 
-def inbox(token, auth):
+def inbox(auth):
     out = {}
     ACK.unlink(missing_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -202,7 +197,7 @@ def inbox(token, auth):
         return failed(state, safe(exc))
     fb, pd, si = out["feedback"], out["pending"], out["sightings"]
     new_ml = new_mail(auth)
-    new_fb, new_pd, new_state = diff(fb, pd, state, token)
+    new_fb, new_pd, new_state = diff(fb, pd, state)
     new_si, new_state["lastSightingId"] = new_sightings(si, state)
     new_hd, new_state["lastHeldId"] = new_held(out.get("held", []), state)
     STATE.write_text(json.dumps(new_state, indent=1) + "\n")

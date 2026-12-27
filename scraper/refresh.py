@@ -36,6 +36,7 @@ INGREDIENTS = {
     "norethisterone": "progestogen",
     "spironolactone": "anti-androgen",
     "cyproterone-acetate": "anti-androgen",          # likewise
+    "bicalutamide": "anti-androgen",
     "goserelin": "gnrh-analogue",
     "leuprorelin": "gnrh-analogue",
     "triptorelin": "gnrh-analogue",                  # Diphereline (B-10, 24 Oct 2026); answers 500 = no notices

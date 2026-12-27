@@ -1,0 +1,196 @@
+{
+  "route": "/documents",
+  "draft": "yes",
+  "title": "Updating your name and gender",
+  "intro": "How to change your name and gender marker with Medicare, on your licence, birth certificate and passport, if you live in South Australia.",
+  "sections": [
+    {
+      "h": "Where to start",
+      "old": [],
+      "flow": true,
+      "body": [
+        "**You do not have to change anything legally to use your name.** You can ask your clinic, pharmacy, school or work to use it now [1].",
+        "If you do want to change your records, this order saves double handling:"
+      ],
+      "steps": [
+        {
+          "t": "Medicare gender",
+          "d": "Online or by phone. No documents, no cost [2]."
+        },
+        {
+          "t": "Your legal name",
+          "d": "Through Births, Deaths and Marriages. Most other places ask for this certificate [3]."
+        },
+        {
+          "t": "Everything else",
+          "d": "Medicare name, licence, passport, bank, electoral roll, super and work [1]."
+        }
+      ],
+      "note": "This is general information, not legal advice. [Justice Connect](https://justiceconnect.org.au/resources/how-to-update-your-gender-on-formal-documents-sa/) has free step-by-step guides for South Australia."
+    },
+    {
+      "h": "Medicare",
+      "old": [],
+      "flow": true,
+      "body": [
+        "**Gender.** Sign in to your Medicare online account through myGov, then choose My details. You can also phone, visit a service centre or write. You do not need any documents [2]."
+      ],
+      "list": [
+        "It does not change your PBS medicines [2]",
+        "It can change which cancer screening reminders you get [2]. Keep your own list: see [Health checks](#/health-checks)"
+      ],
+      "after": [
+        "**Name.** Phone Medicare with your change of name certificate, or your reissued birth certificate, ready. They post you a new card [2]."
+      ],
+      "note": "Medicare and Centrelink keep separate records. Changing one does not change the other [3].",
+      "more": [
+        {
+          "h": "Will the pharmacy have the right name?",
+          "flow": true,
+          "body": [
+            "A script must carry the name Medicare has, for PBS claims. A pharmacy can still use your name on the label. [Your name on the label](#/pharmacy#your-name-on-the-label)."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Changing your legal name",
+      "old": [],
+      "flow": true,
+      "body": [
+        "You apply to Births, Deaths and Marriages in Adelaide if you were born here. If you were born overseas, you can apply here once you have lived in South Australia for 12 months [4]. If you were born in another state, apply there [3]."
+      ],
+      "list": [
+        "**Cost:** $322, which includes a new birth certificate or change of name certificate [4]",
+        "**You need:** proof of who you are, and a declaration signed in front of someone like a justice of the peace or a police officer [4]",
+        "**Limits:** once every 12 months, and three times in your life [4]",
+        "**Under 18:** your parents or guardians apply for you, and you must agree [3]"
+      ],
+      "after": [
+        "Apply [on the SA Government website](https://www.sa.gov.au/topics/family-and-community/births-deaths-and-marriages/changing-your-name), or call 131 882 [4]."
+      ]
+    },
+    {
+      "h": "Birth certificate gender",
+      "old": [],
+      "flow": true,
+      "nav": "Birth certificate",
+      "body": [
+        "You do not need surgery. You need a statement from an Australian doctor or psychologist that you have had clinical treatment, which can be counselling [5][6]."
+      ],
+      "list": [
+        "**Counselling counts** if it was at least three sessions adding up to 135 minutes, or went on for at least six months [5]",
+        "**You also need** four kinds of proof of identity [6]",
+        "**Limits:** once every 12 months, and three times in your life [6]",
+        "You can change your name on the same form [6]"
+      ],
+      "more": [
+        {
+          "h": "If you were born overseas",
+          "flow": true,
+          "body": [
+            "After 12 months living in South Australia, adults can apply for an **identity acknowledgement certificate** instead. You can use it to update other documents [6]."
+          ]
+        },
+        {
+          "h": "If you are under 18",
+          "flow": true,
+          "body": [
+            "A parent or guardian applies, and the South Australian Civil and Administrative Tribunal (SACAT) must approve it. There is usually a hearing, where you are asked what you want [6]."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Driver licence",
+      "old": [],
+      "flow": true,
+      "body": [
+        "Your licence card does not show gender, but Service SA keeps it on file. To change it, take **one** of these to a Service SA centre [6]:"
+      ],
+      "list": [
+        "a statement from a doctor or psychologist",
+        "your updated birth certificate, or an identity acknowledgement certificate",
+        "a current Australian passport with the right gender"
+      ],
+      "after": [
+        "You can ask for M, F or X. You do not need to change your name or birth certificate first [6]."
+      ]
+    },
+    {
+      "h": "Passport",
+      "old": [],
+      "flow": true,
+      "id": "passport",
+      "body": [
+        "**Gender.** You need one of these: an updated birth certificate, a gender certificate from Births, Deaths and Marriages, or a statement from your doctor or psychologist on Form B-14 [7]. Hormone treatment and surgery are not required [6].",
+        "**Name.** You usually need a change of name certificate, or a reissued birth or citizenship certificate [8]."
+      ],
+      "list": [
+        "You need a full application, not a renewal. If your passport is still current, ask whether the new one is free [7]",
+        "X is an option here, but not every country accepts it. Check with the embassy before you book [7]"
+      ],
+      "after": [
+        "[Travelling with hormones](#/travel) has more on borders and airport security."
+      ]
+    },
+    {
+      "h": "Who else to tell",
+      "old": [],
+      "flow": true,
+      "body": [
+        "Tick them off as you go [1]:"
+      ],
+      "list": [
+        "Doctor, clinic, pharmacy and private health fund",
+        "Bank, super fund, insurance and the tax office",
+        "Electoral roll",
+        "Work, school or university",
+        "Phone, power and rental agreements",
+        "[My Health Record](#/my-health-record), which follows Medicare by itself"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "n": 1,
+      "text": "TransHub (ACON). Changing your name. Accessed 24 December 2026.",
+      "url": "https://www.transhub.org.au/legal/changing-your-name/"
+    },
+    {
+      "n": 2,
+      "text": "Services Australia. Update your personal details for Medicare. Accessed 24 December 2026.",
+      "url": "https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare"
+    },
+    {
+      "n": 3,
+      "text": "Justice Connect. How to legally change your name in South Australia. Last updated 20 April 2026. Accessed 24 December 2026.",
+      "url": "https://justiceconnect.org.au/?p=786"
+    },
+    {
+      "n": 4,
+      "text": "Government of South Australia. Register a change of name. Fees shown for 2026-27. Accessed 24 December 2026.",
+      "url": "https://www.sa.gov.au/topics/family-and-community/births-deaths-and-marriages/changing-your-name"
+    },
+    {
+      "n": 5,
+      "text": "Consumer and Business Services SA. Change of sex or gender identity. Accessed 24 December 2026.",
+      "url": "https://www.cbs.sa.gov.au/change-sex-gender-identity"
+    },
+    {
+      "n": 6,
+      "text": "Justice Connect. How to update your gender on formal documents (SA). Last updated April 2026. Accessed 24 December 2026.",
+      "url": "https://justiceconnect.org.au/resources/how-to-update-your-gender-on-formal-documents-sa/"
+    },
+    {
+      "n": 7,
+      "text": "Australian Passport Office. Sex and gender diverse passport applicants. Accessed 24 December 2026.",
+      "url": "https://passports.gov.au/node/37"
+    },
+    {
+      "n": 8,
+      "text": "Australian Passport Office. Name changes. Accessed 24 December 2026.",
+      "url": "https://www.passports.gov.au/NameChange"
+    }
+  ]
+}

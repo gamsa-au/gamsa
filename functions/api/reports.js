@@ -2,7 +2,7 @@
 // (Turnstile-checked, honeypot, nothing identifying). GET — public list, newest first: "none available" for 14 days,
 // "in stock" and "low stock" for 7 days (Dec 2026 audit: what is on a shelf changes fastest).
 // Same D1 binding (DB) and TURNSTILE_SECRET as the other forms. Admin list and delete moved to /api/admin.
-import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, ensureSchema } from "../_lib/util.js";
+import { json, clean, readJson, turnstileOk, tooMany, tableBusy, factsOnly, ensureSchema, edgeCached } from "../_lib/util.js";
 import { knownMedicine, knownPharmacy, knownPlace } from "../_lib/sighting_check.js";
 //
 // Every sighting is marked unverified ("verified": false, "label": "Unverified") in the public list.
@@ -42,7 +42,9 @@ export async function onRequestPost({ request, env }) {
   return json(out);
 }
 
-export async function onRequestGet({ env }) {
+export const onRequestGet = (context) => edgeCached(context, list);
+
+async function list({ env }) {
   if (!env.DB) return json({ reports: [] });
   await ensureSchema(env);
   const since = new Date(Date.now() - DAYS * 864e5).toISOString(), seenSince = new Date(Date.now() - SEEN_DAYS * 864e5).toISOString();

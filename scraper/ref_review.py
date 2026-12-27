@@ -5,8 +5,8 @@ Added 21 Dec 2026 (Ted: "yes" to a regular check of every cited source, beyond t
 weekly clinical-update watch). It works without AI: the robot does the dull part and a person does the reading.
 
 What the robot does (.github/workflows/ref-review.yml, about the 5th of January, April, July and October):
-  1. Collects every reference on every page from the built site (dist/js/t/<page>.js, the words each page
-     shows, with its references numbered as readers see them), and, for each source, the sentences that cite it.
+  1. Collects every reference on every built page (dist/, numbered as readers see them), and, for each source, the
+     sentences that cite it.
   2. Reads each source once (direct, or a fresh Internet Archive copy for the sites that block GitHub) and keeps a
      short fingerprint of its text: one hash per paragraph, so it can tell which paragraphs are new.
   3. Compares that with the fingerprint saved the last time a PERSON ticked the source off (data/refs-state.json),
@@ -73,17 +73,54 @@ TODAY = dt.date.today()
 # ---------- 1. What gamsa.au cites ----------
 
 def pages(dist=None):
-    """Each page's words as the site shows them: {"r": route, "c": {key: content}} or {"r": "/med/x", "m": [medicine]}."""
-    for f in sorted(((dist or D) / "js" / "t").glob("*.js")):
-        if f.name.startswith("all."):
+    """Each built page's words and references: {"r": address, "said": {reference number: [sentences that cite it]},
+    "refs": [{"n", "text", "url"}]}."""
+    from bs4 import BeautifulSoup
+    root = dist or D
+    for f in sorted(root.rglob("*.html")):
+        raw = f.read_text(encoding="utf-8")
+        if 'id="references"' not in raw:
             continue
-        m = re.search(r"JSON\.parse\('(.*)'\)\);?\s*$", f.read_text(encoding="utf-8"), re.S)
-        if m:
-            yield json.loads(re.sub(r"\\(.)", r"\1", m.group(1)))   # build.py's _jp() only escapes \ and '
+        main = BeautifulSoup(raw, "html.parser").find("main")
+        box = main and main.find(id="references")
+        if not box:
+            continue
+        refs = []
+        for li in box.find_all("li", id=re.compile(r"^ref-\d+$")):
+            for x in li.select(".sr"): x.decompose()
+            a = li.find("a", href=re.compile("^https?:"))
+            url = a["href"] if a else ""
+            if a: a.decompose()   # the link's own words are only the site's name
+            refs.append({"n": int(li["id"][4:]), "text": tidy_text(li.get_text(" ")), "url": url})
+        box.extract()
+        for x in main.select("svg, .sr"): x.decompose()
+        cites = main.select("sup.cite")
+        blocks = []
+        for c in cites:
+            b = c.find_parent(BLOCK)
+            if b is not None and not any(b is x for x in blocks): blocks.append(b)
+        for c in cites:
+            c.replace_with(" [" + ", ".join(re.findall(r"#ref-(\d+)", str(c))) + "]")
+        said = {}
+        for b in blocks:
+            text = tidy_text(b.get_text(" "))
+            row = b.find_parent("tr") if b.name == "td" else None
+            if row is not None and row.find(["th", "td"]) is not b:   # a table cell needs its row's name to make sense
+                text = tidy_text(row.find(["th", "td"]).get_text(" ")) + ": " + text
+            for n, found in citing(text).items():
+                for x in found:
+                    if x not in said.setdefault(n, []): said[n].append(x)
+        route = "/" + str(f.relative_to(root)).removesuffix(".html")
+        yield {"r": "/" if route == "/index" else route, "said": said, "refs": refs}
+
+
+def tidy_text(t):
+    t = re.sub(r"\s+", " ", t.replace("\u2060", "")).strip()
+    return re.sub(r"\s+([.,;:!?)])|(\()\s+", lambda m: m.group(1) or m.group(2), t)
 
 
 def site_url(route):
-    return SITE + (route.replace("/med/", "/medicines/", 1) if route.startswith("/med/") else route)
+    return SITE + route
 
 
 def plain(s):
@@ -111,25 +148,14 @@ def numbers(spec):
     return out
 
 
-def citing(doc):
-    """{reference number: [sentences that cite it]} for one page's words (its "references" list left out)."""
+def citing(text):
+    """{reference number: [sentences that cite it]} for one piece of text."""
     found = {}
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k != "references":
-                    walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-        elif isinstance(o, str) and CITE.search(o):
-            for s in sentences(plain(o)):
-                for m in CITE.finditer(s):
-                    for n in numbers(m.group(1)):
-                        if s not in found.setdefault(n, []):
-                            found[n].append(s)
-    walk(doc)
+    for x in sentences(text):
+        for m in CITE.finditer(x):
+            for n in numbers(m.group(1)):
+                if x not in found.setdefault(n, []):
+                    found[n].append(x)
     return found
 
 
@@ -150,16 +176,10 @@ def collect(dist=None):
     """{key: {"url", "title", "cites": [{"route", "n", "ref", "claims"}]}} for every source cited anywhere on the site."""
     src = {}
     for pg in pages(dist):
-        docs = list((pg.get("c") or {}).values()) + list(pg.get("m") or [])
-        for doc in docs:
-            if not isinstance(doc, dict) or not doc.get("references"):
-                continue
-            said = citing(doc)
-            for ref in doc["references"]:
-                url, text = norm_url(ref.get("url")), ref.get("text", "")
-                k = key_of(url, text)
-                s = src.setdefault(k, {"url": url, "title": "", "cites": []})
-                s["cites"].append({"route": pg["r"], "n": ref.get("n"), "ref": plain(text), "claims": said.get(ref.get("n"), [])})
+        for ref in pg["refs"]:
+            url = norm_url(ref["url"])
+            s = src.setdefault(key_of(url, ref["text"]), {"url": url, "title": "", "cites": []})
+            s["cites"].append({"route": pg["r"], "n": ref["n"], "ref": ref["text"], "claims": pg["said"].get(ref["n"], [])})
     for s in src.values():   # the source's name: the wording most pages use
         names = [short_title(c["ref"]) for c in s["cites"]]
         s["title"] = max(names, key=lambda t: (names.count(t), -len(t)))

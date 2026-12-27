@@ -12,7 +12,7 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 **How it works, in five parts.**
 
-1. **The files** live on GitHub, in the repository `gamsa-au/gamsa` (organisation gamsa-au, owned by the GitHub login gamsa-admin). Page wording is in the `content` folder, the page design is `template.html`, and `build.py` turns them into the website.
+1. **The files** live on GitHub, in the repository `gamsa-au/gamsa` (organisation gamsa-au, owned by the GitHub login gamsa-admin). Page wording is in the `content` folder, the look is in `src/css`, the page layouts are in `sitegen`, and `build.py` turns them into the website.
 2. **Cloudflare Pages** watches that repository. Every change saved to it is built and live on gamsa.au within a few minutes. There is no separate "publish" button.
 3. **Robots on GitHub** (called Actions) run on a timetable: a daily shortage refresh, uptime checks, monthly PBS and link checks, a weekly digest and a monthly backup. When something needs a person, they open a GitHub "issue", and GitHub emails it to updates@gamsa.au, which lands in the GAMSA Gmail and on the Emails screen at gamsa.au/admin.
 4. **Three forms** (feedback, pharmacist stock reports, patient sightings) save entries in a Cloudflare database. You review them at gamsa.au/admin, after signing in with an emailed one-time code. The hub (to-do lists, checks and notes) is at gamsa.au/admin/hub, and this guide is at gamsa.au/admin/guide.
@@ -192,7 +192,7 @@ Whenever a "CLINICAL UPDATE:" issue email arrives (about 5:30 am Adelaide, on th
 
 ### Job 13: updating a page by hand (15 minutes for a small fix)
 
-Each page's words are in the `content` folder on GitHub, in a file whose first line is the page's title. For example "Costs and the PBS" is `content/costs.json` and "Doses and formulations" is `content/dosing.json`. Medicine pages are all in `content/medicines.json`, and Easy Read guides are in `content/easyread.json`. Notes on the Supply page are in `data/manual.json`.
+Each page's words are in the `content` folder on GitHub, in a file whose first line is the page's title. For example "Costs and the PBS" is `content/costs.json` and "Doses and formulations" is `content/dosing.json`. Medicine pages are all in `content/medicines.json`, and Easy Read guides are in `content/easyread.json`. Notes on the Supply page are in `data/manual.json`. Sentences that appear on several pages (for example when to call 000) are written once, in `content/shared.json`; a page shows one with `{{S:its-name}}`, so a change there changes every page.
 
 There is no date to change inside a page's own file (the About page, with its "updated" line, is the only exception). The date readers see comes from content/changes.json ("Last updated") or content/review-dates.json ("Last reviewed"): steps 5 and 6 below. Cloudflare rebuilds the site a few minutes after each change, and if the build fails, the live site stays as it was.
 
@@ -213,6 +213,8 @@ There is no date to change inside a page's own file (the About page, with its "u
 
 **Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `analytics.json`, `watch-state.json` and `refs-state.json`, or the review sheet in `docs/reference-review`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
 
+**A new page that is not ready for readers** has `"draft": true` in its file. It shows on test copies, with a Draft label, and the build refuses to publish it on the live site until that line is taken out.
+
 **Clinical wording rules** (Ted's): use Australian sources first, cite a source for every clinical fact, and remove anything without a reputable source.
 
 ### Site notices and the offline switch
@@ -226,7 +228,7 @@ Four settings in `site-config.json` change what every page shows. Change them on
 
 ### Job 14: robot updates (2 minutes)
 
-1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site. Since 21 Dec 2026 it does the same for the Python helpers the robots install (requirements.txt) and for the gamsa-helper Worker's packages (workers/helper/package-lock.json, which also gives the backup its copy of wrangler). Those are held at known-good versions, so nothing changes until a pull request is merged. That makes up to three pull requests a month.
+1. Once a month Dependabot checks the GitHub tools the robots use and puts every update it finds into one pull request (none in a month with nothing new). It changes only the robots, not the site. Since 21 Dec 2026 it does the same for the Python helpers the robots install (requirements.txt for the website, requirements-robots.txt for the robots and tests) and for the gamsa-helper Worker's packages (workers/helper/package-lock.json, which also gives the backup its copy of wrangler). Those are held at known-good versions, so nothing changes until a pull request is merged. That makes up to three pull requests a month.
 2. Open it, wait for the checks to show green ticks, press Merge pull request, then Confirm merge. GitHub then deletes the pull request's branch by itself. If a check fails, leave it open and ask for help; the robots keep the versions they had.
 
 ### Job 15: backups (5 minutes a month)
@@ -298,6 +300,21 @@ Each page's facts are backed by numbered references. This job checks that each s
 
 The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "Needs a look: the quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer (section 7).
 
+## Saved for later: finished pages that are not on the site
+
+Four finished pages were left out of the December 2026 redesign on purpose. Nothing was thrown away: the wording, references, Easy Read guides, menu places, search words and links are all in the repo's `saved` folder, one folder per page. Nothing in `saved` is built or published.
+
+| Page | Folder | What it covers |
+| --- | --- | --- |
+| Gender-affirming surgery in South Australia | `saved/surgery` | What is done in Adelaide, public hospitals, costs, Medicare, insurance, super, the usual steps |
+| Updating your name and gender | `saved/documents` | Medicare, legal name, birth certificate, driver licence, passport. Has an Easy Read guide |
+| My Health Record and your privacy | `saved/my-health-record` | What the record shows, keeping things out, who can see it, ages 14 to 17. Has an Easy Read guide |
+| Affirming your gender without medicine | `saved/without-medicine` | Binding, tucking, packing and padding, voice, hair removal, under 18 |
+
+**To put one back:** open `saved/README.md` in the repo. It has one command that does it all on a computer, and the same steps for the GitHub website. The page comes back as a draft, so it cannot go live until someone has checked every fact, price and link again (they date from December 2026) and taken the draft line out. To just read one, open `wording.md` in its folder. The hub's Handover tab has the same list, with links.
+
+**Also held:** the page for Aboriginal and Torres Strait Islander people, which waits for a First Nations reviewer (hub item FN-1). It is not in the repo.
+
 ## What depends on Claude today
 
 The website and its robots need no AI. What depends on Claude is the people work around them: making releases, drafting wording, reading alerts, and keeping the hub. Each has a by-hand replacement.
@@ -308,7 +325,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
 | Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |
-| After-release steps | Checks the live site after a release | The "Live check after release" robot. Google re-reads the sitemap by itself |
+| After-release steps | Checks the live site after a release | The "Live check after release" robot, which also tells Bing which pages changed. Google re-reads the sitemap by itself |
 | Outreach emails | Drafts emails in Gmail; Ted sends | Ted writes and sends; keep a simple list |
 | Design, diagrams, printables | Builds and brands them with tools on the Mac | A developer or designer; or edit the Word masters and save as PDF |
 | GitHub and Cloudflare settings | Changes settings for Ted and logs each one | A person with account access, using the click guides in the GAMSA folder |
@@ -357,7 +374,7 @@ Nine parts would be hard for one person without AI. Most get easier with a one-o
 
 | Hard part | Why | Simpler way |
 | --- | --- | --- |
-| Big releases and the full check | The 25-minute full check used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
+| Big releases and the full check | The full check (about 15 minutes) used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
 | January PBS figures | They used to be typed into pages and one printable | Done: the web pages update themselves, year included, and the printable no longer shows the Safety Net amounts (Dec 2026) |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |

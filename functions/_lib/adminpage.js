@@ -7,7 +7,7 @@ export const attr = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
 // page: HTML with {{nonce}}, {{mode}}, {{who}} and {{signout}} placeholders. connect: extra hosts the page may fetch.
 export function servePage(page, admin, { connect = [] } = {}) {
   const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
-  const a = admin || { via: "key" }, access = a.via === "access";
+  const a = admin || {}, access = a.via === "access";
   const csp = ["default-src 'none'", "script-src 'nonce-" + nonce + "'", "style-src 'nonce-" + nonce + "'",
     "connect-src 'self'" + (connect.length ? " " + connect.join(" ") : ""), "img-src 'self' data:", "font-src 'self'",
     "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'", "report-uri /api/csp-report"].join("; ");

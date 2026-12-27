@@ -15,7 +15,7 @@ export const FROM = "site-watch@gamsa.au";
 export const SITE = "https://gamsa.au/";
 const GITHUB_HOURS = 2, REFRESH_HOURS = 36;
 
-const SCHEMA = "CREATE TABLE IF NOT EXISTS helper_watch (name TEXT PRIMARY KEY, fails INTEGER NOT NULL DEFAULT 0, " +
+export const SCHEMA = "CREATE TABLE IF NOT EXISTS helper_watch (name TEXT PRIMARY KEY, fails INTEGER NOT NULL DEFAULT 0, " +
   "alerted INTEGER NOT NULL DEFAULT 0, detail TEXT, changed TEXT)";
 
 const TEXT = {

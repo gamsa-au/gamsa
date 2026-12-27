@@ -7,7 +7,7 @@ becomes section["fig"] = {"id", "type", "cap", "html", "er"} in the page payload
 script runs through its citation linker; medicine pages show it without the guide's citation numbers):
   html  the page view: <figure class="gf">, title, art (shapes only), every word in HTML, key, steps, notes, caption
   er    the Easy Read panel view of the same figure (one idea per panel), shown inside the Easy Read guides
-Art carries role classes only (k-*): no colours, no words. template.html's ".gf" CSS gives weight and colour per
+Art carries role classes only (k-*): no colours, no words. src/css/40-figures.css gives weight and colour per
 mode (light, dark, high contrast, colour-blind, print). Words are sized with the site's Text size (var(--fs)).
 IDs inside a figure start with "gfU"; the page script swaps that for a unique prefix wherever the figure is shown.
 
@@ -382,6 +382,15 @@ PICS = {
 }
 
 
+_ONE = {"head": (0, 20), "chest": (0, 74), "tummy": (0, 104)}
+
+
+def _legspic():
+    """the lower legs of the big figure, one calf marked (a clot in one leg)"""
+    return (f'<svg viewBox="-43 180 86 106" aria-hidden="true" focusable="false"><path class="k-p" d="{body_path(0)}"/>'
+            '<circle class="k-pf" cx="21" cy="224" r="8"/></svg>')
+
+
 def _bodypic(view, mode):
     """small body (head to mid-thigh) for Easy Read panels and step icons"""
     dot = lambda x, y, c="k-pf", r=3: f'<circle class="{c}" cx="{f(_pt(x, y)[0])}" cy="{f(_pt(x, y)[1])}" r="{r}"/>'
@@ -404,10 +413,13 @@ def _bodypic(view, mode):
         o += [dot(x, y) for x, y in ((-12, 105), (12, 105), (-13, 128), (13, 128))]
     elif mode == "thigh":
         o += [dot(x, 172) for x in (-19, 19)]
+    elif mode in _ONE:                      # one place on the body (warning signs)
+        o.append(dot(*_ONE[mode], r=6))
     return '<svg viewBox="0 0 64 70" aria-hidden="true" focusable="false">' + "".join(o) + "</svg>"
 
 
 def picto(name):
+    if name == "legs:calf": return _legspic()
     if ":" in name:
         view, mode = name.split(":")
         return _bodypic(view, mode)
@@ -901,8 +913,8 @@ def render_content(content):
                 raise ValueError(f"figure id {d['id']} used twice")
             seen.add(d["id"])
             r = render(d)
-            s["fig"] = r
-            del s["figure"]
+            keep = [("fig", r) if k == "figure" else (k, v) for k, v in s.items() if k != "fig"]   # same place in the section
+            s.clear(); s.update(keep)
             done.append((r["id"], len(r["html"].encode()), len(r["er"].encode())))
     return done
 

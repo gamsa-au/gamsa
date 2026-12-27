@@ -1,5 +1,5 @@
 {
- "_note": "v19.5 (7 Nov 2026): search titles, meta descriptions and extra FAQ questions for each medicine page. build.py uses them for <title>, the meta and Open Graph description and the FAQPage JSON-LD; template.html keeps the same title after the script runs. Every fact here is already on that medicine's page (content/medicines.json). The visible h1 and page are unchanged.",
+ "_note": "Search titles, descriptions and extra questions for each medicine page: the <title>, the description search engines and shared links show, and the question list (FAQPage) for search engines. Every fact here must already be on that medicine's page (content/medicines.json).",
  "medicines": {
   "estradiol-patches": {
    "title": "Estradiol patches (Estradot): doses, PBS, supply · GAMSA",
@@ -274,6 +274,10 @@
      "a": "No. Angeliq is a private prescription; a February 2026 report listed Angeliq 1/2 at around $52. The price can vary between pharmacies."
     }
    ]
+  },
+  "bicalutamide": {
+   "title": "Bicalutamide in Australia: risks, liver tests, cost · GAMSA",
+   "description": "Bicalutamide as a testosterone blocker in Australia: why it is not a first choice, liver and lung risks, the blood tests needed, and what a private script costs."
   }
  }
 }

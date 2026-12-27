@@ -17,13 +17,16 @@ import json, pathlib, re, sys, time
 import requests
 from bs4 import BeautifulSoup
 
-R = pathlib.Path(__file__).parent.parent
+R = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(R))
+from sitegen import shared  # noqa: E402  (content/medicines.json with its shared wording filled in)
+
 OUT = R / "data" / "premiums.json"
 URL = "https://www.pbs.gov.au/browse/brand-premium"
 H = {"User-Agent": "gamsa/1.0 (+https://gamsa.au)"}
 
 def generics():
-    m = json.loads((R / "content/medicines.json").read_text())["medicines"]
+    m = shared.load(R)["medicines"]
     words = set()
     for x in m:
         for part in re.split(r"[+/,]| and ", x["generic"].lower()):
@@ -94,8 +97,8 @@ DELISTED = {"2114G"}
 def listing_codes():
     """Every PBS item number on the site: four or five digits and a capital letter, wherever it stands in the text.
     Until Dec 2026 a number was read only within 40 characters of the word "item" or "PBS", so the later numbers in a list
-    ("items 8761D, 8762E, 8763F ...") were never checked: 11 live items were missed (full review M2). The site's PBS boxes
-    (template.html pbsBlock) find numbers with the same pattern. The change log is left out: it is history."""
+    ("items 8761D, 8762E, 8763F ...") were never checked: 11 live items were missed (full review M2).
+    The change log is left out: it is history."""
     codes = set()
     for f in (R / "content").glob("*.json"):
         if f.name != "changes.json": codes |= set(re.findall(r"\b\d{4,5}[A-Z]\b", f.read_text()))
