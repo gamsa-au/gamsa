@@ -66,7 +66,7 @@ class ListingCodes(unittest.TestCase):
 
     def test_every_item_number_on_a_page_is_checked(self):
         import re
-        rx = re.compile(r"\b\d{4,5}[A-Z]\b")
+        rx = re.compile(r"(?<![#\w])\d{4,5}[A-Z]\b")
         shown = set()
         for f in (HERE.parent.parent / "content").glob("*.json"):
             if f.name != "changes.json": shown |= set(rx.findall(f.read_text()))
@@ -78,6 +78,10 @@ class ListingCodes(unittest.TestCase):
 
     def test_delisted_items_are_not_looked_up(self):
         self.assertNotIn("2114G", premiums.listing_codes())
+
+    def test_a_colour_is_not_an_item_number(self):
+        self.assertIn("#24408E", (HERE.parent.parent / "content/site.json").read_text())   # the blue in the pride flag
+        self.assertNotIn("24408E", premiums.listing_codes())
 
     def test_the_boxes_on_medicine_pages_are_all_checked(self):
         boxes = {c for m in premiums.shared.load(HERE.parent.parent)["medicines"] for c, _ in m.get("pbs") or []}

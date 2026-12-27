@@ -115,7 +115,7 @@ jobs:
               } else {
                 // the TGA was down (or the reason is not known): try the refresh as soon as the TGA answers
                 try {
-                  const res = await fetch("https://apps.tga.gov.au/Prod/msi/search", {signal: AbortSignal.timeout(20000),
+                  const res = await fetch("https://apps.tga.gov.au/shortages/search", {signal: AbortSignal.timeout(20000),
                     headers: {"User-Agent": "Mozilla/5.0 (compatible; GAMSA re-check; +https://gamsa.au)"}});
                   go = res.ok;
                   core.info(`TGA shortage database answered ${res.status}`);

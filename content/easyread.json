@@ -1090,7 +1090,7 @@
         "content/medicines.json#testosterone-undecanoate"
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "fp": {
           "content/administration.json#Finding the right spot": "282d20f854ca",
           "content/administration.json#At the appointment": "1977a990951d",
@@ -1100,7 +1100,7 @@
           "content/administration.json#Where to inject, and what to watch for": "267a01773f38",
           "content/administration.json#Needles and leftover medicine": "3bb8494ed466",
           "content/medicines.json#gnrh-analogues": "91726ee568d1",
-          "content/medicines.json#testosterone-undecanoate": "644a88bab495"
+          "content/medicines.json#testosterone-undecanoate": "beef653b4c51"
         }
       }
     },
@@ -1752,7 +1752,7 @@
               "icon": "phone",
               "lines": [
                 "You can also tell the Health and Community Services Complaints Commissioner.",
-                "Ring **(08) 8226 8666**, 9am to 5pm, Monday to Friday."
+                "Ring **1800 232 007**, 9am to 5pm, Monday to Friday."
               ]
             },
             {
@@ -1767,7 +1767,7 @@
       "synced": {
         "date": "2026-12-27",
         "fp": {
-          "content/page-hospital.json": "58e8276def58"
+          "content/page-hospital.json": "f51bb5c8f611"
         }
       }
     },

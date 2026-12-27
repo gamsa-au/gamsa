@@ -305,7 +305,7 @@
         {
           "n": 6,
           "text": "Therapeutic Goods Administration. Medicine Shortage Reports Database: estradiol and estradiol hemihydrate (Estradot, Estraderm MX). Canberra: TGA. Accessed 20 November 2026.",
-          "url": "https://apps.tga.gov.au/prod/msi/Search/Details/estradiol-hemihydrate"
+          "url": "https://apps.tga.gov.au/shortages/search/Details/estradiol-hemihydrate"
         },
         {
           "n": 7,
@@ -560,7 +560,7 @@
         {
           "n": 5,
           "text": "Therapeutic Goods Administration. Medicine Shortage Reports Database (no current shortage listed for estradiol valerate). Canberra: TGA. Accessed 26 November 2026.",
-          "url": "https://apps.tga.gov.au/prod/msi/search"
+          "url": "https://apps.tga.gov.au/shortages/search"
         },
         {
           "n": 6,
@@ -2099,7 +2099,7 @@
         },
         {
           "label": "TGA medicine shortage search",
-          "url": "https://apps.tga.gov.au/prod/msi/search"
+          "url": "https://apps.tga.gov.au/shortages/search"
         }
       ],
       "references": [
@@ -2357,7 +2357,7 @@
         },
         {
           "label": "TGA medicine shortage search",
-          "url": "https://apps.tga.gov.au/prod/msi/search"
+          "url": "https://apps.tga.gov.au/shortages/search"
         },
         {
           "label": "PBS item pages for the subsidised testosterone alternatives (Authority Required): neither Primoteston Depot nor Sustanon has a PBS item",

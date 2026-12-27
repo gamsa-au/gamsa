@@ -101,7 +101,7 @@ MAINTENANCE_PAGE = """<!DOCTYPE html>
 <p>While it is offline:</p>
 <ul>
 <li>For questions about your medicines, talk to your pharmacist or prescriber.</li>
-<li>For current medicine shortages, see the <a href="https://apps.tga.gov.au/prod/msi/search">TGA medicine shortage reports database</a>.</li>
+<li>For current medicine shortages, see the <a href="https://apps.tga.gov.au/shortages/search">TGA medicine shortage reports database</a>.</li>
 <li>In an emergency, call 000.</li>
 </ul>
 <p class="small">GAMSA: <a href="mailto:enquiries@gamsa.au">enquiries@gamsa.au</a></p>

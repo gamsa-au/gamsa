@@ -59,7 +59,7 @@ html.hc.cb.dark .gf{--g-acc:#FFC66B}
 .gf .gf-art{position:relative;cursor:zoom-in}
 .gf .gf-art>svg{display:block;width:100%;height:auto;overflow:hidden}
 .gf p{margin:0}
-.gf-hd{padding-right:92px;margin-bottom:12px}
+.gf-hd{padding-right:7.25rem;margin-bottom:12px}
 .gf-plain .gf-hd{padding-right:0}
 @media (max-width:640px){figure.gf:not(:has(>.fz)) .gf-hd{padding-right:0} .gf-hd{padding-right:7rem}}
 .gf-t{font-weight:700;font-size:1.0938rem;line-height:1.25;color:var(--g-ink)}
@@ -185,6 +185,8 @@ html figure.gf .gf-rows{gap:14px}
 .gf-axt span::before{content:"";position:absolute;left:50%;top:-6px;height:4px;border-left:1.5px solid var(--g-ink2)}
 .gf-ms+.gf-ax .gf-axt span::before,.gf-axc .gf-axt span::before{display:none}
 .gf-axt span:first-child{transform:translateX(-8px)}
+/* two years close together: the second one drops a line where there is no room */
+@media (max-width:48em){.gf-axt span.gf-lo{top:1.55em} .gf-axt:has(.gf-lo){height:3em}}
 .gf-axt span:first-child::before{left:8px}
 .gf-axt span:last-child:not(:first-child){transform:translateX(calc(-100% + 8px))}
 .gf-axt span:last-child:not(:first-child)::before{left:auto;right:8px}
@@ -268,6 +270,8 @@ html figure.gf .gf-tb tbody .gf-grp:first-child th{padding-top:10px}
 .gf .gf-tint{background:linear-gradient(var(--g-brand-s),var(--g-brand-s));border:1.5px solid var(--g-brand)}
 .gfB .b-dep{font-weight:700;color:var(--g-ink)}
 .gfB .b-depl{transform:translate(-100%,-50%)}
+/* a small phone: the depth of the slanted needle goes under its tip, clear of the other needle and the scale */
+@media (max-width:26em){.gfB .b-dep{font-size:.7813rem;white-space:nowrap} .gfB .b-dep:not(.b-depl){transform:translate(calc(-50% - 12px),45%)}}
 .gf.b-lay .k-needle{stroke-width:3.5px}
 .gf.b-lay .b-fat{fill:var(--g-bone)}
 .gf.b-lay .b-muscle{fill:var(--g-acc-s)}

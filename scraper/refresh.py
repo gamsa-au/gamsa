@@ -343,7 +343,7 @@ def merge(by_id, scraped, checked, today=None):
             "statusLabel": "No shortage reported to the TGA",
             "since": "\u2014", "expectedReturn": "\u2014",
             "note": "No shortage or discontinuation notice is listed for this product on the TGA's medicine shortages database. Sponsors must report shortages, so this is a good sign, but it is not a guarantee that your pharmacy has it on the shelf.",
-            "sourceUrl": "https://apps.tga.gov.au/prod/msi/Search/Details/" + ing if code == 200 else "https://apps.tga.gov.au/prod/msi/search",
+            "sourceUrl": "https://apps.tga.gov.au/shortages/search/Details/" + ing if code == 200 else "https://apps.tga.gov.au/shortages/search",
             "sourceLabel": "TGA shortage database (no notice)",
             "lastVerified": today}
     return by_id, held
@@ -393,7 +393,7 @@ def main():
     if len(scraped) < MIN_EXPECTED_ROWS:
         if tried and unreachable == tried:
             why = ("The TGA shortage database (apps.tga.gov.au) could not be reached, so it is probably down "
-                   "(check by opening https://apps.tga.gov.au/Prod/msi/search in a browser). Nothing needs fixing here: "
+                   "(check by opening https://apps.tga.gov.au/shortages/search in a browser). Nothing needs fixing here: "
                    "the site keeps its last good data, the next daily run tries again, and this issue closes itself once it works.")
         else:
             why = ("The TGA answered but too few rows could be read, so its page layout has probably changed "
