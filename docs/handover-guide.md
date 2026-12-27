@@ -310,7 +310,7 @@ Four finished pages were left out of the December 2026 redesign on purpose. Noth
 | My Health Record and your privacy | `saved/my-health-record` | What the record shows, keeping things out, who can see it, ages 14 to 17. Has an Easy Read guide |
 | Affirming your gender without medicine | `saved/without-medicine` | Binding, tucking, packing and padding, voice, hair removal, under 18 |
 
-**To put one back:** open `saved/README.md` in the repo. It has one command that does it all on a computer, and the same steps for the GitHub website. The page comes back as a draft, so it cannot go live until someone has checked every fact, price and link again (they date from December 2026) and taken the draft line out. The hub's Handover tab has the same list, with the whole wording of each page.
+**To put one back:** open `saved/README.md` in the repo. It has one command that does it all on a computer, and the same steps for the GitHub website. The page comes back as a draft, so it cannot go live until someone has checked every fact, price and link again (they date from December 2026) and taken the draft line out. To just read one, open `wording.md` in its folder. The hub's Handover tab has the same list, with links.
 
 **Also held:** the page for Aboriginal and Torres Strait Islander people, which waits for a First Nations reviewer (hub item FN-1). It is not in the repo.
 

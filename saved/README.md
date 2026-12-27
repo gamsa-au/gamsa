@@ -12,6 +12,7 @@ leave these out for now and keep all of them. None has ever been on the live sit
 
 Each folder holds everything that belongs to its page:
 
+- `wording.md`: the whole wording, easy to read here
 - `page-….json`: the whole page, word for word, with its references
 - `easy.json`: its Easy Read guide, if it has one
 - `put-back.json`: its title and menu place, its search words, the pages listed beside it, and every sentence on other
