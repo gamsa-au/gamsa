@@ -262,7 +262,7 @@ jobs:
             const body = "The PBS co-payment changed this month. **The website has already updated itself** " +
               "(gamsa.au/costs and every page that shows it).\n\n" + "```\n" + log + "\n```\n\n" +
               "**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the co-payment typed in " +
-              "(\"A PBS script costs up to ...\"). See job 16 in the handover guide. Then close this issue.";
+              "(\"up to ... a script\"). Run `python3 tools/pharmacy_checklist.py`: it takes the new amounts by itself. See job 16 in the handover guide. Then close this issue.";
             const {data: open} = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "pbs"});
             if (open.length) { await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: open[0].number, body}); return; }
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,

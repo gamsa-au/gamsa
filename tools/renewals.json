@@ -35,7 +35,7 @@
     "expires": "2027-02-28",
     "once": true,
     "warn_days": 31,
-    "how": "Pharmacists may swap estradiol patches without a new script until 28 February 2027. Check the TGA's Serious Scarcity Substitution Instruments page: was it extended again, or did it end? Then change the date, or take it out, in content/medicines.json (patches), content/dosing.json, content/wheretostart.json, data/manual.json and the pharmacy visit checklist PDF. This is clinical content, so the person who checks clinical content agrees the words first.",
+    "how": "Pharmacists may swap estradiol patches without a new script until 28 February 2027. Check the TGA's Serious Scarcity Substitution Instruments page: was it extended again, or did it end? Then change the date, or take it out, in content/medicines.json (patches), content/dosing.json, content/wheretostart.json, data/manual.json and the pharmacy visit checklist (change the words in tools/pharmacy_checklist.py, then run it). This is clinical content, so the person who checks clinical content agrees the words first.",
     "note": "A one-off reminder, not an expiry. If the TGA extends it, move this date; if it ends, delete this entry once the pages are changed."
   }
 ]
