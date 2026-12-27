@@ -83,7 +83,10 @@ function softRect(){const c=document.createElement('canvas');c.width=c.height=12
   for(let k=0;k<16;k++){x.fillStyle='rgba(255,255,255,.07)';const m=k*3;x.beginPath();x.roundRect(m,m,128-2*m,128-2*m,18);x.fill()}
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 
-export function init(GX,world,cv,gl){
+/* hand the page back between building steps, so a tap or scroll never waits for the whole map (it takes over a second on an ordinary phone) */
+const rest=()=>globalThis.scheduler&&scheduler.yield?scheduler.yield():new Promise(r=>setTimeout(r));
+
+export async function init(GX,world,cv,gl){
   const renderer=new THREE.WebGLRenderer({canvas:cv,context:gl,antialias:true,alpha:true});
   renderer.setClearColor(0x000000,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -91,6 +94,7 @@ export function init(GX,world,cv,gl){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
   const scene=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(renderer),.04).texture;pm.dispose();
+  await rest();if(GX.dead)return null;
   const camera=new THREE.PerspectiveCamera(26,1,.6,160);
 
   const std=o=>new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:.86,metalness:0,envMapIntensity:.3},o));
@@ -121,6 +125,7 @@ export function init(GX,world,cv,gl){
     K.box(x,y,w,d,F+h-.05,F+h,col,{r:.015});K.box(x,y,w,d,F,F+.08,col,{r:.015});
     for(const z of levels)K.box(x+.05,y,w-.1,d,F+z,F+z+.04,col,{r:.01})}
 
+  await rest();if(GX.dead)return null;
   /* ---------- island ---------- */
   const S=new Kit();
   S.put(rbox(15.8,.5,13.8,.34,3).translate(0,-.25,0),GRASS);
@@ -278,10 +283,11 @@ export function init(GX,world,cv,gl){
     for(const[a,b,c,d]of[[x0,y0,x1,y0+w],[x0,y1-w,x1,y1],[x0,y0,x0+w,y1],[x1-w,y0,x1,y1]]){const q=new THREE.PlaneGeometry(c-a,d-b);q.rotateX(-Math.PI/2);q.translate((a+c)/2-6,h,(b+d)/2-5);g.push(q)}
     const ms=new THREE.Mesh(mergeGeometries(g),new THREE.MeshBasicMaterial({color:mix(col,'#FFFFFF',.25),transparent:true,opacity:0,depthWrite:false}));ms.visible=false;ms.renderOrder=2;return ms}
 
+  await rest();if(GX.dead)return null;
   /* ---------- rooms ---------- */
   const rooms=[],floors=[],picks=[];
   const pickMat=new THREE.MeshBasicMaterial();
-  RM.forEach((r,i)=>{
+  for(const[i,r]of RM.entries()){
     const p=GX.P[i],grp=new THREE.Group(),K=new Kit(),acc=mix(p.col,'#FFFFFF',.18),soft=mix(p.col,CORR,.3);
     const kind=['tile','tile','big','wood','wood','tile','wood'][i],ft=floorTex(kind),sc=kind==='wood'?1.28:kind==='big'?1.6:1.8;ft.repeat.set((r.x1-r.x0)/sc,(r.y1-r.y0)/sc);
     const fm=new THREE.MeshStandardMaterial({color:mix(soft,'#FFFFFF',kind==='wood'?.0:.12),map:ft,roughness:kind==='wood'?.62:.8,envMapIntensity:.55,emissive:new THREE.Color(p.col),emissiveIntensity:0});
@@ -290,7 +296,8 @@ export function init(GX,world,cv,gl){
     FURN[i](K,grp,acc,p);
     grp.add(K.mesh(M));grp.add(aoStrips([[r.x0,r.y0,r.x1,r.y0,0,1],[r.x0,r.y1,r.x1,r.y1,0,-1],[r.x0,r.y0,r.x0,r.y1,1,0],[r.x1,r.y0,r.x1,r.y1,-1,0]],FT+.002));
     const ring=selRing(r,p.col);grp.add(ring);
-    scene.add(grp);rooms.push({grp,fm,lift:0,glow:0,ring});floors.push(fl)});
+    scene.add(grp);rooms.push({grp,fm,lift:0,glow:0,ring});floors.push(fl);
+    await rest();if(GX.dead)return null}
   scene.add(aoStrips([[0,4.3,12,4.3,0,1],[0,5.7,12,5.7,0,-1]],FT-.004));
 
   function signs(){
@@ -320,6 +327,7 @@ export function init(GX,world,cv,gl){
      m.userData.board=`Board: ${t}`;m.userData.bi=i;m.userData.bu=['','/medicines','/supply','/costs','','','/changes'][i];rooms[i].grp.add(m)});
   scene.add(S.mesh(M));
 
+  await rest();if(GX.dead)return null;
   /* ---------- things from the site that you can tap (each opens its page or a panel) ---------- */
   const OBJ=[],objMeshes=[];
   function addObj(g,i,label,act,o={}){const id=OBJ.length;g.traverse(m=>{if(m.isMesh){m.userData.obj=id;objMeshes.push(m)}});
@@ -387,6 +395,7 @@ export function init(GX,world,cv,gl){
     cols.forEach((c,j)=>{const l=new THREE.Mesh(rbox(.11,.17,.012,.004,1),sm(c,.6));l.position.set(-.13+j*.065,.12,.02-j*.012);l.rotation.x=-.18;g.add(l)});
     g.position.copy(V(1.55,1.45,F+.55));g.rotation.y=.3;g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[6].grp.add(g);
     addObj(g,6,'Leaflet stand: guides to print',()=>GX.leaflets?GX.leaflets():GX.openUrl('/downloads'))}
+  await rest();if(GX.dead)return null;
   /* ---------- more of the site in the rooms (v5, 14 Dec 2026) ---------- */
   const pageT=u=>{for(const p of GX.P)for(const g of(p.pages||[]))if(g.u===u)return g.t;return ''};
   function canvasTex(w,h,draw,px=512){const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
@@ -503,6 +512,7 @@ export function init(GX,world,cv,gl){
   /* the wall boards open their pages too */
   rooms[1].grp.children.concat(rooms[2].grp.children,rooms[3].grp.children,rooms[6].grp.children).filter(m=>m.userData.board).forEach(m=>addObj(m,m.userData.bi,m.userData.board,()=>GX.openUrl(m.userData.bu),{noSpark:true}));
 
+  await rest();if(GX.dead)return null;
   /* ---------- the guide: Cap, a capsule in the GAMSA logo colours ---------- */
   const guide=new THREE.Group(),gbody=new THREE.Group();guide.add(gbody);scene.add(guide);
   const mm=(c,r=.6,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,envMapIntensity:.6},o));const mm0=c=>mm(c,.7);
