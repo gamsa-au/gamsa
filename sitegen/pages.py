@@ -574,19 +574,21 @@ def changes():
     for e in C["changes"]: by.setdefault(e["date"], []).append(e)
     h = head([(path, p["nav"])], p["title"], "Dated changes to the information on this site, newest first.", P, "about")
     nm = lambda r: "3D map" if r == "/explore" else (HUB_NAME.get(r) or PAGES[r]["nav"]) if r in PAGES else short(MEDS[r.split("/")[-1]]) if r.startswith("/medicines/") and r.split("/")[-1] in MEDS else next((g["title"] + " (Easy Read)" for g in C["easyread"]["guides"] if "/easy/" + g["id"] == r), None) or (C[next(k[3] for k in D.SPL[KIDS[r]]["kids"] if k[0] == r)]["title"] if r in KIDS else r)
-    def text(t):
-        """A long entry shows its first sentence or two; the rest opens on a tap."""
+    def item(e):
+        """A long entry shows its first sentence or two; the rest, and a long list of pages, opens on a tap."""
+        t = e["text"]; pp = e.get("pages") or []; on = '<span class="meta">On: ' + ", ".join(f'<a href="{esc(r)}">{esc(nm(r))}</a>' for r in pp) + "</span>" if pp else ""
         ss = re.split(r"(?<=[.!?])\s+(?=[A-Z])", t); n = 1
         while n < len(ss) and len(" ".join(ss[:n]).split()) < 14: n += 1
-        return P(t) if len(t.split()) < 45 or n >= len(ss) else f'{P(" ".join(ss[:n]))} <details class="rest"><summary>More<span class="sr"> about this change</span></summary>{P(" ".join(ss[n:]))}</details>'
-    def item(e): return f'<li>{text(e["text"])}' + (f' <span class="meta">On: ' + ", ".join(f'<a href="{esc(r)}">{esc(nm(r))}</a>' for r in e.get("pages") or []) + "</span>" if e.get("pages") else "") + "</li>"
-    months, items = {}, []
-    for d in by: months.setdefault(d[:7], []).append(d)
-    o = ""
-    for i, (mth, ds) in enumerate(months.items()):
-        t = datetime.date.fromisoformat(mth + "-01").strftime("%B %Y"); idn = slug(t); items.append((idn, t))
-        inner = '<ol class="chg">' + "".join(f'<li><h3>{day(d, True)}</h3><ul>' + "".join(item(e) for e in by[d]) + "</ul></li>" for d in ds) + "</ol>"
-        o += f'<section class="sec" id="{idn}" tabindex="-1"><h2>{t}</h2>{inner}</section>' if not i else fold(f"{t} <span class=count>{sum(len(by[d]) for d in ds)}</span>", inner, idn, "h2")
+        long = len(t.split()) >= 45 and n < len(ss); fold_ = lambda w, x: f' <details class="rest"><summary>{w}<span class="sr"> about this change</span></summary>{x}</details>'
+        if long: return f'<li>{P(" ".join(ss[:n]))}' + fold_("More", P(" ".join(ss[n:])) + " " + on) + "</li>"
+        return f"<li>{P(t)}" + (fold_(f"{len(pp)} pages", on) if len(pp) > 3 else " " + on if on else "") + "</li>"
+    lst = lambda ds: '<ol class="chg">' + "".join(f'<li><h3>{day(d, True)}</h3><ul>' + "".join(item(e) for e in by[d]) + "</ul></li>" for d in ds) + "</ol>"
+    new, months, items = list(by)[:4], {}, [("latest", "Latest")]   # the newest four days are open, older ones fold by month
+    for d in list(by)[4:]: months.setdefault(d[:7], []).append(d)
+    o = f'<section class="sec" id="latest" tabindex="-1"><h2>Latest</h2>{lst(new)}</section>'
+    for mth, ds in months.items():
+        t = ("Earlier in " if any(d[:7] == mth for d in new) else "") + datetime.date.fromisoformat(mth + "-01").strftime("%B %Y"); idn = slug(t.replace("Earlier in ", "")); items.append((idn, t)); inner = lst(ds)
+        o += fold(f"{t} <span class=count>{sum(len(by[d]) for d in ds)}</span>", inner, idn, "h2")
     write(path, p["title"], p["desc"], h + layout(items, o), "v-changes", "about", trail=[(path, p["nav"])])
 
 
