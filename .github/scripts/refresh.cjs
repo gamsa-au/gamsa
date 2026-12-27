@@ -53,7 +53,7 @@ async function pbsIssue(issues, {yes}) {
   if (yes("costs", "changed") && /_copay:/.test(log)) await issues.found("pbs", "Needs a look: New PBS co-payment: update the pharmacy visit checklist",
     "The PBS co-payment changed this month. **The website has already updated itself** (gamsa.au/costs and every page that shows it).\n\n" +
     "```\n" + log + "\n```\n\n**One thing to do by hand:** the printable `static/allies/pharmacy-visit-checklist.pdf` has the co-payment" +
-    " typed in (\"A PBS script costs up to ...\"). See job 16 in the handover guide. Then close this issue.");
+    " typed in (\"up to ... a script\"). Run `python3 tools/pharmacy_checklist.py`: it takes the new amounts by itself. See job 16 in the handover guide. Then close this issue.");
 }
 
 async function linksIssue(issues, {yes, outcome}) {

@@ -2316,7 +2316,7 @@
               "icon": "money",
               "lines": [
                 "Ask if the price is the **PBS** price.",
-                "Ask if a **60-day** prescription is possible."
+                "Ask the **doctor** if a **60-day** prescription is possible."
               ]
             }
           ]
