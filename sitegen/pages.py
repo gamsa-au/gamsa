@@ -593,7 +593,7 @@ def home():
         li += f'<li><a href="/medicines/{k}#supply"><span>{esc(short(m)) if m else esc(rs[0]["brand"])}</span>{st(s, words)}</a></li>'
     rest = len(G) - 5
     today = ('<section class="today" aria-labelledby="td"><h2 id="td">Supply today</h2>' + (f"<ul>{li}</ul>" if li else "<p>No shortage notices today.</p>")
-             + f'<div class="today-f"><a class="btn sm" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a><p>Checked against TGA records on {esc(CHECKED).replace(' ', chr(160))}.</p></div></section>')
+             + f'<div class="today-f"><a class="more" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a><p>TGA records checked {esc(CHECKED).replace(' ', chr(160))}</p></div></section>')
     hero = ('<section class="hero"><div class="wrap hero-in"><div class="hero-t"><h1 tabindex="-1">Your medicines, clearly explained.</h1>'
             '<p class="lede">What is in stock, what it costs, how to use it and what to watch for.</p>'
             '<p class="ours"><span>For our community, and the people who care, prescribe and dispense.</span></p>'

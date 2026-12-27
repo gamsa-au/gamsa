@@ -13,7 +13,9 @@
     
     // the narrow header (Menu button), for big or widely spaced text on a screen that would otherwise show the full menu
     (window.gamsaFit = function(){ var t = c.contains("ts125") ? 1.25 : c.contains("ts150") ? 1.5 : c.contains("ts175") ? 1.75 : 1, wide = c.contains("dys") || c.contains("sp1");
-      big = Math.min(1.5, Math.max(1, 1 + (innerWidth - 1440) * .0095 / 16));   // 10-base.css makes everything larger on wide screens
+      var big = Math.min(1.5, Math.max(1, 1 + (innerWidth - 1440) * .0095 / 16));   // 10-base.css makes everything larger on wide screens
+      var k = t * (c.contains("sp2") ? 1.2 : wide ? 1.12 : 1);
+      [["one", 800], ["tight", 500], ["mini", 345]].forEach(function(x){ c.toggle(x[0], k > 1 && innerWidth / k / big < x[1]); });   // the layouts of a narrower screen
       c.toggle("compact", c.contains("sp2") || (t > 1 && wide) || ((t > 1 || wide) && innerWidth / t / big < 1360)); })();
     var q = location.search;
     if (/[?&]owner(=|&|$)/.test(q)) {

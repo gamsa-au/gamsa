@@ -51,7 +51,9 @@
 .mega-all{display:none}
 html.navlock{overflow:hidden}
 @media (max-width:20em){.logo span{display:none}}
-@media (max-width:30em){.hdr-in{gap:.25rem} .acts{gap:.125rem} .logo{margin-right:0;gap:.45rem;font-size:1.25rem} .logo svg{width:2.125rem;height:2.125rem} .act.exit{padding-inline:.8rem;margin-inline:.25rem} .act.exit svg{display:none} .act.exit .lbl{display:none} .lbl-s{display:inline} .act.menu .t{display:none}}
+@tight{.hdr-in{gap:.25rem} .acts{gap:.125rem} .logo{margin-right:0;gap:.45rem;font-size:1.25rem} .logo svg{width:2.125rem;height:2.125rem} .act.exit{padding-inline:.8rem;margin-inline:.25rem} .act.exit svg{display:none} .act.exit .lbl{display:none} .lbl-s{display:inline} .act.menu .t{display:none}}
+/* big text on a phone: the buttons stop growing before they push each other off the screen */
+html.mini .hdr .logo span{display:none} html.mini .hdr .logo svg{width:36px;height:36px} html.mini .act{min-width:44px;min-height:44px;font-size:min(.9375rem,5vw)} html.mini .act svg.i{width:26px;height:26px} html.mini .act:is(.search,.help,.menu){padding:4px} html.mini .act.exit{padding-inline:12px;margin-inline:4px}
 
 /* ---------- notices under the header ---------- */
 .bar-n{background:var(--amber-s);color:var(--ink);border-bottom:1px solid var(--line);font-size:.9375rem} .bar-n .wrap{display:flex;gap:.6rem;align-items:flex-start;padding-block:.7rem} .bar-n svg.i{color:var(--amber);margin-top:.15em}

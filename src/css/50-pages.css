@@ -3,7 +3,7 @@ body.home{--page:#EDF5F9;background:var(--page)} html.dark body.home{--page:var(
 .hsec{margin-top:clamp(2.5rem,4.5vw,4rem)} .hsec>h2,.band-h h2{font-size:clamp(1.6rem,1.35rem + 1.1vw,2.2rem);font-weight:800;letter-spacing:-.025em;margin-bottom:1.35rem} .home .foot{margin-top:clamp(3rem,5vw,4.5rem)}
 /* the banner: a dark band painted behind the ribbon, so no stacking context here (z-index -3 sits under the ribbon's -1) */
 .hero{--page:#0A4359;--disc:#125A75;--ln:#D3EEF9;position:relative;color:var(--band-ink)} .hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(60rem 32rem at 88% -10%,rgba(127,216,251,.26),transparent 62%),radial-gradient(46rem 30rem at 104% 96%,rgba(247,182,195,.24),transparent 60%),radial-gradient(50rem 34rem at -10% 110%,rgba(11,93,122,.95),transparent 65%),var(--band)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(1.75rem,3.2vw,3rem) clamp(4.75rem,7vw,6rem)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(20rem,37vw,28.5rem));gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(1.75rem,3.2vw,3rem) clamp(4.75rem,7vw,6rem)}
 .hero h1{color:inherit;font-size:min(10.8vw,clamp(2.45rem,1.3rem + 3.7vw,4.35rem));line-height:1.04;letter-spacing:-.035em} .hero .lede{font-size:1.25rem;line-height:1.5;color:var(--band-ink);max-width:33rem;margin:1.2rem 0 0;text-wrap:balance}
 .hero .ours{display:flex;gap:.8rem;margin:.75rem 0 1.7rem;color:var(--band-ink-2);line-height:1.5} .hero .ours span{text-wrap:balance} .hero .ours::before{content:"";flex:none;width:1.75rem;height:.3125rem;margin-top:calc(.75em - .15rem);border-radius:9px;background:linear-gradient(90deg,#5BCEFA 0 40%,#fff 40% 60%,#F5A9B8 60%)}
 .hero :focus-visible{outline-color:var(--sky)} .today :focus-visible{outline-color:var(--brand)} .hero .try{color:var(--band-ink-2)} .hero .try a{background:none;color:var(--band-ink);border-color:rgba(255,255,255,.34)} .hero .try a:hover{background:rgba(255,255,255,.14);border-color:#fff}
@@ -11,7 +11,7 @@ body.home{--page:#EDF5F9;background:var(--page)} html.dark body.home{--page:var(
 .try{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 0;padding:0;list-style:none;align-items:center;font-size:.9375rem;color:var(--ink-2)} .try li{margin:0} .try a{display:block;padding:.35rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:650} .try a:hover{border-color:var(--brand);color:var(--brand)}
 @media (max-width:30em){.hs{padding-left:1rem;font-size:1rem} .hs>svg.i{display:none} .hs .go{padding:.7rem .85rem}}
 /* the drawing stands on the supply card, as on a pharmacy shelf: --ln colours the lines, --page the glass, --disc the half circle behind */
-.shelf{width:100%;max-width:33rem;justify-self:end} .hero-a{width:86%;margin-inline:auto} .art{display:block;width:100%;height:auto;overflow:visible}
+.shelf{width:100%} .hero-a{width:96%;margin-inline:auto} .art{display:block;width:100%;height:auto;overflow:visible}
 .art :is(.hg-ln,.hg-out,.hg-dash){fill:none;stroke:var(--ln);stroke-width:var(--sw,2.4);stroke-linecap:round;stroke-linejoin:round} .art .hg-dash{stroke-dasharray:3 6} .art .hg-bf{fill:var(--page)} .art .hg-acc{fill:var(--pink)} .art .hg-soft{fill:var(--disc)} .art .hg-nos{stroke:none} .art .hg-wf{fill:#fff} .art .hg-gapt{fill:var(--disc);stroke:var(--disc);paint-order:stroke} .art .art-hc{stroke:none}
 html.dark .hero{--page:#0C2A36;--disc:#143E4F;--ln:#A9DDF3} html.hc .hero{--page:var(--band);--disc:var(--band);--ln:#fff} html.hc .hero::before{background:var(--band)} html.hc .art .hg-card{display:none} html.hc .art :is(.hg-acc,.hg-wf){fill:var(--band)} html.hc .art .art-hc{stroke:var(--ln);stroke-width:2.4}
 /* it draws itself once as the page opens: lines first, then the capsule is set down */
@@ -23,11 +23,11 @@ html.dark .hero{--page:#0C2A36;--disc:#143E4F;--ln:#A9DDF3} html.hc .hero{--page
 .rb{position:absolute;left:0;top:0;pointer-events:none;z-index:-1;overflow:hidden;max-width:none;--rb-e:#8DBDD3;--rb-a:#5BCEFA;--rb-b:#F5A9B8;--rb-c:#fff} html.dark .rb{--rb-e:#09131A} .rb path{fill:none;stroke-linejoin:round} .rb path[data-s]{stroke-dasharray:1 1}
 .rb .e{stroke:var(--rb-e);stroke-width:calc(var(--w) + 2px)} .rb .a{stroke:var(--rb-a);stroke-width:var(--w)} .rb .b{stroke:var(--rb-b);stroke-width:calc(var(--w)*.6)} .rb .c{stroke:var(--rb-c);stroke-width:calc(var(--w)*.2)} .rb-e{stop-color:var(--rb-e)} .rb-a{stop-color:var(--rb-a)} .rb-b{stop-color:var(--rb-b)} .rb-c{stop-color:var(--rb-c)}
 /* supply today: the card under the drawing */
-.today{position:relative;container-type:inline-size;background:var(--card);color:var(--ink);border-radius:1.4rem;padding:1.2rem 1.4rem;box-shadow:0 30px 60px -28px rgba(0,0,0,.65)} html.dark .today{border:1px solid var(--line)} html.hc .today{border:1.5px solid var(--line-2)} .today h2{font-size:1.25rem}
-.today ul{list-style:none;margin:.65rem 0 0;padding:0} .today li{margin:0;border-top:1px solid var(--line)} .today li a{display:flex;justify-content:space-between;align-items:center;gap:.35rem .9rem;padding:.6rem 0;color:var(--ink);text-decoration:none;font-weight:650;line-height:1.3} .today li a:hover{color:var(--brand)} .today li a:hover span:first-child{text-decoration:underline;text-underline-offset:.2em}
-.today-f{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-top:.95rem;border-top:1px solid var(--line)} .today-f p{flex:1 1 11rem;margin:0;color:var(--ink-2);font-size:.9rem;line-height:1.4}
+.today{position:relative;container-type:inline-size;background:var(--card);color:var(--ink);border-radius:1.15rem;padding:.8rem 1rem .75rem;box-shadow:0 30px 60px -28px rgba(0,0,0,.65)} html.dark .today{border:1px solid var(--line)} html.hc .today{border:1.5px solid var(--line-2)} .today h2{font-size:1.0625rem}
+.today ul{list-style:none;margin:.45rem 0 0;padding:0} .today li{margin:0;border-top:1px solid var(--line)} .today li a{display:flex;justify-content:space-between;align-items:center;gap:.25rem .75rem;padding:.36rem 0;color:var(--ink);text-decoration:none;font-weight:650;font-size:.9375rem;line-height:1.3} .today .st{font-size:.8125rem;padding:.16rem .55rem} .today li a:hover{color:var(--brand)} .today li a:hover span:first-child{text-decoration:underline;text-underline-offset:.2em}
+.today-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem 1rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.9375rem} .today-f .more{margin:0;padding-block:.2rem} .today-f p{margin:0;color:var(--ink-2);font-size:.8125rem;line-height:1.4}
 .lift{margin-top:-2.75rem}
-@media (max-width:56em){.hero-in{grid-template-columns:minmax(0,1fr);gap:2.25rem} .shelf{justify-self:stretch;max-width:none} .hero-a{max-width:22rem}} @media (max-width:30em){.today{padding:1.05rem 1.1rem}} @container (max-width:24rem){.today li a{flex-wrap:wrap}}
+@one{.hero-in{grid-template-columns:minmax(0,1fr);gap:2.25rem} .shelf{max-width:28.5rem;margin-inline:auto} .hero-a{max-width:22rem} .today li a{padding-block:.45rem}} @container (max-width:24rem){.today li a{flex-wrap:wrap}}
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;margin:0;padding:0} .six>li{margin:0;display:flex} .six .card{align-items:flex-start}
 .band-h{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:1.35rem} .band-h h2{margin:0} .band-h p{margin:.35rem 0 0;color:var(--ink-2);max-width:40rem}
 /* guide cards: the coloured top line is where the ribbon lands (home.js adds .on when it has) */
@@ -47,7 +47,7 @@ html.dark .hero{--page:#0C2A36;--disc:#143E4F;--ln:#A9DDF3} html.hc .hero{--page
 /* ---------- medicine page ---------- */
 .mh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 2.5rem;align-items:start} .mh .names{margin:.55rem 0 0;color:var(--ink-2);font-size:1rem} .mh .names b{color:var(--ink);font-weight:650} @media (max-width:52em){.mh{grid-template-columns:minmax(0,1fr)}}
 .sup{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.15rem;border-radius:1.1rem;background:var(--card);border:1px solid var(--line);max-width:22rem;font-size:.9375rem;line-height:1.45;box-shadow:var(--shadow)} .sup p{margin:0} .sup .st{font-size:1rem;align-self:flex-start;padding:.3rem .85rem .3rem .65rem} .sup .ck{color:var(--ink-2);font-size:.875rem}
-.first{display:grid;gap:1.35rem;margin-bottom:2.75rem}
+.first{display:grid;grid-template-columns:minmax(0,1fr);gap:1.35rem;margin-bottom:2.75rem}
 .brand-l{list-style:none;margin:1rem 0;padding:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-width:none!important} .brand-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center;margin:0;padding:.75rem 1.1rem;border-top:1px solid var(--line);background:var(--card)} .brand-l li:first-child{border-top:0} .brand-l .n{font-weight:650;line-height:1.35} .brand-l .w{grid-column:1/-1;color:var(--ink-2);font-size:.9375rem;line-height:1.45}
 
 /* ---------- supply ---------- */
@@ -88,3 +88,12 @@ figure.gf{max-width:calc(var(--measure) + 2rem)}
 .srout{min-height:100vh}
 /* a table you can narrow: what not to mix with hormones */
 .finder{max-width:none;padding:1.25rem 1.4rem} .finder .lab{margin:1.1rem 0 0;font-weight:700} .finder .chips{margin-top:.6rem} .finder .say{margin-top:1.1rem;font-weight:400;color:var(--ink)} .fi-n{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:1rem 0 0!important;font-size:.9375rem} .tbl td>.st{margin:0 .25rem .3rem 0}
+
+/* ---------- big text on a phone (head.js sets html.mini): one column, and nothing pushes past the edge ---------- */
+html.mini :is(main,.foot){overflow-wrap:anywhere} html.mini :is(main h1,main h2,main h3,.card .t,.foot a){hyphens:auto}
+html.mini .st{white-space:normal} html.mini .nw,html.mini main :is(b,dd,td,a){white-space:normal}
+html.mini :is(.first,.dates,.six,.kinds,.foot-in){grid-template-columns:minmax(0,1fr)}
+html.mini .six .card{flex-direction:row;gap:.8rem} html.mini .card>span:not(.ic){min-width:0}
+html.mini .hs{flex-wrap:wrap;justify-content:center;gap:.4rem;padding:.7rem;border-radius:1.6rem} html.mini .hs .t{flex:1 1 100%;text-align:center} html.mini .hs .go{flex:1 1 100%;text-align:center}
+html.mini .x3d{flex-direction:column;align-items:flex-start;gap:.8rem;padding:.9rem} html.mini .x3d img{width:100%} html.mini .x3d svg.i{display:none}
+html.mini .today li a{flex-direction:column;align-items:flex-start}

@@ -63,7 +63,7 @@ MODES = {"light": (1280, {"theme": "light"}, None), "dark": (1280, {"theme": "da
 RUN = """async (only) => { document.querySelectorAll('main details').forEach(d => d.open = true); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
   const o = only ? {runOnly: [only]} : {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}};
   const r = await axe.run(document, o); return r.violations.map(v => v.id + ' x' + v.nodes.length + ' ' + v.nodes[0].html.slice(0, 90) + (v.id === 'color-contrast' ? ' ' + ((v.nodes[0].any[0] || {}).message || '').slice(0, 110) : '')); }"""
-WIDE = """() => { const W = document.documentElement.clientWidth; if (document.documentElement.scrollWidth <= innerWidth + 1) return ''; const o = [];
+WIDE = """() => { const W = document.documentElement.clientWidth; if (document.documentElement.scrollWidth <= W + 1) return ''; const o = [];
   for (const e of document.querySelectorAll('body *')) { const b = e.getBoundingClientRect(); if (b.width && b.right > W + 1 && !(e.parentElement && e.parentElement.getBoundingClientRect().right > W + 1)) o.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className && e.className.baseVal === undefined ? e.className : '').trim().split(/\\s+/).slice(0, 2).join('.')); if (o.length > 2) break; } return o.join(', ') || 'page'; }"""
 
 
@@ -97,6 +97,7 @@ def pages():
 
 # ---------- screen sizes ----------
 SIZES = [(280, 653), (320, 640), (360, 780), (390, 844), (430, 932), (600, 960), (667, 375), (744, 1133), (820, 1180), (1024, 1366), (1180, 820), (1280, 600), (1440, 900), (1920, 1080), (2560, 1440), (3440, 1440)]
+BIG = ["/", "/supply", "/medicines", "/medicines/estradiol-patches", "/costs/at-the-counter", "/using", "/easy", "/easy/hospital"]
 SMALL = """() => { const bad = []; document.querySelectorAll('.hdr a, .hdr button, main button, main .card, main .chip, main .btn, main summary, main input:not([type=hidden]), main select, .foot li a').forEach(e => { if (e.closest('.hp') || !e.checkVisibility()) return; const s = getComputedStyle(e); if (s.visibility === 'hidden') return;
   const l = e.closest('label') || e, r = l.getBoundingClientRect(); if (r.width && r.height && (r.width < 24 || r.height < 24) && !(e.matches('.term'))) bad.push((e.id || e.className || e.tagName) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }); return [...new Set(bad)].slice(0, 3); }"""
 OVER = """() => { const els = [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, .foot p, .foot h2, .foot li')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && e.checkVisibility() && getComputedStyle(e).position !== 'absolute' && !e.closest('.sr,.pop,dialog'); }).slice(0, 400); const rs = els.map(e => e.getBoundingClientRect()), bad = [];
@@ -136,6 +137,13 @@ def size(job):
         show.click(); pg.wait_for_timeout(80)
         d = pg.evaluate("(() => { const d = document.querySelector('#w-display'), b = d.getBoundingClientRect(); return d.open && b.left >= -1 && b.right <= innerWidth + 1 && b.top >= -1 && b.bottom <= innerHeight + 1; })()")
         if not d: bad.append(f"{w}: display options do not fit the screen")
+        for ts in ("1.25", "1.5", "1.75") if 320 <= w <= 1440 else ():   # the reader's own text sizes, on the pages with the most going on
+            c = context(b, w, h, {"ts": ts}); pg = c.new_page()
+            for r in ONLY or BIG:
+                pg.goto(B + r, wait_until="load"); pg.wait_for_timeout(80); t = f"{w} {r}, text at {float(ts):.0%}"
+                if (x := pg.evaluate(WIDE)): bad.append(f"{t}: wider than the screen: {x}")
+                bad += [f"{t}: text on text: {x}" for x in pg.evaluate(OVER)]
+            c.close()
         b.close()
     return bad
 
@@ -144,7 +152,7 @@ def sizes():
     bad = []
     with mp.Pool(min(4, os.cpu_count() or 2)) as pool:
         for x in pool.imap(size, SIZES): bad += x
-    out(not bad, "screen sizes", many(bad) or f"{len(SIZES)} sizes from 280 to 3440 px, {len(KEY)} pages: fits, no small targets, no overlaps, readable line length, reference numbers stay with their words")
+    out(not bad, "screen sizes", many(bad) or f"{len(SIZES)} sizes from 280 to 3440 px, {len(KEY)} pages: fits (also with text at 125, 150 and 175%), no small targets, no overlaps, readable line length, reference numbers stay with their words")
 
 
 # ---------- windows, menus and diagrams, in every colour setting ----------
