@@ -1,5 +1,5 @@
 {
- "checkedAt": "2 Dec 2026",
+ "checkedAt": "28 Dec 2026",
  "rows": [
   {
    "brand": "Aldactone",
@@ -354,6 +354,19 @@
     }
    ]
   },
+  "11909T": {
+   "name": "LEVONORGESTREL",
+   "schedule": "General Schedule",
+   "authority": "Restricted Benefit",
+   "dpmq": "$167.79",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Kyleena",
+     "sub": false
+    }
+   ]
+  },
   "11921K": {
    "name": "ISOTRETINOIN",
    "schedule": "General Schedule",
@@ -385,6 +398,32 @@
     {
      "name": "Androcur",
      "sub": true
+    }
+   ]
+  },
+  "13924W": {
+   "name": "TESTOSTERONE",
+   "schedule": "General Schedule",
+   "authority": "Authority Required",
+   "dpmq": "$142.80",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Testogel",
+     "sub": false
+    }
+   ]
+  },
+  "13983Y": {
+   "name": "TESTOSTERONE",
+   "schedule": "General Schedule",
+   "authority": "Authority Required",
+   "dpmq": "$142.80",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Testogel",
+     "sub": false
     }
    ]
   },
@@ -430,6 +469,19 @@
     }
    ]
   },
+  "14025E": {
+   "name": "TESTOSTERONE",
+   "schedule": "General Schedule",
+   "authority": "Authority Required",
+   "dpmq": "$153.90",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Testavan",
+     "sub": false
+    }
+   ]
+  },
   "14160G": {
    "name": "MEDROXYPROGESTERONE",
    "schedule": "General Schedule",
@@ -439,6 +491,32 @@
    "brands": [
     {
      "name": "Depo-Provera",
+     "sub": false
+    }
+   ]
+  },
+  "1454M": {
+   "name": "GOSERELIN",
+   "schedule": "General Schedule",
+   "authority": "Restricted Benefit",
+   "dpmq": "$207.94",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Zoladex Implant",
+     "sub": false
+    }
+   ]
+  },
+  "14563L": {
+   "name": "TESTOSTERONE",
+   "schedule": "General Schedule",
+   "authority": "Authority Required",
+   "dpmq": "$201.00",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "AndroForte 5",
      "sub": false
     }
    ]
@@ -546,6 +624,32 @@
    "brands": [
     {
      "name": "Progynova",
+     "sub": false
+    }
+   ]
+  },
+  "1771F": {
+   "name": "ESTRIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$26.78",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Ovestin Ovula",
+     "sub": false
+    }
+   ]
+  },
+  "1781R": {
+   "name": "ESTRIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$25.34",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Ovestin",
      "sub": false
     }
    ]
@@ -747,6 +851,61 @@
     }
    ]
   },
+  "8093Y": {
+   "name": "GOSERELIN",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$694.32",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Zoladex 10.8 Implant",
+     "sub": false
+    }
+   ]
+  },
+  "8094B": {
+   "name": "BICALUTAMIDE",
+   "schedule": "General Schedule",
+   "authority": "Authority Required (STREAMLINED)",
+   "dpmq": "$52.27",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "APO-Bicalutamide",
+     "sub": true
+    },
+    {
+     "name": "Bicalox",
+     "sub": true
+    },
+    {
+     "name": "Calutex",
+     "sub": true
+    },
+    {
+     "name": "Cosamide 50",
+     "sub": true
+    },
+    {
+     "name": "Cosudex",
+     "sub": true
+    }
+   ]
+  },
+  "8140K": {
+   "name": "ESTRADIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$25.54",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Estraderm MX 50",
+     "sub": false
+    }
+   ]
+  },
   "8244X": {
    "name": "ESTRADIOL (&) ESTRADIOL + DYDROGESTERONE",
    "schedule": "General Schedule",
@@ -799,6 +958,19 @@
     }
    ]
   },
+  "8312L": {
+   "name": "ESTRADIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$27.32",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Estraderm MX 100",
+     "sub": false
+    }
+   ]
+  },
   "8425K": {
    "name": "ESTRADIOL (&) ESTRADIOL + NORETHISTERONE ACETATE",
    "schedule": "General Schedule",
@@ -847,6 +1019,45 @@
    "brands": [
     {
      "name": "Estradot 37.5",
+     "sub": false
+    }
+   ]
+  },
+  "8763F": {
+   "name": "ESTRADIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$30.53",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Estradot 50",
+     "sub": true
+    }
+   ]
+  },
+  "8764G": {
+   "name": "ESTRADIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$31.93",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Estradot 75",
+     "sub": false
+    }
+   ]
+  },
+  "8765H": {
+   "name": "ESTRADIOL",
+   "schedule": "General Schedule",
+   "authority": "No restrictions",
+   "dpmq": "$31.26",
+   "general": "$25.00",
+   "brands": [
+    {
+     "name": "Estradot 100",
      "sub": false
     }
    ]
@@ -934,11 +1145,17 @@
    "10380H",
    "10779H",
    "11740X",
+   "11909T",
    "11921K",
    "1270W",
+   "13924W",
+   "13983Y",
    "14022B",
    "14023C",
+   "14025E",
    "14160G",
+   "1454M",
+   "14563L",
    "14705Y",
    "14719Q",
    "14730G",
@@ -946,24 +1163,33 @@
    "14741W",
    "1663M",
    "1664N",
-   "2114G",
+   "1771F",
+   "1781R",
    "2321E",
    "2323G",
    "2339D",
    "2340E",
+   "24408E",
    "2707L",
    "2711Q",
    "2993M",
    "4233T",
    "8019C",
+   "8093Y",
+   "8094B",
+   "8140K",
    "8244X",
    "8274L",
    "8286D",
    "8311K",
+   "8312L",
    "8425K",
    "8633J",
    "8761D",
    "8762E",
+   "8763F",
+   "8764G",
+   "8765H",
    "8830R",
    "8954G",
    "8955H",
@@ -971,7 +1197,8 @@
    "9378N"
   ],
   "missing": [
-   "2114G"
-  ]
+   "24408E"
+  ],
+  "unread": []
  }
 }

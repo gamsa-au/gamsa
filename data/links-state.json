@@ -1,4 +1,50 @@
 {
- "checkedAt": null,
- "broken": {}
+ "checkedAt": "2026-12-28",
+ "broken": {
+  "https://apps.tga.gov.au/prod/msi/Search/Details/estradiol-hemihydrate": {
+   "code": "503",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://apps.tga.gov.au/prod/msi/search": {
+   "code": "503",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://besins-healthcare.com.au/wp-content/uploads/2020/12/Testogel-Patient-Information.pdf": {
+   "code": "404",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://www.abs.gov.au/statistics/research/2026-census-topics-and-data-release-plan": {
+   "code": "503",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://www.abs.gov.au/statistics/standards/standard-sex-gender-variations-sex-characteristics-and-sexual-orientation-variables/latest-release": {
+   "code": "503",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://www.hcscc.sa.gov.au/making-a-complaint": {
+   "code": "404",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://www.nature.com/articles/s41443-022-00585-1": {
+   "code": "503",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://www.ncsr.gov.au/": {
+   "code": "404",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  },
+  "https://www.ncsr.gov.au/cervical-program/faqs-cervical-program": {
+   "code": "404",
+   "since": "2026-12-28",
+   "checked": "2026-12-28"
+  }
+ }
 }

@@ -1,8 +1,8 @@
 {
  "_firstFailed": {},
- "_lastWeekly": "2026-12-20",
+ "_lastWeekly": "2026-12-28",
  "https://auspath.org.au/standards-of-care/": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-28",
   "copy": "",
   "how": "direct",
   "name": "AusPATH standards of care",
@@ -42,14 +42,14 @@
   ]
  },
  "https://statements.qld.gov.au/": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-28",
   "copy": "",
   "how": "direct",
   "name": "Queensland Government statements",
   "seen": []
  },
  "https://www.health.gov.au/news/rss.xml": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-28",
   "copy": "2026-12-20",
   "how": "archive",
   "name": "Australian Government health news",
@@ -59,15 +59,15 @@
   ]
  },
  "https://www.hra.nhs.uk/about-us/news-updates/": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-28",
   "copy": "",
   "how": "direct",
   "name": "UK PATHWAYS trial updates",
   "seen": []
  },
  "https://www.nhmrc.gov.au/health-advice/guidelines-care-trans-and-gender-diverse-people": {
-  "checked": "2026-12-20",
-  "copy": "2026-12-20",
+  "checked": "2026-12-28",
+  "copy": "2026-12-27",
   "how": "archive",
   "name": "NHMRC under-18 guidelines",
   "seen": [
@@ -101,8 +101,8 @@
   ]
  },
  "https://www.nhmrc.gov.au/health-advice/guidelines-care-trans-and-gender-diverse-people/advice-puberty-suppressants": {
-  "checked": "2026-12-20",
-  "copy": "2026-12-20",
+  "checked": "2026-12-28",
+  "copy": "2026-12-27",
   "how": "archive",
   "name": "NHMRC puberty suppressant advice",
   "seen": [
@@ -134,7 +134,7 @@
   ]
  },
  "https://www.pbs.gov.au/info/news": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-28",
   "copy": "",
   "how": "direct",
   "name": "PBS news",
@@ -164,7 +164,7 @@
   ]
  },
  "https://www.rch.org.au/adolescent-medicine/gender-service/": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-28",
   "copy": "",
   "how": "direct",
   "name": "RCH gender service",
@@ -235,15 +235,15 @@
   ]
  },
  "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml": {
-  "checked": "2026-12-22",
-  "copy": "2026-12-22",
+  "checked": "2026-12-28",
+  "copy": "2026-12-27",
   "how": "archive",
   "name": "TGA medicine shortage alerts",
   "seen": []
  },
  "https://www.tga.gov.au/feeds/alert/safety-alerts.xml": {
-  "checked": "2026-12-20",
-  "copy": "2026-12-20",
+  "checked": "2026-12-28",
+  "copy": "2026-12-27",
   "how": "archive",
   "name": "TGA safety alerts",
   "seen": [
@@ -252,8 +252,8 @@
   ]
  },
  "https://www.tga.gov.au/feeds/article/news.xml": {
-  "checked": "2026-12-20",
-  "copy": "2026-12-20",
+  "checked": "2026-12-28",
+  "copy": "2026-12-27",
   "how": "archive",
   "name": "TGA news",
   "seen": [
