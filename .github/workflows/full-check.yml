@@ -104,3 +104,5 @@ jobs:
             echo
             tail -1 /tmp/check.log
           } >> "$GITHUB_STEP_SUMMARY"
+          # each failing line also shows on the pull request itself, so nobody has to open the log
+          grep -E '^FAIL ' /tmp/check.log | cut -c1-3500 | sed 's/^/::error title=Full site check::/' || true

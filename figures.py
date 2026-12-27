@@ -766,7 +766,9 @@ def r_chart_timeline(d, U):
         m = [f'<i class="gf-mk gf-line" style="width:{X(ax["to"])}"></i>', f'<i class="gf-mk gf-cont" style="left:{X(ax["to"])}"></i>']
         for e in d["events"]:
             m.append(f'<i class="gf-mk gf-dot{" gf-ring" if e.get("ring") else ""}" style="left:{X(e["at"])}"></i>')
-        ticks = "".join(f'<span style="left:{X(e["at"])}">{E(e["tick"])}</span>' for e in d["events"] if e.get("tick"))
+        named = [e for e in d["events"] if e.get("tick")]
+        near = lambda i: i and end * (named[i]["at"] - named[i - 1]["at"]) / span < 14 and not (i > 1 and near(i - 1))
+        ticks = "".join(f'<span{" class=gf-lo" if near(i) else ""} style="left:{X(e["at"])}">{E(e["tick"])}</span>' for i, e in enumerate(named))
         more = f'<p class="gf-msl" aria-hidden="true">{E(ax["moreLabel"])}</p>' if ax.get("moreLabel") else ""
         items = "".join(f'<li><b>{E(i["lead"])}</b> {rich(i["text"])}</li>' for i in d["items"])
         body = (f'<div class="gf-chart">{more}<div class="gf-tr gf-ms" aria-hidden="true">{"".join(m)}</div>'

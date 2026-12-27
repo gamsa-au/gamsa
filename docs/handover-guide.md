@@ -1,6 +1,6 @@
 # GAMSA handover guide
 
-Last updated 22 Dec 2026 · Ted South
+Last updated 28 Dec 2026 · Ted South
 
 *This file is the GAMSA handover guide. It is also shown, behind the admin email login, at gamsa.au/admin/guide. To change it, edit this file on GitHub (pencil button): the admin page updates a few minutes later. It is public, like the rest of this repository, so it never holds passwords, keys or private addresses, and its list of accounts is kept behind the admin login only.*
 
@@ -20,6 +20,8 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
+
+**The site was rebuilt in December 2026.** The new design (version 22.0) went live on 27 Dec 2026 and Ted approved it. Everything above describes the new site. To see the old one, open version 21.5.22 in the repo's history (commit `3e6e588`). If the new design ever had to come off in a hurry, use the rollback in job 5, step 3: the last version of the old design is the deployment before "v22.0".
 
 **Other papers.** *GAMSA start here* (22 Dec 2026, a one-page PDF in the GAMSA folder in the GAMSA Google Drive) is a short map of the vault, this guide, the hub and the accounts. It replaced the older handover pack of 23 Oct 2026. This guide covers everything else, emergencies included.
 
@@ -167,12 +169,15 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 
 **Past problem, 10 to 13 Dec 2026:** the daily refresh failed because the TGA's shortage database (apps.tga.gov.au) refused all connections, from GitHub and from ordinary browsers. [Issue 47](https://github.com/gamsa-au/gamsa/issues/47) and issue 49 tracked it. The site kept its last good data and showed a notice strip naming the TGA database. The TGA answered again on 13 Dec: the refresh worked, the issue closed itself and the strip went away. If it happens again, nothing needs doing.
 
+**The TGA's address changed, Dec 2026:** the shortage database is now read, and linked, at `apps.tga.gov.au/shortages/search`. The Health Department shut the older address (`/prod/msi/search`) over the 2026 holidays. The links on the pages, `scraper/refresh.py` and the "is the TGA back" check in `.github/workflows/recheck.yml` all use the new one.
+
 ### Job 7: a page broke after a change
 
 1. Open the "live" or "browsers" issue. It names the page and the problem.
 2. If pages stopped loading after a release, the live check has usually undone it already: the issue starts with **Automatic undo** and main has a new "Undo release" commit. The undone change is still in the history; fix it and release it again. If the issue says the undo did not happen or did not fix it, or readers still cannot use the page, roll back in Cloudflare (job 5, step 3).
 3. If it is a wording or link mistake, fix the file (job 13). Anything else needs a developer.
-4. The issue closes itself when the next check passes.
+4. If something only looks wrong on one phone, tablet or browser, tell the developer the page, the device and the browser. They can repeat it with `python3 tools/browser_checks.py` (its first lines list every part). Since 28 Dec 2026 the full check looks at every page at nine widths, 320 to 2560 pixels, for words that overlap, are cut off or break in the middle. The "Safari and Firefox check" compares 38 pages at six widths with Chrome, after every change to the site and once a month.
+5. The issue closes itself when the next check passes.
 
 ### Jobs 8 and 9: the monthly issues (1 to 2 hours a month)
 
@@ -213,7 +218,7 @@ There is no date to change inside a page's own file (the About page, with its "u
 
 **Never edit these files:** `data/medicines.json`, `premiums.json`, `inbox-state.json`, `status.json`, `analytics.json`, `watch-state.json` and `refs-state.json`, or the review sheet in `docs/reference-review`. The robots own them and will overwrite your change. Corrections to supply data go in `data/manual.json`.
 
-**A new page that is not ready for readers** has `"draft": true` in its file. It shows on test copies, with a Draft label, and the build refuses to publish it on the live site until that line is taken out.
+**A new page that is not ready for readers** has `"draft": true` in its file. It shows on test copies, with a Draft label, and the build refuses to publish it on the live site until that line is taken out. (The six new pages and three Easy Read guides of the December 2026 redesign were drafts until Ted had read them, on 27 Dec 2026.)
 
 **Clinical wording rules** (Ted's): use Australian sources first, cite a source for every clinical fact, and remove anything without a reputable source.
 
@@ -302,7 +307,7 @@ The ticks are saved at the next quarter's run. From then on, the robot compares 
 
 ## Saved for later: finished pages that are not on the site
 
-Four finished pages were left out of the December 2026 redesign on purpose. Nothing was thrown away: the wording, references, Easy Read guides, menu places, search words and links are all in the repo's `saved` folder, one folder per page. Nothing in `saved` is built or published.
+Four finished pages were left out of the December 2026 redesign on purpose. They have never been on gamsa.au. Nothing was thrown away: the wording, references, Easy Read guides, menu places, search words and links are all in the repo's `saved` folder, one folder per page. Nothing in `saved` is built or published.
 
 | Page | Folder | What it covers |
 | --- | --- | --- |
@@ -311,7 +316,7 @@ Four finished pages were left out of the December 2026 redesign on purpose. Noth
 | My Health Record and your privacy | `saved/my-health-record` | What the record shows, keeping things out, who can see it, ages 14 to 17. Has an Easy Read guide |
 | Affirming your gender without medicine | `saved/without-medicine` | Binding, tucking, packing and padding, voice, hair removal, under 18 |
 
-**To put one back:** open `saved/README.md` in the repo. It has one command that does it all on a computer, and the same steps for the GitHub website. The page comes back as a draft, so it cannot go live until someone has checked every fact, price and link again (they date from December 2026) and taken the draft line out. To just read one, open `wording.md` in its folder. The hub's Handover tab has the same list, with links.
+**To put one back:** open `saved/README.md` in the repo. It has one command that does it all on a computer, and the same steps for the GitHub website. The page comes back as a draft, so it cannot go live until someone has checked every fact, price and link again (they date from December 2026) and taken the draft line out. To just read one, open `wording.md` in its folder. The code these pages need (layout, icons, Easy Read button) is still in the site, and `put-back.json` in each folder holds the menu place, the search words and every sentence on other pages that linked to it. The hub's Handover tab has the same list, with links.
 
 **Also held:** the page for Aboriginal and Torres Strait Islander people, which waits for a First Nations reviewer (hub item FN-1). It is not in the repo.
 
@@ -321,7 +326,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 
 | Part | What Claude does now | Without Claude |
 | --- | --- | --- |
-| Releases | When Ted asks: makes the change on a branch and opens a pull request (the 25-minute full check runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
+| Releases | When Ted asks: makes the change on a branch and opens a pull request (the full check, about 15 minutes, runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
 | Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |

@@ -6,7 +6,7 @@
      review dates, reading level (tools/static_checks.py)
   3. code: the forms, admin and feed (tools/test_functions.mjs), what the robots tell people (tools/test_robots.mjs) and the
      robots themselves (scraper/tests)
-  4. browser: every page for accessibility, screen sizes, windows and menus, diagrams, behaviour, search, forms, keyboard, print,
+  4. browser: every page for accessibility, screen sizes, words on words, windows and menus, diagrams, behaviour, search, forms, keyboard, print,
      scripts off, speed, Safari and Firefox (tools/browser_checks.py)
 Prints PASS, FAIL, SKIP and NOTE lines, then "N/N checks passed"; ends with an error if anything failed.
 Flags: --quick leaves out part 4; --update-weights accepts the new page sizes after an intended change.

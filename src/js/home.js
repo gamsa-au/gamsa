@@ -9,7 +9,7 @@
   var $ = function(s){ return document.querySelector(s); }, box = $(".paths"), head = $("#guides-h"), hero = $(".hero"), art = $(".art");
   if (!box || !head || !hero) return;
   var cards = [].slice.call(box.children), K = .5523;   /* K: how far a curve's handles reach for a quarter circle */
-  var LINE = .85, RISE = .15, TOP = 1100, EASE = .2;    /* reading line at 85 % of the window; slowest rise per px; top speed px/s; seconds to ease */
+  var LINE = .85, RISE = .15, TOP = 1100, EASE = .2, FADE = 88;   /* reading line at 85 % of the window; slowest rise per px; top speed px/s; seconds to ease; px over which a strand turns into its card's colour */
   var R = null, raf = 0, last = 0, pos = 0, vel = 0, hold = false, first = true, probe = null;
 
   function still(){ return mq.matches || H.classList.contains("rm"); }
@@ -39,7 +39,7 @@
     var inner = T.filter(function(t){ return !t.own; }), bus = inner.length ? snap(headTop + half) : 0;
     var r = Math.max(10, Math.min(36, Math.floor((Math.min.apply(null, T.filter(function(t){ return !inner.length || t.c.y - rowTop < 4; }).map(function(t){ return t.end; })) - (bus || hr.y)) / 2) - 2));
     var far = Math.max.apply(null, inner.map(function(t){ return t.x; }).concat([0])), big = Math.max(12, Math.min(56, trunk - far - r - 8));
-    T.forEach(function(t){ t.bend = t.end - r; t.land = t.x - r; t.meet = Math.max(t.c.x + 40, Math.min(t.c.r - 12, t.land - 14)); t.leave = t.own ? t.bend : bus - big; t.from = t.x + r; });
+    T.forEach(function(t){ t.bend = t.end - r; t.land = t.x - r; t.edge = Math.min(t.land, t.c.r); t.meet = Math.max(t.c.x + 40, t.edge - FADE); t.leave = t.own ? t.bend : bus - big; t.from = t.x + r; });
     /* the start: the pump's nozzle, or the right edge of the page where the drawing is hidden */
     var A = art && art.getBoundingClientRect().width ? rect(art) : null, start;
     if (A && A.r < trunk - w) {
@@ -83,7 +83,7 @@
       var d = (t.n ? ["M" + pt.apply(null, endOf(t.s[t.n - 1]))].concat(t.s.slice(t.n)) : t.s).join(" ");
       ["e", "a", "b", "c"].forEach(function(l, q){
         var id = "rb" + t.k + l, col = getComputedStyle(cards[t.k]).getPropertyValue("--ac");
-        defs += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + n2(Math.min(t.land, t.meet + 18)) + '" y1="0" x2="' + n2(t.meet + 4) + '" y2="0"><stop offset="0" class="rb-' + l + '"/><stop offset="1" stop-color="' + col + '"/></linearGradient>';
+        defs += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + n2(t.edge) + '" y1="0" x2="' + n2(t.meet + 4) + '" y2="0"><stop offset="0" class="rb-' + l + '"/><stop offset="1" stop-color="' + col + '"/></linearGradient>';
         var o = '<path class="' + l + '" data-s="' + n + '" pathLength="1" d="' + d + '"/>', f = '<path class="' + l + '" data-f="' + n + '" d="M' + pt(t.land + 1.5, t.end) + line(t.meet - 6, t.end) + '" style="stroke:url(#' + id + ')"/>';
         if (q) bands += o + f; else edges += o + f;
       });

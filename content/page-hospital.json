@@ -106,7 +106,7 @@
     },
     {
      "t": "Go to the health complaints commissioner",
-     "d": "The [Health and Community Services Complaints Commissioner](https://www.hcscc.sa.gov.au/making-a-complaint) is independent. Call (08) 8226 8666, 9 am to 5 pm on weekdays. Try the service first, and do it within two years [7]."
+     "d": "The [Health and Community Services Complaints Commissioner](https://www.hcscc.sa.gov.au/make-a-complaint) is independent. Call 1800 232 007 (free), 9 am to 5 pm on weekdays [7]. Try the service first, and complain within two years [11]."
     },
     {
      "t": "Report a health professional",
@@ -192,8 +192,8 @@
   },
   {
    "n": 7,
-   "text": "Health and Community Services Complaints Commissioner. Making a complaint. Adelaide: HCSCC. Accessed 25 December 2026.",
-   "url": "https://www.hcscc.sa.gov.au/making-a-complaint"
+   "text": "Health and Community Services Complaints Commissioner. Make a complaint. Adelaide: HCSCC. Accessed 28 December 2026.",
+   "url": "https://www.hcscc.sa.gov.au/make-a-complaint"
   },
   {
    "n": 8,
@@ -209,6 +209,11 @@
    "n": 10,
    "text": "Equal Opportunity SA. Conversion practices. Adelaide: Government of South Australia. Accessed 25 December 2026.",
    "url": "https://www.equalopportunity.sa.gov.au/discrimination/types-of-discrimination/conversion-practices"
+  },
+  {
+   "n": 11,
+   "text": "Legal Services Commission of South Australia. Law Handbook: Health and Community Services Complaints Commissioner (SA) (complaints about something in the last two years, unless more time is granted). Accessed 28 December 2026.",
+   "url": "https://lawhandbook.sa.gov.au/ch09s06s03.php"
   }
  ]
 }

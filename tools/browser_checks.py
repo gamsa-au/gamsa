@@ -2,13 +2,14 @@
 """Checks that need a browser (run by tools/site_check.py; needs the local server: python3 tools/pages_gz.py &).
 
   python3 tools/browser_checks.py                all of them
-  python3 tools/browser_checks.py pages sizes    only these: pages sizes panels diagrams behaviour search forms keyboard print nojs speed engines
+  python3 tools/browser_checks.py pages sizes    only these: pages sizes words panels diagrams behaviour search forms keyboard print nojs speed engines
   python3 tools/browser_checks.py pages /costs   only these pages
 
 Prints one line per check: "PASS name — detail", "FAIL name — detail" or "SKIP name — why".
   pages      every page: accessibility (axe: WCAG 2.0 to 2.2 A and AA, and best practice) with every fold open, script errors and
              sideways scrolling, in light and dark on a computer and light on a phone; colours again in high contrast, light and dark
   sizes      key pages from a 280 px phone to a 3440 px monitor: no sideways scrolling, buttons and links at least 24 px, menu
+  words      every page from a small phone to a wide monitor: no words on other words or under a button, none split in the middle, nothing cut off
   panels     open windows, menus and pop-ups: accessibility and contrast in four colour settings
   diagrams   lines and marks in the diagrams stand out (3 to 1) in six colour settings
   behaviour  menus, windows, folds, old addresses, display options, saved medicines, tools, Quick exit, discreet browsing
@@ -25,6 +26,7 @@ import json, multiprocessing as mp, os, pathlib, re, sys
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]; os.chdir(ROOT); D = ROOT / "dist"
 B = os.environ.get("BASE", "http://127.0.0.1:8767"); CHROME = os.environ.get("CHROME")
+SHOTS = os.environ.get("SHOTS")   # a folder: the engines check also saves a picture of every page there
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
 ONLY = [a for a in sys.argv[1:] if a.startswith("/")]
 KEY = ["/", "/medicines", "/medicines/testosterone-undecanoate", "/supply", "/costs", "/costs/brands", "/doses/oestrogen", "/using", "/using/injecting-at-home", "/where-to-start", "/monitoring/estradiol", "/clinicians",
@@ -47,9 +49,14 @@ def browser(p): return p.chromium.launch(**({"executable_path": CHROME} if CHROM
 
 
 def context(b, w=1280, h=900, store=None, session=None, **kw):
-    """A fresh visitor. Only the local copy is reachable; saved choices (gamsa.*) can be set first."""
+    """A fresh visitor. Only the local copy is reachable; saved choices (gamsa.*) can be set first.
+    bar=False: the page gets the whole width, as on phones and tablets, where the scroll bar takes no room. (Chrome without a window
+    hides the bar but still keeps 15 px free for it.)"""
+    bar = kw.pop("bar", w > 1180)
     c = b.new_context(viewport={"width": w, "height": h}, reduced_motion=kw.pop("reduced_motion", "reduce"), **kw); c.set_default_timeout(8000); c.set_default_navigation_timeout(40000)
     c.route("**/*", lambda r: r.continue_() if r.request.url.startswith((B, "data:", "blob:")) else r.abort())
+    if not bar:  # before the first paint, so it is not counted as the page jumping
+        c.add_init_script("(() => { const set = () => { const e = document.documentElement; if (e) e.style.scrollbarWidth = 'none'; return !!e; }; if (!set()) new MutationObserver((_, o) => { if (set()) o.disconnect(); }).observe(document, {childList: true}); })()")
     if store or session:
         c.add_init_script("try{if(!sessionStorage.getItem('t.set')){" + "".join(f"localStorage.setItem('gamsa.{k}',{json.dumps(v)});" for k, v in (store or {}).items())
                           + "".join(f"sessionStorage.setItem('gamsa.{k}',{json.dumps(v)});" for k, v in (session or {}).items()) + "sessionStorage.setItem('t.set','1')}}catch(e){}")
@@ -153,6 +160,50 @@ def sizes():
     with mp.Pool(min(4, os.cpu_count() or 2)) as pool:
         for x in pool.imap(size, SIZES): bad += x
     out(not bad, "screen sizes", many(bad) or f"{len(SIZES)} sizes from 280 to 3440 px, {len(KEY)} pages: fits (also with text at 125, 150 and 175%), no small targets, no overlaps, readable line length, reference numbers stay with their words")
+
+
+# ---------- words on words ----------
+WORDS = r"""() => {
+ // is this text really shown? (not a hidden table head, a closed fold, or words for screen readers only)
+ const vis = e => { if (!e.checkVisibility({contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true})) return false;
+  const h = e.closest('thead,caption'); if (h && h.getBoundingClientRect().height <= 4) return false;
+  for (let c = e; c && c !== document.body; c = c.parentElement) { const s = getComputedStyle(c), w = c.getBoundingClientRect().width; if ((s.clipPath !== 'none' && w < 4) || (s.position === 'absolute' && w <= 2)) return false;
+   if (c.tagName === 'DETAILS' && !c.open && !e.closest('summary')) return false; if (/sr\b|skip/.test(typeof c.className === 'string' ? c.className : '')) return false; } return true; };
+ const T = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+ while (n = w.nextNode()) { const p = n.parentElement; if (!n.data.trim() || !p || p.closest('script,style,noscript,template,dialog,svg,header,.rb') || !vis(p)) continue;
+  const r = document.createRange(); r.selectNodeContents(n);
+  for (const q of r.getClientRects()) if (q.width >= 4 && q.height >= 4) T.push({e: p, t: n.data.trim().slice(0, 30), l: q.left, r: q.right, y: q.top + scrollY + q.height * .18, b: q.bottom + scrollY - q.height * .18}); }
+ // a word split over two lines without a hyphen (a column too narrow for it). Addresses and long codes may break.
+ const split = new Set(), rg = document.createRange();
+ for (const p of document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main td, main th, main dt, main dd, main summary, main button, main .btn, main label')) { const r0 = p.getBoundingClientRect(); if (r0.height < 30 || !vis(p)) continue;
+  const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let m; while (m = tw.nextNode()) for (const g of m.data.matchAll(/(?<!\u00AD)[A-Za-z\u00C0-\u024F]{3,}/g)) { rg.setStart(m, g.index); rg.setEnd(m, g.index + g[0].length); const q = [...rg.getClientRects()].filter(x => x.width > 1);
+   if (q.length > 1 && q[q.length - 1].top - q[0].top > q[0].height * .6 && !/@|https?:|www\\./.test(m.data) && vis(m.parentElement)) split.add('word split: ' + g[0]); } }
+ const X = [...document.querySelectorAll('main button, main a.btn, main .st')].filter(vis).map(e => { const q = e.getBoundingClientRect(); return {e, t: '[' + e.textContent.trim().slice(0, 20) + ']', l: q.left, r: q.right, y: q.top + scrollY, b: q.bottom + scrollY}; }).filter(x => x.r - x.l > 4);
+ const out = new Set(), hit = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 3 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 2; T.sort((a, b) => a.y - b.y);
+ for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length && T[j].y < T[i].b; j++) if (T[i].e !== T[j].e && hit(T[i], T[j])) out.add('"' + T[i].t + '" on "' + T[j].t + '"');
+ for (const x of X) for (const a of T) if (!x.e.contains(a.e) && hit(x, a)) out.add(x.t + ' covers "' + a.t + '"');
+ for (const e of document.querySelectorAll('main *')) { const s = getComputedStyle(e); if (/hidden|clip/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 8 && s.textOverflow !== 'ellipsis' && !e.closest('svg') && vis(e)) out.add('cut off: ' + e.tagName + '.' + e.className); }
+ return [...split, ...out].slice(0, 6); }"""
+WIDTHS = ((320, 640), (390, 844), (600, 960), (768, 1024), (1024, 768), (1280, 800), (1440, 900), (1920, 1080), (2560, 1440))
+
+
+def word(rs):
+    bad = []
+    with sync_playwright() as p:
+        b = browser(p)
+        for w, h in WIDTHS:
+            pg = context(b, w, h).new_page()
+            for r in rs: pg.goto(B + r, wait_until="load"); pg.evaluate("document.fonts.ready.then(() => 0)"); bad += [f"{w}px {r}: {x}" for x in pg.evaluate(WORDS)]
+            pg.context.close()
+        b.close()
+    return bad
+
+
+def words():
+    """No words on top of other words or under a button, and nothing cut off: every page, small phone to wide monitor."""
+    rs = [r for r in routes() if r != "/explore"]; k = min(4, os.cpu_count() or 2)
+    with mp.Pool(k) as pool: bad = sum(pool.map(word, [rs[i::k] for i in range(k)]), [])
+    out(not bad, "words on words", many(bad) or f"{len(rs)} pages at {len(WIDTHS)} widths: nothing overlaps or is cut off")
 
 
 # ---------- windows, menus and diagrams, in every colour setting ----------
@@ -479,25 +530,59 @@ def _local(r):
     r.fulfill(status=a.status, headers=h, body=a.body())
 
 
-def engines():
+# where things sit on the page: headings, cards, pictures, tables, buttons, columns
+PLACES = """() => { const o = []; for (const e of document.querySelectorAll('.hdr, .hdr .logo, #nav, .hdr button, main h1, main h2, main h3, main .card, main figure, main figure svg, main table, main .btn, main .hub > *, main .paths > *, main input, main select, main .st, .foot, .foot h2')) {
+  if (!e.checkVisibility({visibilityProperty: true, contentVisibilityAuto: true})) continue; const r = e.getBoundingClientRect(); if (r.width < 3 || r.height < 3 || r.right < 0) continue;
+  o.push([e.tagName + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') + ' ' + e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 24), Math.round(r.left), Math.round(r.width), Math.round(r.height)]); } return [document.documentElement.scrollHeight, o]; }"""
+ENGINE_PAGES = KEY + ["/trans", "/allies", "/interactions", "/warning-signs", "/hospital", "/questions", "/sport", "/medicines/bicalutamide", "/medicines/estradiol-patches", "/using/patches", "/using/gel",
+                      "/costs/at-the-counter", "/easy/hospital", "/terminology", "/changes"]
+ENGINE_SIZES = ((320, 640), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1080))
+
+
+def engine(job):
+    """One browser at one size: problems found, and where everything sits (to compare with Chrome)."""
+    name, (w, h) = job; bad, at = [], {}
     with sync_playwright() as p:
-        for name in ("webkit", "firefox"):
-            try: b = getattr(p, name).launch()
-            except Exception: out(None, f"engine {name}", "not installed"); continue
-            bad = []
-            for w, h in ((390, 844), (1280, 900)):
-                c = b.new_context(viewport={"width": w, "height": h}); c.route("**/*", _local); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:90]))
-                for r in KEY:
-                    pg.goto(B + r, wait_until="load"); pg.wait_for_timeout(200)
-                    if (x := pg.evaluate(WIDE)): bad.append(f"{w}px {r}: wider than the screen: {x}")
-                    if not pg.evaluate("!!document.querySelector('.view.on h1, h1')"): bad.append(f"{w}px {r}: no heading")
+        try: b = browser(p) if name == "chromium" else getattr(p, name).launch()
+        except Exception: return name, w, None, at
+        for theme in ("light", "dark"):
+            c = context(b, w, h, {"theme": theme}, bar=False); c.route("**/*", _local); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:90]))
+            for r in ONLY or ENGINE_PAGES:
+                pg.goto(B + r, wait_until="load"); pg.evaluate("document.fonts.ready.then(() => 0)"); pg.wait_for_timeout(150); t = f"{w}px {r}"
+                if SHOTS and r != "/explore": pathlib.Path(SHOTS).mkdir(parents=True, exist_ok=True); pg.screenshot(path=f"{SHOTS}/{name}-{theme}-{w}{r.replace('/', '_')}.jpg", type="jpeg", quality=70, full_page=True, animations="disabled")
+                if theme == "dark": continue
+                if (x := pg.evaluate(WIDE)): bad.append(f"{t}: wider than the screen: {x}")
+                if not pg.evaluate("!!document.querySelector('.view.on h1, h1')"): bad.append(f"{t}: no heading")
+                if r != "/explore": bad += [f"{t}: {x}" for x in pg.evaluate(WORDS)]; at[r] = pg.evaluate(PLACES)
+            if theme == "light":
                 pg.goto(B + "/"); display(pg); pg.wait_for_timeout(200)
                 if not pg.evaluate("document.querySelector('#w-display').open"): bad.append(f"{w}px: display options do not open")
-                bad += [f"{w}px script error: {e}" for e in errs[:3]]; c.close()
-            b.close(); out(not bad, f"engine {name}", many(bad) or f"{len(KEY)} pages at phone and computer width")
+            bad += [f"{w}px script error: {e}" for e in errs[:3]]; c.close()
+        b.close()
+    return name, w, bad, at
 
 
-ALL = {"pages": pages, "sizes": sizes, "panels": panels, "diagrams": diagrams, "behaviour": behaviour, "search": search, "forms": forms, "keyboard": keyboard, "print": printing, "nojs": nojs, "speed": speed, "engines": engines}
+def engines():
+    """Safari's engine (WebKit) and Firefox: the same checks as Chrome, and everything in the same place as in Chrome."""
+    names = ("chromium", "webkit", "firefox"); got = {}
+    with mp.Pool(min(4, os.cpu_count() or 2)) as pool:
+        for name, w, bad, at in pool.imap_unordered(engine, [(n, s) for n in names for s in ENGINE_SIZES]): got[name, w] = bad, at
+    for name in names[1:]:
+        if got[name, 390][0] is None: out(None, f"engine {name}", "not installed"); continue
+        bad = []
+        for w, _ in ENGINE_SIZES:
+            x, at = got[name, w]; bad += x
+            for r, (tall, els) in (got["chromium", w][1] or {}).items():
+                t2, e2 = at.get(r, (0, []))
+                if abs(tall - t2) > max(150, tall * .06): bad.append(f"{w}px {r}: page {t2} px tall, {tall} in Chrome")
+                if [e[0] for e in els] != [e[0] for e in e2]: bad.append(f"{w}px {r}: shows {len(e2)} parts, {len(els)} in Chrome: " + "; ".join(sorted({e[0] for e in els} ^ {e[0] for e in e2})[:3])); continue
+                # a button or label at the end of a row may move to the next line (letters are a hair wider or narrower): its size still has to match
+                off = [f"{a[0]} is {b[1:]}, {a[1:]} in Chrome" for a, b in zip(els, e2) if (abs(a[1] - b[1]) > 16 and not re.search(r"\.(btn|st) ", a[0])) or abs(a[2] - b[2]) > 24 or abs(a[3] - b[3]) > max(64, a[3] * .2)]
+                if off: bad.append(f"{w}px {r}: {off[0]}" + (f" (+{len(off) - 1})" if len(off) > 1 else ""))
+        out(not bad, f"engine {name}", many(bad, 40) or f"{len(ONLY or ENGINE_PAGES)} pages at {len(ENGINE_SIZES)} widths, {ENGINE_SIZES[0][0]} to {ENGINE_SIZES[-1][0]} px: works, and looks the same as in Chrome")
+
+
+ALL = {"pages": pages, "sizes": sizes, "words": words, "panels": panels, "diagrams": diagrams, "behaviour": behaviour, "search": search, "forms": forms, "keyboard": keyboard, "print": printing, "nojs": nojs, "speed": speed, "engines": engines}
 if __name__ == "__main__":
     for k in [a.lstrip("-").replace("engines-only", "engines") for a in sys.argv[1:] if not a.startswith("/")] or ALL:
         try: ALL[k]()

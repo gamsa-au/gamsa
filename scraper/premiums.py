@@ -98,10 +98,11 @@ def listing_codes():
     """Every PBS item number on the site: four or five digits and a capital letter, wherever it stands in the text.
     Until Dec 2026 a number was read only within 40 characters of the word "item" or "PBS", so the later numbers in a list
     ("items 8761D, 8762E, 8763F ...") were never checked: 11 live items were missed (full review M2).
-    The change log is left out: it is history."""
+    The change log is left out: it is history. A colour (#24408E, the blue in the pride flag) is not an item number: on
+    28 Dec 2026 it was looked up as one, and the refresh reported a missing listing."""
     codes = set()
     for f in (R / "content").glob("*.json"):
-        if f.name != "changes.json": codes |= set(re.findall(r"\b\d{4,5}[A-Z]\b", f.read_text()))
+        if f.name != "changes.json": codes |= set(re.findall(r"(?<![#\w])\d{4,5}[A-Z]\b", f.read_text()))
     return sorted(codes - DELISTED)
 
 def parse_item(html, code):
