@@ -4,7 +4,7 @@ from . import data as D, layout as L, parts as X
 from .assets import easy_icon, icon
 from .layout import PAGES, S, crumb_ld, crumbs
 from .parts import CHECKED, HIT, MEDS, ROWS, STATUS, card, dl_card, dot, fold, grid, med_status, note, product, section, st, urgent, when
-from .text import Page, day, esc, file_meta, first, href, phone_links, plain, references, sentence, slug
+from .text import Page, day, esc, file_meta, first, href, phone_links, plain, references, sentence, slug, term_ends
 
 C = D.content
 OUT = {}      # address -> HTML
@@ -96,7 +96,7 @@ def write(path, title, desc, body, view, area, *, noindex=False, full=None, trai
     desc = L.where_desc(desc)
     sc = schemas if schemas is not None else [L.schema(path, title, desc, reviewed_iso)]
     if trail: sc = list(sc) + [crumb_ld(trail)]
-    OUT[path] = L.page(path, title, desc, body if path == "/changes" else phone_links(body), view=view, area=area, schemas=sc, noindex=noindex, full=full, **k)
+    OUT[path] = L.page(path, title, desc, term_ends(body if path == "/changes" else phone_links(body)), view=view, area=area, schemas=sc, noindex=noindex, full=full, **k)
     if index: URLS.append(path)
 
 

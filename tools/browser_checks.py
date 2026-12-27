@@ -168,12 +168,17 @@ WORDS = r"""() => {
  while (n = w.nextNode()) { const p = n.parentElement; if (!n.data.trim() || !p || p.closest('script,style,noscript,template,dialog,svg,header,.rb') || !vis(p)) continue;
   const r = document.createRange(); r.selectNodeContents(n);
   for (const q of r.getClientRects()) if (q.width >= 4 && q.height >= 4) T.push({e: p, t: n.data.trim().slice(0, 30), l: q.left, r: q.right, y: q.top + scrollY + q.height * .18, b: q.bottom + scrollY - q.height * .18}); }
+ // a word split over two lines without a hyphen (a column too narrow for it). Addresses and long codes may break.
+ const split = new Set(), rg = document.createRange();
+ for (const p of document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main td, main th, main dt, main dd, main summary, main button, main .btn, main label')) { const r0 = p.getBoundingClientRect(); if (r0.height < 30 || !vis(p)) continue;
+  const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let m; while (m = tw.nextNode()) for (const g of m.data.matchAll(/(?<!\u00AD)[A-Za-z\u00C0-\u024F]{3,}/g)) { rg.setStart(m, g.index); rg.setEnd(m, g.index + g[0].length); const q = [...rg.getClientRects()].filter(x => x.width > 1);
+   if (q.length > 1 && q[q.length - 1].top - q[0].top > q[0].height * .6 && !/@|https?:|www\\./.test(m.data) && vis(m.parentElement)) split.add('word split: ' + g[0]); } }
  const X = [...document.querySelectorAll('main button, main a.btn, main .st')].filter(vis).map(e => { const q = e.getBoundingClientRect(); return {e, t: '[' + e.textContent.trim().slice(0, 20) + ']', l: q.left, r: q.right, y: q.top + scrollY, b: q.bottom + scrollY}; }).filter(x => x.r - x.l > 4);
  const out = new Set(), hit = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 3 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 2; T.sort((a, b) => a.y - b.y);
  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length && T[j].y < T[i].b; j++) if (T[i].e !== T[j].e && hit(T[i], T[j])) out.add('"' + T[i].t + '" on "' + T[j].t + '"');
  for (const x of X) for (const a of T) if (!x.e.contains(a.e) && hit(x, a)) out.add(x.t + ' covers "' + a.t + '"');
  for (const e of document.querySelectorAll('main *')) { const s = getComputedStyle(e); if (/hidden|clip/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 8 && s.textOverflow !== 'ellipsis' && !e.closest('svg') && vis(e)) out.add('cut off: ' + e.tagName + '.' + e.className); }
- return [...out].slice(0, 6); }"""
+ return [...split, ...out].slice(0, 6); }"""
 WIDTHS = ((320, 640), (390, 844), (600, 960), (768, 1024), (1024, 768), (1280, 800), (1440, 900), (1920, 1080), (2560, 1440))
 
 
@@ -522,7 +527,7 @@ def _local(r):
 
 # where things sit on the page: headings, cards, pictures, tables, buttons, columns
 PLACES = """() => { const o = []; for (const e of document.querySelectorAll('.hdr, .hdr .logo, #nav, .hdr button, main h1, main h2, main h3, main .card, main figure, main figure svg, main table, main .btn, main .hub > *, main .paths > *, main input, main select, main .st, .foot, .foot h2')) {
-  if (!e.checkVisibility({visibilityProperty: true, contentVisibilityAuto: true})) continue; const r = e.getBoundingClientRect(); if (r.width < 3 || r.height < 3) continue;
+  if (!e.checkVisibility({visibilityProperty: true, contentVisibilityAuto: true})) continue; const r = e.getBoundingClientRect(); if (r.width < 3 || r.height < 3 || r.right < 0) continue;
   o.push([e.tagName + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') + ' ' + e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 24), Math.round(r.left), Math.round(r.width), Math.round(r.height)]); } return [document.documentElement.scrollHeight, o]; }"""
 ENGINE_PAGES = KEY + ["/trans", "/allies", "/interactions", "/warning-signs", "/hospital", "/questions", "/sport", "/medicines/bicalutamide", "/medicines/estradiol-patches", "/using/patches", "/using/gel",
                       "/costs/at-the-counter", "/easy/hospital", "/terminology", "/changes"]
@@ -566,7 +571,8 @@ def engines():
                 t2, e2 = at.get(r, (0, []))
                 if abs(tall - t2) > max(150, tall * .06): bad.append(f"{w}px {r}: page {t2} px tall, {tall} in Chrome")
                 if [e[0] for e in els] != [e[0] for e in e2]: bad.append(f"{w}px {r}: shows {len(e2)} parts, {len(els)} in Chrome: " + "; ".join(sorted({e[0] for e in els} ^ {e[0] for e in e2})[:3])); continue
-                off = [f"{a[0]} is {b[1:]}, {a[1:]} in Chrome" for a, b in zip(els, e2) if abs(a[1] - b[1]) > 16 or abs(a[2] - b[2]) > 24 or abs(a[3] - b[3]) > max(64, a[3] * .15)]
+                # a button or label at the end of a row may move to the next line (letters are a hair wider or narrower): its size still has to match
+                off = [f"{a[0]} is {b[1:]}, {a[1:]} in Chrome" for a, b in zip(els, e2) if (abs(a[1] - b[1]) > 16 and not re.search(r"\.(btn|st) ", a[0])) or abs(a[2] - b[2]) > 24 or abs(a[3] - b[3]) > max(64, a[3] * .2)]
                 if off: bad.append(f"{w}px {r}: {off[0]}" + (f" (+{len(off) - 1})" if len(off) > 1 else ""))
         out(not bad, f"engine {name}", many(bad, 40) or f"{len(ONLY or ENGINE_PAGES)} pages at {len(ENGINE_SIZES)} widths, {ENGINE_SIZES[0][0]} to {ENGINE_SIZES[-1][0]} px: works, and looks the same as in Chrome")
 

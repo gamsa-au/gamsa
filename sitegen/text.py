@@ -187,7 +187,15 @@ class Page:
                 "reproduced with permission of the Australian Government Department of Health, Disability and Ageing. The rest of this page is GAMSA’s own explanation.</p>")
 
 
-_PHONE = re.compile(r"(?<![\d(,.–-])(1[38]00 \d{3} \d{3}|1[38]00 \d\d \d{4}|13 \d\d \d\d|13 \d{4}|131 \d{3}|\(0[2-8]\) \d{4} \d{4}|000)(?![\d,–-]|\.\d)")
+_TERM = re.compile(r'(\(?<button type="button" class="term"[^>]*>[^<]*</button>(?:<sup class="cite">.*?</sup>)?[.,;:)!?’”]*)')
+
+
+def term_ends(h):
+    """A comma, full stop or bracket stays on the same line as the glossary word it belongs to (Safari and Firefox would let it start the next line)."""
+    return _TERM.sub(lambda m: m[0] if m[0].startswith("<button") and m[0].endswith("</button>") else f'<span class="nw">{m[0]}</span>', h)
+
+
+_PHONE = re.compile(r"(?<![\d(,.–-])(0477 13 11 14|1[38]00 \d{3} \d{3}|1[38]00 \d\d \d{4}|13 \d\d \d\d|13 \d{4}|131 \d{3}|\(0[2-8]\) \d{4} \d{4}|000)(?![\d–-]|[.,]\d)")   # 0477 13 11 14 is Lifeline by text message
 
 
 def phone_links(h):
@@ -201,7 +209,7 @@ def phone_links(h):
             m = re.match(r"<(/?)(a|button|h[1-6]|summary|script|style|option|textarea|svg|label|legend|code)\b", p)
             if m and not p.endswith("/>"): depth += -1 if m[1] else 1
         elif not depth and p:
-            p = _PHONE.sub(lambda m: f'<a href="tel:{re.sub(r"[^0-9]", "", m[0])}">{m[0]}</a>', p)
+            p = _PHONE.sub(lambda m: f'<a href="{"sms" if m[0].startswith("04") else "tel"}:{re.sub(r"[^0-9]", "", m[0])}">{m[0]}</a>', p)
         out.append(p)
     return "".join(out)
 
