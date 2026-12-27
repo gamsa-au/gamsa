@@ -96,7 +96,7 @@ def pages():
 
 
 # ---------- screen sizes ----------
-SIZES = [(280, 653), (320, 640), (360, 780), (390, 844), (430, 932), (600, 960), (667, 375), (744, 1133), (820, 1180), (1024, 1366), (1180, 820), (1280, 600), (1440, 900), (1920, 1080), (2560, 1440), (3440, 1440)]
+SIZES = [(280, 653), (320, 640), (360, 780), (390, 844), (430, 932), (600, 960), (667, 375), (744, 1133), (820, 1180), (960, 1080), (1024, 1366), (1100, 800), (1180, 820), (1280, 600), (1440, 900), (1920, 1080), (2560, 1440), (3440, 1440)]
 BIG = ["/", "/supply", "/medicines", "/medicines/estradiol-patches", "/costs/at-the-counter", "/using", "/easy", "/easy/hospital"]
 SMALL = """() => { const bad = []; document.querySelectorAll('.hdr a, .hdr button, main button, main .card, main .chip, main .btn, main summary, main input:not([type=hidden]), main select, .foot li a').forEach(e => { if (e.closest('.hp') || !e.checkVisibility()) return; const s = getComputedStyle(e); if (s.visibility === 'hidden') return;
   const l = e.closest('label') || e, r = l.getBoundingClientRect(); if (r.width && r.height && (r.width < 24 || r.height < 24) && !(e.matches('.term'))) bad.push((e.id || e.className || e.tagName) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }); return [...new Set(bad)].slice(0, 3); }"""
@@ -249,6 +249,21 @@ def behaviour():
         tops.nth(1).click(); t("only one menu open", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 1)
         pg.keyboard.press("Escape"); t("Esc closes the menu", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 0); t("Esc puts the focus back", js("document.activeElement.classList.contains('top')"))
         tops.nth(0).click(); pg.locator(".strip p").click(position={"x": 3, "y": 3}); t("a click elsewhere closes the menu", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 0)
+        # the same menus with a mouse, without a click
+        seen = lambda: js("[...document.querySelectorAll('.top[aria-expanded=true]')].map(e => e.textContent.trim()).join()")
+        def rest(x, y, ms): pg.mouse.move(x, y, steps=6); pg.wait_for_timeout(ms)
+        at = lambda i: (lambda r: (r["x"] + r["width"] / 2, r["y"] + r["height"] / 2))(tops.nth(i).bounding_box())
+        rest(*at(0), 300); one = seen(); t("a menu opens when the mouse rests on it", one != "")
+        r = pg.locator(".top[aria-expanded=true] + .mega").bounding_box(); rest(r["x"] + r["width"] - 80, r["y"] + 60, 500); t("it stays open on the way to its links", seen() == one, seen())
+        rest(*at(1), 400); two = seen(); t("resting on another name changes the menu", two not in ("", one), two)
+        rest(640, 700, 600); t("it closes when the mouse leaves", seen() == "", seen())
+        tops.nth(1).click(); rest(640, 700, 600); t("a menu opened with a click stays", seen() == two, seen()); pg.keyboard.press("Escape")
+        # the full bar stays as the window gets narrower; the Menu button is for tablets held upright and phones
+        for w, bar in ((1366, True), (1100, True), (1024, True), (960, True), (820, False), (390, False)):
+            pg.set_viewport_size({"width": w, "height": 768}); pg.goto(B + "/")
+            t(f"{'the full menu bar' if bar else 'the Menu button'} at {w}", js("document.querySelector('#nav .top').checkVisibility()") == bar and js("document.querySelector('#menu').checkVisibility()") != bar)
+            if bar: t(f"nothing in the bar touches at {w}", js("(() => { const r = [...document.querySelectorAll('.hdr-in .logo, .nav .top, .acts > *')].map(e => e.getBoundingClientRect()).filter(b => b.width).sort((a, b) => a.left - b.left); return r.every((b, i) => !i || b.left >= r[i - 1].right - 1) && r[r.length - 1].right <= innerWidth; })()"))
+        pg.set_viewport_size({"width": 1280, "height": 900})
         # windows
         for k in ("help", "display", "search"):
             pg.goto(B + "/"); pg.locator(f'.acts [data-open={k}]').click(); t(f"{k} window opens", js(f"document.querySelector('#w-{k}').open")); pg.keyboard.press("Escape"); t(f"Esc closes the {k} window", not js(f"document.querySelector('#w-{k}').open")); t(f"focus returns after {k}", js(f"document.activeElement.dataset.open") == k, js("document.activeElement.outerHTML.slice(0,60)"))

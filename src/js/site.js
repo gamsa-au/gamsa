@@ -41,7 +41,17 @@
   var nav = $("#nav"), mb = $("#menu"), tops = $$(".top[aria-expanded]", nav), narrow = function(){ return getComputedStyle(mb).display !== "none"; };
   function shut(b){ b.setAttribute("aria-expanded", "false"); }
   function closeMenu(){ tops.forEach(shut); if (nav.classList.contains("open")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); H.classList.remove("navlock"); $(".t", mb).textContent = "Menu"; } }
-  tops.forEach(function(b){ b.addEventListener("click", function(){ var on = b.getAttribute("aria-expanded") === "true"; tops.forEach(shut); if (!on) { b.setAttribute("aria-expanded", "true"); hidePop(); } }); });
+  function drop(b){ tops.forEach(shut); if (b) { b.setAttribute("aria-expanded", "true"); hidePop(); } }
+  /* a menu opens on a click, and with a mouse also when the pointer rests on its name. Moving on to its panel at a slant crosses the other names,
+     so another menu takes over only after the pointer has rested there for a moment, and leaving gives a third of a second to come back. A menu opened with a click stays open until it is closed */
+  var over = null, rest = 0, away = 0;
+  tops.forEach(function(b){
+    b.addEventListener("click", function(){ clearTimeout(rest); var on = b.getAttribute("aria-expanded") === "true" && over !== b; over = null; drop(on ? null : b); });
+    var li = b.parentNode, mouse = function(e){ return e.pointerType === "mouse" && !narrow(); };
+    li.addEventListener("pointerenter", function(e){ if (!mouse(e)) return; clearTimeout(away); clearTimeout(rest); if (b.getAttribute("aria-expanded") === "true") return;
+      rest = setTimeout(function(){ over = b; drop(b); }, tops.some(function(x){ return x.getAttribute("aria-expanded") === "true"; }) ? 220 : 120); });
+    li.addEventListener("pointerleave", function(e){ if (!mouse(e)) return; clearTimeout(rest); if (over === b) away = setTimeout(function(){ over = null; if (!li.contains(Dc.activeElement)) shut(b); }, 350); });
+  });
   mb.addEventListener("click", function(e){ e.preventDefault(); var on = !nav.classList.contains("open"); if (!on) { closeMenu(); return; }
     H.style.setProperty("--navtop", Math.round($("#hdr").getBoundingClientRect().bottom) + "px"); nav.classList.add("open"); mb.setAttribute("aria-expanded", "true"); $(".t", mb).textContent = "Close"; H.classList.add("navlock"); });
   mb.addEventListener("keydown", function(e){ if (e.key === " ") { e.preventDefault(); mb.click(); } });

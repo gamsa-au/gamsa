@@ -77,13 +77,13 @@ def nav(here):
 def header(here):
     return (f'<a class="skip" href="#main">Skip to the main content</a>'
             f'<header class="top-h"><div class="strip"><div class="wrap"><p>Gender-Affirming Medicines South Australia</p>'
-            f'<ul><li><a href="/easy">Easy Read</a></li><li><a href="/changes">What’s changed</a></li><li><a href="/feedback">Contact</a></li></ul>'
+            f'<ul><li><a href="/easy">Easy Read</a></li><li><a href="/resources">Other services</a></li><li><a href="/changes">What’s changed</a></li><li><a href="/about">About</a></li><li><a href="/feedback">Contact</a></li></ul>'
             f'<button type="button" class="strip-a" data-open="display">{icon("access")}<span class="t" aria-hidden="true">Accessibility</span><span class="sr">Accessibility options</span></button></div></div>'
             f'<div class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="/" aria-label="GAMSA home">{LOGO}<span>GAMSA</span></a>{nav(here)}'
             f'<div class="acts"><a class="act search" href="/search" data-open="search">{icon("search")}<span class="t">Search</span><span class="sr"> this site</span></a>'
             f'<button type="button" class="act disp" data-open="display" title="Accessibility options">{icon("access")}<span class="sr">Accessibility options</span></button>'
-            f'<a class="act help" href="#help-lines" data-open="help">{icon("life")}<span class="t">Need help now?</span><span class="sr"> Crisis and support lines</span></a>'
-            f'<a class="act exit" id="exit" href="https://www.bom.gov.au/" rel="noreferrer" title="Leave this site quickly (or press Esc twice). The weather opens instead.">{icon("exit")}<span class="lbl">Quick exit</span><span class="lbl-s" aria-hidden="true">Exit</span><span class="sr"> Leave this site quickly</span></a>'
+            f'<a class="act help" href="#help-lines" data-open="help">{icon("life")}<span class="t">Need help now?</span><span class="lbl-s">Help</span><span class="sr"> Crisis and support lines</span></a>'
+            f'<a class="act exit" id="exit" href="https://www.bom.gov.au/" rel="noreferrer" title="Leave this site quickly (or press Esc twice). The weather opens instead.">{icon("exit")}<span class="lbl">Quick exit</span><span class="lbl-s">Exit</span><span class="sr"> Leave this site quickly</span></a>'
             f'<a class="act menu" id="menu" href="#site-map" role="button" aria-expanded="false" aria-controls="nav">{icon("menu")}<span class="t">Menu</span><span class="sr"> Site menu</span></a></div></div></div></header>')
 
 

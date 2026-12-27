@@ -23,6 +23,9 @@
 .act.exit{background:var(--ink);color:var(--bg);padding-inline:.95rem} .act.exit:hover{background:var(--red);color:var(--bg)}
 .act.menu{display:none;border-color:var(--line-2)}
 .lbl-s{display:none}
+@snug{.act.search .t,.act.help .t{display:none} .act.help .lbl-s{display:inline} .act.search{padding:.4rem;border-color:transparent;color:var(--ink)} .nav>ul{gap:0} .nav .top{padding-inline:.55rem;gap:.2rem;font-size:.9688rem} .acts{gap:.1rem} .act.help{padding-inline:.5rem} .act.exit{padding-inline:.8rem;margin-left:.25rem} .logo{margin-right:.35rem} .mega-in{grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1.5rem} .mega-cols{columns:3 11rem}}
+@media (min-width:60em) and (max-width:65.99em){.act.exit .lbl{display:none} .act.exit .lbl-s{display:inline} .nav .top{padding-inline:.42rem}}
+@media (min-width:60em) and (max-width:65.99em){.act.help .lbl-s{display:none} .act.help{padding:.4rem} .nav .top{padding-inline:.36rem}}
 /* the drop-down panels */
 .mega{position:absolute;left:0;right:0;top:100%;margin-top:3px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow-2);visibility:hidden;opacity:0;transform:translateY(-.4rem);transition:opacity .15s,transform .15s,visibility 0s .15s;max-height:calc(100dvh - var(--hh));overflow:auto}
 .top[aria-expanded=true]+.mega,html:not(.js) .nav li:is(:hover,:focus-within)>.mega{visibility:visible;opacity:1;transform:none;transition:opacity .15s,transform .15s}
