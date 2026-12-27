@@ -55,7 +55,8 @@ def context(b, w=1280, h=900, store=None, session=None, **kw):
     bar = kw.pop("bar", w > 1180)
     c = b.new_context(viewport={"width": w, "height": h}, reduced_motion=kw.pop("reduced_motion", "reduce"), **kw); c.set_default_timeout(8000); c.set_default_navigation_timeout(40000)
     c.route("**/*", lambda r: r.continue_() if r.request.url.startswith((B, "data:", "blob:")) else r.abort())
-    if not bar: c.add_init_script("addEventListener('DOMContentLoaded', () => { document.documentElement.style.scrollbarWidth = 'none'; })")
+    if not bar:  # before the first paint, so it is not counted as the page jumping
+        c.add_init_script("(() => { const set = () => { const e = document.documentElement; if (e) e.style.scrollbarWidth = 'none'; return !!e; }; if (!set()) new MutationObserver((_, o) => { if (set()) o.disconnect(); }).observe(document, {childList: true}); })()")
     if store or session:
         c.add_init_script("try{if(!sessionStorage.getItem('t.set')){" + "".join(f"localStorage.setItem('gamsa.{k}',{json.dumps(v)});" for k, v in (store or {}).items())
                           + "".join(f"sessionStorage.setItem('gamsa.{k}',{json.dumps(v)});" for k, v in (session or {}).items()) + "sessionStorage.setItem('t.set','1')}}catch(e){}")
