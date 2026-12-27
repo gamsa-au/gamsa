@@ -43,7 +43,7 @@
     /* the start: the pump's nozzle, or the right edge of the page where the drawing is hidden */
     var A = art && art.getBoundingClientRect().width ? rect(art) : null, start;
     if (A && A.r < trunk - w) {
-      var z = A.w / 400, sx = A.x + (293 + .88 * 96) * z, sy = A.y + (314 - 80 - .88 * 185) * z, dx = trunk - sx, drop = Math.max(40, Math.round(dx * 1.7));
+      var z = A.w / 400, sx = A.x + (293 + .88 * 96) * z, sy = A.y + (314 - art.viewBox.baseVal.y - .88 * 185) * z, dx = trunk - sx, drop = Math.max(40, Math.round(dx * 1.7));
       start = ["M" + pt(sx - 1, sy), line(sx, sy), "C" + pt(sx + dx * .62, sy) + " " + pt(trunk, sy + drop * .42) + " " + pt(trunk, sy + drop)];
     } else { var y0 = snap(rect(hero).y + 8), e = Math.min(36, W + 40 - trunk); start = ["M" + pt(W + 40, y0), line(trunk + e, y0), leftDown(trunk + e, y0, e)]; }
     /* each strand's whole route in pieces, split wherever another strand leaves, so shared runs are the same piece */
@@ -95,7 +95,7 @@
     R = {svg: s, S: S, lo: lo, hi: hi}; pos = still() ? hi : first ? lo : Math.max(lo, Math.min(hi, pos));
     if (first && !still()) {
       var ar = art && art.getBoundingClientRect(), seen = ar && ar.width && ar.bottom > 0 && ar.top < H.clientHeight;
-      if (seen) { hold = true; setTimeout(function(){ art.classList.add("press"); }, 700); setTimeout(function(){ hold = false; kick(); }, 940); }   /* the pump is pressed, then the ribbon pours */
+      if (seen) { hold = true; setTimeout(function(){ art.classList.add("press"); }, 1350); setTimeout(function(){ hold = false; kick(); }, 1590); }   /* the drawing finishes, the pump is pressed, then the ribbon pours */
       else if (scrollY > 0) pos = Math.max(lo, Math.min(hi, scrollY + H.clientHeight * LINE));
     }
     first = false; document.body.appendChild(s); paint(); kick();

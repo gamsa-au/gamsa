@@ -592,15 +592,15 @@ def home():
         m = MEDS.get(k); s, words = X.med_label(m) if m else (rs[0]["status"], STATUS[rs[0]["status"]][1])
         li += f'<li><a href="/medicines/{k}#supply"><span>{esc(short(m)) if m else esc(rs[0]["brand"])}</span>{st(s, words)}</a></li>'
     rest = len(G) - 5
-    say = f'<strong>{len(G)} medicine{"s have" if len(G) != 1 else " has"}</strong> a brand or strength that is hard to get, or a funding change.' if G else "<strong>No shortage notices today.</strong>"
-    today = (f'<section class="today" aria-labelledby="td"><div class="today-h"><h2 id="td">Supply today</h2><p>{say} Checked against TGA records on {esc(CHECKED)}.</p></div>' + (f"<ul>{li}</ul>" if li else "")
-             + f'<a class="more" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a></section>')
-    hero = ('<section class="hero"><div class="hero-t"><h1 tabindex="-1">Gender-Affirming Medicines <span>South Australia</span></h1>'
-            '<p class="lede">Clear, referenced information on what is in stock, what it costs, how to use it and what to watch for. Written and checked by a <a href="/about">registered pharmacist in Adelaide</a>.</p>'
+    today = ('<section class="today" aria-labelledby="td"><h2 id="td">Supply today</h2>' + (f"<ul>{li}</ul>" if li else "<p>No shortage notices today.</p>")
+             + f'<div class="today-f"><a class="btn sm" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a><p>Checked against TGA records on {esc(CHECKED).replace(' ', chr(160))}.</p></div></section>')
+    hero = ('<section class="hero"><div class="wrap hero-in"><div class="hero-t"><h1 tabindex="-1"><span class="eyebrow">Gender-Affirming Medicines South Australia</span> Your medicines, clearly explained.</h1>'
+            '<p class="lede">What is in stock, what it costs, how to use it and what to watch for.</p>'
+            '<p class="ours"><span>For our community, and the people who care, prescribe and dispense.</span></p>'
             f'<a class="hs" href="/search" data-open="search">{icon("search")}<span class="t">Medicine, brand or question</span><span class="go">Search</span></a>'
             '<ul class="try"><li>Popular</li>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in (("/medicines/estradiol-patches", "Patches"), ("/medicines/testosterone-undecanoate", "Reandron"), ("/costs/paying-less#the-safety-net", "Safety Net"), ("/monitoring", "Blood tests"))) + "</ul></div>"
-            f'<div class="hero-a">{(D.R/"src/home-art.svg").read_text().strip()}</div></section>')
-    six = '<section class="hsec" aria-labelledby="need"><h2 id="need">What do you need today?</h2><ul class="six" id="tasks">' + "".join(card(*x[:4], cls="a-" + x[4]) for x in (
+            f'<div class="shelf"><div class="hero-a">{(D.R/"src/home-art.svg").read_text().strip()}</div>{today}</div></div></section>')
+    six = '<section class="lift" aria-labelledby="need"><h2 class="sr" id="need">What do you need today?</h2><ul class="six" id="tasks">' + "".join(card(*x[:4], cls="a-" + x[4]) for x in (
         ("/where-to-start", "I want to start hormones", "The first steps, the first visit and your first script.", "sprout", "guides"), ("/supply", "My medicine is out of stock", "What is short right now, and what your pharmacist can do.", "box", "supply"),
         ("/costs", "What will it cost?", "PBS prices, the Safety Net and ways to pay less.", "wallet", "meds"), ("/using", "How do I use it?", "Patches, gel, injections, tablets and implants.", "patch", "meds"),
         ("/monitoring", "What do my blood tests mean?", "Which tests, when, and how to read the results.", "tube", "clin"), ("/pharmacy", "I need help at the pharmacy", "Running out, scripts, and the name on your label.", "store", "family"))) + "</ul>" + mine_box() + "</section>"
@@ -629,7 +629,7 @@ def home():
         ("steth", "Written by a pharmacist", "Theodore South, BPharm (Hons), registered in South Australia. <a href=\"/about\">About GAMSA</a>"), ("book", "Sources on every page", "Australian product information, the AusPATH standards of care, the TGA and the PBS."), ("refresh", "Kept current", f"Supply checked {esc(CHECKED)}. PBS prices checked {esc(D._prem['checkedAt'])}. <a href=\"/changes\">What’s changed</a>"),
         ("shield", "Private and independent", "No ads, no account, no tracking cookies, no payment from medicine companies. <a href=\"/privacy\">Privacy</a>"))) + "</ul></section>")
     sc = [{"@context": "https://schema.org", "@graph": [dict(L.ORG, **{"@id": L.SITE + "/#org"}), {"@type": "WebSite", "name": L.ORG["name"], "url": L.SITE + "/", "inLanguage": "en-AU", "publisher": {"@id": L.SITE + "/#org"}}]}]
-    write("/", PAGES["/"]["title"], L.BASE_DESC, '<div class="wrap">' + hero + today + six + guides + meds + tools + x3 + trust + "</div>", "v-home", "meds", schemas=sc, scripts=["home.js"], cls="home")
+    write("/", PAGES["/"]["title"], L.BASE_DESC, hero + '<div class="wrap">' + six + guides + meds + tools + x3 + trust + "</div>", "v-home", "meds", schemas=sc, scripts=["home.js"], cls="home")
 
 
 def not_found():

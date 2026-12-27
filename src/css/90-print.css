@@ -4,7 +4,7 @@
   :root,html.dark,html.hc,html.hc.dark{color-scheme:light;--bg:#fff;--bg-2:#fff;--card:#fff;--ink:#000;--ink-2:#333;--line:#bbb;--line-2:#888;--brand:#0B5D7A;--brand-s:#fff;--on-brand:#fff;--band:#fff;--band-ink:#000;--band-ink-2:#333;--ac-s:#fff;--red-s:#fff;--amber-s:#fff;--green-s:#fff;--grey-s:#fff;--red:#8A1F1A;--amber:#5F3D00;--green:#124C2F;--shadow:none;--shadow-2:none}
   html,html.ts125,html.ts150,html.ts175{font-size:10.5pt} body{line-height:1.45}
   .strip,.hdr,.toc,.toc-m,.crumb,.tools,.btns,.keep,.up,.tts,.fz,.tabs,.bar-n,.foot-in,.ack .flags,.skip,dialog,.ask,.form,.no-print,.savb{display:none!important}
-  .ph,.er-cover,.hero{background:none!important;padding:0 0 4mm;border-bottom:1pt solid #888} .page{display:block;padding-top:5mm} .wrap{width:100%;max-width:none}
+  .ph,.er-cover,.hero{background:none!important;padding:0 0 4mm;border-bottom:1pt solid #888} .hero::before,.hero-a,.hero .ours::before,.hero .hs,.hero .try,.rb{display:none!important} .hero-in{display:block;padding:0} .today{box-shadow:none;border:1pt solid #888;margin-top:5mm} .page{display:block;padding-top:5mm} .wrap{width:100%;max-width:none}
   .foot{margin-top:8mm;background:none;color:#333;font-size:8.5pt} .foot::before{display:none} .foot-b{border-color:#bbb;padding:3mm 0 0} .foot a{color:#333}
   h2,h3,.urgent-h{break-after:avoid} .sec{break-inside:auto} .sec+.sec{margin-top:6mm} :is(.urgent,.note,.card,.kv,.steps>li,.tbl tr,.er-row,.sl>li,figure.gf){break-inside:avoid} .urgent,.note,.kv{border:1pt solid #888}
   details::details-content{content-visibility:visible!important;display:block!important;block-size:auto!important} details>summary .chev{display:none}
