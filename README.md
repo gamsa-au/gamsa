@@ -153,6 +153,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `browsers.yml` | each push that changes the site; 3rd of the month | Safari (WebKit) and Firefox check; `browsers` issue |
 | `weekly-digest.yml` | Monday about 09:00 Adelaide | One summary issue of the week's failed runs and open problems (none in a quiet week) |
 | `analytics.yml` | Monday | Weekly visitor totals into `data/analytics.json` |
+| `traffic.yml` | every 3 hours | Visits and page views per day into the database, for gamsa.au/admin/traffic |
 | `d1-backup.yml` | 2nd of the month | Encrypted copy of the database, saved in the private project gamsa-au/gamsa-backups for about three months, plus a zip of this repo kept 90 days as a run download |
 | `expiry.yml` | weekly | Renewal reminders (`renewal` issue) |
 | `on-time-gate.yml` | called by the others | Stops a late GitHub-timer run when gamsa-helper already started that job |

@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS csp_reports (
 -- Only a number per day; no IP, user agent, cookie or referrer. The functions also create it themselves on first use
 -- (functions/_lib/counts.js), so nothing has to be run by hand.
 CREATE TABLE IF NOT EXISTS counts (
-  day  TEXT NOT NULL,      -- YYYY-MM-DD (UTC)
+  day  TEXT NOT NULL,      -- YYYY-MM-DD (Adelaide; UTC before 28 Dec 2026)
   kind TEXT NOT NULL,      -- file | ref
   key  TEXT NOT NULL,
   n    INTEGER NOT NULL DEFAULT 0,
@@ -136,4 +136,17 @@ CREATE TABLE IF NOT EXISTS helper_watch (
   alerted INTEGER NOT NULL DEFAULT 0,
   detail  TEXT,
   changed TEXT
+);
+
+-- Dec 2026: visits and page views per day, for /admin/traffic. Written every 3 hours by tools/traffic.py (GitHub robot
+-- "Visitor numbers") from Cloudflare Web Analytics, read by functions/_lib/traffic.js. Totals only, nothing per visitor.
+-- kind = 'total' (key ''), 'page' (path), 'from' (outside website), 'country' (two letters) or 'device'.
+CREATE TABLE IF NOT EXISTS traffic (
+  day    TEXT NOT NULL,    -- YYYY-MM-DD (Adelaide)
+  kind   TEXT NOT NULL,
+  key    TEXT NOT NULL,
+  views  INTEGER NOT NULL DEFAULT 0,
+  visits INTEGER NOT NULL DEFAULT 0,
+  est    INTEGER NOT NULL DEFAULT 0,   -- 1 = Cloudflare only had a rounded figure for that day
+  PRIMARY KEY (day, kind, key)
 );

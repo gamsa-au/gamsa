@@ -16,6 +16,7 @@ export const JOBS = [
   ["weekly-digest.yml",     ADELAIDE,  (t) => t.wd === "Mon" && t.hh === 9 && t.mm === 0],
   ["expiry.yml",            ADELAIDE,  (t) => t.wd === "Mon" && t.hh === 9 && t.mm === 15,     { token_expires: "?" }],
   ["analytics.yml",         ADELAIDE,  (t) => t.wd === "Mon" && t.hh === 13 && t.mm === 15],
+  ["traffic.yml",           ADELAIDE,  (t) => t.hh % 3 === 0 && t.mm === 45],                   // every 3 hours
 ];
 
 const fmt = {};
