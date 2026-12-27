@@ -44,6 +44,12 @@ test("expiry check asks for the token date; analytics Monday afternoon", () => {
   assert.deepEqual(files("2026-12-14T02:45:00Z"), ["uptime.yml", "analytics.yml"]);   // 13:15 ACDT
 });
 
+test("visitor numbers every 3 hours, Adelaide time", () => {
+  assert.deepEqual(files("2026-12-27T02:15:00Z"), ["uptime.yml", "traffic.yml"]);   // 12:45 ACDT
+  assert.deepEqual(files("2027-06-27T03:15:00Z"), ["uptime.yml", "traffic.yml"]);   // 12:45 ACST
+  assert.deepEqual(files("2026-12-27T03:15:00Z"), ["uptime.yml"]);
+});
+
 test("every job fires exactly once over a year (except uptime)", () => {
   const n = {};
   for (let t = Date.parse("2027-01-01T00:00:00Z"); t < Date.parse("2028-01-01T00:00:00Z"); t += 15 * 60e3)
@@ -56,6 +62,7 @@ test("every job fires exactly once over a year (except uptime)", () => {
   assert.equal(n["weekly-digest.yml"], 52);
   assert.equal(n["expiry.yml"], 52);
   assert.equal(n["analytics.yml"], 52);
+  assert.equal(n["traffic.yml"], 365 * 8);
 });
 
 test("clock gives 24-hour time", () => {

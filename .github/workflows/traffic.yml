@@ -1,0 +1,43 @@
+name: Visitor numbers
+
+# Dec 2026. Every 3 hours tools/traffic.py saves the visits and page views of the last 3 days in the site's database, for
+# gamsa.au/admin/traffic. Cloudflare keeps exact figures for a few days only, so they are saved while fresh.
+# Totals only: nothing about a visitor, and nothing is written to this repository.
+# Secrets, by name only, all in use already: CLOUDFLARE_ANALYTICS_TOKEN and CLOUDFLARE_ACCOUNT_ID (Weekly analytics) and
+# CLOUDFLARE_API_TOKEN (the database part of the backup).
+# Cloudflare's gamsa-helper Worker starts it on time. GitHub's own timer is a daily back-up; an extra run does no harm,
+# so there is no gate. A failed run shows up in the Weekly digest issue; the next run catches up.
+on:
+  schedule:
+    - cron: '50 12 * * *'
+  workflow_dispatch:
+    inputs:
+      started_by:
+        description: "Leave as it is (Cloudflare's on-time starter sets this to cloudflare)"
+        type: string
+        default: hand
+
+run-name: "${{ inputs.started_by == 'cloudflare' && 'On time: visitor numbers' || '' }}"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: traffic
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: Save the last 3 days
+        env:
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ANALYTICS_SITE_TAG: ${{ vars.CLOUDFLARE_ANALYTICS_SITE_TAG }}
+        run: python tools/traffic.py
