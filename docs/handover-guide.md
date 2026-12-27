@@ -242,7 +242,7 @@ Four settings in `site-config.json` change what every page shows. Change them on
 
 1. The website updates itself. The monthly robot reads the new co-payment and Safety Net amounts from the PBS (about 2 January), and every page that shows them changes, including the year and the number of scripts to reach the Safety Net. If the PBS page still shows last year's amounts, the robot changes nothing, opens a "scraper" issue and tries again each day.
 2. Glance at gamsa.au/costs to check the new amounts and the year look right.
-3. The printable pharmacy visit checklist no longer shows the Safety Net amounts (since December 2026), so it needs no yearly change. It does say "A PBS script costs up to $25.00, or $7.70 with a concession". Those two amounts are frozen until the end of the decade. If one ever changes, GitHub opens a `pbs` issue: change the amount in the Word master (check its words match the PDF, version 1.9), save as PDF with the same file name, and upload it over `static/allies/pharmacy-visit-checklist.pdf`.
+3. The printable pharmacy visit checklist needs no yearly change: it shows no Safety Net amounts. It does say a PBS script is "up to $25.00 a script, or $7.70 with a concession card". Those two amounts are frozen until the end of the decade. If one ever changes, GitHub opens a `pbs` issue. The checklist (version 2.0, 27 December 2026) is made by `tools/pharmacy_checklist.py`, not from a Word file. The amounts come from the website's own figures, so run `python3 tools/pharmacy_checklist.py`, check the page, and upload the new `static/allies/pharmacy-visit-checklist.pdf`. This is a technical job: ask someone who can run Python. The words, sources and dates are at the top of that file.
 
 ### Job 17: July two-factor check (10 minutes)
 
