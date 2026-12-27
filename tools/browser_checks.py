@@ -49,9 +49,13 @@ def browser(p): return p.chromium.launch(**({"executable_path": CHROME} if CHROM
 
 
 def context(b, w=1280, h=900, store=None, session=None, **kw):
-    """A fresh visitor. Only the local copy is reachable; saved choices (gamsa.*) can be set first."""
+    """A fresh visitor. Only the local copy is reachable; saved choices (gamsa.*) can be set first.
+    bar=False: the page gets the whole width, as on phones and tablets, where the scroll bar takes no room. (Chrome without a window
+    hides the bar but still keeps 15 px free for it.)"""
+    bar = kw.pop("bar", w > 1180)
     c = b.new_context(viewport={"width": w, "height": h}, reduced_motion=kw.pop("reduced_motion", "reduce"), **kw); c.set_default_timeout(8000); c.set_default_navigation_timeout(40000)
     c.route("**/*", lambda r: r.continue_() if r.request.url.startswith((B, "data:", "blob:")) else r.abort())
+    if not bar: c.add_init_script("addEventListener('DOMContentLoaded', () => { document.documentElement.style.scrollbarWidth = 'none'; })")
     if store or session:
         c.add_init_script("try{if(!sessionStorage.getItem('t.set')){" + "".join(f"localStorage.setItem('gamsa.{k}',{json.dumps(v)});" for k, v in (store or {}).items())
                           + "".join(f"sessionStorage.setItem('gamsa.{k}',{json.dumps(v)});" for k, v in (session or {}).items()) + "sessionStorage.setItem('t.set','1')}}catch(e){}")
@@ -541,7 +545,7 @@ def engine(job):
         try: b = browser(p) if name == "chromium" else getattr(p, name).launch()
         except Exception: return name, w, None, at
         for theme in ("light", "dark"):
-            c = context(b, w, h, {"theme": theme}); c.route("**/*", _local); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:90]))
+            c = context(b, w, h, {"theme": theme}, bar=False); c.route("**/*", _local); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:90]))
             for r in ONLY or ENGINE_PAGES:
                 pg.goto(B + r, wait_until="load"); pg.evaluate("document.fonts.ready.then(() => 0)"); pg.wait_for_timeout(150); t = f"{w}px {r}"
                 if SHOTS and r != "/explore": pathlib.Path(SHOTS).mkdir(parents=True, exist_ok=True); pg.screenshot(path=f"{SHOTS}/{name}-{theme}-{w}{r.replace('/', '_')}.jpg", type="jpeg", quality=70, full_page=True, animations="disabled")
