@@ -47,7 +47,7 @@ DOWN = {H.escape(u): when for u, when in D.DOWNLINKS.items()}   # outside links 
 
 
 def down_note(m):
-    return m[0] + (f' <span class="meta down">(This link isn’t working right now. Checked {DOWN[m[1]]}.)</span>' if m[1] in DOWN else "")
+    return m[0] + (f' <span class="meta">(This link isn’t working right now. Checked {DOWN[m[1]]}.)</span>' if m[1] in DOWN else "")
 
 
 for path, html in pages.OUT.items():

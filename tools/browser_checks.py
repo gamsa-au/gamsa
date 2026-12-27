@@ -9,7 +9,7 @@ Prints one line per check: "PASS name — detail", "FAIL name — detail" or "SK
   pages      every page: accessibility (axe: WCAG 2.0 to 2.2 A and AA, and best practice) with every fold open, script errors and
              sideways scrolling, in light and dark on a computer and light on a phone; colours again in high contrast, light and dark
   sizes      key pages from a 280 px phone to a 3440 px monitor: no sideways scrolling, buttons and links at least 24 px, menu
-  words      every page from a small phone to a wide monitor: no words on other words or under a button, nothing cut off
+  words      every page from a small phone to a wide monitor: no words on other words or under a button, none split in the middle, nothing cut off
   panels     open windows, menus and pop-ups: accessibility and contrast in four colour settings
   diagrams   lines and marks in the diagrams stand out (3 to 1) in six colour settings
   behaviour  menus, windows, folds, old addresses, display options, saved medicines, tools, Quick exit, discreet browsing
