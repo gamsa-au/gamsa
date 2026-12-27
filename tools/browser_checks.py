@@ -224,6 +224,11 @@ class T:
     def end(s): out(not s.bad, s.name, many(s.bad) or f"{s.ok} checks")
 
 
+READS = """(() => { const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), h = document.documentElement.classList, c = '%s', k = '%s', e = []; let n;
+  while (n = w.nextNode()) { const p = n.parentElement, l = n.data.trim().length; if (l > 11 && p.checkVisibility() && !p.closest('svg,.sr')) e.push([p, l, getComputedStyle(p)[k]]); }
+  h.add(c); const all = e.reduce((s, x) => s + x[1], 0), hit = e.reduce((s, x) => s + (getComputedStyle(x[0])[k] !== x[2] ? x[1] : 0), 0); h.remove(c); return Math.round(100 * hit / all); })()"""
+
+
 def display(pg):
     """Open the display options, wherever the button is at this width."""
     if not pg.locator(".disp").is_visible(): pg.locator("#menu").click(); return pg.locator("#nav [data-open=display]").click()
@@ -251,6 +256,12 @@ def behaviour():
         display(pg); pg.locator('[data-seg=theme] [data-v=dark]').click(); pg.locator('[data-seg=ts] [data-v="1.5"]').click(); pg.locator('[data-sw=hc]').click()
         t("display options apply", js("['dark','ts150','hc'].every(c => document.documentElement.classList.contains(c))")); pg.goto(B + "/costs"); t("and stay on the next page", js("['dark','ts150','hc'].every(c => document.documentElement.classList.contains(c))"))
         display(pg); t("and the window shows them", js("document.querySelector('[data-sw=hc]').getAttribute('aria-pressed')") == "true"); pg.locator("[data-reset]").click(); t("back to the defaults", not js("['dark','ts150','hc'].some(c => document.documentElement.classList.contains(c))") and js("!localStorage.getItem('gamsa.hc')")); pg.keyboard.press("Escape")
+        # every accessibility option of the first design is there, and changes nearly all the words on the page, not only the paragraphs
+        t("no accessibility option is missing", js("""['[data-seg=ts]','[data-seg=lh]','[data-seg=sp]','[data-seg=cur]','[data-seg=theme]','[data-sw=dyslexic]','[data-sw=easyread]','[data-sw=hc]','[data-sw=cb]','[data-sw=ul]','[data-sw=rm]','[data-sw=dm]','[data-listen]','a[href="/easy"]','[data-reset]'].filter(q => !document.querySelector('#w-display ' + q)).join()""") == "")
+        for r in ("/", "/medicines/estradiol-patches", "/supply"):
+            pg.goto(B + r)
+            for cls, prop, least in (("ts125", "fontSize", 98), ("easy", "fontSize", 98), ("dys", "fontFamily", 98), ("sp1", "letterSpacing", 95), ("lh1", "lineHeight", 75)):
+                n = js(READS % (cls, prop)); t(f"{cls} reaches the words on {r}", n >= least, f"{n}%")
         # links into folds and old addresses
         pg.goto(B + "/medicines/estradiol-patches"); sid = js("(() => { const d = [...document.querySelectorAll('main details:not(.refs) [id]')].find(e => !e.closest('details').open); return d ? d.id : ''; })()")
         if sid: pg.goto(B + "/costs"); pg.goto(B + f"/medicines/estradiol-patches#{sid}"); pg.wait_for_timeout(100); t("a link into a closed fold opens it", js(f"document.getElementById('{sid}').checkVisibility()"), sid)

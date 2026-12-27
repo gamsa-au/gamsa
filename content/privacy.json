@@ -85,7 +85,7 @@
         "None of this identifies you or leaves your device. [Quick exit](#never) or clearing your browser data removes all of it."
       ],
       "list": [
-        "**Display options** you choose. Discreet browsing is kept for this tab only, and ends when you close it",
+        "**Accessibility options** you choose. Discreet browsing is kept for this tab only, and ends when you close it",
         "**Medicines you save** to your list, so the home page can show their supply. Only your browser knows them. Remove them from the same button, or all at once on the [home page](#/)",
         "**Pages you opened,** in case the site can't be reached: the last 30, each with the date it was saved",
         "**Pharmacists:** the stock report form remembers your registration number, name, pharmacy, suburb and report key. They are sent only when you post a report. \"Forget them\", under the form, removes them"

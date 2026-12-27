@@ -111,7 +111,7 @@
       if (s === "dm") { DM = !DM; try { if (DM) sessionStorage.setItem("gamsa.dm", "1"); else sessionStorage.removeItem("gamsa.dm"); } catch(_){} if (DM) forget(); }
       else { var on = LS.get(s) !== "1"; if (on) LS.set(s, "1"); else LS.del(s); H.classList.toggle(CLS[s] || s, on); fit(); }
       sws(); return; }
-    if (b.hasAttribute("data-reset")) { ["theme","hc","ul","rm","ts","dyslexic","easyread","lh","sp","cur","cb"].forEach(LS.del); H.className = "js" + (H.classList.contains("own") ? " own" : "") + " navlock"; theme(); segs(); sws(); G.say("Display options are back to the defaults."); }
+    if (b.hasAttribute("data-reset")) { ["theme","hc","ul","rm","ts","dyslexic","easyread","lh","sp","cur","cb"].forEach(LS.del); H.className = "js" + (H.classList.contains("own") ? " own" : "") + " navlock"; theme(); segs(); sws(); G.say("Accessibility options are back to the defaults."); }
   });
 
   /* ---------- the meaning of a word, and what a reference number stands for, on tap ---------- */

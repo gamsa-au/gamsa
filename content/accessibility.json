@@ -12,18 +12,18 @@
       ]
     },
     {
-      "h": "Display options",
+      "h": "Accessibility options",
       "flow": true,
-      "nav": "Display options",
+      "nav": "Accessibility options",
       "body": [
-        "The figure in a circle at the top of every page opens Display options. Each one works straight away and is remembered on this device."
+        "The figure in a circle at the top of every page opens Accessibility options. On a phone, they are in the Menu. Each one works straight away and is remembered on this device."
       ],
       "listh": "Text",
       "list": [
         "**Text size:** 100% to 175%, on top of your browser's zoom",
         "**Line height and text spacing:** three steps each",
         "**Dyslexia-friendly text:** rounder letters, wider spacing, shorter lines and an off-white background",
-        "**Bigger text and shorter lines:** larger type on every page"
+        "**Bigger text and shorter lines:** everything on the page is larger"
       ],
       "more": [
         {

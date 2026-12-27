@@ -70,7 +70,7 @@ def nav(here):
               f'<div class="mega" id="m-{m["id"]}"><div class="wrap mega-in"><div class="mega-side"><p class="mega-h">{esc(p["title"])}</p><p>{esc(p["line"])}</p><a class="more" href="{h}">{esc(t)}{icon("arrow")}</a></div>'
               f'<div class="mega-cols">{cols}<div class="mega-all"><ul><li><a href="{h}"><strong>{esc(t)}: {esc(p["title"])}</strong></a></li></ul></div></div></div></div></li>')
     x = [("/", "home", "Home"), ("/easy", "smile", "Easy Read"), ("/resources", "globe", "Other services"), ("/downloads", "print", "Guides to print"), ("/feedback", "msg", "Contact"), ("/about", "info", "About GAMSA")]
-    extra = "".join(f'<li><a href="{h}">{icon(i)}{esc(t)}</a></li>' for h, i, t in x) + f'<li><button type="button" data-open="display">{icon("access")}Display options</button></li>'
+    extra = "".join(f'<li><a href="{h}">{icon(i)}{esc(t)}</a></li>' for h, i, t in x) + f'<li><button type="button" data-open="display">{icon("access")}Accessibility options</button></li>'
     return f'<nav class="nav" id="nav" aria-label="Main"><ul>{o}</ul><div class="nav-x"><ul>{extra}</ul></div></nav>'
 
 
@@ -80,7 +80,7 @@ def header(here):
             f'<ul><li><a href="/easy">Easy Read</a></li><li><a href="/changes">What’s changed</a></li><li><a href="/feedback">Contact</a></li></ul></div></div>'
             f'<div class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="/" aria-label="GAMSA home">{LOGO}<span>GAMSA</span></a>{nav(here)}'
             f'<div class="acts"><a class="act search" href="/search" data-open="search">{icon("search")}<span class="t">Search</span><span class="sr"> this site</span></a>'
-            f'<button type="button" class="act disp" data-open="display">{icon("access")}<span class="sr">Display and accessibility options</span></button>'
+            f'<button type="button" class="act disp" data-open="display" title="Accessibility options">{icon("access")}<span class="sr">Accessibility options</span></button>'
             f'<a class="act help" href="#help-lines" data-open="help">{icon("life")}<span class="t">Need help now?</span><span class="sr"> Crisis and support lines</span></a>'
             f'<a class="act exit" id="exit" href="https://www.bom.gov.au/" rel="noreferrer" title="Leave this site quickly (or press Esc twice). The weather opens instead.">{icon("exit")}<span class="lbl">Quick exit</span><span class="lbl-s" aria-hidden="true">Exit</span><span class="sr"> Leave this site quickly</span></a>'
             f'<a class="act menu" id="menu" href="#site-map" role="button" aria-expanded="false" aria-controls="nav">{icon("menu")}<span class="t">Menu</span><span class="sr"> Site menu</span></a></div></div></div></header>')
@@ -122,17 +122,18 @@ def windows():
     close = f'<button type="button" class="x" data-close>{icon("x")}<span class="sr">Close</span></button>'
     display = ('<p class="opt-g">Text</p>' + _seg("ts", "Text size", "On top of your browser’s own zoom.", [("1", "100%"), ("1.25", "125%"), ("1.5", "150%"), ("1.75", "175%")])
                + _seg("lh", "Line height", "More space between lines.", [("0", "Default"), ("1", "Relaxed"), ("2", "Extra")]) + _seg("sp", "Text spacing", "More space between letters and words.", [("0", "Default"), ("1", "Medium"), ("2", "Maximum")])
-               + _sw("dyslexic", "Dyslexia-friendly text", "Rounder letters and wider spacing.") + _sw("easyread", "Bigger text and shorter lines", "Larger type on every page.")
+               + _sw("dyslexic", "Dyslexia-friendly text", "Rounder letters, wider spacing, shorter lines and an off-white page.") + _sw("easyread", "Bigger text and shorter lines", "Larger type on every page.")
                + '<p class="opt-g">Colour</p>' + _seg("theme", "Light or dark", "Auto follows your device.", [("auto", "Auto"), ("light", "Light"), ("dark", "Dark")])
                + _sw("hc", "High contrast", "Black on white, or white on black, with strong borders.") + _sw("cb", "Colour-blind friendly", "Reds and greens change to colours that stay easy to tell apart.") + _sw("ul", "Underline every link", "So links never depend on colour.")
                + '<p class="opt-g">Moving and reading</p>' + f'<div class="opt"><div><b>Read this page aloud</b><span>Your device reads it out. Pause or stop any time.</span></div><button type="button" class="btn sm ghost" data-listen>{icon("listen")}Read</button></div>'
                + _seg("cur", "Pointer size", "A larger mouse pointer.", [("0", "Default"), ("1", "Large")]) + _sw("rm", "Reduce motion", "No animations or smooth scrolling.")
+               + '<div class="opt"><div><b>Easy Read guides</b><span>Short guides in easy words with pictures. Each one prints or saves as a PDF.</span></div><a class="btn sm ghost" href="/easy">Open</a></div>'
                + '<p class="opt-g">Privacy</p>' + _sw("dm", "Discreet browsing", "Turn it on before you look around: this tab then keeps no trail of GAMSA pages. It ends when you close the tab.")
-               + f'<div class="btns"><button type="button" class="btn ghost sm" data-reset>{icon("refresh")}Back to the defaults</button></div>'
+               + f'<div class="btns"><button type="button" class="btn ghost sm" data-reset>{icon("refresh")}Back to the defaults</button></div><p class="small muted">This does not change Discreet browsing.</p>'
                '<p class="small muted">Your choices stay on this device and are never sent anywhere. <a href="/accessibility">Accessibility statement</a></p>')
     return (f'<dialog class="win sw" id="w-search" aria-label="Search GAMSA"><form class="sw-f" role="search" method="dialog"><label class="sr" for="sq">Search GAMSA</label>{icon("search")}<input id="sq" type="search" placeholder="Medicine, brand or question" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="sr" aria-describedby="sq-n">{close}</form>'
             f'<div class="sw-r" id="sr"></div><p class="sr" id="sq-n" aria-live="polite"></p><div class="sw-foot"><span>Your search stays on your device.</span><a href="/search">All results on one page</a></div></dialog>'
-            f'<dialog class="win side" id="w-display" aria-labelledby="t-display"><div class="win-h"><h2 id="t-display">Display options</h2>{close}</div><div class="win-b">{display}</div></dialog>'
+            f'<dialog class="win side" id="w-display" aria-labelledby="t-display"><div class="win-h"><h2 id="t-display">Accessibility options</h2>{close}</div><div class="win-b">{display}</div></dialog>'
             f'<dialog class="win" id="w-help" aria-labelledby="t-help"><div class="win-h"><h2 id="t-help">Need help now?</h2>{close}</div><div class="win-b">{help_list}{help_more}</div></dialog>')
 
 

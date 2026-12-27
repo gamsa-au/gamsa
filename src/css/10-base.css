@@ -55,9 +55,9 @@ html.hc.dark{--bg:#000;--bg-2:#000;--card:#000;--ink:#fff;--ink-2:#fff;--line:#b
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 /* everything grows smoothly on screens wider than a laptop (up to 1.5 times), then by the reader's own Text size choice */
-html{--z:1;--measure:43rem;font-size:calc(100% * var(--z));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 1.25rem);scrollbar-gutter:stable}
-@media screen and (min-width:75em){html:not(.easy) body{font-size:1.0625rem} html{--measure:43.5rem}}
-@media screen and (min-width:1441px){html{font-size:calc(min(100% + (100vw - 1440px) * .0095,150%) * var(--z))}}
+html{--z:1;--ez:1;--measure:43rem;font-size:calc(100% * var(--z) * var(--ez));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 1.25rem);scrollbar-gutter:stable}
+@media screen and (min-width:75em){body{font-size:1.0625rem} html{--measure:43.5rem}}
+@media screen and (min-width:1441px){html{font-size:calc(min(100% + (100vw - 1440px) * .0095,150%) * var(--z) * var(--ez))}}
 html.ts125{--z:1.25} html.ts150{--z:1.5} html.ts175{--z:1.75}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{margin:0;font-family:var(--head);line-height:1.2;letter-spacing:-.018em;text-wrap:balance;color:var(--ink)}
@@ -105,9 +105,13 @@ html.hc .ic{border:1.5px solid var(--ac)}
 
 /* ---------- display options that change type ---------- */
 html.dys{--body:"Lexend","Body Fallback",system-ui,sans-serif;--head:"Lexend","Head Fallback",system-ui,sans-serif} html.dys body{letter-spacing:.02em;word-spacing:.08em;line-height:1.8} html.dys :is(h1,h2,h3){letter-spacing:0} html.dys .eyebrow{text-transform:none;letter-spacing:.02em}
-html.easy body{font-size:1.25rem;line-height:1.8} html.easy .prose{max-width:34rem}
+html.dys{--measure:37rem} html.dys:not(.dark):not(.hc){--bg:#FCF9F0;--bg-2:#F5F1E6;--card:#FFFEFA;--line:#DED8C8} html.dys main em{font-style:normal;font-weight:600}
+html.easy{--ez:1.18;--measure:35rem} html.easy body{line-height:1.8}
 html.lh1 :is(p,li,dd,td){line-height:1.95} html.lh2 :is(p,li,dd,td){line-height:2.25}
-html.sp1 body{letter-spacing:.05em;word-spacing:.12em} html.sp2 body{letter-spacing:.12em;word-spacing:.16em}
+/* the same for text that sets its own line height: ledes, cards, table heads, notes (not labels inside diagrams, pills or buttons) */
+html.lh1 main :is(p,li,dd,dt,td,th,figcaption,label,.d,.w,.n,.ours span,.trust span):not(.gf :is(li,dt,dd,th,td),.st,.sr,.hs *){line-height:1.95!important} html.lh2 main :is(p,li,dd,dt,td,th,figcaption,label,.d,.w,.n,.ours span,.trust span):not(.gf :is(li,dt,dd,th,td),.st,.sr,.hs *){line-height:2.25!important}
+html.lh1 main :is(.t,h2,h3,li a,li a span):not(.gf *,.st,.btn,.chip,.sr,.hs *,.ic){line-height:1.6!important} html.lh2 main :is(.t,h2,h3,li a,li a span):not(.gf *,.st,.btn,.chip,.sr,.hs *,.ic){line-height:1.85!important}
+html.sp1 body{letter-spacing:.05em;word-spacing:.12em} html.sp2 body{letter-spacing:.12em;word-spacing:.16em} html.sp1 :is(h1,h2,h3,.card .t){letter-spacing:.02em} html.sp2 :is(h1,h2,h3,.card .t){letter-spacing:.07em}
 html.cur1,html.cur1 *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M5 2l14 12-6.2.8L16.6 22l-3 1.4-3.7-7.3L5 20z' fill='%23000' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") 10 4,auto!important}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media (prefers-reduced-motion:no-preference){html:not(.rm){scroll-behavior:smooth}}
