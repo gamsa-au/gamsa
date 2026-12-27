@@ -1,10 +1,8 @@
 {
-  "finishedAt": "2026-12-27T14:43:13Z",
-  "ok": false,
-  "failedSteps": [
-    "premiums"
-  ],
-  "issue": null,
+  "finishedAt": "2026-12-27T16:43:08Z",
+  "ok": true,
+  "failedSteps": [],
+  "issue": "https://github.com/gamsa-au/gamsa/issues/103",
   "monthlyCostsRun": true,
   "linksBroken": true,
   "supplyWhy": null
