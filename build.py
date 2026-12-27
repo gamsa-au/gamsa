@@ -40,7 +40,7 @@ L.JS.update({n: script(n) for n in ("list.js", "forms.js", "tools.js", "home.js"
 
 pages.build()
 # A draft (content "draft": true) is clinical or legal wording nobody has checked yet. It shows on a test copy, never on gamsa.au.
-if pages.DRAFTS and os.environ.get("CF_PAGES_BRANCH") == "main":
+if pages.DRAFTS and "main" in (os.environ.get("CF_PAGES_BRANCH"), os.environ.get("GITHUB_BASE_REF")):   # the live site, and the checks of a pull request into it
     raise SystemExit("FAIL: still marked as a draft, so it can't go live: " + ", ".join(sorted(set(pages.DRAFTS))) + '. Once a person has checked the wording, take "draft": true out of its content file.')
 (OUT/INDEX[1:]).write_text(search.index(pages.OUT))
 DOWN = {H.escape(u): when for u, when in D.DOWNLINKS.items()}   # outside links the link check found broken: say so next to each one

@@ -346,7 +346,8 @@ for _pg in content.values():   # v21 (Ted, 26 Nov 2026, look B): "listpics" = on
 _RD = json.loads((R/"content/review-dates.json").read_text())["reviewed"]
 _KID_PARENT = {_k[0]: _r for _r, _x in SPL.items() for _k in _x["kids"]}
 REVIEW_PAGES = {"/doses", "/monitoring", "/related-care", "/add-on-therapies", "/using", "/pharmacy", "/costs", "/clinician-guide", "/ally-guide", "/parents", "/starting-hormones",
-                "/where-to-start", "/diy-hormones", "/health-checks", "/travel", "/low-dose", "/stopping"}   # v19.7 B4: same foot line as medicine pages; v21.0 adds the patient guides
+                "/where-to-start", "/diy-hormones", "/health-checks", "/travel", "/low-dose", "/stopping",
+                "/interactions", "/warning-signs", "/hospital", "/questions", "/sport"}   # v19.7 B4: same foot line as medicine pages; v21.0 adds the patient guides
 REVIEW_PAGES |= set(_KID_PARENT)   # v19.9 using split, v20.1 splits
 REVIEW_TXT, REVIEW_ISO = {}, {}
 for _p in sorted(REVIEW_PAGES):

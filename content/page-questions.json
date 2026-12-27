@@ -1,6 +1,5 @@
 {
  "route": "/questions",
- "draft": "yes",
  "title": "Common questions",
  "intro": "Short answers to what people ask most, each with a link to the full page.",
  "sections": [

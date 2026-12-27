@@ -1297,7 +1297,6 @@
       "id": "warning-signs",
       "title": "Warning signs",
       "subtitle": "When to get help fast",
-      "draft": "yes",
       "audience": "you",
       "updated": "2026-12-26",
       "sources": [
@@ -1459,9 +1458,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "fp": {
-          "content/page-warning-signs.json": "362490ad05e8"
+          "content/page-warning-signs.json": "278713b65b5f"
         }
       }
     },
@@ -1469,7 +1468,6 @@
       "id": "other-medicines",
       "title": "Other medicines, alcohol and drugs",
       "subtitle": "What to check before you mix",
-      "draft": "yes",
       "audience": "you",
       "updated": "2026-12-26",
       "sources": [
@@ -1622,9 +1620,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-25",
+        "date": "2026-12-27",
         "fp": {
-          "content/page-interactions.json": "ae756611fafe"
+          "content/page-interactions.json": "23c34e487cf3"
         }
       }
     },
@@ -1632,7 +1630,6 @@
       "id": "hospital",
       "title": "Going to hospital",
       "subtitle": "Your medicines and your rights",
-      "draft": "yes",
       "audience": "you",
       "updated": "2026-12-26",
       "sources": [
@@ -1770,7 +1767,7 @@
       "synced": {
         "date": "2026-12-27",
         "fp": {
-          "content/page-hospital.json": "0378333ce9a8"
+          "content/page-hospital.json": "58e8276def58"
         }
       }
     },
