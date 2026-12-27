@@ -11,6 +11,7 @@ Prints one line per check: "PASS name — detail", "FAIL name — detail" or "NO
   pbs credit     every section and PDF that shows PBS figures also names www.pbs.gov.au with a date (PBS permission, 6 Nov 2026)
   wording        no US spellings, leftovers, "AusPATH ... 2026" (the standards are Version 2, 2025) or em dashes in new places
   figures        short alt text, a written description, words in HTML, <= 8 KB each, colours only from the stylesheet
+  styles         every class used on a page or by a script has a rule in src/css
   weight         gzip size of each page against tools/weights.json; more than 10% bigger fails (--update-weights resets it)
   own feed       every row the feed can name has a medicine page
   review dates   NOTE when a page changed after its last review; FAIL after a year without one
@@ -234,6 +235,21 @@ def figures():
     out(not bad, "figures", many(bad) or f"{len(S._FIGS)} figures")
 
 
+def styles():
+    """Every class a page or script uses has a rule in src/css, or is a hook on this list. (Two tools once shipped with no spacing.)"""
+    hooks = re.compile(r"^(gf-|b-|hg-)|^(view|ts|file|gf|hero-t|k-on|st-grey|rr|zw-[bs])$")
+    have = set(re.findall(r"\.([A-Za-z][\w-]*)", "".join(re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S) for f in (ROOT / "src/css").glob("*.css")))); used = {}
+    for r in P:
+        if r == "/explore": continue  # the 3D map has its own stylesheet
+        for m in re.finditer(r'class="([^"]*)"', P[r]):
+            for c in m[1].split(): used.setdefault(c, r)
+    for f in (ROOT / "src/js").glob("*.js"):
+        for m in re.finditer(r'class="([a-z][\w -]*)"', f.read_text()):
+            for c in m[1].split(): used.setdefault(c, f.name)
+    bad = [f"{c} ({r})" for c, r in sorted(used.items()) if c not in have and not hooks.search(c)]
+    out(not bad, "styles", many(bad) or f"all {len(used)} classes in use have a style")
+
+
 def weight(update):
     f = ROOT / "tools/weights.json"; now = {r: len(gzip.compress(t.encode(), 6)) for r, t in P.items()}; base = json.loads(f.read_text()) if f.exists() and not update else {}
     grew = [f"{r}: {base[r] // 1024} to {n // 1024} KB" for r, n in now.items() if r in base and n > base[r] * 1.10 and n - base[r] > 1024]
@@ -281,4 +297,4 @@ def easy():
 
 
 if __name__ == "__main__":
-    links(); basics(); sitemap(); downloads(); pdfs(); pbs(); wording(); figures(); easy(); weight("--update-weights" in sys.argv); review_dates(); reading()
+    links(); basics(); sitemap(); downloads(); pdfs(); pbs(); wording(); figures(); styles(); easy(); weight("--update-weights" in sys.argv); review_dates(); reading()

@@ -50,7 +50,14 @@
   "script": "prescription",
   "scripts": "prescription",
   "repeat": "prescription",
-  "repeats": "prescription"
+  "repeats": "prescription",
+  "missed": "miss",
+  "donation": "give",
+  "donate": "give",
+  "kids": "child",
+  "sublingual": "tongue",
+  "suicidal": "suicid",
+  "suicide": "suicid"
  },
  "pages": {
   "#/med/estradiol-patches": [
@@ -201,7 +208,17 @@
   "#/where-to-start": [
    "gaht",
    "gender affirming hormone therapy",
-   "gender-affirming hormone therapy"
+   "gender-affirming hormone therapy",
+   "doctor",
+   "gp",
+   "find a doctor",
+   "gp near me",
+   "clinic",
+   "psychiatrist",
+   "psychologist",
+   "endocrinologist",
+   "bulk bill",
+   "bulk billing"
   ],
   "#/using/injecting-at-home": [
    "jab",
@@ -300,7 +317,11 @@
    "grapefruit",
    "poppers",
    "ketamine",
-   "mdma"
+   "mdma",
+   "natural",
+   "herbal",
+   "herbs",
+   "supplement"
   ],
   "/warning-signs": [
    "side effects",
@@ -314,7 +335,14 @@
    "allergic reaction",
    "emergency",
    "overdose",
-   "too much"
+   "too much",
+   "weight gain",
+   "nausea",
+   "headache",
+   "headaches",
+   "dizzy",
+   "mood",
+   "tired"
   ],
   "/related-care": [
    "surgery",
@@ -334,7 +362,13 @@
    "surgeon",
    "surgeons",
    "superannuation",
-   "super"
+   "super",
+   "hiv",
+   "sti",
+   "sex drive",
+   "libido",
+   "erection",
+   "erections"
   ],
   "/hospital": [
    "hospital",
@@ -405,7 +439,92 @@
    "tucking",
    "voice training",
    "speech pathologist",
-   "speech therapy"
+   "speech therapy",
+   "suicide",
+   "suicidal",
+   "self harm",
+   "depressed",
+   "depression",
+   "lifeline",
+   "qlife",
+   "13yarn",
+   "someone to talk to",
+   "counselling",
+   "counsellor",
+   "peer support"
+  ],
+  "/using": [
+   "missed dose",
+   "missed a dose",
+   "miss a dose",
+   "missed my",
+   "forgot",
+   "forgotten",
+   "late dose",
+   "double dose",
+   "fridge",
+   "storage",
+   "storing",
+   "expired",
+   "throw out",
+   "dispose"
+  ],
+  "/using/patches": [
+   "missed patch",
+   "patch fell off",
+   "patch falling off",
+   "patch wont stick",
+   "patch keeps falling off"
+  ],
+  "/using/tablets-and-implants": [
+   "sublingual",
+   "under the tongue",
+   "dissolve",
+   "pellet",
+   "pellets"
+  ],
+  "/parents": [
+   "my son",
+   "my daughter",
+   "my child is trans",
+   "trans kid",
+   "trans child",
+   "child",
+   "children",
+   "kid",
+   "kids",
+   "teen",
+   "teens"
+  ],
+  "/doses/oestrogen": [
+   "estradiol injection",
+   "estradiol injections",
+   "estrogen injection",
+   "estrogen injections",
+   "oestrogen injection",
+   "injection estrogen",
+   "injectable estrogen",
+   "valerate",
+   "cypionate"
+  ],
+  "/monitoring/testosterone": [
+   "haematocrit",
+   "hematocrit",
+   "haemoglobin",
+   "hemoglobin",
+   "thick blood",
+   "red blood cells"
+  ],
+  "/monitoring/blockers-and-progesterone": [
+   "potassium",
+   "kidney",
+   "kidneys"
+  ],
+  "/monitoring/estradiol": [
+   "prolactin",
+   "estradiol level",
+   "estrogen level",
+   "e2 level"
   ]
  },
  "note": "Everyday words for the search box (v21.0). whole: only when the whole query is that word. words: one word swapped for the word the site uses. pages: phrases that put that page first in its group. Brand names come from content/medicines.json."

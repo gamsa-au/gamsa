@@ -1768,9 +1768,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "fp": {
-          "content/page-hospital.json": "991cbff37924"
+          "content/page-hospital.json": "0378333ce9a8"
         }
       }
     },
@@ -2800,9 +2800,9 @@
         "content/parents.json"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-27",
         "fp": {
-          "content/parents.json": "ffca8cd4e328"
+          "content/parents.json": "da4847e1a37e"
         }
       }
     }

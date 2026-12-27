@@ -51,12 +51,15 @@ def keep(cards, h="Where to next"):
     return f'<nav class="keep no-print" aria-label="{esc(h)}"><h2>{esc(h)}</h2>{grid(cards)}</nav>' if cards else ""
 
 
+HUB_NAME = {"/trans": "All guides", "/allies": "Family, friends and carers", "/clinicians": "For clinicians"}   # their names in the menus ("Start here") say nothing on a card
+
+
 def page_card(r):
     r = href(r); b, _, a = r.partition("#")
     if b.startswith("/medicines/"):
         m = MEDS.get(b.split("/")[-1])
         return m and card(r, short(m), m.get("for") or first(m["summary"], 110), "pill")
-    if b in PAGES: return card(r, PAGES[b]["nav"], PAGES[b]["line"], PAGES[b]["icon"])
+    if b in PAGES: return card(r, HUB_NAME.get(b) or PAGES[b]["nav"], PAGES[b]["line"], PAGES[b]["icon"])
     if b in KIDS:
         t = next(t for s in C[D.SPL[KIDS[b]]["key"]]["sections"] for t in s.get("tiles") or [] if href(t["h"]) == b)
         return card(r, C[next(k[3] for k in D.SPL[KIDS[b]]["kids"] if k[0] == b)]["title"], t.get("d", ""), X.icon_for(b))
@@ -226,7 +229,7 @@ def supply_card(m):
     exp = next((e for e in (X.expected(r) for r in rows) if e), "")
     if exp: line = f"<p>{esc(exp)}.</p>"
     elif some: line = f'<p>{esc("; ".join(n for n, _, _ in bad[:2]))}{f" and {len(bad) - 2} more" if len(bad) > 2 else ""}.</p>' + (f'<p><b>Not affected:</b> {esc(", ".join(fine))}.</p>' if fine else "")
-    else: line = f'<p>{esc(X.SAY.get(real, "No supply problem reported to the TGA."))}</p>'
+    else: line = f'<p>{esc(X.SAY.get(real, "Your pharmacy can still be out of stock for a day or two."))}</p>'
     return f'<div class="sup">{st(s, words)}{line}<p class="ck">{"" if real == "unverified" else f"Checked {esc(CHECKED)}. "}<a href="#supply">See each brand</a></p></div>'
 
 
@@ -256,7 +259,8 @@ def medicine(m):
     names = [h for h in ORDER if h in secs] + [h for h in secs if h not in ORDER]
     trail = [("/medicines", "Medicines A–Z"), (path, short(m))]
     sold = f'<p class="names"><b>{esc(m["generic"])}</b>' + (f" · sold as {esc(', '.join(m['brands']))}" if m.get("brands") else "") + "</p>"
-    tools = (f'<div class="tools no-print"><button type="button" class="btn ghost sm savb" data-save="{m["id"]}" data-name="{esc(short(m))}" aria-pressed="false">{icon("save")}<span>Save</span></button>'
+    act = '<a class="btn ghost sm act-now" href="#side-effects-that-need-attention">' + icon("warn") + "When to get help</a>" if "Side effects that need attention" in secs else ""
+    tools = (f'<div class="tools no-print">{act}<button type="button" class="btn ghost sm savb" data-save="{m["id"]}" data-name="{esc(short(m))}" aria-pressed="false">{icon("save")}<span>Save</span></button>'
              f'<button type="button" class="btn ghost sm" data-listen>{icon("listen")}Read aloud</button><button type="button" class="btn ghost sm" data-print>{icon("print")}Print or save as PDF</button></div>')
     title = esc(m["name"]).replace("Medroxyprogesterone", "Medroxy&shy;progesterone")
     h = (f'<div class="ph a-meds"><div class="wrap">{crumbs(trail)}<div class="mh"><div><h1 tabindex="-1">{title}</h1>{sold}<p class="lede">{P(m["summary"], auto=False)}</p>'
@@ -328,7 +332,7 @@ def az():
         a = [m for m in ms if not combined(m)]; b = [m for m in ms if combined(m)]
         def cards(L_): return '<ul class="az">' + "".join(
             f'<li data-c="{c}" data-s="{esc(" ".join([m["name"], m["generic"], *m.get("brands", []), m.get("alt", "")]).lower())}"><a class="card" href="/medicines/{m["id"]}"><span class="t">{esc(short(m))}</span><span class="d">{esc(m.get("for") or first(m["summary"], 120))}</span>'
-            + (f'<span class="b">{esc(", ".join(m.get("brands") or []))}</span>' if m.get("brands") else "") + st(*X.med_label(m)) + "</a></li>" for m in L_) + "</ul>"
+            + (f'<span class="b">{esc(", ".join(m.get("brands") or []))}</span>' if m.get("brands") else "") + st(*X.med_label(m)).replace('class="st st-green"', 'class="st st-green ok"') + "</a></li>" for m in L_) + "</ul>"
         o += f'<section class="sg a-meds" data-g="{c}"><h2><span class="ic">{icon(ic)}</span>{esc(t)}</h2>{cards(a)}' + (f'<h3 id="combined" style="margin:1.4rem 0 0">Oestrogen with a progestogen in one product</h3><p class="muted small" style="margin:.2rem 0 0">Made for menopause. Sometimes used when a progestogen is wanted too. <a href="/doses/oestrogen">More about the forms</a></p>{cards(b)}' if b else "") + "</section>"
     o += '<p id="mnone" hidden>Nothing matches that. Try the generic name, like estradiol or testosterone, or <a href="/search" data-open="search">search the whole site</a>.</p>'
     o += f'<p class="small muted" style="margin-top:1.75rem">Supply checked against TGA records on {esc(CHECKED)}.</p>'
@@ -391,11 +395,11 @@ def supply():
                     {"t": "Get told when something changes.", "d": "The [shortage alerts feed](#/alerts) covers all medicines, or only yours."}], P)
     body = (f'<section class="sec" id="now" tabindex="-1"><span class="anchor" id="sup-now"></span><h2>Affected now</h2><ul class="sl" id="aff">{li}</ul><p id="mnone" hidden>No current notice matches that. It may be in the “no problem reported” list below, or not in the daily check: ask your pharmacist.</p></section>'
             f'<section class="sec" id="what-to-do" tabindex="-1"><span class="anchor" id="sup-affected"></span><h2>If your medicine is affected</h2>{what}</section>'
-            f'<section class="sec" id="no-problem" tabindex="-1"><span class="anchor" id="clearBox"></span><h2>No supply problem reported</h2><p class="muted">No current notice for any brand of these. Your pharmacy can still be out of stock for a day or two.</p><ul class="okl" id="okl">{okl}</ul>{unk}</section>'
             f'<section class="sec" id="pharmacists" tabindex="-1"><span class="anchor" id="sup-pharm"></span><h2>Reported by pharmacists</h2><p>What pharmacists say is on their shelves. Each registration number is checked on the Ahpra register before a first report shows. Stock moves quickly, so ring first.</p><div data-feed="pharmacy" data-max="6"><p class="muted">Loading reports…</p></div><p class="btns"><a class="btn ghost sm" href="/pharmacy-reports">All pharmacist reports</a><a class="btn ghost sm" href="/pharmacy-reports#post">Pharmacists: post a report</a></p></section>'
             f'<section class="sec" id="seen" tabindex="-1"><span class="anchor" id="sup-seen"></span><h2>Seen it in stock, or missed out?</h2><p>Reports from other people about what their pharmacy had. They are unverified, so ring first.</p><div data-feed="reports" data-max="6"><p class="muted">Loading sightings…</p></div><p><a class="more" href="/sightings">All sightings{icon("arrow")}</a></p>{sighting_form()}</section>'
+            f'<section class="sec" id="no-problem" tabindex="-1"><span class="anchor" id="clearBox"></span><h2>No supply problem reported</h2><p class="muted">No current notice for any brand of these. Your pharmacy can still be out of stock for a day or two.</p><ul class="okl" id="okl">{okl}</ul>{unk}</section>'
             + keep([page_card(r) for r in ("/pharmacy", "/costs", "/easy/shortage")]))
-    items = [("now", "Affected now"), ("what-to-do", "If your medicine is affected"), ("no-problem", "No supply problem reported"), ("pharmacists", "Reported by pharmacists"), ("seen", "Seen by the community")]
+    items = [("now", "Affected now"), ("what-to-do", "If your medicine is affected"), ("pharmacists", "Reported by pharmacists"), ("seen", "Seen by the community"), ("no-problem", "No supply problem reported")]
     write(path, p["title"], p["desc"], h + layout(items, body), "v-supply", "supply", trail=[(path, p["nav"])], scripts=("list.js", "forms.js"))
 
 
@@ -531,14 +535,17 @@ def easy_guide(g):
 
 
 # ---------- hubs ----------
-def hub_cards(rs): return grid([page_card(r) if isinstance(r, str) else card(r[0], r[1], r[2], r[3]) for r in rs])
+def hub_cards(rs): return grid([page_card(r) if isinstance(r, str) else card(r[0], r[1], r[2], r[3]) for r in rs], "hub")
 
 
 def trans():
     path = "/trans"; p = PAGES[path]; P = Page(link=False)
     h = head([(path, "Guides")], "Your medicines, in plain language", "Everything written for the person taking the medicine: what each one does, what it costs, how to use it, and whether your pharmacy can get it.", P, "guides")
-    o = '<ul class="six" style="margin-top:2rem">' + "".join(card(*x) for x in (("/medicines", "Look up your medicine", "One page for each: how to use it, side effects, blood tests, cost and supply.", "pill"), ("/supply", "Check supply today", f"Which medicines are hard to get. Checked {CHECKED}.", "box"), ("/where-to-start", "Thinking of starting?", PAGES["/where-to-start"]["line"], "sprout"))) + "</ul>"
-    for c in L.MENU[0]["cols"]: o += f'<section class="sg"><h2>{esc(c["h"])}</h2>{hub_cards(c["l"])}</section>'
+    o = '<ul class="grid hub top3">' + "".join(card(*x) for x in (("/medicines", "Look up your medicine", "One page for each: how to use it, side effects, blood tests, cost and supply.", "pill"), ("/supply", "Check supply today", f"Which medicines are hard to get. Checked {CHECKED}.", "box"), ("/where-to-start", "Thinking of starting?", PAGES["/where-to-start"]["line"], "sprout"))) + "</ul>"
+    cols = {c["h"]: list(c["l"]) for c in L.MENU[0]["cols"]}
+    cols["Other formats"].append(("/explore", "This site in 3D", "A 3D map with every page set out in rooms.", "cube"))
+    two = [h for h in cols if len(cols[h]) == 2]; rest = [h for h in cols if h not in two]   # groups of two sit side by side
+    o += '<div class="hubs">' + "".join(f'<section class="sg{" half" if h in two else ""}"><h2>{esc(h)}</h2>{hub_cards(cols[h])}</section>' for h in rest[:2] + two + rest[2:]) + "</div>"
     write(path, p["title"], p["desc"], h + f'<div class="wrap">{o}</div>', "v-trans", "guides", trail=[(path, "Guides")])
 
 
@@ -557,7 +564,7 @@ def clinicians():
     tu = "/clinicians/testosterone-undecanoate-im-"
     o = f'<section class="sg" style="margin-top:2rem"><h2>Prescribing and monitoring</h2>{hub_cards(["/starting-hormones", "/clinician-guide", ("/clinician-guide#monitoring-schedule", "Monitoring schedule", "Baseline, first year and ongoing monitoring for both hormone paths in one table.", "calplus"), "/monitoring", "/doses", ("/costs/authority", "PBS Authority explained", "How testosterone scripts are worded, and who can write them.", "clip")])}</section>'
     o += f'<section class="sg"><h2>At the counter</h2>{hub_cards(["/pharmacy-reports", "/alerts", "/supply"])}</section>'
-    o += '<section class="sg"><h2>To print or save</h2><h3>PBS and practice</h3><ul class="dls">' + dl_card("/clinicians/pbs-authority-wording-card.pdf", "PBS Authority wording card", "How PBS testosterone scripts are worded, and what to say at the counter.") + dl_card("/guides/inclusive-environment.pdf", "Inclusive environment checklist", "Practical checks for clinics and pharmacies.") + "</ul>"
+    o += '<section class="sg" id="to-print" tabindex="-1"><h2>To print or save</h2><h3>PBS and practice</h3><ul class="dls">' + dl_card("/clinicians/pbs-authority-wording-card.pdf", "PBS Authority wording card", "How PBS testosterone scripts are worded, and what to say at the counter.") + dl_card("/guides/inclusive-environment.pdf", "Inclusive environment checklist", "Practical checks for clinics and pharmacies.") + "</ul>"
     o += "<h3>Long-acting testosterone injection (testosterone undecanoate)</h3><ul class=\"dls\">" + "".join(dl_card(tu + f, t, d) for f, t, d in (("sop-and-training-guide.pdf", "SOP and training guide", ""), ("treatment-room-card.pdf", "Treatment-room card", "One page for the wall."), ("competency-checklist.pdf", "Competency checklist", ""), ("adverse-event-form.pdf", "Adverse event form", "For POME and anaphylaxis."), ("clinic-audit-tool.pdf", "Clinic audit tool", ""), ("after-injection-handout.pdf", "After-injection handout", "To give patients: what is normal, when to ring 000, and the next dose."), ("training-package.zip", "The whole package", "Every file above in one download."))) + "</ul></section>"
     write(path, p["title"], p["desc"], h + f'<div class="wrap">{o}</div>', "v-clinicians", "clin", trail=[(path, "Clinicians")])
 
@@ -566,8 +573,13 @@ def changes():
     path = "/changes"; p = PAGES[path]; P = Page(link=False); by = {}
     for e in C["changes"]: by.setdefault(e["date"], []).append(e)
     h = head([(path, p["nav"])], p["title"], "Dated changes to the information on this site, newest first.", P, "about")
-    nm = lambda r: PAGES[r]["nav"] if r in PAGES else short(MEDS[r.split("/")[-1]]) if r.startswith("/medicines/") and r.split("/")[-1] in MEDS else next((g["title"] + " (Easy Read)" for g in C["easyread"]["guides"] if "/easy/" + g["id"] == r), None) or (C[next(k[3] for k in D.SPL[KIDS[r]]["kids"] if k[0] == r)]["title"] if r in KIDS else r)
-    def item(e): return f'<li>{P(e["text"])}' + (f' <span class="meta">On: ' + ", ".join(f'<a href="{esc(r)}">{esc(nm(r))}</a>' for r in e.get("pages") or []) + "</span>" if e.get("pages") else "") + "</li>"
+    nm = lambda r: "3D map" if r == "/explore" else (HUB_NAME.get(r) or PAGES[r]["nav"]) if r in PAGES else short(MEDS[r.split("/")[-1]]) if r.startswith("/medicines/") and r.split("/")[-1] in MEDS else next((g["title"] + " (Easy Read)" for g in C["easyread"]["guides"] if "/easy/" + g["id"] == r), None) or (C[next(k[3] for k in D.SPL[KIDS[r]]["kids"] if k[0] == r)]["title"] if r in KIDS else r)
+    def text(t):
+        """A long entry shows its first sentence or two; the rest opens on a tap."""
+        ss = re.split(r"(?<=[.!?])\s+(?=[A-Z])", t); n = 1
+        while n < len(ss) and len(" ".join(ss[:n]).split()) < 14: n += 1
+        return P(t) if len(t.split()) < 45 or n >= len(ss) else f'{P(" ".join(ss[:n]))} <details class="rest"><summary>More<span class="sr"> about this change</span></summary>{P(" ".join(ss[n:]))}</details>'
+    def item(e): return f'<li>{text(e["text"])}' + (f' <span class="meta">On: ' + ", ".join(f'<a href="{esc(r)}">{esc(nm(r))}</a>' for r in e.get("pages") or []) + "</span>" if e.get("pages") else "") + "</li>"
     months, items = {}, []
     for d in by: months.setdefault(d[:7], []).append(d)
     o = ""

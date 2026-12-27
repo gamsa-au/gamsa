@@ -11,6 +11,7 @@
         "A summary of the AusPATH standards of care (2025) and the Australian position statement (2019) [1, 2]. It is a prompt, not a protocol: the current standards and Product Information set the detail, and individual risk changes the intervals. For each test, with timing, aims and source pages, see [Blood tests and monitoring](#/monitoring)."
       ],
       "table": {
+        "cls": "sched",
         "head": [
           "When",
           "Everyone",

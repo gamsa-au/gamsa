@@ -26,7 +26,7 @@
       "nav": "Server logs",
       "body": [
         "Cloudflare hosts the site and, like any host, processes each request (IP address, time, page, browser) to deliver and secure it, under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). The site's own code records no IP addresses, and does not use request details to identify visitors.",
-        "To prevent message floods, the forms hold a scrambled form of your IP address in memory for a few minutes. It is never stored. If your browser blocks part of a page under the site's safety rules, it reports the rule, the page and the source website, and only daily counts are kept."
+        "To prevent message floods, the forms hold a scrambled form of your IP address in memory for a few minutes. It is never stored. Your browser may block part of a page under the site's safety rules. If it does, it reports the rule, the page and the source website. Only daily counts are kept."
       ]
     },
     {

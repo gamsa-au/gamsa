@@ -16,12 +16,13 @@
   /* ---------- windows (search, display options, help) ---------- */
   var opener = null;
   G.open = function(id){ var d = $("#w-" + id); if (!d || d.open || !d.showModal) return false; closeMenu(); hidePop(); opener = Dc.activeElement; d.showModal(); H.classList.add("navlock"); return true; };
-  $$("dialog").forEach(function(d){
+  function wire(d){
     d.addEventListener("close", function(){ H.classList.remove("navlock"); var o = opener && opener.getClientRects().length ? opener : mb; if (o && o.focus) o.focus({preventScroll:true}); opener = null; });
     d.addEventListener("click", function(e){ if (e.target === d) { var r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
     d.addEventListener("cancel", function(){ escUsed = Date.now(); });
     d.addEventListener("keydown", function(e){ if (e.key === "Escape" && e.target.type === "search") { e.preventDefault(); d.close(); } });   /* one press closes the search, where browsers would only clear the box */
-  });
+  }
+  $$("dialog").forEach(wire);
   Dc.addEventListener("click", function(e){
     var t = e.target.closest("[data-open],[data-close]"); if (!t) return;
     if (t.hasAttribute("data-close")) { e.preventDefault(); t.closest("dialog").close(); return; }
@@ -148,15 +149,36 @@
   var shutAfter = []; addEventListener("beforeprint", function(){ shutAfter = $$("main details:not([open])"); shutAfter.forEach(function(d){ d.open = true; }); }); addEventListener("afterprint", function(){ shutAfter.forEach(function(d){ d.open = false; }); });
 
   /* ---------- contents column: marks the section on screen ---------- */
-  var links = $$(".toc a[href^='#']");
+  var links = $$(".toc a[href^='#']"), here = function(){}, mark;   /* here(a): told which section is on screen */
   if (links.length) {
     var by = {}, due = false; links.forEach(function(a){ by[a.hash.slice(1)] = a; });
     var secs = links.map(function(a){ return Dc.getElementById(a.hash.slice(1)); }).filter(Boolean);
-    var mark = function(){ var on = secs.filter(function(s){ return s.getBoundingClientRect().top < innerHeight * .35; }).pop() || secs[0]; links.forEach(function(a){ a.classList.toggle("on", on && a === by[on.id]); if (a === by[on.id]) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
+    mark = function(){ var on = secs.filter(function(s){ return s.getBoundingClientRect().top < innerHeight * .35; }).pop() || secs[0]; links.forEach(function(a){ a.classList.toggle("on", on && a === by[on.id]); if (a === by[on.id]) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); if (on) here(by[on.id]); };
     addEventListener("scroll", function(){ if (!due) { due = true; requestAnimationFrame(function(){ due = false; mark(); }); } }, {passive: true}); mark();
   }
   $$(".toc-m a").forEach(function(a){ a.addEventListener("click", function(){ a.closest("details").open = false; }); });
-  var up = $("#up"), tick = 0; addEventListener("scroll", function(){ if (!tick) tick = requestAnimationFrame(function(){ tick = 0; up.classList.toggle("on", scrollY > innerHeight * 1.5); }); }, {passive:true});
+  /* phones and tablets have no contents column: once the list under the heading has gone by, a button names the section on screen and opens the list again */
+  var tm = $(".toc-m"), wb = null, foot = $(".foot"), up = $("#up"), tick = 0;
+  if (tm && links.length > 3 && W.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+    var sh = Dc.createElement("dialog"), a0 = $(".ph");
+    wb = Dc.createElement("button"); wb.type = "button"; wb.className = "where"; wb.setAttribute("aria-haspopup", "dialog");
+    wb.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><small>On this page<span class="sr">: </span></small><b></b></span>';
+    sh.className = "win sheet"; sh.id = "w-toc"; sh.setAttribute("aria-labelledby", "t-toc");
+    sh.innerHTML = '<div class="win-h"><h2 id="t-toc">On this page</h2></div><div class="win-b"></div>';
+    $(".win-h", sh).appendChild($("#w-help [data-close]").cloneNode(true)); $(".win-b", sh).appendChild($("ol", tm).cloneNode(true));
+    if (a0) a0.className.split(" ").forEach(function(c){ if (/^a-/.test(c)) { sh.classList.add(c); wb.classList.add(c); } });
+    Dc.body.appendChild(sh); up.before(wb); wire(sh);
+    here = function(a){ $("b", wb).textContent = a.textContent; $$("a", sh).forEach(function(x){ if (x.hash === a.hash) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); }); };
+    mark();
+    wb.addEventListener("click", function(){ if (G.open("toc")) { var c = $("[aria-current]", sh); if (c) c.scrollIntoView({block: "center"}); } });
+    sh.addEventListener("click", function(e){ var a = e.target.closest("a"); if (!a) return; var s = Dc.getElementById(a.hash.slice(1)); H.classList.remove("navlock"); if (s && s.tabIndex === -1) opener = s; sh.close(); });
+  }
+  function floats(){
+    tick = 0; up.classList.toggle("on", scrollY > innerHeight * 1.5); if (!wb) return;
+    var on = tm.getClientRects().length > 0 && tm.getBoundingClientRect().bottom < 0 && foot.getBoundingClientRect().top > innerHeight;
+    wb.classList.toggle("on", on); H.classList.toggle("has-where", on);
+  }
+  addEventListener("scroll", function(){ if (!tick) tick = requestAnimationFrame(floats); }, {passive:true}); floats();
 
   /* ---------- "supply may be out of date": the daily check has stopped for more than 2 days ---------- */
   var an = $("#autoNotice");

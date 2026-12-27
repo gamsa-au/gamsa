@@ -174,6 +174,9 @@ def panels():
                 if w > 800:
                     for i in range(pg.locator("#nav .top[aria-expanded]").count()): pg.locator("#nav .top[aria-expanded]").nth(i).click(); see(f"menu {i + 1}")
                 else: pg.locator("#menu").click(); pg.locator("#nav .top[aria-expanded]").first.click(); see("menu"); pg.locator("#menu").click()
+                if w < 800:
+                    pg.evaluate("document.querySelector('main section:nth-of-type(4)').scrollIntoView()"); pg.wait_for_timeout(250)
+                    if pg.locator(".where").is_visible(): see("section button"); pg.locator(".where").click(); see("list of sections"); pg.keyboard.press("Escape"); pg.evaluate("scrollTo(0, 0)")
                 pg.keyboard.press("Escape"); display(pg); see("display options"); pg.keyboard.press("Escape")
                 if w < 800 and pg.evaluate("document.querySelector('#nav').classList.contains('open')"): pg.locator("#menu").click()
                 pg.locator(".act.help").click(); see("help window"); pg.keyboard.press("Escape")
@@ -291,6 +294,17 @@ def behaviour():
             pg.select_option("#pl-k", "m"); pg.fill("#pl-n", "1"); pg.fill("#pl-d", "2027-01-31"); x = js("[...document.querySelectorAll('#pl-out li')].slice(0,2).map(l => l.textContent)"); t("dose dates: a month after 31 January is 28 February", "28 Feb" in x[0] and "31 Mar" in x[1], x)
         r = next((x for x in routes() if 'id="scr"' in (D / ((x.strip("/") or "index") + ".html")).read_text()), "")
         if r: pg.goto(B + r); pg.fill("#sc-a", "52"); [pg.locator("#scr input[type=checkbox]").nth(i).check() for i in range(pg.locator("#scr input[type=checkbox]").count())]; x = js("document.querySelector('#sc-out').innerText"); t("health check tool lists checks", "Cervical" in x and "Bowel" in x and "Breast" in x, x[:80])
+        # signs to act on are one press away on every medicine page that has them
+        pg.goto(B + "/medicines/estradiol-patches"); pg.locator(".act-now").click(); pg.wait_for_timeout(150); t("When to get help goes to the signs to act on", 0 <= js("document.getElementById('side-effects-that-need-attention').getBoundingClientRect().top") < 400)
+        pg.goto(B + "/changes"); m = pg.locator("main details.rest").first; m.locator("summary").click(); t("More in What's changed opens", js("document.querySelector('main details.rest').open"))
+        # phone: accessibility options in the top strip, and a button that names the section on screen and lists them all
+        cp = context(b, 390, 844, is_mobile=True, has_touch=True, reduced_motion="reduce"); q = cp.new_page(); q.goto(B + "/medicines/estradiol-patches"); jq = q.evaluate
+        q.locator(".strip-a").click(); t("phone: accessibility options open from the top strip", jq("document.querySelector('#w-display').open")); q.keyboard.press("Escape")
+        t("phone: no section button at the top", not q.locator(".where").is_visible()); q.evaluate("document.getElementById('doses-used-in-australia').scrollIntoView()"); q.wait_for_timeout(300)
+        t("phone: section button names the section", q.locator(".where").is_visible() and jq("document.querySelector('.where b').textContent") == jq("document.querySelector('.toc-m a[href=\"#doses-used-in-australia\"]').textContent"))
+        q.locator(".where").click(); t("phone: it opens the list of sections", jq("document.querySelector('#w-toc').open")); q.keyboard.press("Escape"); t("phone: Esc closes it, focus goes back", not jq("document.querySelector('#w-toc').open") and jq("document.activeElement.classList.contains('where')"))
+        q.locator(".where").click(); q.locator('#w-toc a[href="#supply"]').click(); q.wait_for_timeout(300); t("phone: a section in the list goes there", not jq("document.querySelector('#w-toc').open") and -5 <= jq("document.getElementById('supply').getBoundingClientRect().top") < 300)
+        q.evaluate("scrollTo(0, 1e6)"); q.wait_for_timeout(300); t("phone: section button stays clear of the footer", not q.locator(".where").is_visible()); cp.close()
         # 404
         r = pg.goto(B + "/no-such-page"); t("unknown address answers 404", r.status == 404); t("and helps", pg.locator("main a").count() > 2)
         # discreet browsing: nothing left in the tab's history
@@ -319,7 +333,11 @@ CASES = {"patches": "patch", "Reandron": "testosterone undecanoate", "safety net
          # the pages added in Dec 2026
          "can i drink alcohol": "/interactions", "drug interactions": "/interactions", "st john's wort": "/interactions", "smoking": "/interactions", "chest pain": "/warning-signs", "warning signs": "/warning-signs",
          "blood clot": "/warning-signs|/travel", "top surgery": "/related-care|/resources", "vaginoplasty": "/related-care", "chest binder": "/resources", "tucking": "/resources", "voice training": "/resources",
-         "laser hair removal": "/add-on", "going to hospital": "/hospital", "make a complaint": "/hospital", "conversion therapy": "/hospital", "can i give blood": "/questions"}
+         "laser hair removal": "/add-on", "going to hospital": "/hospital", "make a complaint": "/hospital", "conversion therapy": "/hospital", "can i give blood": "/questions",
+         "missed dose": "/using", "patch fell off": "/using/patches", "gp near me": "/where-to-start", "find a doctor": "/where-to-start", "my son is trans": "/parents", "depressed": "/resources", "suicide": "/resources",
+         "sublingual": "/using/tablets", "injection estrogen": "/doses/oestrogen", "haematocrit": "/monitoring/testosterone", "potassium": "/monitoring/blockers", "weight gain": "/warning-signs", "natural alternatives": "/interactions", "blood donation": "/questions"}
+# searches that must show phone numbers above the results
+SOS = {"suicide": "131114", "i want to kill myself": "131114", "self harm": "131114", "depressed": "131114", "overdose": "131126", "i took too much": "131126"}
 
 
 def search():
@@ -332,6 +350,11 @@ def search():
             except Exception: bad.append(f"'{q}' finds nothing"); continue
             a = pg.evaluate("[...document.querySelectorAll('#srout h2 a')].slice(0,1).map(a => a.textContent + ' ' + a.getAttribute('href'))[0]")
             if not re.search(want, a, re.I): bad.append(f"'{q}' finds {a!r} first")
+        for q, tel in SOS.items():
+            pg.goto("about:blank"); pg.goto(f"{B}/search#q={q}"); pg.wait_for_timeout(350)
+            if not pg.evaluate(f"!!document.querySelector('#srout .sos a[href=\"tel:{tel}\"]') && !!document.querySelector('#srout .sos a[href=\"tel:000\"]')"): bad.append(f"'{q}' does not show the help lines")
+        pg.goto("about:blank"); pg.goto(f"{B}/search#q=patches"); pg.wait_for_selector("#srout li h2")
+        if pg.evaluate("!!document.querySelector('.sos')"): bad.append("'patches' shows the help lines")
         t = pg.evaluate("document.querySelectorAll('script[src*=\"search\"]').length"); b.close()
     out(not bad, "search", many(bad) or f"{len(CASES)} everyday searches find the right page first")
 
@@ -385,7 +408,7 @@ def printing():
         for r in ("/costs/brands", "/easy/helping", "/clinician-guide", "/medicines/testosterone-undecanoate", "/using/injecting-at-home", "/monitoring/estradiol", "/supply"):
             pg.goto(B + r); pg.emulate_media(media="print"); pg.evaluate("dispatchEvent(new Event('beforeprint'))"); pg.wait_for_timeout(80)
             if (x := pg.evaluate(WIDE)): bad.append(f"{r}: cut off at the edge: {x}")
-            if pg.evaluate("[...document.querySelectorAll('.hdr,.nav,dialog')].some(e => e.checkVisibility())"): bad.append(f"{r}: menus print")
+            if pg.evaluate("[...document.querySelectorAll('.hdr,.nav,dialog,.where,.up,.strip-a')].some(e => e.checkVisibility())"): bad.append(f"{r}: menus print")
             if pg.evaluate("[...document.querySelectorAll('main details')].some(d => !d.open)"): bad.append(f"{r}: closed folds")
             if pg.evaluate("(() => { const m = getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).map(Number); return m[3] !== 0 && m[0] + m[1] + m[2] < 600; })()"): bad.append(f"{r}: prints on a dark page")
             pg.emulate_media(media="screen")
@@ -402,7 +425,9 @@ def nojs():
             pg.goto(B + r)
             if len(pg.locator("main").inner_text()) < 300: bad.append(f"{r}: hardly any words")
             if not pg.locator("main h1").is_visible(): bad.append(f"{r}: no heading")
-        pg.goto(B + "/"); pg.locator("#menu").click()
+        pg.goto(B + "/")
+        if pg.locator(".strip-a").is_visible(): bad.append("the accessibility button shows but cannot work")
+        pg.locator("#menu").click()
         if not pg.locator("#site-map a[href='/costs']").first.is_visible(): bad.append("the menu link does not reach the list of pages")
         pg.goto(B + "/medicines/spironolactone"); d = pg.locator("main details summary").first; d.click()
         if not pg.locator("main details[open]").count(): bad.append("folds do not open")

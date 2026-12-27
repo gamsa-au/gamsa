@@ -111,10 +111,8 @@ html figure.gf .gf-sl li{counter-increment:gs;display:grid;grid-template-columns
 .gf-sl li::before{content:counter(gs);width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;border:2px solid var(--g-brand);
     color:var(--g-brand);font-weight:800;font-size:0.8125rem;line-height:1;margin-top:.1em}
 .gf-sl li::before{font-family:var(--head)}
-.gf-sl .gf-ic,.lpics .gf-ic{width:2.6em;height:2.6em;display:block}
-.gf-sl .gf-ic svg,.lpics .gf-ic svg{width:100%;height:100%;display:block}
-.lpics .gf-ic{width:3em;height:3em}
-.lpics .gf-ic svg{overflow:visible}
+.gf-sl .gf-ic{width:2.6em;height:2.6em;display:block}
+.gf-sl .gf-ic svg{width:100%;height:100%;display:block}
 /* v21 look A: "stages" timeline, boxes in time order joined by arrows, a bar underneath; stacks on a phone or big text */
   .gf-lane+.gf-lane{margin-top:18px}
 .gf-ln{font-weight:700;margin-bottom:8px!important}
@@ -148,7 +146,6 @@ html figure.gf .gf-pn p{font-size:1.375rem;line-height:1.55;color:var(--g-ink);m
 /* big text on a narrow figure: one column (Easy Read picture above its words; side labels under the drawing) */
   @container (max-width:480px){html:is(.ts150,.ts175) figure.gf .gf-pn li{grid-template-columns:1fr;justify-items:start;gap:6px}
     html:is(.ts150,.ts175) .gf-v2 .gf-sides{grid-template-columns:1fr;text-align:left;gap:6px}}
-.gf .figzoom-hint{font-size:0.8125rem}
 /* ---- data figures (phase 2, 17 Oct 2026): charts, timelines, question lists, comparisons, a table. Marks are HTML in px
      (crisp at any width) and aria-hidden; the words beside them carry every value. Chart rules: one axis, solid teal marks
      with 4px rounded data ends square at the baseline, 2px surface gaps, hatching for "after / not counted", accent = "here". */

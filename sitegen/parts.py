@@ -6,7 +6,7 @@ from .text import FILE_RX, Page, day, esc, file_meta, first, href, plain, refere
 
 # ---------- supply ----------
 STATUS = {"shortage": ("red", "Short supply", "warn"), "limited": ("amber", "Limited supply", "warn"), "delisting": ("amber", "Funding change", "coins"),
-          "discontinued": ("stop", "Discontinued", "ban"), "in_supply": ("green", "Available", "check"), "unverified": ("grey", "Not checked yet", "help")}
+          "discontinued": ("stop", "Discontinued", "ban"), "in_supply": ("green", "No problem reported", "check"), "unverified": ("grey", "Not checked yet", "help")}
 SAY = {"shortage": "In short supply across Australia. Your pharmacy may need to order it in, or supply an approved alternative.",
        "limited": "Supply of this one is limited. Speak with your pharmacist early so they can track down stock for you, rather than leaving it to the last day.",
        "delisting": "Still made, but how it is subsidised is changing. Ask your prescriber what that means for what you pay.",
@@ -138,6 +138,7 @@ def table(t, P, cls="", caption="", num=()):
             if r.get("v"): flag = '<span class="st st-{}">{}{}</span> '.format(FLAG[r["v"]][0], icon(FLAG[r["v"]][1]), FLAG[r["v"]][2])
             at = f' data-k="{" ".join(r["k"])}" data-s="{esc((plain(r["r"][0]) + " " + r.get("w", "")).lower())}"'; r = r["r"]
         b += f"<tr{at}>" + "".join((f'<th scope="row">{P(c)}</th>' if not i else f'<td{" class=num" if i in num else ""} data-l="{esc(plain(head[i]))}">{flag if i == len(head) - 1 else ""}{ul(c.split(" || "), P, "cell") if " || " in str(c) else P(c)}</td>') for i, c in enumerate(r)) + "</tr>"
+    if t.get("cls"): cls = (cls + " " + t["cls"]).strip()
     if len(head) == 4 and not num: cls = (cls + " n4").strip()
     return (finder(find, len(t["rows"]), P) if find else "") + (f'<div class="tblw" role="region" tabindex="0" aria-label="{esc(caption) if caption else "%TABLE%"}"><table class="tbl{" stk" if stack else ""}{" " + cls if cls else ""}">'
             + (f"<caption>{esc(caption)}</caption>" if caption and t.get("caption", True) else "") + f"<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>")

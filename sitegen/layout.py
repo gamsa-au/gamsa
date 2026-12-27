@@ -77,7 +77,8 @@ def nav(here):
 def header(here):
     return (f'<a class="skip" href="#main">Skip to the main content</a>'
             f'<header class="top-h"><div class="strip"><div class="wrap"><p>Gender-Affirming Medicines South Australia</p>'
-            f'<ul><li><a href="/easy">Easy Read</a></li><li><a href="/changes">What’s changed</a></li><li><a href="/feedback">Contact</a></li></ul></div></div>'
+            f'<ul><li><a href="/easy">Easy Read</a></li><li><a href="/changes">What’s changed</a></li><li><a href="/feedback">Contact</a></li></ul>'
+            f'<button type="button" class="strip-a" data-open="display">{icon("access")}<span class="t" aria-hidden="true">Accessibility</span><span class="sr">Accessibility options</span></button></div></div>'
             f'<div class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="/" aria-label="GAMSA home">{LOGO}<span>GAMSA</span></a>{nav(here)}'
             f'<div class="acts"><a class="act search" href="/search" data-open="search">{icon("search")}<span class="t">Search</span><span class="sr"> this site</span></a>'
             f'<button type="button" class="act disp" data-open="display" title="Accessibility options">{icon("access")}<span class="sr">Accessibility options</span></button>'

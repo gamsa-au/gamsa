@@ -442,16 +442,22 @@
      "l": [
       "/starting-hormones",
       "/clinician-guide",
-      ["Monitoring schedule", "/clinician-guide#monitoring-schedule"],
-      ["PBS Authority wording card", "/clinicians/pbs-authority-wording-card.pdf"]
+      ["Monitoring schedule", "/clinician-guide#monitoring-schedule"]
      ]
     },
     {
-     "h": "Injections and stock",
+     "h": "At the counter",
      "l": [
-      ["Injection training package", "/medicines/testosterone-undecanoate#injection-training"],
+      ["PBS Authority wording card", "/clinicians/pbs-authority-wording-card.pdf"],
       "/pharmacy-reports",
       "/alerts"
+     ]
+    },
+    {
+     "h": "Training and forms",
+     "l": [
+      ["Injection training package", "/medicines/testosterone-undecanoate#injection-training"],
+      ["Everything to print or save", "/clinicians#to-print"]
      ]
     }
    ]
