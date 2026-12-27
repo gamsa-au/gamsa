@@ -4,7 +4,7 @@
 .strip p{margin:0} .strip a{color:var(--band-ink);text-decoration:none} .strip a:hover{text-decoration:underline}
 .strip ul{display:flex;gap:1.25rem;margin:0;padding:0;list-style:none} .strip li{margin:0;white-space:nowrap} .strip :focus-visible{outline-color:var(--sky)}
 .strip-a{display:none;align-items:center;justify-content:center;gap:.45rem;min-width:2.75rem;min-height:2rem;margin:-.35rem -.75rem -.35rem 0;padding:.2rem .75rem;border:0;border-radius:.5rem;background:none;color:var(--band-ink);font:inherit;font-weight:600} .strip-a svg.i{width:1.25rem;height:1.25rem} .strip-a:hover{background:rgba(255,255,255,.14)} html:not(.js) .strip-a{display:none!important}
-@media (max-width:52em){.strip ul{display:none}} @media (max-width:21.5em){.strip{font-size:.75rem}}
+@media (max-width:21.5em){.strip{font-size:.75rem}}
 
 /* ---------- header ---------- */
 .hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -38,7 +38,7 @@
 
 /* narrow header: phones, tablets upright, or big text */
 @compact{
-  .strip .wrap{min-height:2rem} .strip-a{display:inline-flex}
+  .strip .wrap{min-height:2rem} .strip ul{display:none} .strip-a{display:inline-flex}
   .act.menu{display:inline-flex}
   .nav{position:fixed;inset:var(--navtop,var(--hh)) 0 0;z-index:49;display:none;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:.75rem var(--gut) 3rem}
   .nav.open{display:block}
@@ -55,7 +55,7 @@
 .mega-all{display:none}
 html.navlock{overflow:hidden}
 @media (max-width:20em){.logo span{display:none}}
-@tight{.hdr-in{gap:.25rem} .acts{gap:.125rem} .logo{margin-right:0;gap:.45rem;font-size:1.25rem} .logo svg{width:2.125rem;height:2.125rem} .act.exit{padding-inline:.8rem;margin-inline:.25rem} .act.exit svg{display:none} .act.exit .lbl{display:none} .lbl-s{display:inline} .act.menu .t{display:none} .strip .wrap{gap:.5rem} .strip-a{flex:none} .strip-a .t{display:none}}
+@tight{.hdr-in{gap:.25rem} .acts{gap:.125rem} .logo{margin-right:0;gap:.45rem;font-size:1.25rem} .logo svg{width:2.125rem;height:2.125rem} .act.exit{padding-inline:.8rem;margin-inline:.25rem} .act.exit svg{display:none} .act.exit .lbl{display:none} .act.exit .lbl-s{display:inline} .act.menu .t{display:none} .strip .wrap{gap:.5rem} .strip-a{flex:none} .strip-a .t{display:none}}
 /* big text on a phone: the buttons stop growing before they push each other off the screen */
 html.mini .hdr .logo span{display:none} html.mini .hdr .logo svg{width:36px;height:36px} html.mini .act{min-width:44px;min-height:44px;font-size:min(.9375rem,5vw)} html.mini .act svg.i{width:26px;height:26px} html.mini .act:is(.search,.help,.menu){padding:4px} html.mini .act.exit{padding-inline:12px;margin-inline:4px}
 
