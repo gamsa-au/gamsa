@@ -1,5 +1,5 @@
 # mimics Cloudflare Pages: clean URLs, 404.html, _headers, _redirects
-import http.server, functools, pathlib, os, gzip, io
+import http.server, functools, pathlib, os, gzip
 D=pathlib.Path("dist")
 def hdrs(path):
     out=[]; cur=None

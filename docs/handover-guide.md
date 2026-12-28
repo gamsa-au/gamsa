@@ -326,7 +326,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 
 | Part | What Claude does now | Without Claude |
 | --- | --- | --- |
-| Releases | When Ted asks: makes the change on a branch and opens a pull request (the full check, about 15 minutes, runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
+| Releases | When Ted asks: makes the change on a branch and opens a pull request (the full check, about 5 minutes, runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
 | Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |

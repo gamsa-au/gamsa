@@ -8,7 +8,8 @@ name: Full site check
 # guides in step, behaviour tests, accessibility (axe) on every page in light and dark, phones and iPads, and the
 # extra checks (search, downloads, PDFs, wording, page weight, keyboard use, print, Safari and Firefox engines).
 # It only reads the repo and its issues: no secrets, nothing committed, no live-site calls. The PASS/FAIL list is on the run's
-# summary page; a failing check turns the run (and the pull request's check) red. About 25 minutes.
+# summary page; a failing check turns the run (and the pull request's check) red.
+# Since 28 Dec 2026 the parts run side by side on six machines: about 5 minutes instead of 14.
 on:
   workflow_dispatch:
   pull_request:
@@ -82,23 +83,36 @@ jobs:
           exit $bad
 
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false   # one failing part must not hide what the others would find
+      matrix:
+        # scraper/tests/test_workflows.py checks that every part of tools/browser_checks.py is listed here once
+        include:
+          - {name: "Files, links and wording", args: "--quick", browsers: ""}
+          - {name: "Every page", args: "--parts=pages", browsers: "chromium"}
+          - {name: "Screen sizes", args: "--parts=sizes,words,header", browsers: "chromium"}
+          - {name: "Touch, windows and diagrams", args: "--parts=touch,panels,diagrams", browsers: "chromium"}
+          - {name: "Tools, search, forms and print", args: "--parts=behaviour,search,forms,keyboard,print,nojs,speed", browsers: "chromium"}
+          - {name: "Safari and Firefox", args: "--parts=engines", browsers: "chromium webkit firefox"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install -c requirements-robots.txt -r requirements.txt requests beautifulsoup4 playwright pymupdf pillow
-      - run: python -m playwright install --with-deps chromium webkit firefox
-      - name: Run the full check
+      - if: matrix.browsers
+        run: python -m playwright install --with-deps ${{ matrix.browsers }}
+      - name: Run this part of the check
         run: |
           set -o pipefail
-          python tools/site_check.py 2>&1 | tee /tmp/check.log
+          python tools/site_check.py ${{ matrix.args }} 2>&1 | tee /tmp/check.log
       - name: Summary
         if: always()
         run: |
           {
-            echo "## Full site check"
+            echo "## ${{ matrix.name }}"
             echo
             grep -E '^(PASS|FAIL|SKIP|NOTE) ' /tmp/check.log | sed 's/^/- /' || echo "- The check did not start; open the log above."
             echo

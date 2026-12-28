@@ -18,14 +18,20 @@ def sitemap(out, urls, lastmod):
     (out/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 
+def _when(text):
+    """"2026-12-28..." or "16 Jun 2023" as a date, or None."""
+    for part, form in ((str(text)[:10], "%Y-%m-%d"), (str(text), "%d %b %Y"), (str(text), "%d %B %Y")):
+        try: return datetime.datetime.strptime(part, form).replace(tzinfo=datetime.timezone.utc)
+        except ValueError: pass
+
+
 def feed(out):
     """feed.xml: every product under a current TGA notice. functions/feed.js filters it by the medicine named in <category>."""
     items = ""
     for r in D.meds["medicines"]:
         if r.get("status") in (None, "in_supply", "unverified"): continue
         name = X.product(r); st = r.get("statusLabel") or str(r["status"]).replace("_", " ").title()
-        try: dt = datetime.datetime.fromisoformat(str(r.get("lastVerified") or D.meds.get("generatedAt", ""))[:10]).replace(tzinfo=datetime.timezone.utc)
-        except ValueError: dt = datetime.datetime.now(datetime.timezone.utc)
+        dt = _when(r.get("lastVerified")) or _when(r.get("since")) or _when(D.meds.get("generatedAt")) or datetime.datetime.now(datetime.timezone.utc)
         slug = X.MED_OF.get(r["id"], ""); back = str(r.get("expectedReturn") or "—")
         text = (r.get("note") or st).rstrip(". ") + ". " + ("Not returning" if "not returning" in back.lower() else "Expected return: " + back) + f". TGA status as checked {X.CHECKED}."
         items += (f"<item><title>{html.escape(st + ': ' + name)}</title><link>{SITE}{'/medicines/' + slug if slug else '/supply'}</link>" + (f'<category domain="{SITE}/medicines">{slug}</category>' if slug else "")

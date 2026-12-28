@@ -47,7 +47,7 @@ def index(out):
         h1 = _txt(re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)[1])
         d = re.sub(r"^GAMSA \(.*?\):\s*", "", html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page)[1]))
         parts = re.split(r'(?=<section class="(?:sec|er-sec|sg)\b|<details class="fold[^"]*" id=)', body)
-        secs, seen = [], set(re.findall(r"[a-z0-9]{3,}", (h1 + " " + d).lower()))
+        secs = []
         for p in parts[1:]:
             i = re.search(r'\bid="([^"]+)"', p[:p.index(">") + 1]); hd = re.search(r"<h([23])[^>]*>(.*?)</h\1>", p, re.S)
             if not hd: continue

@@ -387,7 +387,7 @@ def behaviour():
         pg.set_viewport_size({"width": 1280, "height": 900})
         # windows
         for k in ("help", "display", "search"):
-            pg.goto(B + "/"); pg.locator(f'.acts [data-open={k}]').click(); t(f"{k} window opens", js(f"document.querySelector('#w-{k}').open")); pg.keyboard.press("Escape"); t(f"Esc closes the {k} window", not js(f"document.querySelector('#w-{k}').open")); t(f"focus returns after {k}", js(f"document.activeElement.dataset.open") == k, js("document.activeElement.outerHTML.slice(0,60)"))
+            pg.goto(B + "/"); pg.locator(f'.acts [data-open={k}]').click(); t(f"{k} window opens", js(f"document.querySelector('#w-{k}').open")); pg.keyboard.press("Escape"); t(f"Esc closes the {k} window", not js(f"document.querySelector('#w-{k}').open")); t(f"focus returns after {k}", js("document.activeElement.dataset.open") == k, js("document.activeElement.outerHTML.slice(0,60)"))
         t("Esc in a window is not Quick exit", not LEFT)
         pg.goto(B + "/"); pg.keyboard.press("/"); t("/ opens the search", js("document.querySelector('#w-search').open")); pg.keyboard.type("estrogel"); pg.wait_for_timeout(500); t("results as you type", js("document.querySelector('#sr a')?.getAttribute('href')") == "/medicines/estradiol-gel", js("document.querySelector('#sr')?.innerText.slice(0,80)"))
         pg.keyboard.press("ArrowDown"); pg.keyboard.press("Enter"); pg.wait_for_url("**/medicines/estradiol-gel"); t("arrow and Enter open a result", True)

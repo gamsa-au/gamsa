@@ -130,18 +130,6 @@ def apply(monitoring, medinfo, levels):
     return monitoring, medinfo
 
 
-def printable_rows(levels):
-    """Rows for the blood-test record printable: (test, when, aim) from each printable row's 'short' line ("Test: when; aim")."""
-    out = []
-    for g in levels["groups"]:
-        for r in g["rows"]:
-            if r.get("printable") and r.get("short"):
-                name, rest = r["short"].split(":", 1)
-                when, aim = [x.strip() for x in rest.split(";", 1)]
-                out.append((name.strip(), when[0].upper() + when[1:], aim[0].upper() + aim[1:]))
-    return out
-
-
 if __name__ == "__main__":
     import pathlib
     R = pathlib.Path(__file__).parent

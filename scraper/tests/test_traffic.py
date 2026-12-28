@@ -1,6 +1,6 @@
 """The visitor-numbers robot (tools/traffic.py): which days it reads, what it saves, and that a rounded figure never
 replaces an exact one (Dec 2026). No network: Cloudflare's answers are made up and SQLite stands in for the database."""
-import datetime as dt, json, os, pathlib, sqlite3, sys, unittest
+import datetime as dt, os, pathlib, sqlite3, sys, unittest
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))

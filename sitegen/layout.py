@@ -2,7 +2,7 @@
 import datetime, json, os, re
 from . import assets, data as D
 from .assets import icon
-from .text import day, esc, href, sentence
+from .text import esc, sentence
 from . import parts
 
 SITE = "https://gamsa.au"
@@ -54,7 +54,7 @@ def _nav_link(x, here):
     else: t, h = x
     dl = " download" if re.search(r"\.(pdf|zip)$", h) else ""
     cur = ' aria-current="page"' if h == here else ""
-    return f'<li><a href="{esc(h)}"{cur}{dl}>{esc(t)}' + (f' <span class="meta">PDF</span>' if dl else "") + "</a></li>"
+    return f'<li><a href="{esc(h)}"{cur}{dl}>{esc(t)}' + (' <span class="meta">PDF</span>' if dl else "") + "</a></li>"
 
 
 def nav(here):

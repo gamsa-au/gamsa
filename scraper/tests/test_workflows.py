@@ -53,5 +53,12 @@ class Workflows(unittest.TestCase):
             on = yaml.safe_load((ROOT / ".github/workflows" / f).read_text())[True]   # YAML reads the key "on" as true
             self.assertIn("workflow_dispatch", on, f); self.assertIn("started_by", on["workflow_dispatch"]["inputs"], f)
 
+    def test_the_full_check_runs_every_browser_part_once(self):
+        """GitHub runs the parts of tools/browser_checks.py side by side: a new part that no machine runs would be skipped quietly."""
+        parts = re.findall(r'"(\w+)": \w+', re.search(r"^ALL = \{(.*)\}", (ROOT / "tools/browser_checks.py").read_text(), re.M)[1])
+        jobs = yaml.safe_load((ROOT / ".github/workflows/full-check.yml").read_text())["jobs"]["check"]["strategy"]["matrix"]["include"]
+        run = [x for j in jobs if j["args"].startswith("--parts=") for x in j["args"][8:].split(",")]
+        self.assertEqual(sorted(run), sorted(parts)); self.assertEqual([j["args"] for j in jobs].count("--quick"), 1)
+
 
 if __name__ == "__main__": unittest.main()
