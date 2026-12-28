@@ -4,16 +4,26 @@
 // The file is served exactly as before (Cloudflare's own static file, same body, type and caching); this only adds 1 to
 // today's total for that path, after the reply has gone (waitUntil). It fails open: if the database errors, the file
 // still downloads. Not counted: HEAD, repeat checks (304), later parts of a split download, links Ted opens with the
-// owner switch on (the page adds ?own=1), and robots or scripts (their user agent is checked here and never stored).
+// owner switch on (the page adds ?own=1), and robots or scripts (robots.js; nothing it checks is stored).
+//
+// Since 29 Dec 2026 two totals are kept for each file:
+//   file    a person pressed its link on gamsa.au. The page marks a real press with ?press=1 (src/js/site.js); a robot that
+//           reads the page and fetches its links, or presses them by script, has no mark and is not counted at all.
+//   direct  opened some other way: a Google result, an email, a QR code, a saved link.
 import { addCount } from "./counts.js";
+import { isRobot, fromOwnPage } from "./robots.js";
 import { FILE_REDIRECTS } from "./file_redirects.js";
 
 const FILE = /\.(pdf|zip)$/i;
-const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python|httpx|go-http|java\/|gamsa/i;  // gamsa: our own check tools (live check, after-release check)
-// Robots dressed up as Chrome (27 Dec 2026): Cloudflare's log showed the two PDFs on the pharmacy page fetched as a pair,
-// seconds apart, from several countries at once, with an ordinary Chrome name. Real Chrome and Edge have sent a
-// Sec-Fetch-Mode header with every https request since 2019; a script using their name usually has not got one.
-const fakeChrome = (h) => /Chrome\/(8\d|9\d|\d{3})\./.test(h.get("User-Agent") || "") && !h.get("Sec-Fetch-Mode");
+
+// Which total this request belongs to: "file", "direct" or "" (not counted).
+export function countAs(request, url) {
+  if (request.method !== "GET" || url.searchParams.has("own") || isRobot(request)) return "";
+  const pressed = url.searchParams.has("press"), mode = request.headers.get("Sec-Fetch-Mode");
+  if (fromOwnPage(request)) return pressed ? "file" : "";
+  if (!mode) return pressed ? "" : "direct";              // a marked link asked for again by a phone's download manager
+  return mode === "navigate" ? "direct" : "";             // someone opened it, not a script or another site's page
+}
 // The site's _headers rules may not reach Function replies, so the ones that matter for a file are added here if missing.
 const HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -30,7 +40,7 @@ export async function onRequest(context) {
   const path = url.pathname;
   if (!FILE.test(path)) return context.next();
   const to = FILE_REDIRECTS[path];                       // old file names (static/_redirects), kept working
-  if (to) return new Response(null, { status: 301, headers: { Location: to, ...HEADERS } });
+  if (to) return new Response(null, { status: 301, headers: { Location: to + url.search, ...HEADERS } });
   let res = await context.next();
   try {
     const out = new Response(res.body, res);
@@ -40,8 +50,9 @@ export async function onRequest(context) {
   try {
     const range = request.headers.get("Range") || "";
     const whole = res.status === 200 || (res.status === 206 && /^bytes=0-/.test(range));
-    if (request.method === "GET" && whole && !url.searchParams.has("own") && !BOT.test(request.headers.get("User-Agent") || "") && !fakeChrome(request.headers))
-      context.waitUntil(addCount(env, "file", path.slice(0, 120), 300).catch((e) => console.error("count failed:", String(e && e.message).slice(0, 200))));
+    const kind = whole && countAs(request, url);
+    if (kind)
+      context.waitUntil(addCount(env, kind, path.slice(0, 120), 300).catch((e) => console.error("count failed:", String(e && e.message).slice(0, 200))));
   } catch { /* never block the download */ }
   return res;
 }

@@ -63,12 +63,13 @@ CREATE TABLE IF NOT EXISTS csp_reports (
   UNIQUE (day, directive, blocked, page, mode)
 );
 
--- v19.5 (7 Nov 2026): privacy-safe daily totals. kind = 'file' (key = PDF or zip path) or 'ref' (key = outreach tag).
+-- v19.5 (7 Nov 2026): privacy-safe daily totals. kind = 'file' (key = PDF or zip path; its link was pressed
+-- on gamsa.au), 'direct' (the same, opened some other way; since 29 Dec 2026) or 'ref' (key = outreach tag).
 -- Only a number per day; no IP, user agent, cookie or referrer. The functions also create it themselves on first use
 -- (functions/_lib/counts.js), so nothing has to be run by hand.
 CREATE TABLE IF NOT EXISTS counts (
   day  TEXT NOT NULL,      -- YYYY-MM-DD (Adelaide; UTC before 28 Dec 2026)
-  kind TEXT NOT NULL,      -- file | ref
+  kind TEXT NOT NULL,      -- file | direct | ref
   key  TEXT NOT NULL,
   n    INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, kind, key)

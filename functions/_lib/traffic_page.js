@@ -40,12 +40,12 @@ h1{font-size:1.75rem}.sub{margin:4px 0 0;color:var(--i2);font-size:.9375rem}
 div.col{cursor:default}.col:focus-visible{outline-offset:-2px;z-index:2}
 .col.on,.col.hov{background:var(--so)}
 .bar{width:min(68%,26px);min-width:3px}.bar.v{background:var(--v)}.bar.p{background:var(--v2)}.bar.d{background:var(--d)}
-.bar.tip{border-radius:4px 4px 0 0}.bar.p+.bar.v{border-top:2px solid var(--sf)}.col.on .bar.p+.bar.v,.col.hov .bar.p+.bar.v{border-top-color:var(--so)}
+.col.since::before{content:"";position:absolute;inset:0 auto 0 -1px;border-left:2px dashed var(--i2)}.bar.tip{border-radius:4px 4px 0 0}.bar.p+.bar.v{border-top:2px solid var(--sf)}.col.on .bar.p+.bar.v,.col.hov .bar.p+.bar.v{border-top-color:var(--so)}
 .none{width:min(68%,26px);height:14px;border:1px dashed var(--l2);border-bottom:0;border-radius:4px 4px 0 0}
 .num{font-size:.75rem;line-height:1.3;color:var(--i2)}.col.on .num{color:var(--ink);font-weight:700}
 .xs{grid-column:2;display:flex}.xs span{flex:1 1 0;min-width:0;text-align:center;font-size:.75rem;line-height:1.25;color:var(--i2);padding-top:4px;white-space:nowrap}.xs.sp span:last-child{display:flex;justify-content:flex-end}.xs span.on{color:var(--ink);font-weight:700}
 .gap{grid-column:1/-1;height:18px}
-.day{margin-top:18px;padding:16px 20px;border-radius:12px;background:var(--so);display:grid;gap:8px 28px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.day{margin-top:18px;padding:16px 20px;border-radius:12px;background:var(--so);display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
 .day h3{grid-column:1/-1;font-size:1.0625rem}.day h4{margin:0 0 4px;font-size:.875rem;font-weight:600;color:var(--i2)}
 .day ul{list-style:none;margin:0;padding:0}.day li{display:flex;gap:10px;padding:3px 0;font-size:.9375rem;overflow-wrap:anywhere}.day li b{min-width:1.5rem;text-align:right}
 .heat{overflow-x:auto;overscroll-behavior-x:contain;position:relative}
@@ -102,7 +102,7 @@ function panel(box,cls,title,items,every,pick){
   if(title)add(box,el('p','pt',title));
   for(var g=0;g<=s.top;g+=s.step){var l=el('span','',fmt(g));l.style.bottom=(g/top*100)+'%';ax.appendChild(l);if(g){var q=el('div','gl');q.style.bottom=(g/top*100)+'%';ar.appendChild(q);}}
   items.forEach(function(x){
-    var c=el(pick?'button':'div','col'+(pick&&x.k===PICK?' on':'')),tot=x.parts.reduce(function(n,p){return n+p[1];},0),first=true;
+    var c=el(pick?'button':'div','col'+(pick&&x.k===PICK?' on':'')+(x.since?' since':'')),tot=x.parts.reduce(function(n,p){return n+p[1];},0),first=true;
     c.setAttribute('data-k',x.k);
     if(pick){c.type='button';c.setAttribute('aria-label',x.lines().join(', '));c.setAttribute('aria-pressed',String(x.k===PICK));c.addEventListener('click',function(){PICK=x.k;var id=cls;draw();var b=document.querySelector('.area.'+id+' .col[data-k="'+x.k+'"]');if(b)b.focus({preventScroll:true});});}
     if(x.none)c.appendChild(el('span','none'));
@@ -121,16 +121,18 @@ function bars(id,list,max,unit,extra){
   var rest=list.slice(max),top=list[0][1];list.slice(0,max).forEach(function(r){var li=el('li'),n=el('span','n',r[0]),t=el('span','tr'),i=el('i');if(extra&&extra(r))add(n,el('span','m',extra(r)));i.style.width=(r[1]/top*100)+'%';add(t,i);add(li,n,el('span','q',fmt(r[1])),t);u.appendChild(li);});
   if(rest.length)add(u,el('li','note','and '+one(sum(rest,1),unit)+' across '+rest.length+' more'));
 }
+// Since this day robots are left out of the downloads (robots.js), so numbers from before it are not compared with later ones.
+var CLEAN='2026-12-29';
 function kpi(id,now,was,note){$(id).textContent=now==null?'–':fmt(now);$(id+'2').textContent=note||(was==null?'':was===now?'Same as the '+N+' days before':fmt(was)+' in the '+N+' days before');}
 
 function draw(){
   var today=D.today,firsts=[D.days[0]&&D.days[0][0],D.files[0]&&D.files[0][0]].filter(Boolean).sort();
   var from=N?shift(today,1-N):(firsts[0]||today),list=range(from,today),many=list.length>31;
   if(PICK&&(PICK<from||PICK>today))PICK=null;
-  var inR=function(r){return r[0]>=from;},T={},F={};
+  var inR=function(r){return r[0]>=from;},T={},F={},O={};
   D.days.forEach(function(r){T[r[0]]=r;});
-  var files=D.files.filter(inR),links=D.links.filter(inR),det=D.detail.filter(inR),days=D.days.filter(inR);
-  files.forEach(function(r){(F[r[0]]=F[r[0]]||[]).push(r);});
+  var files=D.files.filter(inR),direct=D.direct.filter(inR),links=D.links.filter(inR),det=D.detail.filter(inR),days=D.days.filter(inR);
+  files.forEach(function(r){(F[r[0]]=F[r[0]]||[]).push(r);});direct.forEach(function(r){(O[r[0]]=O[r[0]]||[]).push(r);});
   var start=D.days.length?D.days[0][0]:null;
 
   $('when').textContent=say(from,SHORT)+' to '+say(today,SHORT)+'. Tap a day to see what happened on it.';
@@ -139,16 +141,16 @@ function draw(){
   var okT=N&&start&&start<=pf,okF=N&&D.files.length&&D.files[0][0]<=pf,late=start&&start>from?'Counted by day since '+say(start,SHORT):null;
   kpi('kV',days.length?sum(days,2):null,okT?sum(prev(D.days),2):null,late);kpi('kP',days.length?sum(days,1):null,okT?sum(prev(D.days),1):null,late);
   var ever=N?null:'Since '+say(from,SHORT);
-  kpi('kD',sum(files,2),okF?sum(prev(D.files),2):null,ever);kpi('kL',sum(links,2),okF?sum(prev(D.links),2):null,ever);
+  var od=sum(direct,2),mixed=from<CLEAN;kpi('kD',sum(files,2),okF&&(pf>=CLEAN||today<CLEAN)?sum(prev(D.files),2):null,(od?'Plus '+fmt(od)+' opened directly'+(mixed||ever?'. ':''):'')+(mixed?'Includes robots before '+say(CLEAN,SHORT):ever||''));kpi('kL',sum(links,2),okF?sum(prev(D.links),2):null,ever);
 
   // day by day
   var box=$('days');box.textContent='';
-  function lines(d){var t=T[d],n=sum(F[d]||[],2);return [say(d,LONG)].concat(t?[(t[3]?'about ':'')+one(t[2],'visit'),(t[3]?'about ':'')+one(t[1],'page view')]:['visits not recorded'],[one(n,'download')]);}
+  function lines(d){var t=T[d],n=sum(F[d]||[],2);return [say(d,LONG)].concat(t?[(t[3]?'about ':'')+one(t[2],'visit'),(t[3]?'about ':'')+one(t[1],'page view')]:['visits not recorded'],[one(n,'download')],O[d]?[fmt(sum(O[d],2))+' opened directly']:[]);}
   var every=list.length<=16?1:Math.ceil(list.length/3),lab=function(d){return list.length<=16?say(d,{day:'numeric'}):say(d,SHORT);};
   var item=function(d,parts,none){return {k:d,parts:parts,none:none,label:lab(d),lines:function(){return lines(d);}};};
   panel(box,'v','Visits and page views',list.map(function(d){var t=T[d];return item(d,t?[['p',t[1]-t[2]],['v',t[2]]]:[],!t);}),0,true);
   add(box,el('div','gap'));
-  panel(box,'d','Downloads',list.map(function(d){return item(d,[['d',sum(F[d]||[],2)]],false);}),every,true);
+  panel(box,'d','Downloads',list.map(function(d){var x=item(d,[['d',sum(F[d]||[],2)]],false);x.since=d===CLEAN&&d>from;return x;}),every,true);
   $('gapNote').hidden=!list.some(function(d){return !T[d];});
 
   // the picked day
@@ -156,8 +158,9 @@ function draw(){
   if(PICK){var on=function(k){return D.detail.filter(function(r){return r[0]===PICK&&r[1]===k;});};
     add(dy,el('h3','',lines(PICK).join(' · ')));
     [['Downloads',(F[PICK]||[]).map(function(r){return [fileName(r[1]),r[2]];}).sort(function(a,b){return b[1]-a[1];}),'No downloads'],
+     ['Opened directly',(O[PICK]||[]).map(function(r){return [fileName(r[1]),r[2]];}).sort(function(a,b){return b[1]-a[1];}),''],
      ['Most viewed pages',group(on('page').map(function(r){return [pageName(r[2]),r[3]];}),0,1).slice(0,8),'Not recorded'],
-     ['Visits came from',group(on('from').map(function(r){return [site(r[2]),r[4]];}),0,1).slice(0,8),'Not recorded']].forEach(function(b){
+     ['Visits came from',group(on('from').map(function(r){return [site(r[2]),r[4]];}),0,1).slice(0,8),'Not recorded']].forEach(function(b){if(!b[1].length&&!b[2])return;
       var d=el('div'),u=el('ul');add(d,el('h4','',b[0]));b[1].forEach(function(r){u.appendChild(add(el('li'),el('b','',fmt(r[1])),el('span','',r[0])));});if(!b[1].length)add(u,el('li','',b[2]));add(dy,add(d,u));});}
 
   // which files, on which days (whole weeks when there are more than 31 days)
@@ -176,7 +179,7 @@ function draw(){
       if(n){var a=Math.round(25+75*n/peak);td.style.background='color-mix(in srgb,var(--d) '+a+'%,var(--sf))';td.style.color=a>55?'var(--sf)':'var(--ink)';}
       hover(td,function(){return [fileName(f[0]),w,one(n,'download')];});tr.appendChild(td);});
     tr.appendChild(el('td','t',fmt(f[1])));body.appendChild(tr);});
-  add(tb,body);$('hNone').hidden=!!fl.length;$('hBots').hidden=from>='2026-12-28';
+  add(tb,body);$('hNone').hidden=!!fl.length;$('hBots').hidden=from>=CLEAN;
   var m=$('hMore');m.hidden=fl.length<=ROWS;m.textContent=ALL?'Show fewer files':'Show all '+fl.length+' files';
   var hb=$('heatBox');hb.scrollLeft=hb.scrollWidth;
 
@@ -189,9 +192,9 @@ function draw(){
   bars('refs',group(links,1,2),10,'visit',function(r){return 'last '+say(last[r[0]],SHORT);});
 
   // the same numbers as a table
-  var t=$('tbl');t.textContent='';var h=el('tr');['Day','Visits','Page views','Downloads','Which files'].forEach(function(x){h.appendChild(el('th','',x));});add(t,h);
-  list.slice().reverse().forEach(function(d){var r=T[d],f=(F[d]||[]).slice().sort(function(a,b){return b[2]-a[2];}),tr=el('tr'),th=el('th','',say(d,{weekday:'short',day:'numeric',month:'short'}));th.scope='row';add(tr,th);
-    [r?fmt(r[2]):'–',r?fmt(r[1]):'–',fmt(sum(f,2)),f.map(function(x){return fileName(x[1])+(x[2]>1?' ×'+x[2]:'');}).join(', ')].forEach(function(x){tr.appendChild(el('td','',x));});add(t,tr);});
+  var t=$('tbl');t.textContent='';var h=el('tr');['Day','Visits','Page views','Downloads','Which files','Opened directly'].forEach(function(x){h.appendChild(el('th','',x));});add(t,h);
+  list.slice().reverse().forEach(function(d){var r=T[d],f=(F[d]||[]).slice().sort(function(a,b){return b[2]-a[2];}),o=O[d]||[],nm=function(x){return fileName(x[1])+(x[2]>1?' ×'+x[2]:'');},tr=el('tr'),th=el('th','',say(d,{weekday:'short',day:'numeric',month:'short'}));th.scope='row';add(tr,th);
+    [r?fmt(r[2]):'–',r?fmt(r[1]):'–',fmt(sum(f,2)),f.map(nm).join(', '),o.map(nm).join(', ')].forEach(function(x){tr.appendChild(el('td','',x));});add(t,tr);});
 }
 
 function weeks(){
@@ -238,7 +241,7 @@ ${kpi("kV", "", "Visits")}${kpi("kP", "pv", "Page views")}${kpi("kD", "dl", "Dow
 <section class="card"><div class="ch"><h2>Which files, and when</h2><span class="lg" id="hU"></span></div>
 <div class="heat" id="heatBox" tabindex="0" role="region" aria-label="Downloads per file and day"><table id="heat"></table></div><p class="note" id="hNone" hidden>No downloads in these days.</p>
 <button type="button" class="lk" id="hMore" hidden></button>
-<p class="note" id="hBots">Before 28 December the pharmacy visit checklist and the PBS card look busier than they are: Cloudflare's log shows robots fetching both, seconds apart, from several countries. Those that give themselves away are no longer counted.</p></section>
+<p class="note" id="hBots">Robots are left out from 29 December (the dashed line in the chart). Before that many downloads were robots, most of all for the pharmacy visit checklist and the PBS card. Those days can't be cleaned, because only daily totals were kept.</p></section>
 <section class="card half"><div class="ch"><h2>Most viewed pages</h2><span class="lg">page views</span></div><ul class="br" id="pages"></ul></section>
 <section class="card half"><div class="ch"><h2>Where visits come from</h2><span class="lg">visits</span></div><ul class="br" id="from"></ul></section>
 <section class="card third"><div class="ch"><h2>Countries</h2><span class="lg">visits</span></div><ul class="br" id="lands"></ul></section>
@@ -246,5 +249,5 @@ ${kpi("kV", "", "Visits")}${kpi("kP", "pv", "Page views")}${kpi("kD", "dl", "Dow
 <section class="card third"><div class="ch"><h2>Links you sent</h2><span class="lg">visits</span></div><ul class="br ln" id="refs"></ul></section>
 <section class="card"><div class="ch"><h2>Week by week</h2>${LEGEND}</div><div class="plot" id="weeks"></div><p class="note" id="speed"></p></section>
 <section class="card"><details><summary>Show the days as a table</summary><div class="tb"><table id="tbl"></table></div></details>
-<p class="note">A visit is someone arriving from outside the site; page views count every page opened. Both come from Cloudflare, without cookies, and are saved here every 3 hours. The site counts downloads itself, straight away. Everything is totals only. Days are Adelaide days, except downloads before 28 December, which changed day at 10:30 am. <span id="at"></span></p></section>
+<p class="note">A visit is someone arriving from outside the site; page views count every page opened. Both come from Cloudflare, without cookies, and are saved here every 3 hours. The site counts downloads itself, straight away: a download is someone pressing the file's link on gamsa.au, and &ldquo;opened directly&rdquo; is a file opened from somewhere else, such as Google, an email or a QR code. Robots are left out as far as they can be told apart. Everything is totals only. Days are Adelaide days, except downloads before 28 December, which changed day at 10:30 am. <span id="at"></span></p></section>
 </div></main><div id="tip" hidden></div><script nonce="{{nonce}}">${SCRIPT}</script></body></html>`;
