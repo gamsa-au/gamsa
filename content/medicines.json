@@ -131,7 +131,7 @@
         {
           "h": "Side effects to expect",
           "body": [
-            "Most settle as your body adjusts. Many are the changes oestrogen is meant to bring. {{S:timing}}"
+            "Many are the changes oestrogen is meant to bring. {{S:timing}}"
           ],
           "bullets": [
             "Redness or itch under the patch [1][2]",
@@ -146,7 +146,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a liver problem or an allergic reaction.",
+            "lead": "These are mostly signs of a blood clot, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}",
               "Severe stomach pain with a fever [1]"
@@ -707,7 +707,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a liver problem or an allergic reaction.",
+            "lead": "These are mostly signs of a blood clot, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}"
             ],
@@ -913,7 +913,7 @@
         {
           "h": "Side effects to expect",
           "body": [
-            "Most are mild and often settle."
+            "Most are mild and often settle [1]."
           ],
           "bullets": [
             "Feeling sleepy or dizzy, which is why it is taken at bedtime [1]",
@@ -930,7 +930,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. If one happens, stop taking the capsules and get help.",
+            "lead": "These are uncommon [1]. If one happens, stop taking the capsules and get help [1].",
             "now": [
               "Swelling of the face, lips, mouth or throat, trouble breathing or swallowing, or hives [1][3]",
               "Sudden shortness of breath or chest pain: possible blood clot in the lung [1]",
@@ -1679,9 +1679,6 @@
         },
         {
           "h": "Side effects to expect",
-          "body": [
-            "Most are mild and often settle."
-          ],
           "bullets": [
             "Passing more urine and feeling thirsty [@auspath]",
             "Cramps, diarrhoea, nausea or vomiting [1][2]",
@@ -1983,7 +1980,7 @@
           "h": "Side effects that need attention",
           "urgent": {
             "top": "During or soon after the injection, tell staff straight away if you have a cough, trouble breathing, chest pain, sweating or dizziness.",
-            "lead": "Serious reactions are rare. The first group covers an allergic reaction, a blood clot, or oil reaching the lungs.",
+            "lead": "The first group covers an allergic reaction, a blood clot, or oil reaching the lungs.",
             "now": [
               "Coughing, trouble breathing, chest pain, heavy sweating or dizziness soon after an injection. If you are still at the clinic, tell staff straight away [1][2]",
               "{{S:t-urgent.now}}",
@@ -2255,7 +2252,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Serious reactions are rare. The first group covers an allergic reaction, a blood clot, or oil reaching the lungs.",
+            "lead": "The first group covers an allergic reaction, a blood clot, or oil reaching the lungs.",
             "now": [
               "Coughing, chest pain or trouble breathing during or just after an injection [1][2]",
               "{{S:t-urgent.now}}",
@@ -2535,7 +2532,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Serious reactions are rare. They are mostly signs of an allergic reaction or a blood clot.",
+            "lead": "These are mostly signs of an allergic reaction or a blood clot.",
             "now": [
               "{{S:t-urgent.now}}"
             ],
@@ -2833,7 +2830,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Serious reactions are rare. They are mostly signs of an allergic reaction or a blood clot.",
+            "lead": "These are mostly signs of an allergic reaction or a blood clot.",
             "now": [
               "{{S:t-urgent.now}}"
             ],
@@ -3119,7 +3116,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are rare. Mood changes are the one to talk about early.",
+            "lead": "Mood changes are the one to talk about early.",
             "now": [
               "Swelling of the face, lips, mouth or throat, or trouble breathing or swallowing [2]",
               "Severe headache with loss of vision [1][3]",
@@ -3429,7 +3426,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. Stop taking it and get help.",
+            "lead": "Stop taking it and get help.",
             "now": [
               "Swelling of the face, lips, mouth or throat, or trouble breathing [1]",
               "Blistering or peeling skin, or a severe rash [1]",
@@ -3661,7 +3658,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Serious reactions are uncommon.",
+            "lead": "Stop using it and get help [2].",
             "now": [
               "Swelling of the face, lips or throat, or trouble breathing [1]"
             ],
@@ -4336,7 +4333,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Clots and allergic reactions are uncommon. Bone thinning is the risk to plan for.",
+            "lead": "Bone thinning is the risk to plan for.",
             "now": [
               "Sudden shortness of breath or chest pain: possible blood clot in the lung [1]",
               "Pain or swelling in one leg: possible blood clot [1]",
@@ -5458,7 +5455,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
+            "lead": "These are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}",
               "Severe stomach pain with a fever [1][2]"
@@ -5665,7 +5662,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
+            "lead": "These are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}"
             ],
@@ -5858,7 +5855,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
+            "lead": "These are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}"
             ],
@@ -6039,7 +6036,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
+            "lead": "These are uncommon [1][2]. They are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}",
               "Severe stomach pain with a fever [1][2]"
@@ -6264,7 +6261,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are uncommon. They are mostly signs of a blood clot, a stroke, an allergic reaction or high potassium.",
+            "lead": "These are mostly signs of a blood clot, a stroke, an allergic reaction or high potassium.",
             "now": [
               "{{S:urgent-e.now}}",
               "A pounding or irregular heartbeat with weakness, nausea or vomiting: possible high potassium [5]"

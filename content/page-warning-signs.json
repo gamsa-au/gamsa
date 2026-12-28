@@ -9,7 +9,7 @@
    "old": [],
    "flow": true,
    "body": [
-    "These apply to **any** hormone or blocker. Serious problems are rare. Knowing the signs means you can act fast."
+    "These apply to **any** hormone or blocker. **With regular checks,** hormones are relatively safe in the short term [30]. Knowing the signs means you can act fast."
    ],
    "urgent": {
     "lead": "Do not wait to see if these pass.",
@@ -450,6 +450,11 @@
    "n": 29,
    "text": "Therapeutic Goods Administration. Reporting problems with medicines and medical devices. Canberra: TGA. Accessed 25 December 2026.",
    "url": "https://www.tga.gov.au/safety/report-problem/report-adverse-event-or-safety-problem"
+  },
+  {
+   "n": 30,
+   "text": "Cheung AS, Wynne K, Erasmus J, Murray S, Zajac JD. Position statement on the hormonal management of adult transgender and gender diverse individuals. Med J Aust. 2019;211(3):127-33. Accessed 17 October 2026.",
+   "url": "https://www.mja.com.au/journal/2019/211/3/position-statement-hormonal-management-adult-transgender-and-gender-diverse"
   }
  ]
 }

@@ -1099,8 +1099,8 @@
           "content/administration.json#Doing the injection": "d59be10b6b06",
           "content/administration.json#Where to inject, and what to watch for": "267a01773f38",
           "content/administration.json#Needles and leftover medicine": "3bb8494ed466",
-          "content/medicines.json#gnrh-analogues": "b4a8814b0ee1",
-          "content/medicines.json#testosterone-undecanoate": "beef653b4c51"
+          "content/medicines.json#gnrh-analogues": "3ed3bab7fee5",
+          "content/medicines.json#testosterone-undecanoate": "0ac50239a85d"
         }
       }
     },
@@ -1460,7 +1460,7 @@
       "synced": {
         "date": "2026-12-28",
         "fp": {
-          "content/page-warning-signs.json": "dd717e82aa2f"
+          "content/page-warning-signs.json": "f0dbd8a70250"
         }
       }
     },
