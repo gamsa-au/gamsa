@@ -426,7 +426,7 @@ export async function init(GX,world,cv,gl){
     cab.position.copy(V(9.05,6.02,F));cab.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[0].grp.add(cab);
     [['/monitoring/estradiol','#E8806A'],['/monitoring/blockers-and-progesterone','#9C78C2'],['/monitoring/testosterone','#4FA3C7'],['/monitoring/other-medicines','#62AD5F']].forEach(([u,col],k)=>{
       const t=pageT(u);if(!t)return;const g=new THREE.Group();
-      const gl=new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.2,16),new THREE.MeshPhysicalMaterial({color:'#FFFFFF',roughness:.1,transmission:.6,transparent:true,opacity:.55,envMapIntensity:.8,emissive:new THREE.Color('#000')}));gl.position.y=.1;g.add(gl);
+      const gl=new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.2,16),new THREE.MeshStandardMaterial({color:'#FFFFFF',roughness:.1,transparent:true,opacity:.55,envMapIntensity:.8,emissive:new THREE.Color('#000')}));gl.position.y=.1;g.add(gl);
       const lq=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.11,14),sm(col,.4));lq.position.y=.06;g.add(lq);
       const cp=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.045,14),sm(col,.45));cp.position.y=.22;g.add(cp);
       g.position.copy(V(8.92+k*.09,6.02,F+.79));g.traverse(m=>{if(m.isMesh)m.castShadow=true});rooms[0].grp.add(g);
@@ -438,7 +438,7 @@ export async function init(GX,world,cv,gl){
     mk('/using/patches',5.12,g=>{const a=M(rbox(.13,.008,.13,.02,1),'#F3E3CC',.6);a.position.y=.004;a.rotation.y=.3;g.add(a);const b=M(rbox(.09,.009,.09,.015,1),'#E8806A',.6);b.position.y=.006;b.rotation.y=.3;g.add(b)});
     mk('/using/gel',5.32,g=>{const a=M(new THREE.CylinderGeometry(.042,.046,.15,18),'#FFFFFF',.35);a.position.y=.075;g.add(a);const b=M(new THREE.CylinderGeometry(.02,.02,.04,10),'#F0A58F');b.position.y=.17;g.add(b);
       const c=M(rbox(.06,.015,.02,.006,1),'#F0A58F');c.position.set(.02,.19,0);g.add(c);const l=M(new THREE.CylinderGeometry(.0465,.0465,.05,18),'#F0A58F',.6);l.position.y=.07;g.add(l)});
-    mk('/using/clinic-injection',5.52,g=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.08,16),new THREE.MeshPhysicalMaterial({color:'#FFF3D6',roughness:.1,transmission:.5,transparent:true,opacity:.8,emissive:new THREE.Color('#000')}));a.position.y=.04;g.add(a);
+    mk('/using/clinic-injection',5.52,g=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.08,16),new THREE.MeshStandardMaterial({color:'#FFF3D6',roughness:.1,transparent:true,opacity:.8,emissive:new THREE.Color('#000')}));a.position.y=.04;g.add(a);
       const b=M(new THREE.CylinderGeometry(.032,.032,.025,16),'#5E9FB8',.4);b.position.y=.092;g.add(b)});
     mk('/using/injecting-at-home',5.73,g=>{const b=M(new THREE.CylinderGeometry(.017,.017,.17,12),'#FFFFFF',.3);b.rotation.z=Math.PI/2;b.position.y=.02;g.add(b);
       const p=M(new THREE.CylinderGeometry(.008,.008,.07,8),'#4FA3C7');p.rotation.z=Math.PI/2;p.position.set(-.115,.02,0);g.add(p);const q=M(new THREE.CylinderGeometry(.02,.02,.008,12),'#4FA3C7');q.rotation.z=Math.PI/2;q.position.set(-.15,.02,0);g.add(q);
@@ -464,7 +464,7 @@ export async function init(GX,world,cv,gl){
       t.redraw()})}
   /* payments desk: the Safety Net jar */
   {const g=new THREE.Group(),SN=LV.sn||{};
-    const gl=new THREE.Mesh(new THREE.CylinderGeometry(.095,.09,.22,24,1,true),new THREE.MeshPhysicalMaterial({color:'#FFFFFF',roughness:.08,transmission:.7,transparent:true,opacity:.45,side:THREE.DoubleSide,envMapIntensity:.9,emissive:new THREE.Color('#000')}));gl.position.y=.11;g.add(gl);
+    const gl=new THREE.Mesh(new THREE.CylinderGeometry(.095,.09,.22,24,1,true),new THREE.MeshStandardMaterial({color:'#FFFFFF',roughness:.08,transparent:true,opacity:.45,side:THREE.DoubleSide,envMapIntensity:.9,emissive:new THREE.Color('#000')}));gl.position.y=.11;g.add(gl);
     const co=new THREE.Mesh(new THREE.CylinderGeometry(.085,.08,.12,24),sm('#E6C36A',.35,{metalness:.3}));co.position.y=.06;g.add(co);
     for(let k=0;k<5;k++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.008,16),sm('#D9B24E',.35,{metalness:.3}));c.position.set(Math.cos(k*1.3)*.04,.125+k*.004,Math.sin(k*1.3)*.04);c.rotation.set(.3*Math.sin(k),0,.3*Math.cos(k));g.add(c)}
     const lid=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.025,24),sm('#2E6B5E',.5));lid.position.y=.232;g.add(lid);
