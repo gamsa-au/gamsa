@@ -1509,11 +1509,11 @@
             "lead": "Liver and lung damage are uncommon but have caused deaths [@auspath, p28][2]. Get checked early.",
             "now": [
               "Sudden or serious breathlessness, with or without a cough or fever [1][2]",
-              "Yellow skin or eyes, or dark or bloody urine [1]",
               "Chest pain [1]",
               "Swelling of the face, lips, tongue or throat, or trouble swallowing or breathing [1]"
             ],
             "soon": [
+              "Yellow skin or eyes, or dark or bloody urine [1]",
               "A new cough, or getting breathless more easily [2]",
               "Feeling depressed, or a change in your mood [1]",
               "Swelling of your hands, feet or ankles [1]",
