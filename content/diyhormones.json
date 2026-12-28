@@ -13,10 +13,10 @@
       "urgent": {
         "now": [
           "Sudden or worse breathlessness, chest pain, a racing heart, coughing up blood, or fainting: possible clot in the lung [1]",
-          "A drooping face, weak arms or slurred speech: possible stroke [2]"
+          "A drooping face, weak arms or slurred speech: possible stroke [2]",
+          "Pain, redness and swelling in your calf or thigh: possible clot in the leg [3]"
         ],
         "soon": [
-          "Pain, redness and swelling in your calf or thigh: possible clot in the leg [3]",
           "A hot, red or very painful injection site, or a fever after injecting [4]"
         ]
       },

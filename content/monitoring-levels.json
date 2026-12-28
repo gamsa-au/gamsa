@@ -454,7 +454,7 @@
           "test": "Liver function",
           "when": "Before starting, regularly during treatment, and at once if you have signs of liver trouble",
           "aim": "Within the lab's range",
-          "talkIf": "You have yellow skin or eyes, or dark urine: get checked straight away",
+          "talkIf": "You have yellow skin or eyes, or dark urine: see a doctor the same day",
           "clinician": "Fatal hepatotoxicity reported at 100 mg a day and above (dose related); stop if liver injury is confirmed. Australian doses in estradiol-based therapy: 12.5 mg once a week up to 25 mg a day.",
           "sources": [
             {
@@ -539,7 +539,7 @@
           "test": "Liver function",
           "when": "Before starting, and regularly during treatment. It matters most in the first 6 months, when most liver changes happen",
           "aim": "Within the lab's range",
-          "talkIf": "You have yellow skin or eyes, or dark urine: get checked straight away",
+          "talkIf": "You have yellow skin or eyes, or dark urine: see a doctor the same day",
           "clinician": "PI: consider periodic LFTs, most changes within the first 6 months; stop if jaundice or ALT rises above 2 x ULN. AusPATH: not first-line; regular LFTs throughout. Serum testosterone does not reflect its effect (median 7.7 nmol/L on 25 to 50 mg in a case series).",
           "sources": [
             {

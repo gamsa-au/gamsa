@@ -1458,9 +1458,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "fp": {
-          "content/page-warning-signs.json": "278713b65b5f"
+          "content/page-warning-signs.json": "559c634b9636"
         }
       }
     },
@@ -1531,6 +1531,15 @@
                 "Do you take lamotrigine for seizures?",
                 "Estradiol can make it work less well.",
                 "Tell the doctor who gives you lamotrigine before you start, change or stop estradiol."
+              ]
+            },
+            {
+              "icon": "pills",
+              "lines": [
+                "Do you take medicine for HIV, seizures, high cholesterol or your heart?",
+                "Some of these do not mix well with hormones or blockers.",
+                "Ask your pharmacist to check.",
+                "Keep taking your medicine while you wait."
               ]
             },
             {
@@ -1620,9 +1629,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "fp": {
-          "content/page-interactions.json": "23c34e487cf3"
+          "content/page-interactions.json": "56cc64278527"
         }
       }
     },
@@ -2086,7 +2095,7 @@
               "icon": "warn",
               "lines": [
                 "Is your leg sore, red and swollen?",
-                "See a doctor straight away or go to the emergency department.",
+                "Go to an emergency department now.",
                 "It can be a blood clot."
               ]
             },
@@ -2114,9 +2123,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-28",
         "fp": {
-          "content/diyhormones.json": "5931756deef9"
+          "content/diyhormones.json": "9070027e87a3"
         }
       }
     },
@@ -2548,7 +2557,7 @@
               "icon": "warn",
               "lines": [
                 "A swollen, painful leg can be a blood clot.",
-                "See a doctor straight away or go to the emergency department.",
+                "Go to an emergency department now.",
                 "Sudden trouble breathing or chest pain.",
                 "Feeling very unwell after an injection.",
                 "These need urgent help.",

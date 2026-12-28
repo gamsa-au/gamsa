@@ -82,6 +82,7 @@
      },
      {
       "k": [
+       "e",
        "c",
        "n",
        "p"
@@ -89,8 +90,8 @@
       "w": "thrush fungal nizoral sporanox canesten griseofulvin",
       "r": [
        "Antifungals: ketoconazole, itraconazole, clotrimazole",
-       "Cyproterone, norethisterone, progesterone",
-       "**Cyproterone:** these three can raise its level [3] || **Norethisterone:** some antifungals raise its level [4] || **Progesterone:** griseofulvin and some others can change its level [5]"
+       "Estradiol, cyproterone, norethisterone, progesterone",
+       "**Estradiol:** ketoconazole can raise its level by about half [14] || **Cyproterone:** these three can raise its level [3] || **Norethisterone:** some antifungals raise its level [4] || **Progesterone:** griseofulvin and some others can change its level [5]"
       ]
      },
      {
@@ -130,11 +131,23 @@
       "k": [
        "b"
       ],
-      "w": "cholesterol statin atorvastatin simvastatin amlodipine diltiazem verapamil calcium channel blocker",
+      "w": "amlodipine diltiazem verapamil blood pressure hypertension angina",
       "r": [
-       "Calcium channel blockers and statins",
+       "Calcium channel blockers",
        "Bicalutamide",
        "Bicalutamide can raise the level of some of these. Tell your prescriber [2]."
+      ]
+     },
+     {
+      "k": [
+       "c",
+       "b"
+      ],
+      "w": "cholesterol statin atorvastatin simvastatin rosuvastatin pravastatin lipitor crestor",
+      "r": [
+       "Cholesterol tablets called statins",
+       "Cyproterone, bicalutamide",
+       "**Cyproterone, high dose:** a higher risk of muscle damage with some statins. Tell your prescriber [3] || **Bicalutamide:** it can raise the level of some of these. Tell your prescriber [2]"
       ]
      },
      {
@@ -153,13 +166,14 @@
      },
      {
       "k": [
+       "e",
        "n"
       ],
       "w": "antibiotic macrolide klacid",
       "r": [
        "Clarithromycin, erythromycin",
-       "Norethisterone",
-       "Can raise the norethisterone level [4]."
+       "Estradiol, norethisterone",
+       "**Estradiol:** erythromycin can raise its level by about half [14] || **Norethisterone:** both can raise its level [4]"
       ]
      },
      {
@@ -197,6 +211,17 @@
      },
      {
       "k": [
+       "n"
+      ],
+      "w": "cardizem isoptin calcium channel blocker blood pressure angina heart rhythm",
+      "r": [
+       "Diltiazem, verapamil",
+       "Norethisterone",
+       "Can raise the norethisterone level [4]."
+      ]
+     },
+     {
+      "k": [
        "t"
       ],
       "w": "jardiance forxiga diabetes heart failure kidney sglt2 sglt-2",
@@ -211,13 +236,14 @@
        "e",
        "c",
        "p",
+       "b",
        "n"
       ],
       "w": "seizure epilepsy tegretol dilantin anticonvulsant primidone phenobarbital",
       "r": [
        "Epilepsy medicines: phenytoin, carbamazepine and some others",
-       "Estradiol, cyproterone, progesterone, norethisterone",
-       "**Estradiol and norethisterone:** they can work less well [14][4] || **Cyproterone:** phenytoin can lower its level [3] || **Progesterone:** some epilepsy medicines change its level [5]"
+       "Estradiol, cyproterone, progesterone, bicalutamide, norethisterone",
+       "**Estradiol and norethisterone:** they can work less well [14][4] || **Cyproterone:** phenytoin can lower its level [3] || **Progesterone:** some epilepsy medicines change its level [5] || **Bicalutamide:** take care with carbamazepine. Tell your prescriber [2]"
       ]
      },
      {
@@ -259,13 +285,14 @@
       "k": [
        "e",
        "c",
-       "b"
+       "b",
+       "n"
       ],
       "w": "antiretroviral nevirapine efavirenz ritonavir art",
       "r": [
        "HIV treatment",
-       "Estradiol, cyproterone, bicalutamide",
-       "**Estradiol:** nevirapine and efavirenz can lower its level [14] || **Cyproterone:** ritonavir can raise its level [3] || **Bicalutamide:** tell your prescriber which HIV medicines you take [2] || Keep taking your HIV medicine while you sort it out"
+       "Estradiol, cyproterone, bicalutamide, norethisterone",
+       "**Estradiol:** nevirapine and efavirenz can lower its level. Ritonavir can raise it by about half [14] || **Cyproterone:** ritonavir can raise its level [3] || **Bicalutamide:** tell your prescriber which HIV medicines you take [2] || **Norethisterone:** some HIV medicines, such as ritonavir and nevirapine, can change its level. Tell your prescriber [4][28] || Keep taking your HIV medicine while you sort it out"
       ]
      },
      {
@@ -565,17 +592,17 @@
   },
   {
    "n": 2,
-   "text": "AstraZeneca Pty Ltd. Cosudex (bicalutamide) Australian Product Information, section 4.4 Special warnings and precautions for use (liver; coumarin anticoagulants; interstitial lung disease; QT/QTc interval prolongation), section 4.5 Interactions (cytochrome P450; warfarin), section 4.8 Adverse effects (photosensitivity reaction) and Summary table of changes. Date of revision 9 July 2026. Accessed 31 October 2026.",
+   "text": "AstraZeneca Pty Ltd. Cosudex (bicalutamide) Australian Product Information, section 4.4 Special warnings and precautions for use (liver; coumarin anticoagulants; interstitial lung disease; QT/QTc interval prolongation), section 4.5 Interactions (cytochrome P450; warfarin), section 4.8 Adverse effects (photosensitivity reaction) and Summary table of changes. Date of revision 9 July 2026. Accessed 28 December 2026.",
    "url": "https://www.ebs.tga.gov.au/ebs/picmi/picmirepository.nsf/PICMI?OpenForm&t=&q=bicalutamide"
   },
   {
    "n": 3,
-   "text": "Androcur (cyproterone acetate) tablets, Australian Product Information, section 4.5 Interactions (date of revision 25 November 2024). NPS MedicineWise Medicine Finder. Accessed 22 December 2026.",
+   "text": "Androcur (cyproterone acetate) tablets, Australian Product Information, section 4.5 Interactions (date of revision 25 November 2024). NPS MedicineWise Medicine Finder. Accessed 28 December 2026.",
    "url": "https://www.nps.org.au/medicine-finder/androcur-tablets"
   },
   {
    "n": 4,
-   "text": "Primolut N (norethisterone) 5 mg tablets, Australian Product Information, sections 4.3 Contraindications and 4.5 Interactions (date of revision 7 January 2019). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "text": "Primolut N (norethisterone) 5 mg tablets, Australian Product Information, sections 4.3 Contraindications and 4.5 Interactions (date of revision 7 January 2019). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 28 December 2026.",
    "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n"
   },
   {
@@ -625,7 +652,7 @@
   },
   {
    "n": 14,
-   "text": "Estradot (estradiol) transdermal patch, Australian Product Information, section 4.5 Interactions (enzyme inducers) (date of revision 8 July 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "text": "Estradot (estradiol) transdermal patch, Australian Product Information, section 4.5 Interactions (enzyme inducers and inhibitors) (date of revision 8 July 2024). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 28 December 2026.",
    "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot"
   },
   {
@@ -692,6 +719,11 @@
    "n": 27,
    "text": "SA Health. Drug and Alcohol Services South Australia: Alcohol and Drug Information Service (ADIS). Accessed 25 December 2026.",
    "url": "https://www.sahealth.sa.gov.au/dassa"
+  },
+  {
+   "n": 28,
+   "text": "Primolut N (norethisterone) 5 mg tablets, Australian Consumer Medicine Information, section 3 (other medicines). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 28 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/primolut-n?cid=9024c6e7-a061-4676-8d2d-a53300fefeb3"
   }
  ]
 }
