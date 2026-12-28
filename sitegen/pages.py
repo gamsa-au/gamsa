@@ -37,11 +37,10 @@ def layout(items, body, extra=""):
     return f'<div class="wrap page{" has-toc" if a else ""}">{a}<div class="prose">{b}{body}</div></div>'
 
 
-def meta_line(path, reviewed=True, draft=False):
+def meta_line(path, draft=False):
     if draft: return f'<span>{icon("clock")}Draft, waiting for the pharmacist’s review</span>'
     o, up = "", CHANGED.get(path)
     if up and (datetime.date.today() - datetime.date.fromisoformat(up)).days <= 92: o += f'<span>{icon("clock")}<a href="/changes">Updated {day(up)}</a></span>'
-    if reviewed: o += f'<span>{icon("ok")}Written and reviewed by a registered pharmacist</span>'
     return o
 
 
@@ -167,7 +166,7 @@ def guide(path):
         i = [q[0] for q in kids].index(path)
         body += keep([page_card(q[0]) for q in (kids[i + 1:] + kids[:i])[:2]] + [page_card(r) for r in RELATED_KID.get(path, [])[:2]])
     else: body += keep([page_card(r) for r in S["related"].get(path, [])])
-    h = head(trail, title, intro[0], P, area, meta_line(path, bool(rl), c.get("draft")), (toolbar(path) if area not in ("about",) else "") + tabs)
+    h = head(trail, title, intro[0], P, area, meta_line(path, c.get("draft")), (toolbar(path) if area not in ("about",) else "") + tabs)
     write(path, title, desc or plain(" ".join(intro)), h + layout(items, body), vid, area, trail=trail, full=reg.get("full") if not parent else None, reviewed_iso=D.REVIEW_ISO.get(path), scripts=tuple(dict.fromkeys(need)))
 
 
@@ -260,9 +259,10 @@ def medicine(m):
     easy = f'<a class="btn ghost sm" href="/easy/{EASY_OF[path]}">{icon("smile")}Easy Read</a>' if path in EASY_OF else ""
     tools = (f'<div class="tools no-print">{act}{easy}<button type="button" class="btn ghost sm savb" data-save="{m["id"]}" data-name="{esc(short(m))}" aria-pressed="false">{icon("save")}<span>Save</span></button>'
              f'<button type="button" class="btn ghost sm" data-listen>{icon("listen")}Read aloud</button><button type="button" class="btn ghost sm" data-print>{icon("print")}Print or save as PDF</button></div>')
+    meta = meta_line(path, m.get("draft"))
     title = esc(m["name"]).replace("Medroxyprogesterone", "Medroxy&shy;progesterone")
     h = (f'<div class="ph a-meds"><div class="wrap">{crumbs(trail)}<div class="mh"><div><h1 tabindex="-1">{title}</h1>{sold}<p class="lede">{P(m["summary"], auto=False)}</p>'
-         f'<div class="ph-m">{meta_line(path, draft=m.get("draft"))}</div>{tools}</div>{supply_card(m)}</div></div></div>')
+         + (f'<div class="ph-m">{meta}</div>' if meta else "") + f'{tools}</div>{supply_card(m)}</div></div></div>')
     body, items = "", []
     # at a glance, and the signs to act on
     g = m.get("glance") or []
@@ -298,7 +298,7 @@ def medicine(m):
     body += X.pbs_credit(P, body)
     body += references(m.get("references"), body)
     if m.get("draft"): DRAFTS.append(path)
-    body += (draft_box() if m.get("draft") else reviewed(f"Written and reviewed by Theodore South, BPharm (Hons), registered pharmacist. Last reviewed {m.get('reviewed') or L.REVIEWED}.")) + ASK
+    body += (draft_box() if m.get("draft") else reviewed(f"Last reviewed {m.get('reviewed') or L.REVIEWED}.")) + ASK
     cards = [use_page(m)] + CLASS_PAGES.get(m["category"], [])
     cards += ["/easy/" + e for e in {"/using/patches": ["patches-gel"], "/using/gel": ["patches-gel"], "/using/clinic-injection": ["injections"], "/using/injecting-at-home": ["injections"], "/using/tablets-and-implants": ["tablets"]}.get(use_page(m) or "", [])]
     if m.get("related"): cards = m["related"] + [c for c in cards if c not in m["related"]]
@@ -638,7 +638,7 @@ def home():
         card("https://transhealthsa.com/directory/", "Find a prescriber", "The Trans Health SA directory (another website).", "mappin")]) + "</section>")
     x3 = ('<section class="hsec" aria-label="3D map"><a class="x3d" href="/explore"><img src="/explore/thumb.webp" width="640" height="360" alt="" loading="lazy"><span><b>Explore this site in 3D</b><span>A 3D map of this website, with every page set out in rooms. Cap the capsule shows you round.</span></span>' + icon("arrow") + "</a></section>")
     trust = ('<section class="hsec rely" aria-labelledby="rely"><h2 class="sr" id="rely">Why you can rely on it</h2><ul class="trust">' + "".join(f'<li>{icon(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in (
-        ("steth", "Written by a pharmacist", "Theodore South, BPharm (Hons), registered in South Australia. <a href=\"/about\">About GAMSA</a>"), ("book", "Sources on every page", "Australian product information, the AusPATH standards of care, the TGA and the PBS."), ("refresh", "Kept current", f"Supply checked {esc(CHECKED)}. PBS prices checked {esc(D._prem['checkedAt'])}. <a href=\"/changes\">What’s changed</a>"),
+        ("steth", "Run by a pharmacist", "Theodore South, BPharm (Hons), registered in South Australia. <a href=\"/about\">About GAMSA</a>"), ("book", "Sources on every page", "Australian product information, the AusPATH standards of care, the TGA and the PBS."), ("refresh", "Kept current", f"Supply checked {esc(CHECKED)}. PBS prices checked {esc(D._prem['checkedAt'])}. <a href=\"/changes\">What’s changed</a>"),
         ("shield", "Private and independent", "No ads, no account, no tracking cookies, no payment from medicine companies. <a href=\"/privacy\">Privacy</a>"))) + "</ul></section>")
     sc = [{"@context": "https://schema.org", "@graph": [dict(L.ORG, **{"@id": L.SITE + "/#org"}), {"@type": "WebSite", "name": L.ORG["name"], "url": L.SITE + "/", "inLanguage": "en-AU", "publisher": {"@id": L.SITE + "/#org"}}]}]
     write("/", PAGES["/"]["title"], L.BASE_DESC, hero + '<div class="wrap">' + six + guides + meds + tools + x3 + trust + "</div>", "v-home", "meds", schemas=sc, scripts=["home.js"], cls="home")

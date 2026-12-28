@@ -354,8 +354,8 @@ for _p in sorted(REVIEW_PAGES):
     _b = _KID_PARENT.get(_p, _p); _rv = _RD.get(_b)
     if _rv:
         REVIEW_ISO[_p] = _rv["date"]
-        REVIEW_TXT[_p] = "Written and reviewed by Theodore South, BPharm (Hons), registered pharmacist. Last reviewed " + datetime.date.fromisoformat(_rv["date"]).strftime("%-d %B %Y") + "."
+        REVIEW_TXT[_p] = "Last reviewed " + datetime.date.fromisoformat(_rv["date"]).strftime("%-d %B %Y") + "."
     else:
         _u = max([e["date"] for e in content["changes"] if _p in e["pages"] or _b in e["pages"]] or [""])
-        REVIEW_TXT[_p] = "Written by Theodore South, BPharm (Hons), registered pharmacist." + (" Last updated " + datetime.date.fromisoformat(_u).strftime("%-d %B %Y") + "." if _u else "")
+        REVIEW_TXT[_p] = "Last updated " + datetime.date.fromisoformat(_u).strftime("%-d %B %Y") + "." if _u else ""
 content["reviewlines"] = {_p[1:].replace("/", "-"): _t for _p, _t in REVIEW_TXT.items()}
