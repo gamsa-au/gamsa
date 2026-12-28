@@ -1099,8 +1099,8 @@
           "content/administration.json#Doing the injection": "d59be10b6b06",
           "content/administration.json#Where to inject, and what to watch for": "267a01773f38",
           "content/administration.json#Needles and leftover medicine": "3bb8494ed466",
-          "content/medicines.json#gnrh-analogues": "3ed3bab7fee5",
-          "content/medicines.json#testosterone-undecanoate": "0ac50239a85d"
+          "content/medicines.json#gnrh-analogues": "b23209f56b68",
+          "content/medicines.json#testosterone-undecanoate": "e782a52887f1"
         }
       }
     },
@@ -1157,7 +1157,7 @@
         "fp": {
           "content/administration.json#Tablets and capsules": "c66e3e7b4375",
           "content/administration.json#Estradiol under the tongue": "4502793d286d",
-          "content/administration.json#When you miss a dose": "73135cf70498",
+          "content/administration.json#When you miss a dose": "9d4cdf783a4c",
           "content/administration.json#Storing medicine at home": "6edd71769cd3"
         }
       }
@@ -1442,7 +1442,7 @@
               "icon": "clock",
               "lines": [
                 "Some side effects are small.",
-                "They often go away in the first weeks.",
+                "Many people get some in the first weeks.",
                 "Tell your doctor at your next visit, or sooner if they bother you."
               ]
             },
@@ -1460,7 +1460,7 @@
       "synced": {
         "date": "2026-12-28",
         "fp": {
-          "content/page-warning-signs.json": "f0dbd8a70250"
+          "content/page-warning-signs.json": "83b25f460c7d"
         }
       }
     },
@@ -1909,7 +1909,7 @@
       "synced": {
         "date": "2026-12-28",
         "fp": {
-          "content/medicines.json#bicalutamide": "05793f8021d9",
+          "content/medicines.json#bicalutamide": "9a5998212f05",
           "content/page-warning-signs.json#Get help now": "df37a9395349"
         }
       }
@@ -2053,9 +2053,9 @@
         }
       ],
       "synced": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "fp": {
-          "content/page-hospital.json": "f51bb5c8f611"
+          "content/page-hospital.json": "36f0de91841b"
         }
       }
     },
@@ -2244,7 +2244,7 @@
       "synced": {
         "date": "2026-12-28",
         "fp": {
-          "content/page-sport.json": "02c78bedfd5d"
+          "content/page-sport.json": "127524323954"
         }
       }
     },

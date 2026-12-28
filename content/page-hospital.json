@@ -11,7 +11,7 @@
    "steps": [
     {
      "t": "Ask what to do with each medicine",
-     "d": "Ask the surgeon and your prescriber well ahead, in writing if you can. You do not always need to stop hormones. [Hormones around surgery](#/related-care#surgery) explains why."
+     "d": "Ask the surgeon and your prescriber well ahead, in writing if you can. You do not always need to stop hormones [3]. [Hormones around surgery](#/related-care#surgery) explains why."
     },
     {
      "t": "Make a medicines list",
@@ -23,7 +23,7 @@
     },
     {
      "t": "Check your injection dates",
-     "d": "If a long-acting injection falls due while you are in, ask your clinic to give it early or plan it with the ward."
+     "d": "If a long-acting injection falls due while you are in, plan it with your clinic and the ward before you go in."
     },
     {
      "t": "Tell admissions your name and pronouns",
@@ -41,8 +41,8 @@
    ],
    "list": [
     "Every hormone and blocker you take, and when you had the last one",
-    "**If you take estradiol and have chest pain, breathlessness or a swollen leg,** say so first, so they check for a clot",
-    "**If you take spironolactone,** tell them before you are given antibiotics or anti-inflammatory painkillers. [Why it matters](#/interactions)",
+    "**If you take estradiol and have chest pain, breathlessness or a swollen leg,** say so first, so they check for a clot [12]",
+    "**If you take spironolactone,** tell them before you are given antibiotics or anti-inflammatory painkillers [13][14]. [Why it matters](#/interactions)",
     "Which organs you have, if the problem could involve them, such as belly pain or possible pregnancy",
     "Any other medicines or drugs you have taken"
    ],
@@ -214,6 +214,21 @@
    "n": 11,
    "text": "Legal Services Commission of South Australia. Law Handbook: Health and Community Services Complaints Commissioner (SA) (complaints about something in the last two years, unless more time is granted). Accessed 28 December 2026.",
    "url": "https://lawhandbook.sa.gov.au/ch09s06s03.php"
+  },
+  {
+   "n": 12,
+   "text": "Estradot (estradiol) transdermal patch, Australian Product Information (section 4.4, blood clots; date of revision 8 July 2024) and Consumer Medicine Information (December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot?bid=f58a3ab8-d387-4773-941e-a53300fdc01f"
+  },
+  {
+   "n": 13,
+   "text": "Spiractin (spironolactone) tablets, Australian Product Information, sections 4.3 Contraindications (eplerenone), 4.4 and 4.5 (date of revision 28 July 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 22 December 2026.",
+   "url": "https://www.safetyandquality.gov.au/medicine-finder/spiractin"
+  },
+  {
+   "n": 14,
+   "text": "Kennard A, Roberts DM. Trimethoprim-induced critical hyperkalaemia. Aust Prescr. 2016;39(4):136-7. Accessed 22 December 2026.",
+   "url": "https://australianprescriber.tg.org.au/articles/trimethoprim-induced-critical-hyperkalaemia.html"
   }
  ]
 }

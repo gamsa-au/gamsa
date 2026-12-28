@@ -727,10 +727,10 @@
       "h": "Having an implant put in",
       "flow": true,
       "body": [
-        "Implants are small pellets placed under the skin, with a local anaesthetic. They release hormone slowly over months [18][25]."
+        "Implants are small pellets placed under the skin. They release hormone slowly over months [18][25]."
       ],
       "list": [
-        "**Estradiol pellets:** the procedure takes about fifteen minutes. They are replaced every 6 to 24 months, depending on how you respond [18]",
+        "**Estradiol pellets:** the skin is numbed with a local anaesthetic, then the pellet goes in through a small cut [51]. It takes about fifteen minutes. Pellets are replaced every 6 to 24 months, depending on how you respond [18]",
         "**Testosterone pellets:** made only by a compounding pharmacy [14]",
         "**Puberty blockers:** goserelin (Zoladex) is a small implant, and leuprorelin is a long-acting injection. Each one's schedule is on the [GnRH analogues page](#/medicines/gnrh-analogues) [41][42]"
       ],
@@ -779,7 +779,7 @@
       },
       "after": [
         "Never take a double dose to catch up [28][29][44].",
-        "Missing one dose is not an emergency. If it keeps happening, say so: a different form, schedule or reminder often fixes it.",
+        "If you keep missing doses, say so. Ask about a different form, schedule or reminder.",
         "**About to run out?** Talk to your pharmacist before you stop. If your ovaries or testicles have been removed, your body needs hormone therapy [25]. [What to do if you run out](#/pharmacy#if-you-run-out)."
       ],
       "note": "Some products have their own rule, so check the leaflet in your pack."
@@ -1325,6 +1325,11 @@
       "n": 50,
       "text": "Progynova (estradiol valerate) tablets, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/progynova?cid=50caf5d0-c3ef-4c44-b7df-a53300fefef8"
+    },
+    {
+      "n": 51,
+      "text": "Chelsea and Westminster Hospital NHS Foundation Trust. Hormone implants in hormone replacement therapy (HRT) (patient leaflet from a London hospital: local anaesthetic, then a 5 to 10 mm cut). Accessed 28 December 2026.",
+      "url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/medicine-services/hormone-implants-in-hormone-replacement-therapy-hrt"
     }
   ]
 }

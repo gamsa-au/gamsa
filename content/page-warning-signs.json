@@ -1,7 +1,7 @@
 {
  "route": "/warning-signs",
  "title": "Side effects and warning signs",
- "intro": "What to act on now, what to see a doctor about soon, and what usually settles, for hormones, blockers and the medicines used with them.",
+ "intro": "What to act on now, what to see a doctor about soon, and which side effects are common, for hormones, blockers and the medicines used with them.",
  "sections": [
   {
    "h": "Get help now",
@@ -207,8 +207,8 @@
    }
   },
   {
-   "h": "Side effects that usually settle",
-   "nav": "What usually settles",
+   "h": "Common side effects",
+   "nav": "Common side effects",
    "old": [],
    "flow": true,
    "body": [
@@ -253,7 +253,7 @@
     ]
    },
    "after": [
-    "**Do not stop on your own** because of a side effect, unless one of the lists above tells you to get help now. A different form or dose often fixes it, so talk to your prescriber first."
+    "**Do not stop on your own** because of a side effect, unless one of the lists above tells you to get help now. Talk to your prescriber first, and ask whether a different form or dose would suit you better."
    ]
   },
   {
