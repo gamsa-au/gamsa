@@ -6036,7 +6036,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "These are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
+            "lead": "These are uncommon [1][2]. They are mostly signs of a blood clot, a stroke, a liver problem or an allergic reaction.",
             "now": [
               "{{S:urgent-e.now}}",
               "Severe stomach pain with a fever [1][2]"
