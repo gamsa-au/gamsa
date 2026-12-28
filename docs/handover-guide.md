@@ -52,7 +52,7 @@ Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Cla
 | 16 | New PBS figures | Your calendar, about 2 January | Yearly | Robot updates the website; a person glances at the Costs page |
 | 17 | Two-factor check | July | Yearly | Ted (hub item D-04) |
 | 18 | Renew gamsa.au | About 25 Sep 2027 (auto-renew is on) | Yearly | Ted |
-| 19 | Clinical review of every page | Review dates on each page (last 7 Dec 2026) | Yearly **\[check cycle\]** | Ted |
+| 19 | Clinical review of every page | Review dates on each page (last 28 Dec 2026) | Yearly **\[check cycle\]** | Ted |
 | 20 | Keep the hub up to date | Any of the above | Weekly | Ted. Its checks update by themselves |
 | 21 | Check cited sources still say what the pages say | "refreview" issue, about the 5th of January, April, July and October | Every 3 months (from January 2027) | Robot lists what changed; a person reads and ticks |
 
