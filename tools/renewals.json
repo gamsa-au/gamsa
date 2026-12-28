@@ -37,5 +37,13 @@
     "warn_days": 31,
     "how": "Pharmacists may swap estradiol patches without a new script until 28 February 2027. Check the TGA's Serious Scarcity Substitution Instruments page: was it extended again, or did it end? Then change the date, or take it out, in content/medicines.json (patches), content/dosing.json, content/wheretostart.json, data/manual.json and the pharmacy visit checklist (change the words in tools/pharmacy_checklist.py, then run it). This is clinical content, so the person who checks clinical content agrees the words first.",
     "note": "A one-off reminder, not an expiry. If the TGA extends it, move this date; if it ends, delete this entry once the pages are changed."
+  },
+  {
+    "name": "New world list of drugs banned in sport",
+    "expires": "2028-01-01",
+    "every": "yearly",
+    "warn_days": 14,
+    "how": "A new Prohibited List starts every 1 January (World Anti-Doping Agency, wada-ama.org). Check the sport page (content/page-sport.json) and its Easy Read guide (content/easyread.json) against it: testosterone, the GnRH analogues, spironolactone and anything new. Then change the year and the link in the page's sources. Nothing to edit here: this reminder closes itself about 30 days after its date and comes back next January.",
+    "note": "Not an expiry: a yearly reminder. The 2027 list was read on 28 Dec 2026. The date moves on by itself."
   }
 ]
