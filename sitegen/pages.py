@@ -3,8 +3,8 @@ import datetime, json, re
 from . import data as D, layout as L, parts as X
 from .assets import easy_icon, icon
 from .layout import PAGES, S, crumb_ld, crumbs
-from .parts import CHECKED, HIT, MEDS, ROWS, STATUS, card, dl_card, dot, fold, grid, med_status, note, product, section, st, urgent, when
-from .text import Page, day, esc, file_meta, first, href, phone_links, plain, references, sentence, slug, term_ends
+from .parts import CHECKED, HIT, MEDS, STATUS, card, dl_card, dot, fold, grid, med_status, note, product, section, st, when
+from .text import Page, day, esc, first, href, phone_links, plain, references, sentence, slug, term_ends
 
 C = D.content
 OUT = {}      # address -> HTML
@@ -15,7 +15,6 @@ for _c in sorted(C["changes"], key=lambda c: c["date"]):
 KIDS = {k[0]: r for r, x in D.SPL.items() for k in x["kids"]}      # "/using/gel" -> "/using"
 CLASS = [("oestrogen", "Oestrogen", "patch"), ("testosterone", "Testosterone", "bottle"), ("anti-androgen", "Androgen blockers", "shield"),
          ("progestogen", "Progesterone", "tablets"), ("gnrh-analogue", "Puberty blockers", "implant"), ("adjunct", "Used alongside", "plus")]
-CLASS_T = {c: t for c, t, _ in CLASS}
 short = lambda m: m.get("short") or m["name"].split(" (")[0]
 combined = lambda m: "+" in m.get("generic", "")
 
@@ -203,8 +202,6 @@ def use_page(m):
 FIGS = {"patch-sites": ("How it is used", ["estradiol-patches"]), "estradiol-forms": ("How it is used", ["estradiol-tablets", "estradiol-gel"]), "vg-site": ("How it is used", ["testosterone-undecanoate"]),
         "sc-vs-im": ("How it is used", ["testosterone-esters"]), "injection-rotation": ("How it is used", ["testosterone-esters"]),
         "gel-sites": ("How it is used", ["testosterone-gel"]), "review-rhythm": ("What is monitored", ["cyproterone-acetate", "spironolactone", "micronised-progesterone"])}
-MED_ICON = {"What it is": "info", "How it is used": "clipcheck", "Doses used in Australia": "scale", "Side effects to expect": "pulse", "Side effects that need attention": "warn", "What is monitored": "tube",
-            "Storage and disposal": "thermo", "Cost and PBS": "wallet", "Supply in Australia": "truck", "Questions worth asking": "msg", "For health professionals": "steth"}
 ORDER = ["What it is", "How it is used", "Doses used in Australia", "Side effects to expect", "Side effects that need attention", "What is monitored", "Cost and PBS", "Supply in Australia", "Storage and disposal", "Questions worth asking"]
 
 
@@ -296,7 +293,7 @@ def medicine(m):
         items.append((sid, {"Doses used in Australia": "Doses", "Side effects that need attention": "When to get help", "What is monitored": "Blood tests and checks", "Supply in Australia": "Supply", "Cost and PBS": "Cost and the PBS", "Questions worth asking": "Questions to ask"}.get(name, name)))
     if m.get("links"):
         li = "".join(f'<li><a class="ext" href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["label"])}<span class="sr"> (opens in a new tab)</span></a></li>' for l in m["links"])
-        body += f'<span class="anchor" id="sec-med-links"></span>' + fold("Official leaflets and records", "<p>The Consumer Medicine Information is the leaflet that comes with the medicine. The ARTG entry is its Australian registration. The PBS page shows how it is subsidised.</p><ul>" + li + "</ul>", "links", "h2")
+        body += '<span class="anchor" id="sec-med-links"></span>' + fold("Official leaflets and records", "<p>The Consumer Medicine Information is the leaflet that comes with the medicine. The ARTG entry is its Australian registration. The PBS page shows how it is subsidised.</p><ul>" + li + "</ul>", "links", "h2")
     body += X.pbs_credit(P, body)
     body += references(m.get("references"), body)
     if m.get("draft"): DRAFTS.append(path)
@@ -306,7 +303,7 @@ def medicine(m):
     if m.get("related"): cards = m["related"] + [c for c in cards if c not in m["related"]]
     sib = [y for y in D.medinfo["medicines"] if y["category"] == m["category"] and y["id"] != m["id"] and combined(y) == combined(m)]
     body += keep([page_card(c) for c in cards if c][:4])
-    if sib and m["category"] != "adjunct": body += f'<nav class="no-print" aria-labelledby="sib-h" style="margin-top:1.5rem"><h2 class="eyebrow" id="sib-h">Others in the same group</h2><ul class="chips">' + "".join(f'<li><a class="chip" href="/medicines/{y["id"]}">{esc(short(y))}</a></li>' for y in sib) + "</ul></nav>"
+    if sib and m["category"] != "adjunct": body += '<nav class="no-print" aria-labelledby="sib-h" style="margin-top:1.5rem"><h2 class="eyebrow" id="sib-h">Others in the same group</h2><ul class="chips">' + "".join(f'<li><a class="chip" href="/medicines/{y["id"]}">{esc(short(y))}</a></li>' for y in sib) + "</ul></nav>"
     seo = D.SEO.get(m["id"], {}); desc = seo.get("description") or L.where_desc(sentence(m["summary"]))
     faq = []
     for name, q in (("How it is used", "How is {n} used?"), ("Side effects that need attention", "Which side effects of {n} need urgent attention?"), ("What is monitored", "What is monitored while taking {n}?"), ("Cost and PBS", "How much does {n} cost in Australia?"), ("Supply in Australia", "Is {n} in short supply in Australia?")):
@@ -473,7 +470,7 @@ def alerts():
     h = head(t, p["title"], "Every medicine on this site under a current TGA shortage notice, as a feed you can subscribe to. It is rebuilt each morning.", P, "supply", f'<span>{icon("clock")}TGA records checked {esc(CHECKED)}</span>')
     f = "".join(f'<fieldset><legend>{esc(tt)}</legend>' + "".join(f'<label><input type="checkbox" name="fbm" value="{m["id"]}">{esc(short(m))}</label>' for m in D.medinfo["medicines"] if m["category"] == c) + "</fieldset>" for c, tt, _ in CLASS)
     li = "".join(f'<li><a href="/medicines/{X.MED_OF.get(r["id"], "")}"><strong>{esc(product(r))}</strong></a>: {esc(STATUS[r["status"]][1])}{esc(". " + when(r) if when(r) else "")}</li>' for r in H)
-    body = (f'<section class="sec" id="subscribe" tabindex="-1"><span class="anchor" id="al-how"></span><h2>How to subscribe</h2>' + X.steps(["Tick the medicines you use below, or leave every box clear to follow them all.", "Copy the address.", "Paste it into a feed reader (Feedly, Inoreader, NetNewsWire), into Outlook under RSS Feeds, or into a Teams or Slack RSS connector."], P)
+    body = ('<section class="sec" id="subscribe" tabindex="-1"><span class="anchor" id="al-how"></span><h2>How to subscribe</h2>' + X.steps(["Tick the medicines you use below, or leave every box clear to follow them all.", "Copy the address.", "Paste it into a feed reader (Feedly, Inoreader, NetNewsWire), into Outlook under RSS Feeds, or into a Teams or Slack RSS connector."], P)
             + note("<p>New entries appear when a product’s status changes. Nothing is emailed and no account is needed. Opening the address in a browser shows the raw feed text, which is normal.</p>") + "</section>"
             f'<section class="sec" id="make" tabindex="-1"><span class="anchor" id="al-make"></span><h2>Make your own feed</h2><div class="tool" id="feedMake"><div class="fbg">{f}</div><div class="out"><p id="feedLbl" style="margin:0 0 .3rem;font-weight:700">Your feed (all medicines)</p><p style="margin:0 0 .8rem;overflow-wrap:anywhere"><code id="feedUrl">https://gamsa.au/feed.xml</code></p><button type="button" class="btn sm" id="feedCopy">{icon("copy")}<span>Copy address</span></button></div></div><p class="small muted">With special thanks to Darcy, who suggested the customisable feed.</p></section>'
             f'<section class="sec" id="current" tabindex="-1"><span class="anchor" id="al-now"></span><h2>Current alerts ({len(H)})</h2>' + (f"<ul>{li}</ul>" if li else "<p>No shortage notices today.</p>") + f'<p><a class="more" href="/supply">Full detail on Supply today{icon("arrow")}</a></p></section>')

@@ -920,10 +920,10 @@
         "content/administration.json#Applying gel, and keeping it off other people"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "fp": {
           "content/administration.json#Putting on and changing a patch": "4156303bcbce",
-          "content/administration.json#Applying gel, and keeping it off other people": "88dad5e78cf2"
+          "content/administration.json#Applying gel, and keeping it off other people": "d889ec2f645b"
         }
       }
     },
@@ -1090,16 +1090,16 @@
         "content/medicines.json#testosterone-undecanoate"
       ],
       "synced": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "fp": {
           "content/administration.json#Finding the right spot": "282d20f854ca",
-          "content/administration.json#At the appointment": "1977a990951d",
-          "content/administration.json#Before you inject at home": "82961bdd1a72",
+          "content/administration.json#At the appointment": "45af5fdd3c36",
+          "content/administration.json#Before you inject at home": "a098a3c96d4d",
           "content/administration.json#Needles and supplies": "938c7151efbf",
-          "content/administration.json#Doing the injection": "6942f7570e6e",
+          "content/administration.json#Doing the injection": "d59be10b6b06",
           "content/administration.json#Where to inject, and what to watch for": "267a01773f38",
           "content/administration.json#Needles and leftover medicine": "3bb8494ed466",
-          "content/medicines.json#gnrh-analogues": "91726ee568d1",
+          "content/medicines.json#gnrh-analogues": "b4a8814b0ee1",
           "content/medicines.json#testosterone-undecanoate": "beef653b4c51"
         }
       }
@@ -1153,9 +1153,9 @@
         "content/administration.json#Storing medicine at home"
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-28",
         "fp": {
-          "content/administration.json#Tablets and capsules": "37ffd18cb3f0",
+          "content/administration.json#Tablets and capsules": "c66e3e7b4375",
           "content/administration.json#Estradiol under the tongue": "4502793d286d",
           "content/administration.json#When you miss a dose": "73135cf70498",
           "content/administration.json#Storing medicine at home": "6edd71769cd3"
@@ -1309,7 +1309,7 @@
             {
               "icon": "warn",
               "lines": [
-                "Serious problems from **hormone medicines** are rare.",
+                "**Hormone medicines** are mostly safe with regular checks.",
                 "It helps to know the signs."
               ]
             },
@@ -1460,7 +1460,7 @@
       "synced": {
         "date": "2026-12-28",
         "fp": {
-          "content/page-warning-signs.json": "559c634b9636"
+          "content/page-warning-signs.json": "dd717e82aa2f"
         }
       }
     },
@@ -1631,7 +1631,7 @@
       "synced": {
         "date": "2026-12-28",
         "fp": {
-          "content/page-interactions.json": "56cc64278527"
+          "content/page-interactions.json": "faa6dba2b2f3"
         }
       }
     },
@@ -2404,10 +2404,10 @@
         "content/allies.json#What tends to go wrong"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "fp": {
           "content/allies.json#How to help": "b313636d63d4",
-          "content/allies.json#What tends to go wrong": "2e8dc428ec4f"
+          "content/allies.json#What tends to go wrong": "6e3a235919e4"
         }
       }
     },
@@ -2501,10 +2501,10 @@
         "content/administration.json#Finding the right spot"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "fp": {
-          "content/allies.json#What the medicines are": "98699b34809b",
-          "content/administration.json#At the appointment": "1977a990951d",
+          "content/allies.json#What the medicines are": "58a991391e05",
+          "content/administration.json#At the appointment": "45af5fdd3c36",
           "content/administration.json#Finding the right spot": "282d20f854ca"
         }
       }
@@ -2542,8 +2542,8 @@
             {
               "icon": "calendar",
               "lines": [
-                "Serious problems are rare.",
-                "Regular **blood tests** find them early.",
+                "Hormone medicines are mostly safe with regular checks.",
+                "Regular **blood tests** find problems early.",
                 "Help the person keep their doctor visits and blood tests.",
                 "Our Blood tests and **monitoring** page lists the usual tests for each medicine."
               ]
@@ -2600,9 +2600,9 @@
         "content/monitoring.json#Blood tests and reviews"
       ],
       "synced": {
-        "date": "2026-12-26",
+        "date": "2026-12-28",
         "fp": {
-          "content/allies.json#What tends to go wrong": "2e8dc428ec4f",
+          "content/allies.json#What tends to go wrong": "6e3a235919e4",
           "content/allies.json#When to get help straight away": "764cc85bd73e",
           "content/monitoring.json#Blood tests and reviews": "7b309d693d65"
         }

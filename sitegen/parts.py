@@ -1,5 +1,5 @@
 """The pieces pages are made of: sections, tables, boxes, cards, supply lines, the PBS table, figures, references."""
-import datetime, re
+import re
 from . import data as D
 from .assets import icon
 from .text import FILE_RX, Page, day, esc, file_meta, first, href, plain, references, sentence, slug  # noqa: F401  (pages.py uses them from here)

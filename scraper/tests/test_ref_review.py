@@ -3,7 +3,7 @@
 Run from the repo root:  python3 -m unittest discover -s scraper/tests -v
 No network: pages are written to a temporary dist/, and sources are given as already read.
 """
-import datetime as dt, json, pathlib, sys, tempfile, unittest
+import datetime as dt, pathlib, sys, tempfile, unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))

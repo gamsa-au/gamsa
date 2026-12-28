@@ -17,7 +17,7 @@ Prints one line per check: "PASS name — detail", "FAIL name — detail" or "NO
   review dates   NOTE when a page changed after its last review; FAIL after a year without one
   reading level  NOTE only: school grade of the words people read 
 """
-import collections, datetime, gzip, html as H, json, os, pathlib, re, subprocess, sys, xml.dom.minidom as MD
+import collections, datetime, gzip, html as H, json, os, pathlib, re, sys, xml.dom.minidom as MD
 ROOT = pathlib.Path(__file__).resolve().parents[1]; os.chdir(ROOT); D = ROOT / "dist"; sys.path.insert(0, str(ROOT))
 SITE = "https://gamsa.au"
 

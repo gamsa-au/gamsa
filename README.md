@@ -99,7 +99,7 @@ Clinical wording is always reviewed by a person before it goes live.
 pip install -r requirements.txt -c requirements-robots.txt requests beautifulsoup4 playwright pymupdf
 python3 -m playwright install chromium
 python3 build.py
-python3 tools/site_check.py            # about 15 minutes; --quick leaves out the browser part
+python3 tools/site_check.py            # about 15 minutes; --quick leaves out the browser part, --parts=pages,sizes runs only those
 python3 tools/browser_checks.py pages /costs   # one check, one page
 ```
 
@@ -158,7 +158,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `expiry.yml` | weekly | Renewal reminders (`renewal` issue) |
 | `on-time-gate.yml` | called by the others | Stops a late GitHub-timer run when gamsa-helper already started that job |
 | `preview.yml` | push to a `preview-` branch | Posts the test copy's link |
-| `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, about 15 minutes) on a GitHub machine |
+| `full-check.yml` | each pull request that changes the site; or by hand | The full local check (`tools/site_check.py`, in six parts side by side, about 5 minutes) on GitHub's machines |
 
 GitHub emails the people watching the repo about every new issue. None of the robots uses AI (`tools/test_robots.mjs` checks this).
 

@@ -96,7 +96,8 @@ test("the run status keeps a monthly part that failed before and was not tried a
 
 test("a failed robot stops counting once it has worked, been changed or been removed", async () => {
   const run = (id, name) => ({workflow_id: id, name, path: name + ".yml", created_at: ago(2), status: "failure"});
-  const runs = [run(1, "worked since"), run(2, "changed since"), run(3, "still failing"), run(4, "removed"), {...run(3, "too old"), created_at: ago(9)}, run(5, "Weekly digest")];
+  const runs = [run(1, "worked since"), run(2, "changed since"), run(3, "still failing"), run(4, "removed"), {...run(3, "too old"), created_at: ago(9)}, run(5, "Weekly digest"),
+    {...run(6, "check on a pull request"), event: "pull_request"}, {...run(7, "test run on a branch"), head_branch: "claude/x"}];
   const api = {paginate: async (_, {status}) => runs.filter((x) => x.status === status), rest: {
     actions: {listWorkflowRuns: async ({workflow_id: id}) => { if (id === 4) throw Object.assign(new Error("gone"), {status: 404}); return {data: {workflow_runs: [{conclusion: id === 1 ? "success" : "failure"}]}}; }},
     repos: {listCommits: async ({path: p}) => ({data: p.startsWith("changed") ? [{}] : []})}}};

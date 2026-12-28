@@ -32,6 +32,12 @@ def _cites(page, L, ids):
     return " " + out if out else ""
 
 
+def _when(page, L, row):
+    """The timing. A test with no number to aim for has nothing in the Aim column, so its references go here."""
+    if row["aim"].strip() not in ("", "—"): return row["when"]
+    return row["when"] + _cites(page, L, [s["id"] for s in row.get("sources", [])])
+
+
 def _aim(page, L, row):
     if row["aim"].strip() in ("", "—"): return "—"
     t = row["aim"].rstrip(".") + _cites(page, L, [s["id"] for s in row.get("sources", []) if s.get("aim", True)]) + "."
@@ -94,7 +100,7 @@ def apply(monitoring, medinfo, levels):
         for r in rows:
             if not r.get("sources"): raise SystemExit(f"FAIL: monitoring-levels.json row {r['id']} has no source")
         s["table"] = {"head": HEAD, "stack": True,
-                      "rows": [[r["test"], r["when"], _aim(monitoring, L, r), r["talkIf"]] for r in rows]}
+                      "rows": [[r["test"], _when(monitoring, L, r), _aim(monitoring, L, r), r["talkIf"]] for r in rows]}
         s["clin"] = [_clin(monitoring, L, r) for r in rows if r.get("clinician")]
         if sh and sh.get("file"): s["downloads"] = [sheet_card(sh)]
         if sh and sh.get("reading"): s["read"] = reading_points(monitoring, L, sh)
@@ -118,22 +124,10 @@ def apply(monitoring, medinfo, levels):
             m["bloodTests"] = {"title": sh["h"],
                                "href": "#/monitoring#sec-monitoring-" + str(secidx[sh["id"]]) if sh["id"] in secidx else "#/monitoring",
                                "dl": [sheet_card(sh)] if sh.get("file") else [],
-                               "rows": [{"t": r["test"], "w": r["when"],
+                               "rows": [{"t": r["test"], "w": _when(m, L, r),
                                          "a": "" if r["aim"].strip() in ("", "\u2014") else r["aim"].rstrip(".") + _cites(m, L, [s["id"] for s in r.get("sources", []) if s.get("aim", True)][:2]) + "."}
                                         for r in _rows_for(g, sh["forms"])]}
     return monitoring, medinfo
-
-
-def printable_rows(levels):
-    """Rows for the blood-test record printable: (test, when, aim) from each printable row's 'short' line ("Test: when; aim")."""
-    out = []
-    for g in levels["groups"]:
-        for r in g["rows"]:
-            if r.get("printable") and r.get("short"):
-                name, rest = r["short"].split(":", 1)
-                when, aim = [x.strip() for x in rest.split(";", 1)]
-                out.append((name.strip(), when[0].upper() + when[1:], aim[0].upper() + aim[1:]))
-    return out
 
 
 if __name__ == "__main__":

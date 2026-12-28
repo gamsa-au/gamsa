@@ -176,7 +176,7 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 1. Open the "live" or "browsers" issue. It names the page and the problem.
 2. If pages stopped loading after a release, the live check has usually undone it already: the issue starts with **Automatic undo** and main has a new "Undo release" commit. The undone change is still in the history; fix it and release it again. If the issue says the undo did not happen or did not fix it, or readers still cannot use the page, roll back in Cloudflare (job 5, step 3).
 3. If it is a wording or link mistake, fix the file (job 13). Anything else needs a developer.
-4. If something only looks wrong on one phone, tablet or browser, tell the developer the page, the device and the browser. They can repeat it with `python3 tools/browser_checks.py` (its first lines list every part). Since 28 Dec 2026 the full check looks at every page at nine widths, 320 to 2560 pixels, for words that overlap, are cut off or break in the middle. The "Safari and Firefox check" compares 38 pages at six widths with Chrome, after every change to the site and once a month.
+4. If something only looks wrong on one phone, tablet or browser, tell the developer the page, the device and the browser. They can repeat it with `python3 tools/browser_checks.py` (its first lines list every part). Since 28 Dec 2026 the full check looks at every page at nine widths, 320 to 2560 pixels, for words that overlap, are cut off or break in the middle, tests the top bar at every width from 280 to 1499 pixels, and works the menu, search, tables and tools by touch on nine phones and tablets. The "Safari and Firefox check" compares 38 pages at eight sizes with Chrome, after every change to the site and once a month.
 5. The issue closes itself when the next check passes.
 
 ### Jobs 8 and 9: the monthly issues (1 to 2 hours a month)
@@ -326,7 +326,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 
 | Part | What Claude does now | Without Claude |
 | --- | --- | --- |
-| Releases | When Ted asks: makes the change on a branch and opens a pull request (the full check, about 15 minutes, runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
+| Releases | When Ted asks: makes the change on a branch and opens a pull request (the full check, about 5 minutes, runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
 | Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
 | Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |

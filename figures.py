@@ -240,7 +240,7 @@ def hip_art(d, uid, U):
     g = d.get("geom", {})
     t, a, c = HIP["troch"], HIP["asis"], HIP["crest"]
     s = g.get("site", {"x": 171, "y": 122}); s = (s["x"], s["y"])
-    o = [f'<circle class="k-soft" cx="160" cy="166" r="140"/>',
+    o = ['<circle class="k-soft" cx="160" cy="166" r="140"/>',
          f'<path class="k-body" d="{smooth(_BACK + _FRONT)}"/>',
          f'<path class="k-bonef" fill-rule="evenodd" d="{smooth(_HIPBONE)}{smooth(_OBT)}"/>',
          '<circle class="k-boneln" cx="180" cy="190" r="25"/>',
@@ -810,7 +810,7 @@ def r_comparison(d, U):
     """side-by-side columns (2 or 3), each with a line pictogram, a head, an optional big line and a list"""
     cols = []
     for c in d["cols"]:
-        cols.append(f'<li><div class="gf-chd">' + (f'<span class="gf-ic">{picto(c["pic"])}</span>' if c.get("pic") else "")
+        cols.append('<li><div class="gf-chd">' + (f'<span class="gf-ic">{picto(c["pic"])}</span>' if c.get("pic") else "")
                     + f'<p class="gf-cn">{E(c["head"])}</p></div>'
                     + (f'<p class="gf-hero">{E(c["hero"])}</p>' if c.get("hero") else "")
                     + '<ul class="gf-cli">' + "".join(f"<li>{rich(i)}</li>" for i in c["items"]) + "</ul></li>")

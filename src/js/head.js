@@ -16,7 +16,7 @@
       if (c.contains("easy")) t *= 1.18;   // "Bigger text" makes the whole page larger, as 10-base.css does
       var big = Math.min(1.5, Math.max(1, 1 + (innerWidth - 1440) * .0095 / 16));   // 10-base.css makes everything larger on wide screens
       var k = t * (c.contains("sp2") ? 1.2 : wide ? 1.12 : 1);
-      [["one", 800], ["tight", 500], ["mini", 345]].forEach(function(x){ c.toggle(x[0], k > 1 && innerWidth / k / big < x[1]); });   // the layouts of a narrower screen
+      [["one", 800], ["tight", 525], ["mini", 345]].forEach(function(x){ c.toggle(x[0], k > 1 && innerWidth / k / big < x[1]); });   // the layouts of a narrower screen
       var u = innerWidth / t / big, more = t > 1 || wide, small = c.contains("sp2") || (t > 1 && wide) || (more && u < (wide ? 1130 : 1060));
       c.toggle("compact", small); c.toggle("snug", !small && more && u < 1360); })();
     var q = location.search;

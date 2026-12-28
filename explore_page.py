@@ -153,7 +153,7 @@ def build(D, urls):
         ic = [b.get("icon") for x in eg.get("sections", []) for b in x.get("blocks", []) if b.get("icon")]
         ic = next((k for k in ic if k not in ("person", "question", "bold")), ic[0] if ic else "")
         if "/easy/" + eg["id"] in urls: easy.append({"u": "/easy/" + eg["id"], "t": eg["title"], "ic": ic})
-    icons = _icons({e["ic"] for e in easy})
+    icons = _icons(sorted({e["ic"] for e in easy}))   # sorted, so the same words always give the same file
     ch = json.loads((R/"content/changes.json").read_text())
     news = [{"d": (lambda d: f"{d.day} {d:%b %Y}")(datetime.date.fromisoformat(c["date"])), "t": _first(c.get("text", ""), 110),
              "u": next((x for x in c.get("pages", []) if x in urls), "/changes")} for c in ch[:4]]

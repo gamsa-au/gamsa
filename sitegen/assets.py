@@ -62,7 +62,7 @@ def build_css():
     # @one{...}: one column at the top of the home page, for narrow windows and for big text on wider ones
     css = _macro(css, "@one", lambda x: "@media (max-width:50em){" + x + "}" + _scope(x, "html.one"))
     # @tight{...}: the phone header, also for big text on a phone or tablet (head.js adds the class; "mini" is the tightest step)
-    css = _macro(css, "@tight", lambda x: "@media (max-width:30em){" + x + "}" + _scope(x, "html.tight"))
+    css = _macro(css, "@tight", lambda x: "@media (max-width:32.75em){" + x + "}" + _scope(x, "html.tight"))
     # @wide{...}: contents column beside the words; not with very big text
     css = _macro(css, "@wide", lambda x: "@media (min-width:64em){" + _scope(x, "html:not(.ts150):not(.ts175)") + "}@media (min-width:96em){" + _scope(x, "html:is(.ts150,.ts175)") + "}")
     # "x :is(…)" is written "x *:is(…)" (the same thing) before it is made smaller: inside @container, rcssmin drops that space, which changes what the rule is about

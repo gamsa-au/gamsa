@@ -206,6 +206,76 @@ def words():
     out(not bad, "words on words", many(bad) or f"{len(rs)} pages at {len(WIDTHS)} widths: nothing overlaps or is cut off")
 
 
+# ---------- phones and tablets, by touch ----------
+PHONES = ((280, 653, "folding phone, outside"), (322, 668, "phone at a bigger zoom"), (375, 667, "small iPhone"), (393, 852, "iPhone"), (412, 915, "Android"), (484, 1112, "wide folding phone"), (852, 393, "iPhone on its side"),
+          (768, 1024, "tablet"), (1024, 768, "tablet on its side"))
+
+
+def touched(job):
+    """What people do on a phone, with a finger only: the menu, search, lists, tools, folds, windows and a form."""
+    w, h, name = job; bad = []
+    def t(what, ok, got=""):
+        if not ok: bad.append(f"{name} ({w}x{h}): {what}" + (f" ({got})" if got else ""))
+    with sync_playwright() as p:
+        b = browser(p); c = context(b, w, h, is_mobile=True, has_touch=True, bar=False); pg = c.new_page(); js = pg.evaluate; errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
+        tap = lambda q: pg.locator(q).first.tap()
+        inside = lambda q: js("q => { const r = document.querySelector(q).getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1; }", q)
+        def step(what, f):
+            try: f()
+            except Exception as e: t(what, False, str(e).splitlines()[0][:110])
+        def menu():
+            pg.goto(B + "/")
+            if pg.locator("#menu").is_visible(): tap("#menu"); t("the menu opens", js("document.querySelector('#nav').classList.contains('open')"))
+            tap("#nav .top[aria-expanded]"); t("a menu group opens", js("!!document.querySelector('.top[aria-expanded=true] + .mega')?.checkVisibility()"))
+            q = ".top[aria-expanded=true] + .mega .mega-cols a"; u = pg.locator(q).first.get_attribute("href"); tap(q); pg.wait_for_url("**" + u); t("a link in the menu goes there", True)
+        def search():
+            pg.goto(B + "/"); tap(".acts [data-open=search]"); t("the search window fits", inside("#w-search")); pg.locator("#w-search input").first.fill("estrogel"); pg.wait_for_timeout(500)
+            tap("#sr a"); pg.wait_for_url("**/medicines/estradiol-gel"); t("a search result opens", True)
+        def lists():
+            for r in ("/medicines", "/supply"):
+                pg.goto(B + r); n = js("document.querySelectorAll('main li[data-s]').length"); pg.locator("#mq").tap(); pg.keyboard.type("patch"); pg.wait_for_timeout(200); m = js("document.querySelectorAll('main li[data-s]:not([hidden])').length"); t(f"{r} narrows as you type", 0 < m < n, f"{m} of {n}")
+        def windows():
+            pg.goto(B + "/medicines/estradiol-patches")
+            for k in ("help", "display"):
+                if k == "display" and not pg.locator(".disp").is_visible(): tap(".strip-a")
+                else: tap(f".acts [data-open={k}]")
+                t(f"the {k} window fits", inside(f"#w-{k}")); tap(f"#w-{k} [data-close], #w-{k} .x"); t(f"the {k} window closes", not js(f"document.querySelector('#w-{k}').open"))
+            tap("sup.cite a"); t("a reference number shows its source on the screen", js("!!document.querySelector('.pop')?.checkVisibility()") and inside(".pop")); pg.keyboard.press("Escape")
+            d = pg.locator("main details:not([open]) > summary:visible").first.element_handle(); d.tap(); t("a fold opens", d.evaluate("e => e.parentElement.open"))
+            if pg.locator("[data-zoom]").first.is_visible(): tap("[data-zoom]"); pg.wait_for_timeout(100); t("a picture opens larger, and fits", js("(() => { const d = [...document.querySelectorAll('dialog')].find(x => x.open); if (!d) return false; const r = d.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; })()")); pg.keyboard.press("Escape")
+        def tools():
+            pg.goto(B + "/costs/at-the-counter"); a = js("document.querySelector('#ca-out').innerText"); pg.select_option("#ca-card", "c"); t("the cost tool answers", js("document.querySelector('#ca-out').innerText") != a)
+            t("no box makes an iPhone zoom in", js("[...document.querySelectorAll('input:not([type=hidden],[type=checkbox],[type=radio],[type=range]),select,textarea')].every(e => !e.checkVisibility() || parseFloat(getComputedStyle(e).fontSize) >= 16)"))
+            pg.goto(B + "/feedback"); pg.locator("main textarea").first.tap(); pg.keyboard.type("A test, not sent"); t("the feedback box takes words", js("document.querySelector('main textarea').value") == "A test, not sent"); t("the page does not slide sideways", js("document.documentElement.scrollWidth <= innerWidth"))
+        def tables():
+            for r in ("/starting-hormones", "/monitoring/testosterone", "/doses/oestrogen"):
+                pg.goto(B + r); x = js("[...document.querySelectorAll('main table')].filter(e => e.checkVisibility()).map(e => { const r = e.getBoundingClientRect(), s = e.closest('.scroll,[tabindex]'); return r.right > innerWidth + 1 && !s ? Math.round(r.right) : 0; }).filter(Boolean)"); t(f"tables fit on {r}", not x, x)
+        for f in (menu, search, lists, windows, tools, tables): step(f.__name__, f)
+        t("no script error", not errs, errs[:1]); b.close()
+    return bad
+
+
+def touch():
+    with mp.Pool(min(4, os.cpu_count() or 2)) as pool: bad = sum(pool.imap(touched, PHONES), [])
+    out(not bad, "by touch", many(bad) or f"{len(PHONES)} phones and tablets, upright and on their side: menu, search, lists, windows, folds, tools and the form work with a finger")
+
+
+def header():
+    """The top bar at every width, not only at the sizes above: it once ran off the side between two of them (Dec 2026)."""
+    with sync_playwright() as p:
+        b = browser(p); pg = context(b, 1600, 700, bar=False, bypass_csp=True).new_page()
+        # the page sits in a frame here, so its width can change without a new window each time; the site itself refuses to be framed
+        pg.route(B + "/", lambda r: (lambda a: r.fulfill(response=a, headers={k: v for k, v in a.headers.items() if k.lower() not in ("x-frame-options", "content-security-policy")}))(r.fetch()))
+        pg.goto(B + "/robots.txt")
+        bad = pg.evaluate("""async () => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:0;top:0;border:0;height:700px;width:280px'; f.src = '/'; document.body.append(f); await new Promise(r => f.onload = r);
+          const d = f.contentDocument, out = []; await d.fonts.ready;
+          for (let w = 280; w < 1500; w++) { f.style.width = w + 'px'; const at = Math.max(...[...d.querySelectorAll('.hdr-in > *, .acts > *')].filter(e => e.id !== 'nav' && e.getBoundingClientRect().width).map(e => e.getBoundingClientRect().right));
+            if (at > w - 8 || d.documentElement.scrollWidth > w) out.push(w + 'px: ends at ' + Math.round(at)); }
+          return out.concat(d.querySelectorAll('.acts > *').length ? [] : ['no top bar found']); }""")
+        b.close()
+    out(not bad, "top bar", many(bad) or "fits at every width from 280 to 1499 px, with room at the side")
+
+
 # ---------- windows, menus and diagrams, in every colour setting ----------
 COLOURS = {"light": {"theme": "light"}, "dark": {"theme": "dark"}, "high contrast": {"theme": "light", "hc": "1"}, "high contrast, dark": {"theme": "dark", "hc": "1"}, "colour-blind": {"theme": "light", "cb": "1"}, "colour-blind, dark": {"theme": "dark", "cb": "1"}}
 
@@ -317,7 +387,7 @@ def behaviour():
         pg.set_viewport_size({"width": 1280, "height": 900})
         # windows
         for k in ("help", "display", "search"):
-            pg.goto(B + "/"); pg.locator(f'.acts [data-open={k}]').click(); t(f"{k} window opens", js(f"document.querySelector('#w-{k}').open")); pg.keyboard.press("Escape"); t(f"Esc closes the {k} window", not js(f"document.querySelector('#w-{k}').open")); t(f"focus returns after {k}", js(f"document.activeElement.dataset.open") == k, js("document.activeElement.outerHTML.slice(0,60)"))
+            pg.goto(B + "/"); pg.locator(f'.acts [data-open={k}]').click(); t(f"{k} window opens", js(f"document.querySelector('#w-{k}').open")); pg.keyboard.press("Escape"); t(f"Esc closes the {k} window", not js(f"document.querySelector('#w-{k}').open")); t(f"focus returns after {k}", js("document.activeElement.dataset.open") == k, js("document.activeElement.outerHTML.slice(0,60)"))
         t("Esc in a window is not Quick exit", not LEFT)
         pg.goto(B + "/"); pg.keyboard.press("/"); t("/ opens the search", js("document.querySelector('#w-search').open")); pg.keyboard.type("estrogel"); pg.wait_for_timeout(500); t("results as you type", js("document.querySelector('#sr a')?.getAttribute('href')") == "/medicines/estradiol-gel", js("document.querySelector('#sr')?.innerText.slice(0,80)"))
         pg.keyboard.press("ArrowDown"); pg.keyboard.press("Enter"); pg.wait_for_url("**/medicines/estradiol-gel"); t("arrow and Enter open a result", True)
@@ -536,7 +606,7 @@ PLACES = """() => { const o = []; for (const e of document.querySelectorAll('.hd
   o.push([e.tagName + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') + ' ' + e.textContent.trim().replace(/\\s+/g, ' ').slice(0, 24), Math.round(r.left), Math.round(r.width), Math.round(r.height)]); } return [document.documentElement.scrollHeight, o]; }"""
 ENGINE_PAGES = KEY + ["/trans", "/allies", "/interactions", "/warning-signs", "/hospital", "/questions", "/sport", "/medicines/bicalutamide", "/medicines/estradiol-patches", "/using/patches", "/using/gel",
                       "/costs/at-the-counter", "/easy/hospital", "/terminology", "/changes"]
-ENGINE_SIZES = ((320, 640), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1080))
+ENGINE_SIZES = ((320, 640), (390, 844), (484, 1112), (844, 390), (768, 1024), (1024, 768), (1440, 900), (1920, 1080))
 
 
 def engine(job):
@@ -582,7 +652,7 @@ def engines():
         out(not bad, f"engine {name}", many(bad, 40) or f"{len(ONLY or ENGINE_PAGES)} pages at {len(ENGINE_SIZES)} widths, {ENGINE_SIZES[0][0]} to {ENGINE_SIZES[-1][0]} px: works, and looks the same as in Chrome")
 
 
-ALL = {"pages": pages, "sizes": sizes, "words": words, "panels": panels, "diagrams": diagrams, "behaviour": behaviour, "search": search, "forms": forms, "keyboard": keyboard, "print": printing, "nojs": nojs, "speed": speed, "engines": engines}
+ALL = {"pages": pages, "sizes": sizes, "words": words, "touch": touch, "header": header, "panels": panels, "diagrams": diagrams, "behaviour": behaviour, "search": search, "forms": forms, "keyboard": keyboard, "print": printing, "nojs": nojs, "speed": speed, "engines": engines}
 if __name__ == "__main__":
     for k in [a.lstrip("-").replace("engines-only", "engines") for a in sys.argv[1:] if not a.startswith("/")] or ALL:
         try: ALL[k]()

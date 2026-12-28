@@ -10,7 +10,9 @@ module.exports = async ({github, context, core}, from, to) => {
     try { runs.push(...await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {...where, status, created: `${day(from)}..${day(to)}`, per_page: 100})); }
     catch (e) { sure = false; core.warning(`could not list ${status} runs: ${e.message}`); }
   }
-  const failed = runs.filter((x) => new Date(x.created_at) >= from && new Date(x.created_at) <= to && x.name !== "Weekly digest");
+  // A check that goes red on a proposed change (a pull request, or any branch but main) did its job, and whoever made the
+  // change sees it there. It is not a robot failing, so it isn't listed here (28 Dec 2026).
+  const failed = runs.filter((x) => new Date(x.created_at) >= from && new Date(x.created_at) <= to && x.name !== "Weekly digest" && x.event !== "pull_request" && (x.head_branch || "main") === "main");
 
   const newest = {};
   for (const x of failed) if (!newest[x.workflow_id] || x.created_at > newest[x.workflow_id].created_at) newest[x.workflow_id] = x;

@@ -56,6 +56,8 @@ html.hc.dark{--bg:#000;--bg-2:#000;--card:#000;--ink:#fff;--ink-2:#fff;--line:#b
 *,*::before,*::after{box-sizing:border-box}
 /* everything grows smoothly on screens wider than a laptop (up to 1.5 times), then by the reader's own Text size choice */
 html{--z:1;--ez:1;--measure:43rem;font-size:calc(100% * var(--z) * var(--ez));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 1.25rem);scrollbar-gutter:stable}
+/* the outside screen of a folding phone (280 px): a little smaller, so long medicine names stay in one piece */
+@media screen and (max-width:18.99em){html{font-size:calc(90% * var(--z) * var(--ez))}}
 @media screen and (min-width:75em){body{font-size:1.0625rem} html{--measure:43.5rem}}
 @media screen and (min-width:1441px){html{font-size:calc(min(100% + (100vw - 1440px) * .0095,150%) * var(--z) * var(--ez))}}
 html.ts125{--z:1.25} html.ts150{--z:1.5} html.ts175{--z:1.75}

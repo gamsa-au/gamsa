@@ -8,7 +8,7 @@ Each document's first table is the teal title band (fill 0B5D7A). A narrow teal 
 at its right end (before the QR cell on the treatment-room card), and a thin blue-white-pink stripe image is
 placed directly under the band. Export to PDF afterwards (LibreOffice: soffice --headless --convert-to pdf).
 """
-import copy, io, os, pathlib, sys
+import copy, io, pathlib, sys
 from docx import Document
 from docx.shared import Pt, Emu
 from docx.oxml.ns import qn
