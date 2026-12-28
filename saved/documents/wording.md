@@ -23,7 +23,7 @@ If you do want to change your records, this order saves double handling:
 - It does not change your PBS medicines [2]
 - It can change which cancer screening reminders you get [2]. Keep your own list: see [Health checks](https://gamsa.au/health-checks)
 
-**Name.** Phone Medicare with your change of name certificate, or your reissued birth certificate, ready. They post you a new card [2].
+**Name.** Phone Medicare with your change of name, marriage or reissued birth certificate ready. They post you a new card [2].
 
 > Medicare and Centrelink keep separate records. Changing one does not change the other [3].
 
