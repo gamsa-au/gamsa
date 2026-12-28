@@ -362,7 +362,7 @@ def display(pg):
 def press_file(pg):
     """Press the first file link on the page and return the address the browser asked for (functions/_lib/download.js counts it)."""
     try:
-        with pg.expect_download(timeout=8000) as d: pg.locator("main a[href$='.pdf']:visible").first.click()
+        with pg.expect_download(timeout=8000) as d: pg.locator("main a[href*='.pdf']:visible").first.click()
         return d.value.url
     except Exception as e: return f"no download: {str(e).splitlines()[0][:90]}"
 
@@ -379,7 +379,7 @@ def behaviour():
         pg.keyboard.press("Escape"); t("Esc closes the menu", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 0); t("Esc puts the focus back", js("document.activeElement.classList.contains('top')"))
         tops.nth(0).click(); pg.locator(".strip p").click(position={"x": 3, "y": 3}); t("a click elsewhere closes the menu", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 0)
         # a file link: a person's press is marked for the download counter, a script's is not, and the link itself stays as it was
-        pg.goto(B + "/downloads"); a = pg.locator("main a[href$='.pdf']:visible").first; h = a.get_attribute("href"); url = press_file(pg); t("a pressed file link is marked", url.endswith(h + "?press=1"), url)
+        pg.goto(B + "/downloads"); a = pg.locator("main a[href*='.pdf']:visible").first; h = a.get_attribute("href"); url = press_file(pg); t("a pressed file link is marked", url.endswith(h + "?press=1"), url); pg.wait_for_timeout(100)
         t("the mark is gone from the link", a.get_attribute("href") == h, a.get_attribute("href"))
         with pg.expect_download() as d: a.evaluate("x => x.click()")
         t("a link pressed by a script is not marked", d.value.url.endswith(h), d.value.url)
