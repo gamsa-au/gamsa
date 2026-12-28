@@ -30,7 +30,11 @@
           ],
           [
             "Spironolactone",
-            "Banned without an exemption [3]"
+            "Banned at all times without an exemption [3][7]"
+          ],
+          [
+            "GnRH analogues (Zoladex, Lucrin, Eligard, Diphereline)",
+            "Banned at all times “in males”, in the words of the list [7]. Ask the doctors' committee below what that means for you"
           ],
           [
             "Anything else you take",
@@ -79,7 +83,7 @@
           "h": "Trans women and other people taking blockers",
           "flow": true,
           "body": [
-            "You can apply for an exemption for spironolactone [3].",
+            "You can apply for an exemption for a banned medicine, such as spironolactone [3].",
             "Whether you can play in the women's competition, and any testosterone limit, is set by each sport. It is separate from drug testing [3]."
           ]
         }
@@ -126,6 +130,11 @@
       "n": 6,
       "text": "Australian Human Rights Commission. Guidelines for the inclusion of transgender and gender diverse people in sport. 2019. Accessed 24 December 2026.",
       "url": "https://humanrights.gov.au/our-work/lgbtiq/publications/guidelines-including-transgender-and-gender-diverse-people-sport"
+    },
+    {
+      "n": 7,
+      "text": "World Anti-Doping Agency. International Standard: Prohibited List 2027, sections S1.1 (testosterone), S2.2.1 (gonadotrophin-releasing hormone agonist analogues, including goserelin, leuprorelin and triptorelin) and S5 (spironolactone). In effect from 1 January 2027. Accessed 28 December 2026.",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_clean_4_nov_2026.pdf"
     }
   ]
 }

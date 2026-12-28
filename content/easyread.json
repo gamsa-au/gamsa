@@ -1636,6 +1636,285 @@
       }
     },
     {
+      "id": "bicalutamide",
+      "title": "Bicalutamide",
+      "subtitle": "A tablet that blocks testosterone",
+      "sections": [
+        {
+          "h": "What it is",
+          "blocks": [
+            {
+              "icon": "pills",
+              "lines": [
+                "Bicalutamide is a tablet.",
+                "It **blocks** testosterone.",
+                "Testosterone is a hormone in your body."
+              ]
+            },
+            {
+              "icon": "doc",
+              "lines": [
+                "It is made for people with prostate cancer.",
+                "Sometimes doctors use it in **gender-affirming hormone therapy**."
+              ]
+            },
+            {
+              "icon": "question",
+              "lines": [
+                "It is not a first choice.",
+                "There is not much research on it for trans people.",
+                "Spironolactone and cyproterone are the usual blockers.",
+                "Your doctor may talk about bicalutamide if they do not suit you."
+              ]
+            },
+            {
+              "icon": "speak",
+              "lines": [
+                "Ask your doctor why they chose this one for you."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Get help fast",
+          "blocks": [
+            {
+              "icon": "warn",
+              "lines": [
+                "Bicalutamide can badly hurt your liver or lungs.",
+                "A small number of people have died.",
+                "It helps to know the signs."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Ring **000** or go to an emergency department if:",
+                "- it is suddenly hard to breathe",
+                "- it is very hard to breathe",
+                "- your chest hurts",
+                "- your face, lips, tongue or throat swell up",
+                "- it is hard to swallow",
+                "- one leg or one arm is sore, hot or swollen."
+              ]
+            },
+            {
+              "icon": "calendar",
+              "lines": [
+                "See a doctor today if:",
+                "- your skin or eyes turn yellow",
+                "- your wee is very dark or has blood in it",
+                "- you have a new cough",
+                "- you get puffed more easily",
+                "- your hands, feet or ankles swell",
+                "- you are very thirsty, lose weight or wee a lot",
+                "- you feel very sad, or your mood changes."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Is your doctor closed?",
+                "Ring **1800MEDICARE** on **1800 633 422**.",
+                "It is free. You can talk to a nurse, day or night."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Do you have thoughts of ending your life?",
+                "Ring **000**, or ring Lifeline on **13 11 14**.",
+                "You can ring at any time."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Before you start",
+          "blocks": [
+            {
+              "icon": "speak",
+              "lines": [
+                "Tell your doctor if you have:",
+                "- liver problems",
+                "- a heart problem",
+                "- diabetes",
+                "- an allergy to a medicine like this."
+              ]
+            },
+            {
+              "icon": "pharmacy",
+              "lines": [
+                "Tell your doctor and pharmacist about every medicine you take.",
+                "Some do not mix well with bicalutamide.",
+                "Warfarin is one of them.",
+                "So are some medicines for your heart, cholesterol, blood pressure, seizures or HIV.",
+                "Keep taking your medicines while you ask."
+              ]
+            },
+            {
+              "icon": "doc",
+              "lines": [
+                "The leaflet in the box is for prostate cancer.",
+                "It says women should not take this medicine.",
+                "Ask your doctor what this means for you."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Could you make someone pregnant?",
+                "Use contraception, like condoms, while you take it.",
+                "Keep using it for at least 130 days after you stop.",
+                "This is more than 4 months."
+              ]
+            },
+            {
+              "icon": "person",
+              "lines": [
+                "Bicalutamide is not for children."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Blood tests",
+          "blocks": [
+            {
+              "icon": "calendar",
+              "lines": [
+                "You need **blood tests** to check your liver.",
+                "You have one before you start.",
+                "You keep having them for as long as you take it.",
+                "Go to every test, even if you feel well."
+              ]
+            },
+            {
+              "icon": "question",
+              "lines": [
+                "Bicalutamide does not lower the testosterone in your blood.",
+                "It stops testosterone from working.",
+                "So your testosterone result may not look low.",
+                "Your doctor goes by the changes in your body, not this number."
+              ]
+            },
+            {
+              "icon": "speak",
+              "lines": [
+                "Ask your doctor:",
+                "- when your blood tests are",
+                "- who will tell you the results."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "How to take it",
+          "blocks": [
+            {
+              "icon": "pills",
+              "lines": [
+                "Take it at about the same time each day.",
+                "Swallow it whole with water.",
+                "You can take it with food or without food."
+              ]
+            },
+            {
+              "icon": "clock",
+              "lines": [
+                "Did you forget a tablet?",
+                "Look at when the next one is due.",
+                "If it is 12 hours away or more, take the one you missed.",
+                "If it is less than 12 hours away, skip the one you missed.",
+                "Never take two doses at once."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do not stop it or change your **dose** by yourself.",
+                "Talk to your doctor first."
+              ]
+            },
+            {
+              "icon": "pharmacy",
+              "lines": [
+                "Leave each tablet in the foil until you take it.",
+                "Keep the box somewhere cool and dry, away from children."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Did you take too much?",
+                "Ring the Poisons Information Centre on **13 11 26**.",
+                "Ring even if you feel well.",
+                "You can ring at any time."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Other side effects",
+          "blocks": [
+            {
+              "icon": "person",
+              "lines": [
+                "Some people have:",
+                "- sore or bigger breasts",
+                "- hot flushes and sweating",
+                "- tiredness",
+                "- a sick feeling or a sore tummy",
+                "- less interest in sex",
+                "- dry or itchy skin.",
+                "Tell your doctor if any of these worry you."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "You may feel dizzy or sleepy.",
+                "Do not drive if you feel like this."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "What it costs",
+          "blocks": [
+            {
+              "icon": "money",
+              "lines": [
+                "The **PBS** helps pay for bicalutamide only for some people with prostate cancer.",
+                "For gender-affirming care, you pay the full price.",
+                "It does not count towards the **Safety Net**."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Each pharmacy sets its own price.",
+                "Ring a few pharmacies and ask."
+              ]
+            }
+          ]
+        }
+      ],
+      "audience": "you",
+      "updated": "2026-12-28",
+      "sources": [
+        "content/medicines.json#bicalutamide",
+        "content/page-warning-signs.json#Get help now"
+      ],
+      "synced": {
+        "date": "2026-12-28",
+        "fp": {
+          "content/medicines.json#bicalutamide": "05793f8021d9",
+          "content/page-warning-signs.json#Get help now": "df37a9395349"
+        }
+      }
+    },
+    {
       "id": "hospital",
       "title": "Going to hospital",
       "subtitle": "Your medicines and your rights",
@@ -1777,6 +2056,195 @@
         "date": "2026-12-27",
         "fp": {
           "content/page-hospital.json": "f51bb5c8f611"
+        }
+      }
+    },
+    {
+      "id": "sport",
+      "title": "Sport and drug testing",
+      "subtitle": "What to check if you play sport",
+      "sections": [
+        {
+          "h": "Is this guide for me?",
+          "blocks": [
+            {
+              "icon": "people",
+              "lines": [
+                "Do you play sport for a club or a team?",
+                "Sport has rules about medicines.",
+                "Some medicines are **banned**.",
+                "This means the rules do not allow them."
+              ]
+            },
+            {
+              "icon": "question",
+              "lines": [
+                "The rules are for all organised sport.",
+                "This includes:",
+                "- local clubs",
+                "- junior sport",
+                "- masters sport, for older players."
+              ]
+            },
+            {
+              "icon": "person",
+              "lines": [
+                "The rules are not for going to the gym.",
+                "They are not for exercise you do on your own."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Do not stop your hormones because of a sport rule.",
+                "Talk to your doctor first."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Which medicines are banned?",
+          "blocks": [
+            {
+              "icon": "warn",
+              "lines": [
+                "**Testosterone** is banned.",
+                "This means gel, cream and injections.",
+                "You need permission to take it and play."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Spironolactone is banned too.",
+                "This is a tablet that **blocks** testosterone.",
+                "You need permission to take it and play."
+              ]
+            },
+            {
+              "icon": "warn",
+              "lines": [
+                "Some injections and implants that pause your hormones can be banned too.",
+                "Zoladex, Lucrin, Eligard and Diphereline are like this.",
+                "Ask before you play."
+              ]
+            },
+            {
+              "icon": "phone",
+              "lines": [
+                "Check every medicine you take.",
+                "Use the free **Sport Integrity App** on your phone.",
+                "Look up the name on the box.",
+                "You can ask someone to help you."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "How to ask for permission",
+          "blocks": [
+            {
+              "icon": "doc",
+              "lines": [
+                "Permission is called a **Therapeutic Use Exemption**.",
+                "It is also called a **TUE**.",
+                "A group of doctors decides if you can have it."
+              ]
+            },
+            {
+              "icon": "clock",
+              "lines": [
+                "Some top players must have permission before they play.",
+                "Other players may need to ask after a drug test.",
+                "So keep your health papers ready."
+              ]
+            },
+            {
+              "icon": "speak",
+              "lines": [
+                "Ask your doctor for a letter.",
+                "It should say:",
+                "- why you take the medicine",
+                "- the name of the medicine",
+                "- your **dose**.",
+                "Ask for copies of your **blood tests** too."
+              ]
+            },
+            {
+              "icon": "calendar",
+              "lines": [
+                "The rules change every year.",
+                "Check them again each January."
+              ]
+            },
+            {
+              "icon": "web",
+              "lines": [
+                "Do you have a question about permission?",
+                "You can email **asdmac@sportintegrity.gov.au**"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Testosterone and women’s events",
+          "blocks": [
+            {
+              "icon": "warn",
+              "lines": [
+                "You cannot get permission to take testosterone and play in women’s events.",
+                "Do you play in a women’s team?",
+                "Talk to your club before you start testosterone."
+              ]
+            },
+            {
+              "icon": "people",
+              "lines": [
+                "Trans men can ask for permission to take testosterone.",
+                "The doctors treat this the same as for other men whose bodies make little or no testosterone."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Which team can I play in?",
+          "blocks": [
+            {
+              "icon": "question",
+              "lines": [
+                "Each sport has its own rules about teams.",
+                "Ask your club to show you the rules.",
+                "These rules are separate from drug testing."
+              ]
+            },
+            {
+              "icon": "shield",
+              "lines": [
+                "It is usually against the law to treat you unfairly because of your gender.",
+                "But the law lets a sport have different rules sometimes.",
+                "This can be when strength, fitness or body shape matters in the sport."
+              ]
+            },
+            {
+              "icon": "book",
+              "lines": [
+                "The Australian Human Rights Commission has a guide for clubs.",
+                "You can show it to your club.",
+                "There is a link to it on our full page about sport."
+              ]
+            }
+          ]
+        }
+      ],
+      "audience": "you",
+      "updated": "2026-12-28",
+      "sources": [
+        "content/page-sport.json"
+      ],
+      "synced": {
+        "date": "2026-12-28",
+        "fp": {
+          "content/page-sport.json": "02c78bedfd5d"
         }
       }
     },
@@ -2823,6 +3291,10 @@
       "d": "People who support trans and gender diverse people."
     },
     {
+      "w": "Banned",
+      "d": "Not allowed by the rules."
+    },
+    {
       "w": "Block",
       "d": "To stop something working. A medicine that blocks a hormone is called a blocker."
     },
@@ -2957,6 +3429,10 @@
     {
       "w": "Testosterone",
       "d": "A hormone. Some people take it as a medicine."
+    },
+    {
+      "w": "Therapeutic Use Exemption",
+      "d": "Permission to play sport while you take a banned medicine. It is also called a TUE."
     }
   ]
 }

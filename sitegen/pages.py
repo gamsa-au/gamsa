@@ -71,7 +71,7 @@ def page_card(r):
 # the Easy Read guide that covers the same ground as a page: a button under the page title, and a link back from the guide
 EASY_OF = {"/where-to-start": "where-to-start", "/pharmacy": "getting", "/supply": "shortage", "/costs": "cost", "/costs/paying-less": "cost", "/doses": "doses", "/diy-hormones": "diy-hormones",
            "/using/patches": "patches-gel", "/using/gel": "patches-gel", "/using/clinic-injection": "injections", "/using/injecting-at-home": "injections", "/using/tablets-and-implants": "tablets",
-           "/warning-signs": "warning-signs", "/interactions": "other-medicines", "/hospital": "hospital", "/documents": "documents", "/my-health-record": "my-health-record", "/resources": "help", "/terminology": "words", "/ally-guide": "helping", "/parents": "parents"}
+           "/warning-signs": "warning-signs", "/interactions": "other-medicines", "/hospital": "hospital", "/sport": "sport", "/medicines/bicalutamide": "bicalutamide", "/documents": "documents", "/my-health-record": "my-health-record", "/resources": "help", "/terminology": "words", "/ally-guide": "helping", "/parents": "parents"}
 
 
 def toolbar(path):
@@ -257,7 +257,8 @@ def medicine(m):
     trail = [("/medicines", "Medicines A–Z"), (path, short(m))]
     sold = f'<p class="names"><b>{esc(m["generic"])}</b>' + (f" · sold as {esc(', '.join(m['brands']))}" if m.get("brands") else "") + "</p>"
     act = '<a class="btn ghost sm act-now" href="#side-effects-that-need-attention">' + icon("warn") + "When to get help</a>" if "Side effects that need attention" in secs else ""
-    tools = (f'<div class="tools no-print">{act}<button type="button" class="btn ghost sm savb" data-save="{m["id"]}" data-name="{esc(short(m))}" aria-pressed="false">{icon("save")}<span>Save</span></button>'
+    easy = f'<a class="btn ghost sm" href="/easy/{EASY_OF[path]}">{icon("smile")}Easy Read</a>' if path in EASY_OF else ""
+    tools = (f'<div class="tools no-print">{act}{easy}<button type="button" class="btn ghost sm savb" data-save="{m["id"]}" data-name="{esc(short(m))}" aria-pressed="false">{icon("save")}<span>Save</span></button>'
              f'<button type="button" class="btn ghost sm" data-listen>{icon("listen")}Read aloud</button><button type="button" class="btn ghost sm" data-print>{icon("print")}Print or save as PDF</button></div>')
     title = esc(m["name"]).replace("Medroxyprogesterone", "Medroxy&shy;progesterone")
     h = (f'<div class="ph a-meds"><div class="wrap">{crumbs(trail)}<div class="mh"><div><h1 tabindex="-1">{title}</h1>{sold}<p class="lede">{P(m["summary"], auto=False)}</p>'
@@ -478,7 +479,7 @@ def alerts():
 
 
 # ---------- Easy Read ----------
-ER_ICON = {"start": "book", "where-to-start": "people", "diy-hormones": "shield", "getting": "pharmacy", "shortage": "warn", "cost": "money", "patches-gel": "patch", "injections": "doc", "tablets": "pills", "doses": "question", "help": "phone", "helping": "people", "ally-medicines": "pills", "ally-problems": "warn", "ally-support": "speak", "warning-signs": "warn", "other-medicines": "pills", "hospital": "help", "documents": "nametag", "my-health-record": "shield"}
+ER_ICON = {"start": "book", "where-to-start": "people", "diy-hormones": "shield", "getting": "pharmacy", "shortage": "warn", "cost": "money", "patches-gel": "patch", "injections": "doc", "tablets": "pills", "doses": "question", "help": "phone", "helping": "people", "ally-medicines": "pills", "ally-problems": "warn", "ally-support": "speak", "warning-signs": "warn", "other-medicines": "pills", "hospital": "help", "sport": "people", "bicalutamide": "pills", "documents": "nametag", "my-health-record": "shield"}
 
 
 def er_text(t):
