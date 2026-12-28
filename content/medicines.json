@@ -4532,7 +4532,7 @@
           ],
           "bullets": [
             "**Mirena** has 52 mg and lasts up to 8 years for contraception [1]",
-            "**Kyleena** is smaller, with 19.5 mg, and lasts up to 5 years. It is registered for contraception only, and bleeding or spotting is more likely than with Mirena [2]"
+            "**Kyleena** is slightly smaller [6], with 19.5 mg, and lasts up to 5 years. It is registered for contraception only [2]. Periods are more likely to stop with Mirena than with Kyleena [6]"
           ],
           "after": [
             "Australia's 2025 standards of care name both for stopping periods [@auspath]. If having no periods is your main aim, ask whether Mirena is the better fit."
@@ -4674,8 +4674,8 @@
         },
         {
           "n": 2,
-          "text": "NPS MedicineWise RADAR. Levonorgestrel 19.5 mg (Kyleena) for contraception. Australian Commission on Safety and Quality in Health Care. Accessed 24 December 2026.",
-          "url": "https://www.nps.org.au/radar/articles/levonorgestrel-kyleena-for-contraception"
+          "text": "Kyleena (levonorgestrel 19.5 mg) intrauterine device, Australian Product Information, sections 4.1 Therapeutic indications and 4.2 Dose and method of administration (date of revision 11 March 2021). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 28 December 2026.",
+          "url": "https://www.safetyandquality.gov.au/medicine-finder/kyleena"
         },
         {
           "n": 3,
@@ -4691,6 +4691,11 @@
           "n": 5,
           "text": "Pharmaceutical Benefits Scheme. Levonorgestrel 19.5 mg intrauterine drug delivery system, Kyleena — PBS item 11909T, Restricted Benefit (contraception). Accessed December 2026.",
           "url": "https://www.pbs.gov.au/medicine/item/11909T"
+        },
+        {
+          "n": 6,
+          "text": "Family Planning NSW. Hormonal IUD (fact sheet). Sydney: Family Planning NSW. Accessed 28 December 2026.",
+          "url": "https://www.fpnsw.org.au/factsheets/individuals/contraception/hormonal-IUD"
         }
       ]
     },
@@ -4789,7 +4794,7 @@
           "bullets": [
             "**Pessary, first two weeks:** one a day [1]",
             "**Pessary, after that:** one, twice a week, three to four days apart [@auspath][1][@cundill]",
-            "**Ovestin cream:** the product information gives one 0.5 mg applicator dose a day for up to three weeks, then twice a week [4]"
+            "**Ovestin cream:** the product information gives one 0.5 mg applicator dose a day for up to three weeks, then twice a week. It also says to stop for 4 weeks every 2 to 3 months, to see if you still need it. Ask your prescriber if that applies to you [4]"
           ],
           "after": [
             "You can use it for as long as you need it [@cervical]."

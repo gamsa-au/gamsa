@@ -47,7 +47,7 @@
   {
    "file": "content/pharmacy.json",
    "then": "Want to change it with Medicare as well? See [Updating your name and gender](#/documents).",
-   "now": "**Want it changed on every script?** Change your name with Medicare. You need a change of name certificate or a reissued birth certificate. Changing your gender there needs no documents, and does not change your PBS medicines. [How to do both](https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare) [27]."
+   "now": "**Want it changed on every script?** Change your name with Medicare. You need a document that shows the change, such as a change of name, marriage or reissued birth certificate. Changing your gender there needs no documents, and does not change your PBS medicines. [How to do both](https://www.servicesaustralia.gov.au/how-you-update-your-name-date-birth-or-gender-for-medicare) [27]."
   },
   {
    "file": "content/healthchecks.json",

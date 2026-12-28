@@ -635,10 +635,10 @@
         "content/pharmacy.json#What to tell the pharmacist"
       ],
       "synced": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "fp": {
           "content/pharmacy.json#If you live outside Adelaide": "38d5e52f80e5",
-          "content/pharmacy.json#Getting your name right on the label": "4b956e75d986",
+          "content/pharmacy.json#Getting your name right on the label": "6e8297a5efab",
           "content/pharmacy.json#What to tell the pharmacist": "b75f2e66141e"
         }
       }
@@ -1097,7 +1097,7 @@
           "content/administration.json#Before you inject at home": "a098a3c96d4d",
           "content/administration.json#Needles and supplies": "938c7151efbf",
           "content/administration.json#Doing the injection": "d59be10b6b06",
-          "content/administration.json#Where to inject, and what to watch for": "267a01773f38",
+          "content/administration.json#Where to inject, and what to watch for": "552aab48e854",
           "content/administration.json#Needles and leftover medicine": "3bb8494ed466",
           "content/medicines.json#gnrh-analogues": "b23209f56b68",
           "content/medicines.json#testosterone-undecanoate": "e782a52887f1"
@@ -1156,7 +1156,7 @@
         "date": "2026-12-28",
         "fp": {
           "content/administration.json#Tablets and capsules": "c66e3e7b4375",
-          "content/administration.json#Estradiol under the tongue": "4502793d286d",
+          "content/administration.json#Estradiol under the tongue": "f0ebc78907ad",
           "content/administration.json#When you miss a dose": "9d4cdf783a4c",
           "content/administration.json#Storing medicine at home": "6edd71769cd3"
         }
