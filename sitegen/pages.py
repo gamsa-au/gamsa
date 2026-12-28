@@ -608,7 +608,7 @@ def home():
              + f'<div class="today-f"><a class="more" href="/supply">{"See all, and " + str(rest) + " more" if rest > 0 else "See every medicine"}{icon("arrow")}</a><p>TGA records checked {esc(CHECKED).replace(' ', chr(160))}</p></div></section>')
     hero = ('<section class="hero"><div class="wrap hero-in"><div class="hero-t"><h1 tabindex="-1">Your medicines, clearly explained.</h1>'
             '<p class="lede">What is in stock, what it costs, how to use it and what to watch for.</p>'
-            '<p class="ours"><span>For our community, and the people who care, prescribe and dispense.</span></p>'
+            '<p class="ours"><span>For trans and gender diverse people, and everyone who supports, prescribes and dispenses for them.</span></p>'
             f'<a class="hs" href="/search" data-open="search">{icon("search")}<span class="t">Medicine, brand or question</span><span class="go">Search</span></a>'
             '<ul class="try"><li>Popular</li>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in (("/medicines/estradiol-patches", "Patches"), ("/medicines/testosterone-undecanoate", "Reandron"), ("/costs/paying-less#the-safety-net", "Safety Net"), ("/monitoring", "Blood tests"))) + "</ul></div>"
             f'<div class="shelf"><div class="hero-a">{(D.R/"src/home-art.svg").read_text().strip()}</div>{today}</div></div></section>')

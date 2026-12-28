@@ -1,4 +1,5 @@
 [
+ {"date": "2026-12-28", "version": "v22.0.13", "pages": ["/"], "text": "Home page: the line on who the site is for is clearer: \"For trans and gender diverse people, and everyone who supports, prescribes and dispenses for them\"."},
  {"date": "2026-12-28", "version": "v22.0.12", "pages": ["/"], "text": "Home page: the panel on why you can rely on GAMSA is laid out evenly on every screen, and says who runs the site in fewer words. The About page has the details."},
  {"date": "2026-12-28", "version": "v22.0.11", "pages": ["/doses", "/monitoring", "/costs", "/using", "/pharmacy", "/starting-hormones", "/parents", "/add-on-therapies", "/related-care", "/clinician-guide", "/ally-guide", "/where-to-start", "/diy-hormones", "/health-checks", "/travel", "/low-dose", "/stopping"], "text": "Review dates: every guide and medicine page now shows that it was last reviewed on 28 December 2026."},
  {"date": "2026-12-28", "version": "v22.0.10", "pages": ["/"], "text": "Pages no longer carry a \"Written by\" line. Who runs GAMSA is on the About page. The \"Last reviewed\" dates have not changed."},
