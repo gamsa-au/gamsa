@@ -381,7 +381,7 @@ How a new keeper gets into the accounts is not written here, because this file i
 2. Change how the vault opens, so that only you can open it.
 3. Change the admin key (job 17), and the backup passphrase (GitHub secret `BACKUP_PASSPHRASE`). Keep the old passphrase in the vault for three months, because older backups still need it.
 4. Remove Ted's own GitHub login from gamsa-au, and any AI tool's access to the GitHub and Cloudflare accounts, unless you want to keep it.
-5. Change the names on the site: the About page, and the line at the foot of each guide and medicine page that says who reviews it (it is in `sitegen/pages.py` and `sitegen/data.py`; job 13).
+5. Change the names on the site: the About page (`content/about.json`), and "Run by a pharmacist" on the home page (in `sitegen/pages.py`; job 13). Other pages carry no name.
 
 **The first week (the new keeper)**
 

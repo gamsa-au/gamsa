@@ -15,7 +15,6 @@ BASE_DESC = ("Independent, referenced information on gender-affirming medicines 
              "supply and shortages, PBS costs, doses and how to use each form.")
 REVIEWED = D.medinfo.get("reviewed", "3 October 2026")
 REVIEWED_ISO = datetime.datetime.strptime(REVIEWED, "%d %B %Y").date().isoformat()
-AUTHOR = {"@type": "Person", "name": "Theodore South", "jobTitle": "Registered pharmacist", "hasCredential": "BPharm (Hons)"}
 ORG = {"@type": "Organization", "name": "Gender-Affirming Medicines South Australia", "alternateName": "GAMSA", "url": SITE + "/", "logo": SITE + "/og-image.png",
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "enquiries@gamsa.au", "availableLanguage": "en-AU"}}
 
@@ -46,7 +45,7 @@ def ld(obj):
 def schema(path, title, desc, reviewed=None, **more):
     r = reviewed or REVIEWED_ISO
     return {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": title, "url": SITE + path, "description": desc, "inLanguage": "en-AU",
-            "author": AUTHOR, "publisher": ORG, "reviewedBy": AUTHOR, "lastReviewed": r, "dateModified": r, **more}
+            "author": ORG, "publisher": ORG, "lastReviewed": r, "dateModified": r, **more}
 
 
 def _nav_link(x, here):
