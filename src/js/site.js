@@ -222,5 +222,11 @@
     Dc.addEventListener("pointerover", function(e){ var a = e.pointerType === "mouse" && e.target.closest("a[href]"); clearTimeout(timer); if (!a || a.origin !== location.origin || a.pathname === location.pathname || got[a.pathname] || /\.\w+$|^\/(admin|api)/.test(a.pathname) || a.target === "_blank") return;
       timer = setTimeout(function(){ got[a.pathname] = 1; var l = Dc.createElement("link"); l.rel = "prefetch"; l.href = a.pathname; Dc.head.appendChild(l); }, 80); }, {passive:true});
   }
+
+  /* ---------- a real press on a file link is marked for a moment, so the download counter can tell a person from a robot (functions/_lib/download.js) ---------- */
+  ["click", "auxclick"].forEach(function(t){ Dc.addEventListener(t, function(e){
+    var a = e.isTrusted && e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (!a || a.origin !== location.origin || !/\.(pdf|zip)$/i.test(a.pathname) || /[?&](own|press)=/.test(a.search)) return;
+    a.search += (a.search ? "&" : "?") + "press=1"; setTimeout(function(){ a.setAttribute("href", h); }, 0); }, true); });
   Dc.dispatchEvent(new Event("gamsa:ready"));
 })();

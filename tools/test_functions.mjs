@@ -10,6 +10,8 @@ import { DatabaseSync } from "node:sqlite";
 import { onRequest as download } from "../functions/_lib/download.js";
 import { adelaideDay } from "../functions/_lib/counts.js";
 import { dayBack } from "../functions/_lib/traffic.js";
+import { isRobot } from "../functions/_lib/robots.js";
+import * as ref from "../functions/api/ref.js";
 import * as traffic from "../functions/admin/api/traffic.js";
 import * as pulse from "../functions/api/pulse.js";
 import * as reports from "../functions/api/reports.js";
@@ -380,14 +382,46 @@ async function get(e, ua, headers = {}, path = "/allies/pharmacy-visit-checklist
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36";
 const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 16_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Mobile/15E148 Safari/604.1";
 
-test("downloads: people are counted, robots and scripts dressed up as Chrome are not", async () => {
-  const e = env(), n = () => (e.DB.raw.prepare("SELECT COALESCE(SUM(n),0) AS n FROM counts").get().n);
-  await get(e, CHROME, { "Sec-Fetch-Mode": "navigate" }); assert.equal(n(), 1);
-  await get(e, SAFARI); assert.equal(n(), 2);                       // older Safari sends no Sec-Fetch headers
-  const res = await get(e, CHROME); assert.equal(n(), 2);
-  assert.equal(await res.text(), "%PDF");                           // it still gets the file
-  await get(e, "Mozilla/5.0 (compatible; bingbot/2.0)"); assert.equal(n(), 2);
+const NAV = { "Sec-Fetch-Mode": "navigate" }, PRESSED = { ...NAV, "Sec-Fetch-Site": "same-origin" }, OUTSIDE = { ...NAV, "Sec-Fetch-Site": "none" };
+const PDF = "/allies/pharmacy-visit-checklist.pdf", MARKED = PDF + "?press=1";
+
+test("downloads: a press on the site is a download, a file opened from elsewhere is direct, a robot is neither", async () => {
+  const e = env(), n = () => Object.fromEntries(e.DB.raw.prepare("SELECT kind, SUM(n) AS n FROM counts GROUP BY kind").all().map((r) => [r.kind, r.n]));
+  await get(e, CHROME, PRESSED, MARKED); assert.deepEqual(n(), { file: 1 });
+  await get(e, SAFARI, { Referer: "https://gamsa.au/allies" }, MARKED); assert.deepEqual(n(), { file: 2 });   // older Safari sends no Sec-Fetch headers
+  await get(e, CHROME, OUTSIDE); await get(e, CHROME, { ...NAV, "Sec-Fetch-Site": "cross-site" }); await get(e, SAFARI);
+  await get(e, CHROME, OUTSIDE, MARKED);                            // a marked address that was copied and shared
+  assert.deepEqual(n(), { direct: 4, file: 2 });
+  assert.equal(e.DB.raw.prepare("SELECT DISTINCT key FROM counts").get().key, PDF);   // the mark is not stored
   assert.equal(e.DB.raw.prepare("SELECT day FROM counts").get().day, adelaideDay());
+  for (const [ua, h, path] of [
+    [CHROME, {}, MARKED],                                           // a script using Chrome's name
+    [CHROME, PRESSED, PDF],                                         // pressed by a script, so without the mark
+    [CHROME, { "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-origin" }, PDF],
+    [CHROME, { "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "cross-site" }, PDF],
+    [SAFARI, {}, MARKED],                                           // a phone's download manager asking a second time
+    [CHROME, PRESSED, MARKED + "&own=1"],
+    ["Mozilla/5.0 (compatible; bingbot/2.0)", PRESSED, MARKED],
+    ["Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) Version/13.0.3 Mobile/15E148 Safari/604.1", {}, PDF], ["", {}, PDF]]) {
+    const res = await get(e, ua, h, path);
+    assert.equal(await res.text(), "%PDF");                         // everyone still gets the file
+    assert.deepEqual(n(), { direct: 4, file: 2 }, ua + JSON.stringify(h) + path);
+  }
+});
+
+test("robots: hosting companies are left out, iCloud Private Relay and home networks are not", () => {
+  const from = (asn) => isRobot(Object.assign(new Request("https://gamsa.au/", { headers: { "User-Agent": CHROME, ...NAV } }), { cf: { asn } }));
+  for (const asn of [16509, 396982, 132203, 24940]) assert.equal(from(asn), true, String(asn));
+  for (const asn of [1221, 4804, 13335, 36183, 54113, undefined]) assert.equal(from(asn), false, String(asn));
+});
+
+test("outreach links: only a page of this site can count one", async () => {
+  const e = env(), wait = [], send = (h) => ref.onRequestPost({ env: e, waitUntil: (p) => wait.push(p),
+    request: new Request("https://gamsa.au/api/ref", { method: "POST", body: "clinic-email", headers: { "User-Agent": CHROME, ...h } }) });
+  await send({ "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "same-origin" });
+  await send({ "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Site": "cross-site" }); await send({});
+  await Promise.all(wait);
+  assert.deepEqual({ ...e.DB.raw.prepare("SELECT kind, key, n FROM counts").get() }, { kind: "ref", key: "clinic-email", n: 1 });
 });
 
 test("days are Adelaide days", () => {
@@ -401,11 +435,12 @@ test("traffic: the admin page gets everything, the public widget address only da
   put.run(day, "total", "", 9, 5); put.run(day, "page", "/doses", 4, 2); put.run(day, "from", "www.example.org", 5, 5);
   put.run(dayBack(20), "total", "", 7, 7);
   const c = e.DB.raw.prepare("INSERT INTO counts VALUES (?, ?, ?, ?)");
-  c.run(day, "file", "/guides/log-implant.pdf", 2); c.run(day, "ref", "secret-friend", 1);
+  c.run(day, "file", "/guides/log-implant.pdf", 2); c.run(day, "ref", "secret-friend", 1); c.run(day, "direct", "/guides/log-implant.pdf", 5);
   const a = await (await traffic.onRequestGet({ env: e })).json();
   assert.deepEqual(a.days, [[dayBack(20), 7, 7, 0], [day, 9, 5, 0]]);
   assert.deepEqual(a.detail, [[day, "from", "www.example.org", 5, 5], [day, "page", "/doses", 4, 2]]);
   assert.deepEqual(a.links, [[day, "secret-friend", 1]]);
+  assert.deepEqual([a.files, a.direct], [[[day, "/guides/log-implant.pdf", 2]], [[day, "/guides/log-implant.pdf", 5]]]);
   const res = await pulse.onRequestGet({ env: e }), text = await res.text(), w = JSON.parse(text);
   assert.equal(w.days.length, 14);
   assert.deepEqual(w.days[13], { day, visits: 5, views: 9, downloads: 2 });

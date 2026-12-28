@@ -1,5 +1,5 @@
 // Dec 2026: reads the daily numbers behind /admin/traffic and the phone widget. Totals only, nothing per visitor.
-//   counts   downloads (kind 'file') and outreach links (kind 'ref'), added up by the site itself (counts.js)
+//   counts   downloads (kind 'file', or 'direct' when not from a link on the site) and outreach links (kind 'ref'), added up by the site itself (counts.js)
 //   traffic  visits and page views, saved every 3 hours by tools/traffic.py from Cloudflare Web Analytics
 import { adelaideDay } from "./counts.js";
 
@@ -28,6 +28,7 @@ export async function trafficData(env, days, now = Date.now()) {
     days: traffic.filter((r) => r.kind === "total").map((r) => [r.day, r.views, r.visits, r.est]),
     detail: traffic.filter((r) => r.kind !== "total").map((r) => [r.day, r.kind, r.key, r.views, r.visits]),
     files: counts.filter((r) => r.kind === "file").map((r) => [r.day, r.key, r.n]),
+    direct: counts.filter((r) => r.kind === "direct").map((r) => [r.day, r.key, r.n]),
     links: counts.filter((r) => r.kind === "ref").map((r) => [r.day, r.key, r.n]),
   };
 }

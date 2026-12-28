@@ -359,6 +359,14 @@ def display(pg):
     pg.locator(".disp").click()
 
 
+def press_file(pg):
+    """Press the first file link on the page and return the address the browser asked for (functions/_lib/download.js counts it)."""
+    try:
+        with pg.expect_download(timeout=8000) as d: pg.locator("main a[href$='.pdf']:visible").first.click()
+        return d.value.url
+    except Exception as e: return f"no download: {str(e).splitlines()[0][:90]}"
+
+
 def behaviour():
     t = T("behaviour")
     with sync_playwright() as p:
@@ -370,6 +378,12 @@ def behaviour():
         tops.nth(1).click(); t("only one menu open", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 1)
         pg.keyboard.press("Escape"); t("Esc closes the menu", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 0); t("Esc puts the focus back", js("document.activeElement.classList.contains('top')"))
         tops.nth(0).click(); pg.locator(".strip p").click(position={"x": 3, "y": 3}); t("a click elsewhere closes the menu", js("document.querySelectorAll('.top[aria-expanded=true]').length") == 0)
+        # a file link: a person's press is marked for the download counter, a script's is not, and the link itself stays as it was
+        pg.goto(B + "/downloads"); a = pg.locator("main a[href$='.pdf']:visible").first; h = a.get_attribute("href"); url = press_file(pg); t("a pressed file link is marked", url.endswith(h + "?press=1"), url)
+        t("the mark is gone from the link", a.get_attribute("href") == h, a.get_attribute("href"))
+        with pg.expect_download() as d: a.evaluate("x => x.click()")
+        t("a link pressed by a script is not marked", d.value.url.endswith(h), d.value.url)
+        pg.goto(B + "/")
         # the same menus with a mouse, without a click
         seen = lambda: js("[...document.querySelectorAll('.top[aria-expanded=true]')].map(e => e.textContent.trim()).join()")
         def rest(x, y, ms): pg.mouse.move(x, y, steps=6); pg.wait_for_timeout(ms)
@@ -627,6 +641,8 @@ def engine(job):
             if theme == "light":
                 pg.goto(B + "/"); display(pg); pg.wait_for_timeout(200)
                 if not pg.evaluate("document.querySelector('#w-display').open"): bad.append(f"{w}px: display options do not open")
+                pg.goto(B + "/downloads"); url = press_file(pg)
+                if "press=1" not in url: bad.append(f"{w}px /downloads: a pressed file link is not marked for the download counter ({url})")
             bad += [f"{w}px script error: {e}" for e in errs[:3]]; c.close()
         b.close()
     return name, w, bad, at
