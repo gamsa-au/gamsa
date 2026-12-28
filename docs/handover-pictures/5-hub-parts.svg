@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="t d">
 <title id="t">The hub: what updates itself, what needs a person</title>
-<desc id="d">Updates itself: form entries, downloads and outreach visits, supply data, and robot check results. A person keeps: to-do lists and plans, notes and handover pages, outreach email tracking, Google search figures, and yearly dates.</desc>
+<desc id="d">Updates itself: form entries, downloads and outreach visits, supply data, and robot check results. A person keeps: to-do lists and plans, notes and handover pages, outreach email tracking, and yearly dates. Google search figures are in Search Console.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5966"/></marker></defs>
 <rect width="1200" height="540" fill="#FFFFFF"/>
 <text x="30" y="44.0" font-family="'Plus Jakarta Sans', 'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#10181F" text-anchor="start">The hub: what updates itself, what needs a person</text>
@@ -32,7 +32,7 @@
 <text x="637" y="363.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">who was emailed, who replied</text>
 <rect x="615" y="386" width="555" height="62" rx="10" fill="#FDF1DC" stroke="#8A5B08" stroke-width="2"/>
 <text x="637" y="413.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#10181F" text-anchor="start">Google search figures</text>
-<text x="637" y="435.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">from Search Console, monthly</text>
+<text x="637" y="435.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">in Search Console, if you like</text>
 <rect x="615" y="458" width="555" height="62" rx="10" fill="#FDF1DC" stroke="#8A5B08" stroke-width="2"/>
 <text x="637" y="485.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#10181F" text-anchor="start">Yearly dates</text>
 <text x="637" y="507.0" font-family="'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#4A5966" text-anchor="start">January PBS, July two-factor, domain</text>
