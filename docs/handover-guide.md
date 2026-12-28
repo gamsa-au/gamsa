@@ -21,15 +21,15 @@ GAMSA mostly runs itself. Without AI, a successor needs about an hour a week for
 ![How GAMSA fits together: you change files on GitHub, Cloudflare builds and publishes gamsa.au within about 5 minutes, robots on GitHub check the site and data every day and email you GitHub issues, form entries go into the database and are reviewed at gamsa.au/admin, and the hub at gamsa.au/admin/hub shows what needs doing.](handover-pictures/1-how-it-fits.svg)
 **Words used in this guide.** *Repo* means the GitHub repository. *Issue* means a GitHub note that the robots open and GitHub emails to you. *Release* means a batch of changed files saved to the repo. **\[check\]** marks a guess that Ted should confirm.
 
-**The site was rebuilt in December 2026.** The new design (version 22.0) went live on 27 Dec 2026 and Ted approved it. Everything above describes the new site. To see the old one, open version 21.5.22 in the repo's history (commit `3e6e588`). If the new design ever had to come off in a hurry, use the rollback in job 5, step 3: the last version of the old design is the deployment before "v22.0".
+**The site was rebuilt in December 2026.** The new design (version 22.0) went live on 27 Dec 2026 and Ted approved it. To see the old one, open version 21.5.22 in the repo's history (commit `3e6e588`). If the new design ever had to come off in a hurry, use the rollback in job 5, step 3: the last version of the old design is the deployment before "v22.0".
 
-**Other papers.** *GAMSA start here* (22 Dec 2026, a one-page PDF in the GAMSA folder in the GAMSA Google Drive) is a short map of the vault, this guide, the hub and the accounts. It replaced the older handover pack of 23 Oct 2026. This guide covers everything else, emergencies included.
+**Other papers.** *GAMSA start here* (22 Dec 2026, a one-page PDF in the GAMSA folder in the GAMSA Google Drive) is a short map of the vault, this guide, the hub and the accounts. It replaced the older handover pack of 23 Oct 2026. This guide covers everything else, including how to hand GAMSA over (under "Handing it over").
 
 **Passwords.** They are never in this file. Where they are kept, and how a new keeper gets in, is under "Accounts and access to hand over" in the copy of this guide at gamsa.au/admin/guide, behind the admin sign-in. Never put a password in a file, doc or chat.
 
 ## Every recurring job
 
-There are 21 recurring jobs. Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
+There are 19 recurring jobs (numbers 10 and 11 were retired and are not used). Most start with an email from GitHub, so the main habit is reading those emails and the Monday digest (sent only in weeks with something to look at). Steps for each are in the next section.
 
 ![Your GAMSA calendar. Every day, the data refresh, site rebuild and uptime checks run by themselves; a person glances at GitHub alert emails and answers GAMSA email. Every week, the Monday digest and visitor totals run by themselves; a person reads the digest, deals with open issues and reads clinical and policy news. Every month, PBS prices, outside links, the backup and the Safari and Firefox check run by themselves; a person reads the monthly emails, downloads the backup and accepts robot updates. Every year, a person glances at the new PBS figures in January, checks two-factor sign-in in July, renews gamsa.au by about 25 September, and reviews every page against its sources. Whenever it comes up: form entries, page changes, site-down emails, and a failed check that does not fix itself in a day.](handover-pictures/2-calendar.svg)
 Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Claude for help when he wants it, for example to draft wording, replies or a release.
@@ -45,8 +45,6 @@ Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Cla
 | 7 | A page broke after a change | "live" or "browsers" issue | Rare, after a change | Ted |
 | 8 | PBS prices or listings changed | "pbs" issue, after the 1st | Most months | Ted |
 | 9 | Outside links broken | "links" issue, after the 1st | Most months | Ted |
-| 10 | Medicine leaflet (product information) revised | Part of job 21 now (the monthly robot could never read the leaflets, so it was retired) | Every 3 months | Ted |
-| 11 | Monthly check | Retired 21 Dec 2026: the live check after every change and data update, and the Monday digest, cover it | None | Nobody |
 | 12 | Clinical and policy news | "CLINICAL UPDATE" issue from the weekly robot | When something new turns up | Ted |
 | 13 | Change page wording (a release) | Ted, a reader, or jobs 6 to 12 | As needed, often weekly lately | Ted |
 | 14 | Accept robot updates | One grouped pull request from Dependabot | At most monthly | Ted merges |
@@ -61,17 +59,17 @@ Nothing in GAMSA runs on AI (since 21 Dec 2026). Ted does each job, and asks Cla
 **Dates coming up.**
 
 - 2 Jan 2027: new PBS figures (job 16).
+- About 5 Jan 2027: the first quarterly reference review (job 21). It lists every source, so it is the longest one.
 - 19 Jan 2027: the NHMRC consultation has closed. Take the "comment closes" words off the Parents page and the Easy Read parents guide. A "renewal" issue reminds you.
 - 28 Feb 2027: the patch swap approval ends. Check whether the TGA extended it. A "renewal" issue reminds you from the end of January and lists the pages.
 - 30 Jun 2027: Estradot is due back (the TGA's date on 22 Dec 2026). The Supply page follows the TGA's date by itself.
-- When BlaQ replies: the Aboriginal and Torres Strait Islander page is built but held. It goes live only after Ted approves.
+- When a First Nations reviewer replies: the Aboriginal and Torres Strait Islander page is built but held. It was made before the December redesign, so it may need small changes to fit. It goes live only after Ted approves.
 - 1 Jul 2027: job 17. About 25 Sep 2027: job 18.
+- 1 Jan 2028, then every January: the new world list of drugs banned in sport starts. Check the sport page and its Easy Read guide against it. A "renewal" issue reminds you.
 
-### New on 12 Dec 2026: more jobs that do themselves
+### Jobs that do themselves
 
-These came in with [PR 46](https://github.com/gamsa-au/gamsa/pull/46) on 12 Dec 2026 and are all live.
-
-- **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out on 12 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
+- **On-time checks.** A Cloudflare Worker called "gamsa-helper" starts the scheduled GitHub checks on time, every 15 minutes (running since 12 Dec 2026). GitHub's own timers stay as a back-up, and a late copy stops itself. If the Worker stops, an "ontime" issue opens. Its GitHub key is kept only in Cloudflare, as the Worker secret GITHUB\_TOKEN, and runs out about 14 Dec 2027. A "renewal" issue warns a month before. Instructions are in workers/helper/README.md in the repo.
 - **GAMSA email.** Mail to updates@, enquiries@ and info@gamsa.au goes to the Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen at gamsa.au/admin, with a Mark done button. Use updates@gamsa.au for news alert sign-ups (job 12). To undo, change the rule in Cloudflare Email Routing back to "Send to an email" with the GAMSA Gmail. Feedback gets Mark done too.
 - **Issues that close themselves.** Most issues close within hours of the problem clearing. A robot re-checks after each 15-minute uptime check: live every 2 hours, browsers every 6 hours, backup, renewal, links, watchfail and watchhand daily, and the data refresh as soon as the TGA answers. Inbox, preview and digest issues close once nothing is left. Only "pbs", "watch" and "refreview" issues need a person to close them.
 - **Renewal reminders.** A weekly job opens a "renewal" issue a month before gamsa.au, the Cloudflare backup token, the GitHub key that saves the backup or the Worker's GitHub key runs out, and 14 days before a website certificate ends. The gamsa.au date is kept by hand in tools/renewals.json: update it after each renewal (job 18). The same file holds one-off dates that a page depends on, such as the end of the patch swap approval. Add one when a page gains a date that will pass.
@@ -102,7 +100,7 @@ Robots on GitHub check for news that could make a page out of date. They never c
 
 Every run of "Refresh site data" on GitHub (Actions, open a run, Summary) lists each source and how it was read, so you can see at a glance whether the archive route is being used.
 
-**If a source can't be read.** A "watchfail" issue opens that week and the daily run keeps trying; it closes itself when the source reads again. If a source stays unreadable for 21 days, a "watchhand" issue asks a person to open that source's link and look for anything new about hormones, puberty blockers, shortages or gender care, then write "checked" in a comment. It repeats about once a month while the source stays unreadable, and closes itself when the robot can read every source again. If the check itself breaks, a "watchfail" issue says it stopped with an error (that needs a developer, section 7). If the Sunday run is missed, the next daily run does the full check.
+**If a source can't be read.** A "watchfail" issue opens that week and the daily run keeps trying; it closes itself when the source reads again. If a source stays unreadable for 21 days, a "watchhand" issue asks a person to open that source's link and look for anything new about hormones, puberty blockers, shortages or gender care, then write "checked" in a comment. It repeats about once a month while the source stays unreadable, and closes itself when the robot can read every source again. If the check itself breaks, a "watchfail" issue says it stopped with an error (that needs a developer: see "Skills a successor needs"). If the Sunday run is missed, the next daily run does the full check.
 
 **How to tell a real clinical update from the rest (since 19 Dec 2026).** Only an issue whose title starts **CLINICAL UPDATE:** needs clinical reading. It means an item names a GAMSA medicine (for example finasteride, testosterone, oestradiol) or a care topic (puberty blockers, the NHMRC guidelines, AusPATH), and the issue says which gamsa.au pages it may affect. Items that only matched a general word such as "shortage" or "hormone" are routine: they never open an issue, and are listed at the bottom of a clinical issue or on the run's Summary page. The weekly TGA shortage report is routine too, because the Supply page already follows the TGA's shortage database every day. The government's own emails are filed as read in the GAMSA/News label, so the CLINICAL UPDATE issue email is the one to watch for. To change what counts as clinical, or which pages a topic points to, edit `scraper/watch_topics.py` (job 13 has the steps for editing a file on GitHub).
 
@@ -115,7 +113,7 @@ Every run of "Refresh site data" on GitHub (Actions, open a run, Summary) lists 
 
 ## How to do each job by hand
 
-Each job below needs only a web browser and the accounts in section 5. None of it needs Claude. Rough times are guesses.
+Each job below needs only a web browser and the accounts under "Accounts and access to hand over". None of it needs Claude. Rough times are guesses.
 
 ### Jobs 1 and 2: alert emails and the Monday digest (10 minutes a week)
 
@@ -123,7 +121,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 1. GitHub emails each new issue to updates@gamsa.au. The label in the title says what it is: `scraper`, `down`, `live`, `browsers`, `inbox`, `supply`, `pbs`, `links`, `backup`, `digest`, and every 3 months `refreview` (job 21).
 2. On Mondays a "Weekly digest" issue comes only when a problem is still unresolved: a failed check that has not recovered, or an open issue other than a "Preview ready" note or the quarterly reference review (which stays open for weeks by design, so it is only listed when a digest goes out anyway). It lists those, and shows the week's already-recovered failures separately. No Monday email means nothing to do.
 3. For each open issue, follow the matching job below.
-4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. New since 12 Dec 2026: "watchfail" (a news source could not be read; it usually clears itself the next week), "watchhand" (a source has been unreadable for 21 days, so a person must look at it by hand: see the section on clinical updates), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
+4. Most issues close themselves once the check passes again. Close the others by hand (Close issue button) once dealt with. Less common ones: "watchfail" (a news source could not be read; it usually clears itself the next week), "watchhand" (a source has been unreadable for 21 days, so a person must look at it by hand: see the section on clinical updates), "renewal" (something runs out within a month: renew it, then update tools/renewals.json), "ontime" (the gamsa-helper Worker has stopped; GitHub's own timers carry on, so it is not urgent) and "Preview ready" (test links for a preview branch: just read it).
 
 ### Job 3: form entries (10 minutes each time)
 
@@ -137,7 +135,7 @@ Each job below needs only a web browser and the accounts in section 5. None of i
 
 ### Job 4: GAMSA email (10 to 30 minutes a week)
 
-1. Open the GAMSA Gmail, or the Emails screen at gamsa.au/admin. Mail sent to enquiries@ and info@gamsa.au lands in both. **(Checked 12 Dec 2026: Cloudflare Email Routing sends enquiries@gamsa.au to the gamsa-helper Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen. The GAMSA Gmail forwards a copy to Ted's own Gmail. Ted replies from his own Gmail, using "Send mail as enquiries@gamsa.au". At handover, change that forward in the GAMSA Gmail's settings, Forwarding, to the new person, or have them use the GAMSA Gmail directly.)**
+1. Open the GAMSA Gmail, or the Emails screen at gamsa.au/admin. Mail sent to enquiries@ and info@gamsa.au lands in both. **(Checked 12 Dec 2026: Cloudflare Email Routing sends enquiries@gamsa.au to the gamsa-helper Worker, which forwards it to the GAMSA Gmail and files a copy in the Emails screen. The GAMSA Gmail forwards a copy to Ted's own Gmail. Ted replies from his own Gmail, using "Send mail as enquiries@gamsa.au". At handover that forward is turned off or changed: see "Handing it over".)**
 2. Filters in Ted's own Gmail (set up 13 Dec 2026) give all GAMSA mail the "GAMSA" label. Routine mail skips the inbox and is marked read: GAMSA/GitHub (self-closing issues and pull request notices), GAMSA/News (TGA, PBS, Health Update and NHMRC alerts to updates@) and GAMSA/Automatic (DMARC reports, auto-replies, confirmations, VentraIP and Cloudflare marketing). Mail from real people, issues that need a person, and security, payment or expiry mail stay in the inbox. The filter for GitHub mail must let any email whose subject has "CLINICAL UPDATE" (added 19 Dec 2026) or "Needs a look" (added 21 Dec 2026) through to the inbox, so those are never filed as read. Since 21 Dec 2026 every issue that needs a person starts with "Needs a look:", and so do the Cloudflare watchdog's emails (job 5). The filters match the GAMSA addresses, so the next maintainer can copy them into their own Gmail.
 3. Reply from the GAMSA address with the GAMSA signature.
 4. Never give personal medical advice by email. Point people to their prescriber or pharmacist.
@@ -163,11 +161,11 @@ You hear about it from a "down" issue, which GitHub emails to updates@gamsa.au. 
 1. Open the "scraper" issue and its link to the failed run.
 2. The usual cause is the TGA website being down. Wait: a robot re-runs the refresh as soon as the TGA answers again, and the issue closes by itself.
 3. To try now: GitHub, Actions, Refresh site data, Run workflow, Run workflow.
-4. If it fails three days running, the TGA site may have changed. That needs a developer (section 7). Meanwhile the site keeps the last good data, shows the date it was last checked and, once the data is over 2 days old, an amber notice strip on every page (see "Site notices and the offline switch").
+4. If it fails three days running, the TGA site may have changed. That needs a developer. Meanwhile the site keeps the last good data, shows the date it was last checked and, once the data is over 2 days old, an amber notice strip on every page (see "Site notices and the offline switch").
 
 **A "supply" issue** means the TGA page answered, but one or more products that had a shortage notice yesterday could not be found on it today. That can be a renamed product, a change to the TGA page, or a shortage that ended. For up to 7 days the site keeps showing the shortage instead of "no problem". Search the product on the TGA page linked in the issue. If it was renamed there, add its new name in `data/manual.json` (the issue says how). If the shortage really ended, there is nothing to do: the issue closes itself.
 
-**Past problem, 10 to 13 Dec 2026:** the daily refresh failed because the TGA's shortage database (apps.tga.gov.au) refused all connections, from GitHub and from ordinary browsers. [Issue 47](https://github.com/gamsa-au/gamsa/issues/47) and issue 49 tracked it. The site kept its last good data and showed a notice strip naming the TGA database. The TGA answered again on 13 Dec: the refresh worked, the issue closed itself and the strip went away. If it happens again, nothing needs doing.
+**It has happened before:** from 10 to 13 Dec 2026 the TGA's shortage database refused all connections. The site kept its last good data, showed a notice strip, and put itself right when the TGA answered. Nothing needed doing.
 
 **The TGA's address changed, Dec 2026:** the shortage database is now read, and linked, at `apps.tga.gov.au/shortages/search`. The Health Department shut the older address (`/prod/msi/search`) over the 2026 holidays. The links on the pages, `scraper/refresh.py` and the "is the TGA back" check in `.github/workflows/recheck.yml` all use the new one.
 
@@ -253,8 +251,7 @@ Four settings in `site-config.json` change what every page shows. Change them on
 
 ### Job 17: July two-factor check (10 minutes)
 
-A "renewal" issue reminds you about 1 July each year and closes itself about a month later (tools/renewals.json, Dec 2026).
-
+A "renewal" issue reminds you about 1 July each year and closes itself about a month later.
 
 Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and Bitwarden. Save any new recovery codes with the other GAMSA sign-ins.
 
@@ -272,6 +269,7 @@ Check two-factor sign-in still works on GitHub, Cloudflare, VentraIP, Google and
 3. Check a current credit card is saved in VentraIP, and watch for the invoice email in early September. **\[check the card: none was saved when the GAMSA account was made\]**
 4. gamsa.au's name servers (set at VentraIP) point to Cloudflare, which runs the site's DNS since 14 Dec 2026. Leave them alone unless the site is being moved.
 5. The VentraIP account's contact details (name, address and mobile) are the current keeper's own, because VentraIP needs a person's details. At a handover, the new keeper changes them to their own (VentraIP, My Profile) and adds their own card.
+6. A second name, gamsa.site, is not kept. Nothing uses it, its auto-renew is off, and it stops about 25 September 2027. Nothing to do.
 
 ### Job 19: yearly clinical review (several days)
 
@@ -303,7 +301,7 @@ Each page's facts are backed by numbered references. This job checks that each s
 4. Tick the source's box in the issue. You can tick a few at a time over the quarter.
 5. Close the issue when you are done. Anything not ticked is listed again next quarter.
 
-The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "Needs a look: the quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer (section 7).
+The ticks are saved at the next quarter's run. From then on, the robot compares each source with what was there when you ticked it, so later reviews list only what changed. To make a review straight away (for example after a big change to the site), go to Actions, Quarterly reference review, Run workflow. If the robot itself stops with an error, an issue called "Needs a look: the quarterly reference review stopped with an error" opens: run it again the same way, and if it fails twice, it needs a developer.
 
 ## Saved for later: finished pages that are not on the site
 
@@ -327,7 +325,7 @@ The website and its robots need no AI. What depends on Claude is the people work
 | Part | What Claude does now | Without Claude |
 | --- | --- | --- |
 | Releases | When Ted asks: makes the change on a branch and opens a pull request (the full check, about 5 minutes, runs on GitHub), then merges it once Ted approves | Edit on the GitHub website (job 13). The robot checks after each change still run |
-| Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 10, 13, 19) |
+| Wording and clinical checks | Drafts wording, checks sources, writes and syncs Easy Read guides | A pharmacist does it (jobs 13, 19 and 21) |
 | Scheduled Claude runs | None since 21 Dec 2026. The daily watch and the monthly check that ran on Ted's Mac were retired, because the GitHub robots already do their checks and email what needs a person. Claude now works only when Ted asks (for example to draft a reply or page wording) | Jobs 1, 2, 4 and 12. The Monday digest covers the rest |
 | Inbox triage | Summarises form entries and drafts replies | gamsa.au/admin (job 3) |
 | After-release steps | Checks the live site after a release | The "Live check after release" robot, which also tells Bing which pages changed. Google re-reads the sitemap by itself |
@@ -335,21 +333,69 @@ The website and its robots need no AI. What depends on Claude is the people work
 | Design, diagrams, printables | Builds and brands them with tools on the Mac | A developer or designer; or edit the Word masters and save as PDF |
 | GitHub and Cloudflare settings | Changes settings for Ted and logs each one | A person with account access, using the click guides in the GAMSA folder |
 
-**Work that exists only on Ted's Mac.** The `repo` folder holds changes not yet on GitHub, such as the held Aboriginal and Torres Strait Islander page. If Claude stops, that work stays on the Mac. Before a handover, either release it or note what it is.
+**Work that exists only on Ted's Mac.** The `repo` folder holds changes not yet on GitHub, such as the held Aboriginal and Torres Strait Islander page. If Claude stops, that work stays on the Mac. Before a handover, either release it or note what it is (see "Handing it over").
 
 ### The hub
 
 The hub is GAMSA's to-do list, check board and notes.
 
-Since 12 Dec 2026 the hub is part of the website, at **gamsa.au/admin/hub**, next to this guide (gamsa.au/admin/guide) and the review inbox (gamsa.au/admin). Its lists are kept in the site's own database and it makes no AI calls, so it keeps working without Claude. The old claude.ai copy is no longer needed.
+Since 12 Dec 2026 the hub is part of the website, at **gamsa.au/admin/hub**, next to this guide (gamsa.au/admin/guide) and the review inbox (gamsa.au/admin). Its lists are kept in the site's own database and it makes no AI calls, so it keeps working without Claude. 
+- **Today:** what needs a person now, with steps.
+- **What's coming:** the plan for the next months, and an ideas list.
+- **Checks:** what runs by itself, with live results from GitHub, and the yearly checks.
+- **Downloads:** every file on the site, with links.
+- **Handover:** start here, pages saved for later, how the site is built, and the rules.
+- **History:** releases, finished tasks and, under "Old records", every older note.
 
-**Signing in:** the admin pages sit behind Cloudflare Access, in an app called "GAMSA admin". You sign in with a one-time code emailed to you (or a Cloudflare login), and it stays signed in for 24 hours. Only the GAMSA Gmail is allowed today. To let a backup person in, add their email to the "GAMSA admin" policy (Cloudflare, Zero Trust, Access). They then sign in with an emailed code and need no Cloudflare account. In the hub:
+**Signing in:** the admin pages sit behind Cloudflare Access, in an app called "GAMSA admin". You sign in with a one-time code emailed to you (or a Cloudflare login), and it stays signed in for 24 hours. Only the GAMSA Gmail is allowed today. To let a backup person in, add their email to the "GAMSA admin" policy (Cloudflare, Zero Trust, Access). They then sign in with an emailed code and need no Cloudflare account.
 
-![The hub, at gamsa.au/admin/hub behind a Cloudflare sign-in: what updates itself and what needs a person. Updates itself: form entries, downloads and outreach visits, supply data, and robot check results. A person keeps: to-do lists and plans, notes and handover pages, outreach email tracking, Google search figures, and yearly dates.](handover-pictures/5-hub-parts.svg)
+![The hub, at gamsa.au/admin/hub behind a Cloudflare sign-in: what updates itself and what needs a person. Updates itself: form entries, downloads and outreach visits, supply data, and robot check results. A person keeps: to-do lists and plans, notes and handover pages, outreach email tracking, and yearly dates. Google search figures are in Search Console, if you want them.](handover-pictures/5-hub-parts.svg)
 - **Updates itself:** form entries, downloads and outreach visits, supply data and robot check results, all read from the site's own database and GitHub.
-- **Still by hand:** the to-do lists, notes and plans, outreach tracking, and Google search figures. Web traffic and page speed come from the weekly visitor robot (Dec 2026), and the July and domain dates from the renewal robot.
+- **Still by hand:** the to-do lists, notes and plans, and outreach tracking. Google search figures are not kept in the hub: open Search Console when you want them. Web traffic and page speed come from the weekly visitor robot (Dec 2026), and the July and domain dates from the renewal robot.
 
-The hub's Handover tab has a section, "Without Claude: what updates itself", with steps and links for each part. This guide is on the site too. The copy it shows is docs/handover-guide.md in the repo, so edit that file like any page (job 13). The accounts section below is the exception: it is kept only behind the sign-in, and you change it with the "Change this part" box on gamsa.au/admin/guide.
+This guide is on the site too. The copy it shows is docs/handover-guide.md in the repo, so edit that file like any page (job 13). The accounts section below is the exception: it is kept only behind the sign-in, and you change it with the "Change this part" box on gamsa.au/admin/guide.
+
+## Handing it over
+
+How a new keeper gets into the accounts is not written here, because this file is public. It is in the next section, "Accounts and access to hand over", at gamsa.au/admin/guide. Do that part first, then these steps.
+
+**Before the day (Ted)**
+
+1. Choose the new keeper: ideally a registered pharmacist, or a health organisation with one. Let them read this guide first.
+2. Check every GAMSA login is in the GAMSA vault, and that its notes are up to date.
+3. Finish or write down what is still open: the hub's Today page, and any work that exists only on Ted's Mac.
+
+**The day (the new keeper, with Ted there if possible)**
+
+1. Get in to the GAMSA vault, and read its first note.
+2. **GAMSA Gmail:** sign in, change the password, and put in your own recovery phone and email. This account is the login for almost everything else. Save the new password in the vault.
+3. **GitHub:** sign in as gamsa-admin, then add your own GitHub account as an owner of gamsa-au. Or keep using gamsa-admin.
+4. **Cloudflare:** sign in with the GAMSA Gmail. Under Manage account, Members, invite yourself. Then add your email to the "GAMSA admin" sign-in policy (Zero Trust, Access), so gamsa.au/admin lets you in.
+5. **VentraIP:** change the contact details to your own and save your own payment card (job 18). To change the legal owner of gamsa.au, ask VentraIP for a Change of Registrant.
+6. **Resend:** make a new key, so you can reply as enquiries@gamsa.au (job 4).
+7. **Search Console and Bing Webmaster Tools:** add yourself as an owner.
+
+**Ted steps out (the same week)**
+
+1. In the GAMSA Gmail, under Settings, Forwarding, turn off the copy to Ted's own Gmail. Then take the GAMSA filters and the enquiries@ address out of that Gmail.
+2. Change how the vault opens, so that only you can open it.
+3. Change the admin key (job 17), and the backup passphrase (GitHub secret `BACKUP_PASSPHRASE`). Keep the old passphrase in the vault for three months, because older backups still need it.
+4. Remove Ted's own GitHub login from gamsa-au, and any AI tool's access to the GitHub and Cloudflare accounts, unless you want to keep it.
+5. Change the names on the site: the About page, and the line at the foot of each guide and medicine page that says who reviews it (it is in `sitegen/pages.py` and `sitegen/data.py`; job 13).
+
+**The first week (the new keeper)**
+
+1. Read "Start here" and "Every recurring job", then look through the hub.
+2. Make one tiny wording change (job 13) and watch it go live.
+3. Open a test issue on GitHub, check the email reaches the GAMSA Gmail, and close it.
+
+**If Ted can't do the handover,** there are three choices:
+
+- **Hand it on:** a new keeper follows the steps above.
+- **Pause it:** use the offline switch (see "Site notices and the offline switch"). Every page then shows a maintenance notice until someone takes over.
+- **Close it:** turn off auto-renew for gamsa.au at VentraIP. The site stops when the name runs out, about 25 September each year.
+
+Nobody should change medicine wording without a pharmacist.
 
 ## Accounts and access to hand over
 
@@ -366,7 +412,7 @@ The successor needs a pharmacist's judgement more than technical skill. A web de
 - Comfort with websites: GitHub (issues, Actions, editing a file, merging a pull request), the Cloudflare dashboard (rollback, secrets, the database console for reading) and Gmail.
 - Care with text files: keeping every quote mark and comma in place when editing.
 - Privacy care: feedback emails, pharmacists' names and Ahpra numbers never go into a GitHub issue, because the repo is public.
-- Security habits: GAMSA logins kept only in the GAMSA vault, and two-factor sign-in on every account.
+- Security habits: GAMSA logins kept only in the GAMSA vault, and two-factor sign-in on every account. Never make an "app password" for the GAMSA Gmail, because it gets round two-factor sign-in.
 
 **Bring in when needed**
 
@@ -375,46 +421,23 @@ The successor needs a pharmacist's judgement more than technical skill. A web de
 
 ## Hard without AI, and simpler ways
 
-Nine parts would be hard for one person without AI. Most get easier with a one-off fix made now, while Claude is still helping.
+Four parts would be hard for one person without AI.
 
 | Hard part | Why | Simpler way |
 | --- | --- | --- |
-| Big releases and the full check | The full check (about 15 minutes) used to run only on Ted's Mac | Done: it now runs on GitHub for every pull request that changes the site, or by hand (Actions, Full site check, Run workflow). Try bigger changes on a branch preview first |
 | Robots break when a source site changes | Fixing them needs code | Hire a developer. Meanwhile the site shows the date of its last good check |
-| January PBS figures | They used to be typed into pages and one printable | Done: the web pages update themselves, year included, and the printable no longer shows the Safety Net amounts (Dec 2026) |
 | Keeping Easy Read guides in step | A tool tracks which guide matches which page | Read the Easy Read guide whenever its page changes. The build warning is only a reminder |
-| 29 printables (PDFs) | Built and branded with tools on Ted's Mac | Edit the Word masters and save as PDF. Consider fewer printables |
+| 30 printables (PDFs) | Built and branded with tools on Ted's Mac. Only the pharmacy visit checklist has its own script in the repo (job 16) | Edit the Word masters and save as PDF. Consider fewer printables |
 | Diagrams on pages | Drawn by code from definitions in the content files | Numbers can be edited in the file. New diagrams need a developer, or leave them out |
-| Clinical and policy news watch | Used to run only from Ted's Mac | Done: a GitHub robot reads the sources every week and opens a "CLINICAL UPDATE" issue; email alerts from TGA, PBS and NHMRC are a second net (job 12) |
-| The hub | Lived in Ted's claude.ai account until 12 Dec 2026 | Now on the site at gamsa.au/admin/hub, behind the Cloudflare sign-in. Its lists are kept in the site's database and edited on the page, so it needs no AI |
-| Alerts reach only Ted | GitHub emails only the account owner | Make the successor a repo watcher |
-
-**One-off fixes worth doing before a handover:**
-
-1. ~~Make every PBS figure on the site draw from the PBS figures file.~~ Done (Dec 2026).
-2. Check Cloudflare branch previews are on, so changes can be tried safely.
-3. ~~Add the two backup secrets, so the database is backed up monthly.~~ Done (Dec 2026).
-4. Release or write down the work that exists only on Ted's Mac.
-5. ~~Add a short "which file holds which page" list to the repo's README.~~ Done (Dec 2026).
-6. Name a backup person and give them GitHub, Cloudflare and VentraIP access (hub item HO-1).
 
 ## Guesses to check
 
-Each **\[check\]** above is listed here. Tick one off once it is confirmed, and the guide is updated to match.
+Each **\[check\]** above is listed here. Take one off once it is confirmed, and change the guide to match.
 
 - [ ] Time needed: about an hour a week plus page edits, and a developer for a few hours a year.
 - [ ] A credit card is saved in VentraIP for the auto-renew of gamsa.au.
-- [x] gamsa.site is not kept. Ted decided to let it lapse: auto-renew is already off, nothing uses it, and it stops on about 25 September 2027. Nothing to do. (If a keeper wants it, turn auto-renew on in VentraIP before then.)
 - [ ] The clinical review of every page is yearly.
 - [ ] Who can sign in to the GAMSA Gmail (how mail reaches it was checked on 12 Dec 2026: see job 4).
-- [x] Where the GAMSA sign-ins are kept: written down in the private accounts section at gamsa.au/admin/guide (13 Dec 2026).
-- [x] Whether Healthchecks.io is set up. No, and it isn't needed: the uptime robot, the Cloudflare watchdog (job 5, since 21 Dec 2026) and the Monday digest cover what it would. The backup secrets (`CLOUDFLARE_API_TOKEN`, `BACKUP_PASSPHRASE` and, since 22 Dec 2026, `BACKUP_REPO_TOKEN`) are set: the monthly backup ran with the database on 13 and 14 Dec 2026.
 - [ ] Whether Bing Webmaster Tools is set up.
-- [x] How to sign in to Resend (job 4). With Google, as the GAMSA Gmail (checked 21 Dec 2026).
-- [x] The GAMSA Gmail's two-step sign-in and spare codes are set up (21 Dec 2026). Don't make an app password for it, since that gets round two-step sign-in.
-- [x] Whether Cloudflare branch previews are on. Yes, checked 12 Dec 2026.
-- [x] Whether to allow an emailed one-time code for the gamsa.au/admin sign-in. Yes: it is on in the GAMSA Cloudflare account (checked 14 Dec 2026).
-- [x] Whether TGA, PBS and NHMRC still offer email alerts. Yes, checked 12 Dec 2026.
-- [ ] Name a backup person. None yet (Ted, 12 Dec 2026).
+- [ ] Name a backup person. None yet (hub item HO-1).
 - [ ] Whether GAMSA has social media accounts (for example Facebook or LinkedIn) to hand over.
-- [x] The hub's address on gamsa.au: gamsa.au/admin/hub, live since 12 Dec 2026.
