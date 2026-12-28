@@ -23,17 +23,17 @@
         "estraderm-mx-75",
         "estraderm-mx-100"
       ],
-      "summary": "A small sticky patch that releases estradiol, the main oestrogen, through the skin. You change it twice a week.",
+      "summary": "A small sticky patch that releases estradiol, the main oestrogen, through the skin. You change it twice a week [1][2].",
       "glance": [
         {
           "i": "patch",
           "k": "What it is",
-          "v": "Oestrogen in a skin patch"
+          "v": "Oestrogen in a skin patch [1][2]"
         },
         {
           "i": "cal",
           "k": "How often",
-          "v": "A new patch every 3 or 4 days"
+          "v": "A new patch every 3 or 4 days [1][2]"
         },
         {
           "i": "scale",
@@ -86,7 +86,7 @@
             },
             {
               "t": "Open the pouch and stick the patch on straight away",
-              "d": "Press it down firmly and run a finger around the edge."
+              "d": "Press it down firmly and run a finger around the edge [1][2]."
             },
             {
               "t": "Fold the old patch in half, sticky side in",
@@ -94,14 +94,14 @@
             }
           ],
           "do": [
-            "Shower, bathe and swim as usual",
-            "Follow the leaflet for the brand you have: the approved skin sites differ",
+            "Shower, bathe and swim as usual [2][8]",
+            "Follow the leaflet for the brand you have: the approved skin sites differ [1][2]",
             "Tell your pharmacist if one brand does not stay on"
           ],
           "dont": [
             "Put a patch on breast or chest tissue [1][2]",
             "Cut or tear a patch to change the dose [1][2]",
-            "Put it on the waistline, where clothes rub it off",
+            "Put it on the waistline, where clothes rub it off [1][2]",
             "Wear it in direct sunlight or a solarium, or in very hot water or a sauna [1][2]"
           ],
           "more": [
@@ -311,6 +311,11 @@
           "n": 7,
           "text": "Therapeutic Goods Administration. Substitution approval extended for HRT patch shortages (Serious Scarcity Substitution Instrument, in force to 28 February 2027). Canberra: TGA. Accessed 24 September 2026.",
           "url": "https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages/medicine-shortage-alerts/substitution-approval-extended-hrt-patch-shortages"
+        },
+        {
+          "n": 8,
+          "text": "The Royal Children's Hospital Melbourne. Oestrogen patch information sheet, version 2 (26 June 2025). Accessed 12 December 2026.",
+          "url": "https://www.rch.org.au/uploadedFiles/Main/Content/fertility/Oestrogen%20Patch%20Information%20Sheet%20Version%201.pdf"
         }
       ]
     },
@@ -330,12 +335,12 @@
         "progynova",
         "zumenon-2"
       ],
-      "summary": "A daily tablet of estradiol, the main oestrogen. It is simple to take and usually the lowest-cost form. It is also the form that needs the most care if your risk of blood clots is higher.",
+      "summary": "A daily tablet of estradiol, the main oestrogen [1][2]. It is simple to take and low in cost on the PBS [3]. It is also the form that needs the most care if your risk of blood clots is higher [@auspath].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "Oestrogen in a tablet"
+          "v": "Oestrogen in a tablet [1][2]"
         },
         {
           "i": "cal",
@@ -433,7 +438,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Blood clots are the main reason this list matters for tablets. If you are not sure whether something counts, get it checked.",
+            "lead": "Blood clots are the main reason this list matters for tablets [2]. If you are not sure whether something counts, get it checked.",
             "now": [
               "{{S:urgent-e.now}}",
               "Severe stomach pain with a fever [2]",
@@ -584,17 +589,17 @@
       "supplyIds": [
         "estrogel"
       ],
-      "summary": "A clear gel you rub into the skin once a day. It delivers estradiol without passing through the liver first, and the dose can be changed in small steps. It can pass to other people by touch, so let it dry and cover the area.",
+      "summary": "A clear gel you rub into the skin once a day [1][2]. It delivers estradiol without passing through the liver first, and the dose can be changed in small steps [2]. It can pass to other people by touch, so let it dry and cover the area [1][2].",
       "glance": [
         {
           "i": "gel",
           "k": "What it is",
-          "v": "Oestrogen in a skin gel"
+          "v": "Oestrogen in a skin gel [1][2]"
         },
         {
           "i": "cal",
           "k": "How often",
-          "v": "Once a day, at about the same time"
+          "v": "Once a day, at about the same time [1][2]"
         },
         {
           "i": "scale",
@@ -840,12 +845,12 @@
         "prometrium",
         "utrogestan"
       ],
-      "summary": "A capsule some people take at night alongside oestrogen. The evidence that it helps is limited, so it is worth agreeing on what you hope for and when you will review it.",
+      "summary": "A capsule some people take at night alongside oestrogen. The evidence that it helps is limited, so it is worth agreeing on what you hope for and when you will review it [@auspath].",
       "glance": [
         {
           "i": "pill",
           "k": "What it is",
-          "v": "Progesterone in a soft capsule"
+          "v": "Progesterone in a soft capsule [1]"
         },
         {
           "i": "cal",
@@ -860,7 +865,7 @@
         {
           "i": "warn",
           "k": "Soya",
-          "v": "These capsules contain soya lecithin [1][6]"
+          "v": "Prometrium, Progesterone ADVZ and Utrogestan contain soya lecithin [1][3][6]"
         },
         {
           "i": "flask",
@@ -896,7 +901,7 @@
             "Take it without food, which can change how it works [1]"
           ],
           "dont": [
-            "Take it if you are allergic to soya. Prometrium, Progesterone ADVZ and Utrogestan all contain soya lecithin [1][3][6]",
+            "Take it if you are allergic to soya. Prometrium, Progesterone ADVZ and Utrogestan all contain soya lecithin [1][3][6]. Ask your pharmacist to check any other brand",
             "Take a double dose to catch up. If it is almost time for the next one, skip the missed dose [1]"
           ],
           "after": [
@@ -924,7 +929,7 @@
             "Unexpected bleeding, if you have a womb [1]"
           ],
           "after": [
-            "Do not drive if you still feel drowsy the next morning. If that keeps happening, tell your prescriber."
+            "Do not drive if you still feel drowsy the next morning [1]. If that keeps happening, tell your prescriber."
           ]
         },
         {
@@ -974,7 +979,7 @@
         {
           "h": "Storage and disposal",
           "bullets": [
-            "Prometrium, PROGESTERONE-APX and Utrogestan: below 30°C [1][3][6]",
+            "Prometrium, PROGESTERONE-APX and Utrogestan: below 30°C [1][3][7]",
             "Progesterone ADVZ 100: below 25°C [6]",
             "Do not put Prometrium in the fridge, the bathroom or the car [1]",
             "{{S:kids}}",
@@ -1065,13 +1070,18 @@
         },
         {
           "n": 5,
-          "text": "Prometrium (progesterone) capsules, Australian Product Information, section 4.9 Overdose (date of revision 1 February 2022); the Progesterone-APX product information has the same wording. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+          "text": "Prometrium (progesterone) capsules, Australian Product Information, section 4.9 Overdose (date of revision 1 February 2022). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
           "url": "https://www.safetyandquality.gov.au/medicine-finder/prometrium?bid=f3bdc6fb-22a3-46ab-b923-a68a00bc0cf6"
         },
         {
           "n": 6,
-          "text": "Progesterone ADVZ 100 (first approved 20 October 2025, not revised since) and PROGESTERONE-APX (first approved 19 March 2026) capsules, Australian Product Information, sections 4.4 (soya lecithin) and 6.4 Storage. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+          "text": "Progesterone ADVZ 100 (first approved 20 October 2025, not revised since) capsules, Australian Product Information, sections 4.4 (soya lecithin) and 6.4 Storage, and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 28 December 2026.",
           "url": "https://www.safetyandquality.gov.au/medicine-finder/progesterone-advz?bid=f721fc10-188a-467b-b30e-b40f00d9e2a3"
+        },
+        {
+          "n": 7,
+          "text": "healthdirect Australia. Progesterone (APX) 100 mg capsule, 30, blister pack: medicine details and storage (Australian Register of Therapeutic Goods data). Accessed 28 December 2026.",
+          "url": "https://www.healthdirect.gov.au/medicines/brand/amt,933703551000036105/progesterone-apx"
         }
       ]
     },
@@ -1096,12 +1106,12 @@
         "anterone",
         "cyproterone-sandoz"
       ],
-      "summary": "A tablet that strongly lowers testosterone. It works at small doses, and the dose is kept as low as possible because the risk of a rare brain-lining growth rises with the total taken over time.",
+      "summary": "A tablet that strongly lowers testosterone. It works at small doses [@auspath]. The dose is kept as low as possible, because the risk of a growth in the lining of the brain rises with the total taken over time [1][@auspath].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "A testosterone blocker in a tablet"
+          "v": "A testosterone blocker in a tablet [1]"
         },
         {
           "i": "cal",
@@ -1198,7 +1208,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Know these signs. The main risks are a meningioma, liver injury and blood clots.",
+            "lead": "Know these signs. The main risks are a meningioma, liver injury and blood clots [1].",
             "now": [
               "Sudden severe headache, loss of vision, loss of coordination or slurred speech [1]",
               "Shortness of breath or chest pain [1]",
@@ -1374,12 +1384,12 @@
       "supplyIds": [
         "bicalutamide"
       ],
-      "summary": "A prostate cancer tablet that blocks testosterone. Australia's standards say it should not be a first choice for gender-affirming care, because there is very little evidence and it can, rarely, badly harm the liver or lungs.",
+      "summary": "A prostate cancer tablet that blocks testosterone [1]. Australia's standards say it should not be a first choice for gender-affirming care, because there is very little evidence and it can, rarely, badly harm the liver or lungs [@auspath, p28][2].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "A testosterone blocker in a tablet, used off-label"
+          "v": "A testosterone blocker in a tablet, used off-label [1][4]"
         },
         {
           "i": "cal",
@@ -1600,12 +1610,12 @@
       "supplyIds": [
         "spironolactone"
       ],
-      "summary": "A tablet that blocks testosterone. It also makes you pass more urine and holds on to potassium, so you need blood tests for your kidneys and potassium.",
+      "summary": "A tablet that blocks testosterone. It also makes you pass more urine and holds on to potassium, so you need blood tests for your kidneys and potassium [1][@auspath].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "A testosterone blocker in a tablet"
+          "v": "A testosterone blocker in a tablet [1]"
         },
         {
           "i": "cal",
@@ -1870,12 +1880,12 @@
         "rejunon-1000",
         "testosterone-advz-1000"
       ],
-      "summary": "A long-acting testosterone injection, given slowly into the muscle by a doctor or nurse. After the first two doses, most people have one every 10 to 14 weeks.",
+      "summary": "A long-acting testosterone injection, given slowly into the muscle by a doctor or nurse [1]. After the first two doses, most people have one every 10 to 14 weeks [1][@auspath].",
       "glance": [
         {
           "i": "syringe",
           "k": "What it is",
-          "v": "Testosterone in oil, 1,000 mg in 4 mL"
+          "v": "Testosterone in oil, 1,000 mg in 4 mL [1]"
         },
         {
           "i": "cal",
@@ -1908,7 +1918,7 @@
           "h": "What it is",
           "body": [
             "Testosterone undecanoate is testosterone in a slow-release oil. It goes deep into the muscle and is released over the following months, which is why doses are so far apart [@pos][1].",
-            "Four brands share the same PBS item: Reandron 1000, Gonadron, Rejunon 1000 and Testosterone ADVZ 1000 [3]. They are the same medicine at the same strength.",
+            "Four brands share the same PBS item: Reandron 1000, Gonadron, Rejunon 1000 and Testosterone ADVZ 1000 [3]. They are the same medicine at the same strength [5].",
             "{{S:t-changes}}",
             "Periods usually stop within 1 to 6 months. For some people they carry on for more than a year [@pos].",
             "{{S:t-offlabel}}",
@@ -1921,7 +1931,7 @@
           "steps": [
             {
               "t": "Book ahead",
-              "d": "Doses are due every 10 to 14 weeks, so book the next one before you leave."
+              "d": "Doses are due every 10 to 14 weeks [1], so book the next one before you leave."
             },
             {
               "t": "The injection is given slowly",
@@ -2018,7 +2028,7 @@
             "Most clinics hold the vial for you, or you collect it from the pharmacy and bring it on the day",
             "Reandron 1000 and Gonadron: below 30°C, away from light and moisture [1][5]",
             "Rejunon 1000 and Testosterone ADVZ 1000: below 25°C [5]",
-            "Do not leave it in a hot car",
+            "Do not leave it in a hot car [1]",
             "The clinic disposes of the needle and vial"
           ]
         },
@@ -2122,7 +2132,7 @@
         },
         {
           "n": 5,
-          "text": "Reandron 1000 (date of revision 11 December 2025), Gonadron (25 February 2026), Rejunon 1000 (17 March 2026) and Testosterone ADVZ 1000 (first approved 13 December 2023) (testosterone undecanoate) injections, Australian Product Information, sections 4.1 Therapeutic indications, 4.3 Contraindications, 4.6 Fertility, pregnancy and lactation and 6.4 Storage. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026.",
+          "text": "Reandron 1000 (date of revision 11 December 2025), Gonadron (25 February 2026), Rejunon 1000 (17 March 2026) and Testosterone ADVZ 1000 (first approved 13 December 2023) (testosterone undecanoate) injections, Australian Product Information, sections 4.1 Therapeutic indications, 4.3 Contraindications, 4.6 Fertility, pregnancy and lactation and 6.4 Storage. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 18 October 2026; Gonadron and Rejunon read again 28 December 2026 in the NPS MedicineWise copy.",
           "url": "https://www.safetyandquality.gov.au/medicine-finder/reandron-1000?bid=80d2b4e9-5872-4a5d-b5c1-a53300fdc619"
         }
       ]
@@ -2143,12 +2153,12 @@
         "primoteston-depot",
         "sustanon-250"
       ],
-      "summary": "Testosterone injections that last two to four weeks. You can learn to give them yourself. They are not on the PBS, so you pay the full private price.",
+      "summary": "Testosterone injections that last two to four weeks. You can learn to give them yourself [@auspath]. They are not on the PBS, so you pay the full private price [@cundill].",
       "glance": [
         {
           "i": "syringe",
           "k": "What it is",
-          "v": "Testosterone in oil, 250 mg in 1 mL"
+          "v": "Testosterone in oil, 250 mg in 1 mL [1][2]"
         },
         {
           "i": "cal",
@@ -2410,17 +2420,17 @@
         "testogel",
         "testavan"
       ],
-      "summary": "A testosterone gel you rub into the skin once a day. The dose can be changed in small steps. It can pass to other people by touch, so let it dry and cover the area.",
+      "summary": "A testosterone gel you rub into the skin once a day [1][2]. The dose can be changed in small steps [@auspath]. It can pass to other people by touch, so let it dry and cover the area [1][2].",
       "glance": [
         {
           "i": "gel",
           "k": "What it is",
-          "v": "Testosterone in a skin gel"
+          "v": "Testosterone in a skin gel [1][2]"
         },
         {
           "i": "cal",
           "k": "How often",
-          "v": "Once a day, at about the same time"
+          "v": "Once a day, at about the same time [1][2]"
         },
         {
           "i": "scale",
@@ -2711,17 +2721,17 @@
         "androforte",
         "androfeme-1"
       ],
-      "summary": "A testosterone cream you measure with an applicator and rub in once a day. AndroForte 5 is the strength used in gender-affirming care. It can pass to other people by touch, so cover the area.",
+      "summary": "A testosterone cream you measure with an applicator and rub in once a day [1]. AndroForte 5 is the strength used in gender-affirming care [@auspath]. It can pass to other people by touch, so cover the area [1][2].",
       "glance": [
         {
           "i": "gel",
           "k": "What it is",
-          "v": "Testosterone in a skin cream, 5% (AndroForte 5)"
+          "v": "Testosterone in a skin cream, 5% (AndroForte 5) [1]"
         },
         {
           "i": "cal",
           "k": "How often",
-          "v": "Once a day"
+          "v": "Once a day [1]"
         },
         {
           "i": "scale",
@@ -2787,7 +2797,7 @@
             }
           ],
           "dont": [
-            "Let children, pets or anyone who is pregnant or breastfeeding touch the area",
+            "Let children, pets or anyone who is pregnant or breastfeeding touch the area [1][2]",
             "Use it if you are allergic to almonds or other tree nuts. It contains almond oil [1][2][4]",
             "Use a double dose to catch up. If it is nearly time for the next dose, skip the missed one [1][2]"
           ],
@@ -3005,12 +3015,12 @@
         "zoladex",
         "diphereline"
       ],
-      "summary": "Injections or implants that switch off the brain's signal to make sex hormones. For young people they pause puberty and give time to decide. They are always used under specialist care.",
+      "summary": "Injections or implants that switch off the brain's signal to make sex hormones [1]. For young people they pause puberty and give time to decide. They are always used under specialist care [4].",
       "glance": [
         {
           "i": "implant",
           "k": "What it is",
-          "v": "Goserelin, leuprorelin or triptorelin"
+          "v": "Goserelin, leuprorelin or triptorelin [1][2][7]"
         },
         {
           "i": "cal",
@@ -3101,7 +3111,7 @@
         {
           "h": "Side effects to expect",
           "body": [
-            "Most come from having low sex hormones."
+            "Most come from having low sex hormones [7]."
           ],
           "bullets": [
             "Hot flushes and sweating [1][2][3]",
@@ -3116,7 +3126,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Mood changes are the one to talk about early.",
+            "lead": "Mood changes are the one to talk about early [7].",
             "now": [
               "Swelling of the face, lips, mouth or throat, or trouble breathing or swallowing [2]",
               "Severe headache with loss of vision [1][3]",
@@ -3282,7 +3292,7 @@
         },
         {
           "n": 7,
-          "text": "Diphereline (triptorelin), Australian Product Information, section 4.2 (3.75 mg \"once a month as a single intramuscular injection\") and section 4.4, severe cutaneous adverse reactions (date of revision 23 October 2026); the Eligard (22 December 2025) and Lucrin Depot (21 February 2025) product information, section 4.4, report the same reactions with leuprorelin. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026 (Diphereline 4 December 2026).",
+          "text": "Diphereline (triptorelin), Australian Product Information, section 4.2 (3.75 mg \"once a month as a single intramuscular injection\"), section 4.4, severe cutaneous adverse reactions, and section 4.8 (effects of low hormone levels) (date of revision 23 October 2026), and Consumer Medicine Information (mood changes); the Eligard (22 December 2025) and Lucrin Depot (21 February 2025) product information, section 4.4, report the same reactions with leuprorelin. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026 (Diphereline 4 December 2026).",
           "url": "https://www.safetyandquality.gov.au/medicine-finder/diphereline?bid=fcd098c0-8338-4e6e-8c58-a53300fdd955"
         },
         {
@@ -3337,12 +3347,12 @@
         "doryx",
         "apx-doxycycline"
       ],
-      "summary": "An antibiotic used for a set number of weeks when acne on testosterone is moderate to severe. It makes your skin burn more easily in the sun.",
+      "summary": "An antibiotic used for a set number of weeks when acne on testosterone is moderate to severe [1][@pos]. It makes your skin burn more easily in the sun [1].",
       "glance": [
         {
           "i": "pill",
           "k": "What it is",
-          "v": "An antibiotic tablet or capsule"
+          "v": "An antibiotic tablet or capsule [1]"
         },
         {
           "i": "cal",
@@ -3562,12 +3572,12 @@
         "epiduo",
         "epiduo-forte"
       ],
-      "summary": "A once-a-day gel for mild to moderate acne, which is common in the first years on testosterone. Expect some dryness and peeling for the first few weeks.",
+      "summary": "A once-a-day gel for mild to moderate acne, which is common in the first years on testosterone [@pos]. Expect some dryness and peeling for the first few weeks [1].",
       "glance": [
         {
           "i": "gel",
           "k": "What it is",
-          "v": "Two acne medicines in one gel"
+          "v": "Two acne medicines in one gel [1]"
         },
         {
           "i": "cal",
@@ -3791,12 +3801,12 @@
         "isotretinoin-wgr-20",
         "oratane"
       ],
-      "summary": "A strong medicine for severe or scarring acne that has not responded to other treatment. One course often clears it for good. It can seriously harm a pregnancy, and it needs regular blood tests.",
+      "summary": "A strong medicine for severe or scarring acne that has not responded to other treatment. For many people one course clears it for a long time [3]. It can seriously harm a pregnancy, and it needs regular blood tests [1][3].",
       "glance": [
         {
           "i": "pill",
           "k": "What it is",
-          "v": "A strong acne medicine in a capsule"
+          "v": "A strong acne medicine in a capsule [1]"
         },
         {
           "i": "hourglass",
@@ -3867,7 +3877,7 @@
         {
           "h": "Doses used in Australia",
           "body": [
-            "Your dose depends on your weight."
+            "Your dose depends on your weight [1]."
           ],
           "bullets": [
             "**To start:** up to 0.5 mg for each kilogram a day [3]",
@@ -4020,12 +4030,12 @@
       "supplyIds": [
         "primolut-n"
       ],
-      "summary": "A progestogen tablet that stops or delays periods. Some people take it when periods carry on after starting testosterone. At this dose it is not a contraceptive.",
+      "summary": "A progestogen tablet that stops or delays periods [1]. Some people take it when periods carry on after starting testosterone [@cundill]. At this dose it is not a contraceptive [1].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "A progestogen tablet, 5 mg"
+          "v": "A progestogen tablet, 5 mg [1]"
         },
         {
           "i": "cal",
@@ -4251,12 +4261,12 @@
       "supplyIds": [
         "provera"
       ],
-      "summary": "A progestogen given as an injection every 12 weeks, or as tablets, to stop periods. The injection is also a contraceptive. The tablets are not.",
+      "summary": "A progestogen given as an injection every 12 weeks, or as tablets, to stop periods. The injection is also a contraceptive [1]. The tablets are not [@auspath].",
       "glance": [
         {
           "i": "syringe",
           "k": "What it is",
-          "v": "Depo-Provera injection, or Provera and Ralovera tablets"
+          "v": "Depo-Provera injection, or Provera and Ralovera tablets [1][4]"
         },
         {
           "i": "cal",
@@ -4309,7 +4319,7 @@
             "Call the clinic early if you will be late. After 14 weeks they need to check you are not pregnant first [1]"
           ],
           "after": [
-            "**The tablets** are taken every day at the dose your prescriber sets."
+            "**The tablets** are taken every day at the dose your prescriber sets [@auspath]."
           ]
         },
         {
@@ -4333,7 +4343,7 @@
         {
           "h": "Side effects that need attention",
           "urgent": {
-            "lead": "Bone thinning is the risk to plan for.",
+            "lead": "Bone thinning is the risk to plan for [2].",
             "now": [
               "Sudden shortness of breath or chest pain: possible blood clot in the lung [1]",
               "Pain or swelling in one leg: possible blood clot [1]",
@@ -4480,12 +4490,12 @@
       "supplyIds": [
         "mirena"
       ],
-      "summary": "A small device fitted inside the uterus. It releases a progestogen that lightens or stops periods, and it is long-acting contraception as well.",
+      "summary": "A small device fitted inside the uterus. It releases a progestogen that lightens or stops periods, and it is long-acting contraception as well [1][@auspath].",
       "glance": [
         {
           "i": "iud",
           "k": "What it is",
-          "v": "A small device that releases a progestogen"
+          "v": "A small device that releases a progestogen [1]"
         },
         {
           "i": "hourglass",
@@ -4550,7 +4560,7 @@
             }
           ],
           "dont": [
-            "Try to take it out yourself. A clinician removes it"
+            "Try to take it out yourself. A clinician removes it [1]"
           ]
         },
         {
@@ -4701,12 +4711,12 @@
         "vagifem-low",
         "estro-pess"
       ],
-      "summary": "A very low dose of oestrogen that treats dryness and soreness in vaginal tissue, which testosterone can cause. Very little reaches the rest of your body.",
+      "summary": "A very low dose of oestrogen that treats dryness and soreness in vaginal tissue, which testosterone can cause [@auspath]. Very little reaches the rest of your body [1].",
       "glance": [
         {
           "i": "pill",
           "k": "What it is",
-          "v": "A small pessary or a cream"
+          "v": "A small pessary or a cream [1][4]"
         },
         {
           "i": "cal",
@@ -4946,12 +4956,12 @@
         "finasteride-gh-1",
         "propecia"
       ],
-      "summary": "A daily tablet that can slow hair loss from the scalp. It takes at least three months to show, and it can affect mood and sex drive.",
+      "summary": "A daily tablet that can slow hair loss from the scalp. It takes at least three months to show [1]. It can affect mood and sex drive [1][2].",
       "glance": [
         {
           "i": "pill",
           "k": "What it is",
-          "v": "A 1 mg tablet for hair loss"
+          "v": "A 1 mg tablet for hair loss [1]"
         },
         {
           "i": "cal",
@@ -5157,12 +5167,12 @@
         "mens-regaine-extra-strength",
         "womens-regaine"
       ],
-      "summary": "A foam or liquid you put on your scalp to help hair grow back. It is not a hormone, and you can buy it at a pharmacy without a script.",
+      "summary": "A foam or liquid you put on your scalp to help hair grow back [1]. It is not a hormone, and you can buy it at a pharmacy without a script [3].",
       "glance": [
         {
           "i": "bottle",
           "k": "What it is",
-          "v": "A foam or liquid for the scalp"
+          "v": "A foam or liquid for the scalp [1]"
         },
         {
           "i": "cal",
@@ -5346,12 +5356,12 @@
         "estalis-50-140",
         "estalis-50-250"
       ],
-      "summary": "A patch with two hormones, estradiol and norethisterone, changed twice a week. It is made for menopause, and most people on estradiol-based hormone therapy do not need the second hormone.",
+      "summary": "A patch with two hormones, estradiol and norethisterone, changed twice a week. It is made for menopause [1][2], and most people on estradiol-based hormone therapy do not need the second hormone [@auspath].",
       "glance": [
         {
           "i": "patch",
           "k": "What it is",
-          "v": "Oestrogen and a progestogen in one patch"
+          "v": "Oestrogen and a progestogen in one patch [1][2]"
         },
         {
           "i": "cal",
@@ -5586,12 +5596,12 @@
         "kliogest",
         "kliovance"
       ],
-      "summary": "A daily tablet with two hormones, estradiol and norethisterone. It is made for menopause, and most people on estradiol-based hormone therapy do not need the second hormone.",
+      "summary": "A daily tablet with two hormones, estradiol and norethisterone. It is made for menopause [1][2], and most people on estradiol-based hormone therapy do not need the second hormone [@auspath].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "Oestrogen and a progestogen in one tablet"
+          "v": "Oestrogen and a progestogen in one tablet [1][2]"
         },
         {
           "i": "cal",
@@ -5776,12 +5786,12 @@
       "supplyIds": [
         "trisequens"
       ],
-      "summary": "A pack of tablets in three colours, with estradiol all month and norethisterone for ten days. It is made for menopause, and it is designed to cause a monthly bleed if you have a uterus.",
+      "summary": "A pack of tablets in three colours, with estradiol all month and norethisterone for ten days. It is made for menopause, and it is designed to cause a monthly bleed if you have a uterus [1].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "Oestrogen all month, a progestogen for 10 days"
+          "v": "Oestrogen all month, a progestogen for 10 days [1]"
         },
         {
           "i": "cal",
@@ -5958,12 +5968,12 @@
         "femoston-2-10",
         "femoston-conti"
       ],
-      "summary": "A daily tablet with two hormones, estradiol and dydrogesterone. It is made for menopause, and most people on estradiol-based hormone therapy do not need the second hormone.",
+      "summary": "A daily tablet with two hormones, estradiol and dydrogesterone. It is made for menopause [1][2], and most people on estradiol-based hormone therapy do not need the second hormone [@auspath].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "Oestrogen and a progestogen in one pack"
+          "v": "Oestrogen and a progestogen in one pack [1][2]"
         },
         {
           "i": "cal",
@@ -6185,12 +6195,12 @@
       "supplyIds": [
         "angeliq-1-2"
       ],
-      "summary": "A daily tablet with two hormones, estradiol and drospirenone. It is made for menopause. Drospirenone acts a little like spironolactone, so check with a pharmacist if you take both.",
+      "summary": "A daily tablet with two hormones, estradiol and drospirenone. It is made for menopause [1]. Drospirenone acts a little like spironolactone, so check with a pharmacist if you take both [2].",
       "glance": [
         {
           "i": "tablets",
           "k": "What it is",
-          "v": "Oestrogen and a progestogen in one tablet"
+          "v": "Oestrogen and a progestogen in one tablet [1]"
         },
         {
           "i": "cal",
@@ -6230,7 +6240,7 @@
             "If you forget one, take it as soon as you can. After 24 hours, skip it [4]"
           ],
           "dont": [
-            "Take it with spironolactone, or another medicine that raises potassium, without telling your prescriber"
+            "Take it with spironolactone, or another medicine that raises potassium, without telling your prescriber [2]"
           ],
           "more": [
             {
