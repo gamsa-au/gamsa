@@ -482,7 +482,7 @@
       "listh": "When to slow down",
       "list": [
         "**Two estradiol tablets are not swaps.** Progynova is estradiol valerate and Zumenon is estradiol. They are separate PBS listings, so changing between them needs a new script [41]",
-        "**Patches.** Estradot and Estraderm MX give the same daily dose at the same labelled strength, but differ in size and adhesive",
+        "**Patches.** Estradot and Estraderm MX give the same daily dose at the same labelled strength, but differ in size and adhesive [42][43]",
         "**Allergies and intolerances.** The inactive ingredients are what differs [23]",
         "**A brand that did not work for you.** If a patch never stuck, or a tablet upset your stomach, say so. That is a reason to stay on the one that worked"
       ],
@@ -800,6 +800,16 @@
       "n": 41,
       "text": "Pharmaceutical Benefits Scheme. Estradiol valerate tablets (Progynova), PBS items 1663M and 1664N; estradiol tablets (Zumenon), PBS item 8274L. Accessed 24 December 2026.",
       "url": "https://www.pbs.gov.au/medicine/item/8274L"
+    },
+    {
+      "n": 42,
+      "text": "Estradot (estradiol) transdermal patch, Australian Product Information (date of revision 8 July 2024; section 4.2 has how to put a patch on) and Consumer Medicine Information (December 2025). Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/estradot?bid=f58a3ab8-d387-4773-941e-a53300fdc01f"
+    },
+    {
+      "n": 43,
+      "text": "Estraderm MX (estradiol) transdermal patches, Australian Product Information and Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed 17 October 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/estraderm-mx?bid=ca8f8501-142a-4f27-99f9-a53300fd89cb"
     }
   ],
   "pbsFigures": {

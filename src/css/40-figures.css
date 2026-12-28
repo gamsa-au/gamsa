@@ -272,6 +272,7 @@ html figure.gf .gf-tb tbody .gf-grp:first-child th{padding-top:10px}
 .gfB .b-depl{transform:translate(-100%,-50%)}
 /* a small phone: the depth of the slanted needle goes under its tip, clear of the other needle and the scale */
 @media (max-width:26em){.gfB .b-dep{font-size:.7813rem;white-space:nowrap} .gfB .b-dep:not(.b-depl){transform:translate(calc(-50% - 12px),45%)}}
+@media (max-width:20em){.gfB .b-depl{transform:translate(-100%,45%)}}
 .gf.b-lay .k-needle{stroke-width:3.5px}
 .gf.b-lay .b-fat{fill:var(--g-bone)}
 .gf.b-lay .b-muscle{fill:var(--g-acc-s)}

@@ -269,7 +269,7 @@
         "caption": "Where testosterone gel is applied, and the areas to keep it away from. Based on the Testogel patient information and Consumer Medicine Information (Besins Healthcare) and TransHub guidance [6][7][14]."
       },
       "after": [
-        "**Keeping it off other people.** Hormone gel and cream can pass to anyone who touches the area: a partner, a child or a pet. It is not harmless, above all for children."
+        "**Keeping it off other people.** Hormone gel and cream can pass to anyone who touches the area: a partner, a child or a pet. It is not harmless, above all for children [7]."
       ],
       "list": [
         "**Testosterone:** cover the area, and wash it with soap and water before close skin contact [6][7]. Leave six hours between applying it and intimate contact [7][43]",
@@ -422,7 +422,7 @@
         "Some soreness, bruising or redness where it went in can happen [9]."
       ],
       "urgent": {
-        "lead": "While you are at the clinic, tell staff straight away about a sudden cough, breathlessness, chest tightness, dizziness or feeling faint. Do not walk out to the car first.",
+        "lead": "While you are at the clinic, tell staff straight away about a sudden cough, breathlessness, chest tightness, dizziness or feeling faint [9]. Do not walk out to the car first.",
         "now": [
           "Any of those signs after you leave the clinic [11]"
         ]
@@ -603,7 +603,7 @@
           "flow": true,
           "body": [
             "**Into the muscle** is what Australian guidance describes for these injections [25][10]. The needle is longer and goes straight in.",
-            "**Under the skin** means into the fat, with a shorter, finer needle at an angle. Some prescribers use it. That is a decision for yours."
+            "**Under the skin** means into the fat, with a shorter, finer needle at an angle [15]. Some prescribers use it. That is a decision for yours."
           ]
         }
       ]
@@ -633,11 +633,11 @@
         },
         {
           "t": "Clean the spot",
-          "d": "Use an alcohol swab, and let it dry properly."
+          "d": "Use an alcohol swab, and let it dry properly [15][16]."
         },
         {
           "t": "Put the needle in",
-          "d": "Into the muscle: straight in, at ninety degrees. Under the skin, only if you were told to: at an angle, into a pinched fold."
+          "d": "Into the muscle: straight in, at ninety degrees [16]. Under the skin, only if you were told to: at an angle, into a pinched fold [15]."
         },
         {
           "t": "Push the plunger slowly",
@@ -695,7 +695,7 @@
       "h": "Tablets and capsules",
       "flow": true,
       "body": [
-        "Take them with water at about the same time each day. Link it to something you always do, such as brushing your teeth."
+        "Take them with water at about the same time each day [50][29]. Link it to something you always do, such as brushing your teeth."
       ],
       "table": {
         "head": [
@@ -705,7 +705,7 @@
         "rows": [
           [
             "Estradiol tablets",
-            "Swallow whole with a glass of water. Under the tongue only if you have been told to"
+            "Swallow whole with a glass of water [50]. Under the tongue only if you have been told to"
           ],
           [
             "Micronised progesterone capsules",
@@ -727,7 +727,7 @@
       "h": "Having an implant put in",
       "flow": true,
       "body": [
-        "Implants are small pellets placed under the skin, with a local anaesthetic. They release hormone slowly over months."
+        "Implants are small pellets placed under the skin, with a local anaesthetic. They release hormone slowly over months [18][25]."
       ],
       "list": [
         "**Estradiol pellets:** the procedure takes about fifteen minutes. They are replaced every 6 to 24 months, depending on how you respond [18]",
@@ -1320,6 +1320,11 @@
       "n": 49,
       "text": "Healthdirect Australia. Chest pain (when to call triple zero) (last reviewed September 2025). Accessed 22 December 2026.",
       "url": "https://www.healthdirect.gov.au/chest-pain"
+    },
+    {
+      "n": 50,
+      "text": "Progynova (estradiol valerate) tablets, Australian Consumer Medicine Information. Australian Commission on Safety and Quality in Health Care Medicine Finder. Accessed September 2026.",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/progynova?cid=50caf5d0-c3ef-4c44-b7df-a53300fefef8"
     }
   ]
 }

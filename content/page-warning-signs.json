@@ -176,7 +176,7 @@
      [
       "Testosterone",
       "After an [injection](#/medicines/testosterone-undecanoate): coughing, trouble breathing, chest pain, sweating or dizziness. Oil may have reached your lungs [2][16] || Severe stomach pain [2] || An erection that is painful or does not go away, if you have erections [2][17]",
-      "Low mood, anxiety or a big change in how you feel [2]"
+      "Low mood, anxiety or a big change in how you feel [2][17]"
      ],
      [
       "[Isotretinoin](#/medicines/isotretinoin)",
@@ -212,7 +212,7 @@
    "old": [],
    "flow": true,
    "body": [
-    "Many people get some of these in the first weeks. Mention them at your next review, or sooner if they bother you."
+    "Many people get some of these in the first weeks [20]. Mention them at your next review, or sooner if they bother you."
    ],
    "table": {
     "head": [
@@ -263,7 +263,7 @@
    "flow": true,
    "body": [
     "Call the **Poisons Information Centre on 13 11 26**, any time. Have the packet with you. If someone cannot be woken, is having a seizure or cannot breathe properly, call 000.",
-    "Missed a dose? Each [medicine page](#/medicines) says what to do. The usual answer is to skip it if the next one is close, and never to double up."
+    "Missed a dose? Each [medicine page](#/medicines) says what to do. The usual answer is to skip it if the next one is close, and never to double up [10][17]."
    ]
   },
   {

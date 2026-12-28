@@ -122,7 +122,7 @@
             "**Older guidance:** the 2019 position statement gave 100 to 150 micrograms per 24 hours as a typical full dose [@pos]"
           ],
           "after": [
-            "At higher doses you may wear more than one patch at a time.",
+            "At higher doses you may wear more than one patch at a time [@auspath].",
             "No oestradiol level target is backed by strong data, so some prescribers add a testosterone blocker rather than keep raising the estradiol dose [@auspath].",
             "A lower dose for partial changes is a recognised goal, including for many non-binary people [@auspath, p25]. See [low-dose and non-binary goals](#/low-dose)."
           ],
@@ -877,7 +877,7 @@
         {
           "h": "What it is",
           "body": [
-            "Progesterone is a separate hormone from oestrogen. Micronised means ground very fine, so the body can absorb it.",
+            "Progesterone is a separate hormone from oestrogen. Micronised means ground very fine, so the body can absorb it [1].",
             "**Does it help?** The evidence is limited. One small three-month study found no benefit for breast growth, sleep or mood. Another found people were more satisfied with their breast growth [@auspath]. If a progestogen is used, Australia's 2025 standards of care prefer micronised progesterone to the synthetic ones, with a review after three to six months [@auspath]. The 2019 position statement did not recommend progestins for breast growth [@pos]."
           ],
           "bullets": [
@@ -2183,7 +2183,7 @@
         {
           "h": "What it is",
           "body": [
-            "These injections clear from the body faster than the [long-acting injection](#/medicines/testosterone-undecanoate), so you have them more often. Your level rises and falls more between doses."
+            "These injections clear from the body faster than the [long-acting injection](#/medicines/testosterone-undecanoate), so you have them more often. Your level rises and falls more between doses [@auspath]."
           ],
           "bullets": [
             "**Primoteston Depot** is testosterone enantate, 250 mg in a 1 mL pre-filled syringe [1]",
@@ -2450,7 +2450,7 @@
         {
           "h": "What it is",
           "body": [
-            "Testosterone gel goes in through the skin every day, so your level stays steadier than with injections every few weeks or months."
+            "Testosterone gel goes in through the skin every day, so your level stays steadier than with injections every few weeks or months [1]."
           ],
           "bullets": [
             "**Testogel 1%** comes as a pump (12.5 mg of testosterone a press) or 5 g sachets (50 mg each) [1]",
@@ -2599,7 +2599,7 @@
           "h": "Supply in Australia",
           "body": [
             "{{S:ring}}",
-            "If your gel is out of stock, changing between Testogel and Testavan needs a new script and a new dose from your prescriber, because the strengths differ."
+            "If your gel is out of stock, changing between Testogel and Testavan needs a new script and a new dose from your prescriber, because the strengths differ [1][2]."
           ]
         },
         {
@@ -2751,14 +2751,14 @@
         {
           "h": "What it is",
           "body": [
-            "Cream works like [testosterone gel](#/medicines/testosterone-gel): a daily dose through the skin that can be changed in small steps. You measure it in millilitres."
+            "Cream works like [testosterone gel](#/medicines/testosterone-gel): a daily dose through the skin that can be changed in small steps. You measure it in millilitres [1]."
           ],
           "bullets": [
             "**AndroForte 5** has 50 mg of testosterone in each mL [1]. This is the one used in gender-affirming care",
             "**AndroFeme 1** has 10 mg in each mL [2]. It is registered for low sexual desire after menopause, not for gender-affirming care [2]"
           ],
           "after": [
-            "AndroForte 5 is five times as strong as AndroFeme 1. Check the name on the tube matches your script.",
+            "AndroForte 5 is five times as strong as AndroFeme 1 [1][2]. Check the name on the tube matches your script.",
             "{{S:t-changes}}",
             "{{S:t-offlabel}}",
             "{{S:t-fertility}}"
@@ -3062,7 +3062,7 @@
         {
           "h": "How it is used",
           "body": [
-            "A doctor or nurse gives every dose, at a clinic."
+            "A doctor or nurse gives every dose, at a clinic [3]."
           ],
           "do": [
             "Book the next dose before you leave",
@@ -4063,7 +4063,7 @@
           "h": "How it is used",
           "do": [
             "Swallow it whole with a glass of water, with or without food [1]",
-            "Take it every day, without a break, if the aim is to have no periods",
+            "Take it every day, without a break, if the aim is to have no periods [@auspath]",
             "Ask your prescriber about lowering the dose once your periods have stopped [@auspath]"
           ],
           "dont": [
@@ -4291,7 +4291,7 @@
             "**The tablets** (Provera, Ralovera) are not a contraceptive [@auspath]"
           ],
           "after": [
-            "The doses are completely different, so do not compare the numbers.",
+            "The doses are completely different, so do not compare the numbers [1][@auspath].",
             "Other ways to stop periods are [norethisterone](#/medicines/norethisterone) and a [hormonal IUD](#/medicines/levonorgestrel-iud) [@auspath]."
           ]
         },
@@ -4552,7 +4552,7 @@
         {
           "h": "Doses used in Australia",
           "body": [
-            "There is no dose to adjust. One device stays in until it is due to be replaced."
+            "There is no dose to adjust. One device stays in until it is due to be replaced [1][2]."
           ],
           "bullets": [
             "**Mirena:** up to 8 years for contraception. For heavy periods the evidence covers 5 years, and it can stay up to 8 if bleeding has not come back [1]",
@@ -4982,7 +4982,7 @@
             "The body turns some testosterone into a stronger form called DHT, which shrinks hair roots on the scalp. Finasteride blocks that step [1].",
             "**Does it work for people on testosterone?** There is little research. In one small review of past patients, low-dose finasteride led to modest improvement in trans men, with no sexual side effects reported [@auspath]. Studies in cisgender men have linked it to sexual side effects, depression and suicidal thoughts [@auspath].",
             "**It may work against some of your goals.** Australia's 2025 standards of care say to weigh it up, because in theory it could slow changes some people want from testosterone, such as facial and body hair [@auspath]. Whether it does is not known.",
-            "It is different from [spironolactone](#/medicines/spironolactone) and [cyproterone](#/medicines/cyproterone-acetate), which block testosterone itself."
+            "It is different from [spironolactone](#/medicines/spironolactone) and [cyproterone](#/medicines/cyproterone-acetate), which block testosterone itself [@auspath]."
           ]
         },
         {
@@ -5058,7 +5058,7 @@
           "h": "Storage and disposal",
           "bullets": [
             "Below 25°C, somewhere cool and dry [1]",
-            "Keep it away from children, and from anyone who is or might be pregnant",
+            "Keep it away from children, and from anyone who is or might be pregnant [1]",
             "{{S:return}}"
           ]
         },
@@ -5260,7 +5260,7 @@
         {
           "h": "What is monitored",
           "body": [
-            "There is no blood test for it. Take a photo of your scalp in the same light every month, and look back after four to six months."
+            "There is no blood test for it. Take a photo of your scalp in the same light every month, and look back after four to six months [1]."
           ]
         },
         {
