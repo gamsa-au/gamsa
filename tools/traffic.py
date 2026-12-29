@@ -10,7 +10,8 @@ If one is missing it prints "... not set, skipping" and exits 0.
 
 Why every 3 hours and not once a week: Cloudflare gives exact figures for the last few days only. Later it answers with
 a rounded sample (tens), so each day is saved while it is fresh. Each run saves today, yesterday and the day before, plus
-any earlier day since the account move that was never saved. A saved exact day is never replaced by a rounded one.
+any earlier day since the account move that was never saved or whose lists do not add up. Exact figures are never replaced
+by rounded ones.
 
 What it saves, per Adelaide day: the totals, and the same totals per page, outside website, country and kind of device.
 No IP addresses, browsers or anything per visitor is asked for. Kept in the private database, never in the repository.
@@ -40,29 +41,46 @@ KINDS = {"page": ("requestPath", wa.SAFE_PATH), "from": ("refererHost", wa.SAFE_
 QUERY = ("query ($account: string!) { viewer { accounts(filter: {accountTag: $account}) {\n"
          "  total: rumPageloadEventsAdaptiveGroups(filter: %(f)s, limit: 1) { count sum { visits } avg { sampleInterval } }\n"
          + "\n".join("  %s: rumPageloadEventsAdaptiveGroups(filter: %%(f)s, limit: %d, orderBy: [count_DESC]) "
-                     "{ count sum { visits } dimensions { %s } }" % ("k_" + k, TOP, dim) for k, (dim, _) in KINDS.items())
+                     "{ count sum { visits } avg { sampleInterval } dimensions { %s } }" % ("k_" + k, TOP, dim) for k, (dim, _) in KINDS.items())
          + "\n} } }")
 
 TABLE = ("CREATE TABLE IF NOT EXISTS traffic (day TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, "
          "views INTEGER NOT NULL DEFAULT 0, visits INTEGER NOT NULL DEFAULT 0, est INTEGER NOT NULL DEFAULT 0, "
          "PRIMARY KEY (day, kind, key))")
-# Within a day the counts only grow, so the larger figure is the newer one.
 SAVE = ("INSERT INTO traffic (day, kind, key, views, visits, est) SELECT json_extract(value,'$[0]'), json_extract(value,'$[1]'), "
         "json_extract(value,'$[2]'), json_extract(value,'$[3]'), json_extract(value,'$[4]'), json_extract(value,'$[5]') "
-        "FROM json_each(?1) WHERE true ON CONFLICT (day, kind, key) DO UPDATE SET views = max(views, excluded.views), "
-        "visits = max(visits, excluded.visits), est = excluded.est")
+        "FROM json_each(?1) WHERE true ON CONFLICT (day, kind, key) DO UPDATE SET views = excluded.views, "
+        "visits = excluded.visits, est = excluded.est")
+# A list that was read again replaces the saved one whole, so a line that is no longer in it goes.
+TRIM = ("DELETE FROM traffic WHERE day || '|' || kind IN (SELECT json_extract(value,'$[0]') || '|' || json_extract(value,'$[1]') "
+        "FROM json_each(?1)) AND day || '|' || kind || '|' || key NOT IN (SELECT json_extract(value,'$[0]') || '|' || "
+        "json_extract(value,'$[1]') || '|' || json_extract(value,'$[2]') FROM json_each(?1))")
 CLEAR = "DELETE FROM traffic WHERE est = 1 AND day IN (SELECT value FROM json_each(?1))"
+# Days with a list that adds up to more views than the day had: a rounded list was saved beside an exact total.
+WRONG = ("SELECT DISTINCT t.day FROM (SELECT day, kind, SUM(views) AS n FROM traffic WHERE kind IN ('page', 'country', 'device') "
+         "AND est = 0 GROUP BY day, kind) t JOIN traffic s ON s.day = t.day AND s.kind = 'total' WHERE t.n > s.views")
+
+
+def rounded(row):
+    return ((row.get("avg") or {}).get("sampleInterval") or 1) > 1
 
 
 def rows_of(node, day):
-    """One day's answer from Cloudflare as rows [day, kind, key, views, visits, est]; [] when it has no total."""
+    """One day's answer from Cloudflare as rows [day, kind, key, views, visits, est]; [] when it has no total.
+
+    Cloudflare decides list by list whether to round, so a rounded list can come beside an exact total. Such a list is
+    left out: what is saved stays, and the next run asks again."""
     total = (node.get("total") or [None])[0]
     if not total:
         return []
-    est = 1 if ((total.get("avg") or {}).get("sampleInterval") or 1) > 1 else 0
+    est = 1 if rounded(total) else 0
     out = [[day, "total", "", wa.num(total), wa.num(total, True), est]]
     for kind, (dim, ok) in KINDS.items():
-        for row in node.get("k_" + kind) or []:
+        rows = node.get("k_" + kind) or []
+        if not est and any(rounded(row) for row in rows):
+            print("NOTE %s: the %s list came rounded; left out this time" % (day, kind))
+            continue
+        for row in rows:
             key = str((row.get("dimensions") or {}).get(dim) or "").strip()
             if kind == "from":
                 key = key.lower()
@@ -105,10 +123,16 @@ def d1(token, account, sql, params=()):
         raise RuntimeError("could not reach the database: %s" % e.reason)
 
 
-def days_to_read(today, saved):
-    """Newest first: the fresh days always, then earlier days that have no saved total."""
+def saving(rows):
+    """The database steps that save these rows, in order."""
+    text = json.dumps(rows)
+    return [(CLEAR, [json.dumps(sorted({r[0] for r in rows}))]), (SAVE, [text]), (TRIM, [text])]
+
+
+def days_to_read(today, saved, wrong=()):
+    """Newest first: the fresh days always, then earlier days that have no saved total or do not add up."""
     out = [today - dt.timedelta(days=i) for i in range(FRESH)]
-    out += [d for d in (today - dt.timedelta(days=i) for i in range(FRESH, BACKFILL)) if d.isoformat() not in saved]
+    out += [d for d in (today - dt.timedelta(days=i) for i in range(FRESH, BACKFILL)) if d.isoformat() not in saved or d.isoformat() in wrong]
     return [d for d in out if d >= MOVED]
 
 
@@ -128,8 +152,9 @@ def main(argv=None):
             d1(write, account, TABLE)
         saved = {} if args.dry_run else {
             r["day"]: r["est"] for r in d1(write, account, "SELECT day, est FROM traffic WHERE kind = 'total'")}
+        wrong = set() if args.dry_run else {r["day"] for r in d1(write, account, WRONG)}
         rows = []
-        for day in days_to_read(dt.datetime.now(wa.TZ).date(), saved):
+        for day in days_to_read(dt.datetime.now(wa.TZ).date(), saved, wrong):
             got = fetch_day(read, account, day, site_tag)
             key = day.isoformat()
             if not got:
@@ -142,8 +167,8 @@ def main(argv=None):
         if args.dry_run:
             print(json.dumps(rows))
         elif rows:
-            d1(write, account, CLEAR, [json.dumps(sorted({r[0] for r in rows}))])
-            d1(write, account, SAVE, [json.dumps(rows)])
+            for sql, params in saving(rows):
+                d1(write, account, sql, params)
             print("Saved %d rows" % len(rows))
     except RuntimeError as e:
         print("FAIL %s" % e)
