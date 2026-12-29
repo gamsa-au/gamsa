@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
-      - run: pip install -c requirements-robots.txt -r requirements.txt requests beautifulsoup4 playwright pymupdf pillow
+      - run: pip install -c requirements-robots.txt -r requirements.txt requests beautifulsoup4 playwright pymupdf
       - if: matrix.browsers
         run: python -m playwright install --with-deps ${{ matrix.browsers }}
       - name: Run this part of the check

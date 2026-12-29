@@ -97,6 +97,7 @@ def basics():
         for js in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
             try: json.loads(js)
             except ValueError: bad.append(f"structured data on {r}")
+            if (m := re.search(r'"@type": "(Product\w*|Drug|DietarySupplement)"', js)): bad.append(f"structured data on {r} says {m[1]}: Google reads that as something for sale and asks for a price or rating")
         if r.startswith("/medicines/") and '"FAQPage"' not in t: bad.append(f"no questions-and-answers data on {r}")
         if (m := re.search(r'<a\b(?=[^>]*target="_blank")(?![^>]*rel="[^"]*noopener)[^>]*>', t)): bad.append(f"noopener on {r}: {m[0][:60]}")
         last = 0
