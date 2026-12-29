@@ -4,27 +4,22 @@
   "https://www.abs.gov.au/statistics/research/2026-census-topics-and-data-release-plan": {
    "code": "503",
    "since": "2026-12-28",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "https://www.abs.gov.au/statistics/standards/standard-sex-gender-variations-sex-characteristics-and-sexual-orientation-variables/latest-release": {
    "code": "503",
    "since": "2026-12-28",
-   "checked": "2026-12-29"
-  },
-  "https://www.nature.com/articles/s41443-022-00585-1": {
-   "code": "503",
-   "since": "2026-12-28",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "https://www.ncsr.gov.au/": {
    "code": "404",
    "since": "2026-12-28",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "https://www.ncsr.gov.au/cervical-program/faqs-cervical-program": {
    "code": "404",
    "since": "2026-12-28",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   }
  }
 }
