@@ -313,7 +313,8 @@ def medicine(m):
             txt = plain(" ".join([us.get("lead") or ""] + [*(us.get("now") or [])[:4]] + [b for b in s.get("body") or [] if not b.startswith("PBS information")][:2] + [x if isinstance(x, str) else x["t"] for x in (s.get("steps") or [])][:4]))
             if txt: faq.append({"@type": "Question", "name": q.format(n=short(m)[0].lower() + short(m)[1:] if not short(m).startswith("GnRH") else short(m)), "acceptedAnswer": {"@type": "Answer", "text": sentence(txt, 500)}})
     ri = datetime.datetime.strptime(m["reviewed"], "%d %B %Y").date().isoformat() if m.get("reviewed") else None
-    sc = [dict(L.schema(path, m["name"], desc, ri), about={"@type": "Drug", "name": m["name"], "nonProprietaryName": m["generic"], "alternateName": m.get("brands") or []})]
+    # "Substance", not "Drug": schema.org files Drug under Product, so Google asked for a price or rating (29 Dec 2026). GAMSA sells nothing.
+    sc = [dict(L.schema(path, m["name"], desc, ri), about={"@type": "Substance", "name": m["name"], "activeIngredient": m["generic"], "alternateName": m.get("brands") or []})]
     if faq: sc.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
     write(path, short(m), desc, h + layout(items, body), "v-med", "meds", full=seo.get("title"), trail=trail, schemas=sc)
 
