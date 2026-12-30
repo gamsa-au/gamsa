@@ -54,6 +54,27 @@ class Traffic(unittest.TestCase):
         self.assertEqual(self.run_robot(db, node(9, 7)), (9, 7, 0))           # the day goes on
         self.assertEqual(self.run_robot(db, node(30, 30, 10)), (9, 7, 0))     # rounded never replaces exact
 
+    def test_a_rounded_list_beside_an_exact_total(self):
+        """28 Dec 2026: the total was exact, but one list came rounded (tens) and its figures stuck."""
+        db = sqlite3.connect(":memory:")
+        lists = lambda *rows: {**node(9, 7), "k_country": [
+            {"count": n, "sum": {"visits": n}, "avg": {"sampleInterval": every}, "dimensions": {"countryName": c}} for c, n, every in rows]}
+        got = lambda: dict(db.execute("SELECT key, views FROM traffic WHERE kind = 'country' AND day = (SELECT max(day) FROM traffic)"))
+        self.run_robot(db, lists(("AU", 6, 1), ("US", 3, 1)))
+        self.run_robot(db, lists(("AU", 20, 10), ("ES", 10, 10)))
+        self.assertEqual(got(), {"AU": 6, "US": 3})                           # the rounded list is left out
+        db.execute("INSERT INTO traffic SELECT day, 'country', 'ES', 10, 10, 0 FROM traffic WHERE kind = 'total'")
+        db.execute("UPDATE traffic SET views = 20 WHERE key = 'AU'")
+        self.assertEqual(len(db.execute(traffic.WRONG).fetchall()), db.execute("SELECT count(*) FROM traffic WHERE kind='total'").fetchone()[0])
+        self.run_robot(db, lists(("AU", 6, 1), ("US", 3, 1)))
+        self.assertEqual(got(), {"AU": 6, "US": 3})                           # what was saved wrong is put right, and ES goes
+        self.assertEqual(db.execute(traffic.WRONG).fetchall(), [])
+
+    def test_a_day_that_does_not_add_up_is_read_again(self):
+        saved = {"2026-12-%02d" % d: 0 for d in range(15, 32)}
+        self.assertEqual(len(traffic.days_to_read(dt.date(2026, 12, 31), saved)), traffic.FRESH)
+        self.assertIn(dt.date(2026, 12, 27), traffic.days_to_read(dt.date(2026, 12, 31), saved, {"2026-12-27"}))
+
     def test_no_secrets_no_work(self):
         with mock.patch.dict(os.environ, {}, clear=True), mock.patch("builtins.print"):
             self.assertEqual(traffic.main([]), 0)
