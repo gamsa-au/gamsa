@@ -1,9 +1,9 @@
 {
-  "finishedAt": "2026-12-31T19:02:03Z",
+  "finishedAt": "2027-01-01T19:02:04Z",
   "ok": true,
   "failedSteps": [],
   "issue": null,
-  "monthlyCostsRun": true,
+  "monthlyCostsRun": false,
   "linksBroken": false,
   "supplyWhy": null
 }
