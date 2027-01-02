@@ -129,8 +129,8 @@
           "h": "What is changing",
           "flow": true,
           "body": [
-            "The general co-payment came down from $31.60 to $25 on 1 January 2026 [2]. In November 2026 the Australian Government said it will freeze both co-payments until the end of the decade [38].",
-            "The concession co-payment is already set at $7.70 until the end of 2029 [1]. The small discount a pharmacy can take off it shrinks each year and ends in 2030 [2].",
+            "The general co-payment came down from $31.60 to $25 on 1 January 2026 [2]. Both co-payments are now frozen until the end of 2029: $25, or $7.70 with a concession card [3][38].",
+            "The small discount a pharmacy can take off the concession co-payment shrinks each year and ends in 2030 [2].",
             "These amounts were last checked on {{PBS_CHECKED}}. The general Safety Net amount usually goes up on 1 January."
           ]
         }
@@ -261,7 +261,7 @@
             "text": "Ask your pharmacy for a Safety Net card. You do not get one by yourself."
           }
         ],
-        "caption": "How prescriptions add up towards the two 2026 Safety Net thresholds, and what happens once you pass one. The thresholds and rules are from the PBS fees page and PBS explanatory note 1.5 on the Safety Net Scheme [1][3][16]."
+        "caption": "How prescriptions add up towards the two {{PBS:year}} Safety Net thresholds, and what happens once you pass one. The thresholds and rules are from the PBS fees page and PBS explanatory note 1.5 on the Safety Net Scheme [1][3][16]."
       },
       "credit": [
         "PBS information (not GAMSA's own): the Safety Net amounts. Source: Pharmaceutical Benefits Scheme (PBS) Schedule, reproduced with permission of the Australian Government Department of Health, Disability and Ageing. Extracted from www.pbs.gov.au on {{PBS:checkedAtLong}}."
@@ -502,7 +502,7 @@
         "look": "b",
         "type": "chart-bar",
         "title": "What a brand premium adds",
-        "sub": "Example only: one script of spironolactone 25 mg, with a concession card (PBS list of 17 October 2026)",
+        "sub": "Example only: one script of spironolactone 25 mg, with a concession card (PBS list of 1 January 2027)",
         "alt": "Bar chart: the brand with no premium costs the co-payment; a premium brand adds the premium on top",
         "long": "Two bars on one dollar scale from $0 to $20. Spironolactone Viatris 25, a brand with no premium, costs the ${{PBS:conc_copay}} co-payment. Aldactone costs the same co-payment plus a $7.33 brand premium, {t2} in all; the premium part is hatched.",
         "axis": {
@@ -598,7 +598,7 @@
   "references": [
     {
       "n": 1,
-      "text": "Pharmaceutical Benefits Scheme. Fees, patient contributions and Safety Net thresholds. Canberra: Department of Health, Disability and Ageing. Accessed 24 September 2026.",
+      "text": "Pharmaceutical Benefits Scheme. Fees, patient contributions and Safety Net thresholds. Canberra: Department of Health, Disability and Ageing. Accessed 2 January 2027.",
       "url": "https://www.pbs.gov.au/healthpro/explanatory-notes/front/fee"
     },
     {
@@ -608,7 +608,7 @@
     },
     {
       "n": 3,
-      "text": "Pharmaceutical Benefits Scheme. What are the current patient fees and charges? Canberra: Department of Health, Disability and Ageing. Accessed 17 October 2026.",
+      "text": "Pharmaceutical Benefits Scheme. What are the current patient fees and charges? Canberra: Department of Health, Disability and Ageing. Accessed 2 January 2027.",
       "url": "https://www.pbs.gov.au/about/what-is-the-pbs/what-are-the-current-patient-fees-and-charges"
     },
     {
@@ -783,8 +783,8 @@
     },
     {
       "n": 38,
-      "text": "Prime Minister of Australia. Cheaper medicines stay cheaper with PBS co-payment freeze. Media release, 23 November 2026. Accessed 22 December 2026.",
-      "url": "https://www.pm.gov.au/media/cheaper-medicines-stay-cheaper-pbs-co-payment-freeze"
+      "text": "Pharmaceutical Benefits Scheme. PBS general patient co-payment frozen until 2030 (both co-payments frozen until 31 December 2029). PBS News, 1 January 2027. Accessed 2 January 2027.",
+      "url": "https://www.pbs.gov.au/news/2026/12/pbs-general-patient-co-payment-frozen-until-2030"
     },
     {
       "n": 39,

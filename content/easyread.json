@@ -830,13 +830,13 @@
         "content/costs.json#If cost is a barrier"
       ],
       "synced": {
-        "date": "2026-12-24",
+        "date": "2027-01-02",
         "fp": {
           "content/costs.json#What the PBS is": "be7b077f2d14",
-          "content/costs.json#What you pay at the counter": "69a571b836c0",
-          "content/costs.json#The PBS Safety Net": "569c48c8de25",
+          "content/costs.json#What you pay at the counter": "0f429d310351",
+          "content/costs.json#The PBS Safety Net": "32756b0d04af",
           "content/costs.json#Closing the Gap": "c99ff794780f",
-          "content/costs.json#Brand premiums": "7c9993e36ab8",
+          "content/costs.json#Brand premiums": "d2aa10925525",
           "content/costs.json#If cost is a barrier": "178eb3c61159"
         }
       }
@@ -1907,9 +1907,9 @@
         "content/page-warning-signs.json#Get help now"
       ],
       "synced": {
-        "date": "2026-12-28",
+        "date": "2027-01-02",
         "fp": {
-          "content/medicines.json#bicalutamide": "9a5998212f05",
+          "content/medicines.json#bicalutamide": "2703ef9a34e0",
           "content/page-warning-signs.json#Get help now": "df37a9395349"
         }
       }
