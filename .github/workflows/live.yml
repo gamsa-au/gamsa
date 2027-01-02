@@ -12,6 +12,7 @@ name: Live check after release
 # commit marked as passed (one new "Undo release" commit on main; nothing is deleted from the history),
 # Cloudflare publishes that in about 5 minutes, and a new run (started_by: undo) checks the result. The live
 # issue says what happened. It never undoes twice in a row, on a re-check, or on a run started by hand.
+# Jan 2027: when it passes, the second job writes what was released into the hub (gamsa.au/admin/hub, History) by itself.
 on:
   push:
     branches: [main]
@@ -46,6 +47,8 @@ jobs:
   live:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      failed: ${{ steps.c.outputs.failed }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -127,3 +130,26 @@ jobs:
         if: ${{ !cancelled() && steps.c.outputs.failed != 'true' && (github.event_name == 'push' || inputs.started_by == 'refresh') }}
         continue-on-error: true
         run: python scraper/indexnow.py
+
+  # The hub's release notes (tools/hub_release.py): plain code, no AI. Its own job, so the database key is not near the checks.
+  # Runs after every pass, also a re-check, a data update or an undo, so a note that was missed is added by the next one.
+  hub:
+    name: Write the release in the hub
+    needs: live
+    if: ${{ !cancelled() && needs.live.result == 'success' && needs.live.outputs.failed != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # it reads what reached main since the last note
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Write the release in the hub
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python tools/hub_release.py

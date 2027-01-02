@@ -149,7 +149,7 @@ GitHub's own timer is the back-up. Most open an issue when something is wrong an
 | `refresh.yml` | daily 19:00; monthly part on the 1st at 19:30 | TGA supply data, inbox check, data check, rebuild, commit, `data/status.json`, weekly clinical-update watch (Sundays). Monthly: PBS costs and premiums, outside links, 12-month form clean-up. A shortage that vanishes from the TGA's list is kept for up to 7 days. Issues: `scraper`, `supply`, `inbox`, `pbs`, `links`, `watch`, `watchfail`, `watchhand` |
 | `uptime.yml` | every 15 minutes | Loads `/`, `/supply`, `/medicines`; opens or closes a `down` issue |
 | `recheck.yml` | after each uptime check | Re-runs the check behind each open problem issue and closes the fixed ones |
-| `live.yml` | each push that changes the site; after each data update | Waits for Cloudflare, then checks the live site (`tools/live_check.py`), undoes a release that broke pages, and tells Bing which pages changed (`scraper/indexnow.py`); `live` issue |
+| `live.yml` | each push that changes the site; after each data update | Waits for Cloudflare, then checks the live site (`tools/live_check.py`), undoes a release that broke pages, tells Bing which pages changed (`scraper/indexnow.py`), and writes the release into the hub (`tools/hub_release.py`); `live` issue |
 | `browsers.yml` | each push that changes the site; 3rd of the month | Safari (WebKit) and Firefox check; `browsers` issue |
 | `weekly-digest.yml` | Monday about 09:00 Adelaide | One summary issue of the week's failed runs and open problems (none in a quiet week) |
 | `analytics.yml` | Monday | Weekly visitor totals into `data/analytics.json` |
