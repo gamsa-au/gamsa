@@ -109,5 +109,44 @@ class ItemPages(unittest.TestCase):
         self.assertEqual(items["2222B"], {"name": "OLD"})
 
 
+class WhatChanged(unittest.TestCase):
+    """Jan 2027: the alert printed every premium, so one brand leaving one item read as if every premium had moved."""
+    ROW = {"brand": "Aldactone", "product": "spironolactone 25 mg tablet, 100", "packs": "1", "premium": "7.33", "benchmark": ["Spiractin 25"]}
+    ITEM = {"name": "BICALUTAMIDE", "schedule": "General Schedule", "authority": "Streamlined", "dpmq": "$52.27", "general": "$25.00",
+            "brands": [{"name": "Calutex", "sub": True}, {"name": "Cosudex", "sub": True}]}
+
+    def lines(self, rows=None, items=None, missing=()):
+        old = {"rows": [self.ROW], "items": {"8094B": self.ITEM}}
+        return premiums.what_changed(old, [self.ROW] if rows is None else rows, {"8094B": self.ITEM} if items is None else items, missing)
+
+    def test_nothing_changed_says_nothing(self):
+        self.assertEqual(self.lines(), [])
+
+    def test_a_brand_leaving_an_item_is_the_only_line(self):
+        self.assertEqual(self.lines(items={"8094B": {**self.ITEM, "brands": self.ITEM["brands"][1:]}}),
+                         ["item 8094B BICALUTAMIDE: brand no longer listed: Calutex"])
+
+    def test_premiums_up_new_and_gone(self):
+        name = "Aldactone | spironolactone 25 mg tablet, 100 | 1 pack(s)"
+        self.assertEqual(self.lines(rows=[{**self.ROW, "premium": "8.00"}]), [f"premium: {name}: $7.33 -> $8.00"])
+        self.assertEqual(self.lines(rows=[]), [f"premium gone: {name} (was $7.33)"])
+        self.assertEqual(self.lines(rows=[self.ROW, {**self.ROW, "packs": "2", "premium": "14.66"}]),
+                         ["new premium: Aldactone | spironolactone 25 mg tablet, 100 | 2 pack(s): $14.66"])
+
+    def test_item_details_brand_swaps_and_missing_items(self):
+        brands = [{"name": "Calutex", "sub": False}, {"name": "Cosudex", "sub": True}, {"name": "Bicalox", "sub": True}]
+        self.assertEqual(self.lines(items={"8094B": {**self.ITEM, "dpmq": "$50.00", "brands": brands}}),
+                         ["item 8094B BICALUTAMIDE: full price: $52.27 -> $50.00", "item 8094B BICALUTAMIDE: new brand: Bicalox",
+                          "item 8094B BICALUTAMIDE: pharmacist can no longer swap: Calutex"])
+        self.assertEqual(self.lines(items={}, missing=["8094B"]), ["item 8094B BICALUTAMIDE: not on the PBS site any more"])
+        self.assertEqual(self.lines(items={}), ["item 8094B BICALUTAMIDE: GAMSA no longer mentions it"])
+        self.assertEqual(self.lines(items={"8094B": self.ITEM, "1111A": {**self.ITEM, "name": "NEW"}}), ["item 1111A NEW: checked for the first time"])
+
+    def test_any_difference_gets_a_line(self):
+        """The alert opens on any difference, so none may come out as an empty list."""
+        self.assertTrue(self.lines(rows=[{**self.ROW, "benchmark": ["Other"]}]))
+        self.assertTrue(self.lines(items={"8094B": {**self.ITEM, "brands": self.ITEM["brands"][::-1]}}))
+
+
 if __name__ == "__main__":
     unittest.main()

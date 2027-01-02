@@ -4,8 +4,8 @@
 1. Reads the PBS brand-premium table and keeps the rows for the site's medicines,
    writing data/premiums.json. The schedule is split by the brand's first letter
    (?initial=a ... z; the bare URL shows only "A"), so every letter page is read. The costs page renders that list, so the figures on
-   the site always match the PBS list as of the last run. If the rows differ from
-   last month the script prints PREMIUMS_CHANGED so the workflow can open a note.
+   the site always match the PBS list as of the last run. If anything differs from
+   last month the script prints PREMIUMS_CHANGED and one line for each difference, so the workflow can open a note.
 2. Fetches every PBS item page cited in the content (item 10205D and so on), confirms
    it still exists, and records its schedule, authority level, price and brands with
    the 'a' (brand substitution permitted) flag — shown on each medicine page. A page that does not answer keeps its last good
@@ -147,6 +147,33 @@ def check_listings(codes, old=None, get=None, pause=0.5):
         time.sleep(pause)
     return items, missing, unread
 
+def what_changed(old, rows, items, missing=()):
+    """One plain line for each difference from last time. Until Jan 2027 the alert printed every premium, changed or not."""
+    out, key = [], lambda r: (r["brand"], r["product"], r["packs"])
+    was, now = ({key(r): r for r in x} for x in (old.get("rows") or [], rows))
+    for k in sorted({*was, *now}):
+        name, a, b = f"{k[0]} | {k[1]} | {k[2]} pack(s)", was.get(k), now.get(k)
+        if not a: out.append(f"new premium: {name}: ${b['premium']}")
+        elif not b: out.append(f"premium gone: {name} (was ${a['premium']})")
+        elif a["premium"] != b["premium"]: out.append(f"premium: {name}: ${a['premium']} -> ${b['premium']}")
+        elif a != b: out.append(f"{name}: repeats, pack size or the brands without a premium changed")
+    before = old.get("items") or {}
+    for c in sorted({*before, *items}):
+        a, b = before.get(c), items.get(c); name = f"item {c} {(b or a)['name']}"; n = len(out)
+        if a == b: continue
+        if not a: out.append(f"{name}: checked for the first time"); continue
+        if not b: out.append(f"{name}: " + ("not on the PBS site any more" if c in missing else "GAMSA no longer mentions it")); continue
+        for f, label in (("name", "name"), ("schedule", "schedule"), ("authority", "authority"), ("dpmq", "full price"), ("general", "general patient price")):
+            if a.get(f) != b.get(f): out.append(f"{name}: {label}: {a.get(f) or 'none'} -> {b.get(f) or 'none'}")
+        x, y = ({i["name"]: i["sub"] for i in d.get("brands", [])} for d in (a, b)); both = [i for i in y if i in x]
+        for label, names in (("brand no longer listed", [i for i in x if i not in y]), ("new brand", [i for i in y if i not in x]),
+                             ("pharmacist can now swap", [i for i in both if y[i] and not x[i]]),
+                             ("pharmacist can no longer swap", [i for i in both if x[i] and not y[i]])):
+            if names: out.append(f"{name}: {label}: {', '.join(names)}")
+        if len(out) == n: out.append(f"{name}: only the order of the brands changed")
+    if not out and (old.get("rows") != rows or before != items): out.append("only the order of the premium list changed")
+    return out
+
 def main():
     words = generics()
     rows = premium_rows(words)
@@ -155,13 +182,13 @@ def main():
     items, missing, unread = check_listings(codes, old.get("items"))
     if len(unread) * 2 > len(codes):
         raise SystemExit(f"FAIL: {len(unread)} of {len(codes)} PBS item pages could not be read; the old file is kept")
-    changed = old.get("rows") != rows or old.get("items") != items
+    changed = what_changed(old, rows, items, missing)
     OUT.write_text(json.dumps({"checkedAt": time.strftime("%-d %b %Y"), "rows": rows, "items": items,
                                "listings": {"checked": codes, "missing": missing, "unread": unread}}, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(rows)} premium rows for the site's medicines; {len(codes)} PBS items checked")
     if changed:
         print("PREMIUMS_CHANGED")
-        for r in rows: print("  ", r["brand"], "|", r["product"], "|", r["packs"], "pack(s) | $" + r["premium"])
+        for line in changed: print("  ", line)
     if unread:
         print("Could not be read this time (last good details kept): " + ", ".join(unread))
     if missing:
